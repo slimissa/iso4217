@@ -3,7 +3,6 @@ AED;784;UAE Dirham;2;د.إ;United Arab Emirates;active;false;USD;single;3.6725
 AFN;971;Afghan Afghani;2;؋;Afghanistan;active;true;;;
 ALL;008;Albanian Lek;2;L;Albania;active;true;;;
 AMD;051;Armenian Dram;2;֏;Armenia;active;true;;;
-ANG;532;Netherlands Antillean Guilder;2;ƒ;Curaçao and Sint Maarten;active;false;USD;single;1.79
 AOA;973;Angolan Kwanza;2;Kz;Angola;active;true;;;
 ARS;032;Argentine Peso;2;$;Argentina;active;true;;;
 AUD;036;Australian Dollar;2;$;Australia;active;true;;;
@@ -157,6 +156,7 @@ VUV;548;Vanuatu Vatu;0;VT;Vanuatu;active;true;;;
 WST;882;Samoan Tala;2;WS$;Samoa;active;true;;;
 XAF;950;Central African CFA Franc;0;CFA;Economic and Monetary Community of Central Africa (CEMAC);active;false;EUR;single;655.957
 XCD;951;East Caribbean Dollar;2;EC$;Eastern Caribbean Currency Union;active;false;USD;single;2.7
+XCG;532;Caribbean Guilder;2;Cg;Curaçao and Sint Maarten;active;false;USD;single;1.79
 XOF;952;West African CFA Franc;0;CFA;West African Economic and Monetary Union (UEMOA);active;false;EUR;single;655.957
 XPF;953;CFP Franc;0;₣;French Pacific Territories;active;false;EUR;single;119.332
 YER;886;Yemeni Rial;2;﷼;Yemen;active;true;;;
@@ -167,6 +167,7 @@ ADF;250;Andorran Franc;2;F;France;withdrawn;false;;;
 ADP;020;Andorran Peseta;0;Pts;Andorra;withdrawn;false;;;
 AFA;004;Afghan Afghani (old);2;؋;Afghanistan;withdrawn;false;;;
 ALK;008;Albanian Lek (old);0;L;Albania;withdrawn;false;;;
+ANG;532;Netherlands Antillean Guilder;2;ƒ;Curaçao and Sint Maarten;withdrawn;false;;;
 AOK;024;Angolan Kwanza (1977);0;Kz;Angola;withdrawn;false;;;
 AON;024;Angolan Novo Kwanza;0;Kz;Angola;withdrawn;false;;;
 AOR;982;Angolan Kwanza Reajustado;0;Kz;Angola;withdrawn;false;;;

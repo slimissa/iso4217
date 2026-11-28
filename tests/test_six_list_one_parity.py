@@ -51,11 +51,9 @@ EXCEPTIONS = {
     "XUA": ("not_active", DEFERRED, "2027-03-31"),
     "XSU": ("not_active", DEFERRED, "2027-03-31"),
     "XAD": ("not_active", DEFERRED, "2027-03-31"),
-    # The v1.9.7 data corrections that stopped under D2: List Three lists ANG (2025-03) as withdrawn and List One lists XCG,
-    # but no attached source gives the day. CUC (amendment 178: 30 June 2021) and USS (amendment 158: 28 March 2014) landed
-    # in v1.9.7; each data patch removes its own code's exception.
-    "ANG": ("not_in_list_one", BLOCKED, "2027-03-31"),
-    "XCG": ("not_active", BLOCKED, "2027-03-31"),
+    # The v1.9.7 data corrections held BLOCKED exceptions here until each landed with its primary source: CUC (amendment
+    # 178: 30 June 2021), USS (amendment 158: 28 March 2014), ANG and XCG (CBCS: XCG legal tender as of 31 March 2025, NAf
+    # cash payments until 30 June 2025). None remains; BLOCKED stays defined so the source-metadata guard below keeps working.
 }
 
 

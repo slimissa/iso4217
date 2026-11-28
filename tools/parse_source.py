@@ -23,14 +23,13 @@ SOURCES_DIR = PROJECT_ROOT / "tools" / "sources"
 # Known classifications — ground truth that Wikipedia's table doesn't encode
 # ---------------------------------------------------------------------------
 
-# Currently active ISO 4217 currency codes, curated by hand to match the registry's `active` section (amendment 180; CUC
-# removed in v1.9.7 per ISO 4217 amendment 178, as SIX's List Three, published 2026-01-01, lists it). It differs from SIX's
-# List One (published 2026-09-17) exactly where the registry does: ANG is still listed and XCG is not, pending a primary
-# source for ANG's last legal-tender day (tests/test_six_list_one_parity.py). USS, never listed here, moved to `withdrawn` in
-# v1.9.7 per amendment 158; tests/test_v197_data_corrections.py holds this set to the active section.
+# Currently active ISO 4217 currency codes, curated by hand to match the registry's `active` section (amendment 180). v1.9.7
+# brought both into line with SIX's List One (published 2026-09-17) and List Three (published 2026-01-01): CUC withdrawn per
+# amendment 178, USS (never listed here) per amendment 158, ANG replaced by XCG. tests/test_v197_data_corrections.py holds
+# this set to the active section.
 # When ISO publishes an amendment, update this list and the registry together.
 ACTIVE_ISO_CODES: Set[str] = {
-    "AED", "AFN", "ALL", "AMD", "ANG", "AOA", "ARS", "AUD", "AWG", "AZN",
+    "AED", "AFN", "ALL", "AMD", "AOA", "ARS", "AUD", "AWG", "AZN",
     "BAM", "BBD", "BDT", "BHD", "BIF", "BMD", "BND", "BOB", "BOV",
     "BRL", "BSD", "BTN", "BWP", "BYN", "BZD",
     "CAD", "CDF", "CHE", "CHF", "CHW", "CLF", "CLP", "CNY", "COP", "COU",
@@ -57,7 +56,7 @@ ACTIVE_ISO_CODES: Set[str] = {
     "UAH", "UGX", "USD", "USN", "UYI", "UYU", "UYW", "UZS",
     "VED", "VES", "VND", "VUV",
     "WST",
-    "XAF", "XCD", "XOF", "XPF",
+    "XAF", "XCD", "XCG", "XOF", "XPF",
     "YER",
     "ZAR", "ZMW", "ZWG",
 }
@@ -111,7 +110,6 @@ OBSOLETE_SPECIAL: Set[str] = {
 # Codes that Wikipedia lists but aren't actually ISO 4217
 NON_ISO_MARKET_CODES: Set[str] = {
     "RMB",  # CNH is the market code; RMB is not an ISO code
-    "XCG",  # Caribbean guilder — proposed, not yet active
 }
 
 

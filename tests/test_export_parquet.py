@@ -1132,11 +1132,11 @@ class TestRealProject:
         assert set(dist.keys()) == {0, 2, 3, 4}
 
     def test_real_null_count_for_pegged_to(self):
-        """121 independent + 138 withdrawn = 259 nulls expected (257 until CUC and USS moved to withdrawn in v1.9.7)."""
+        """121 independent + 139 withdrawn = 260 nulls expected (257 until CUC, USS and ANG moved to withdrawn in v1.9.7)."""
         t = pq.read_table(PROJECT_ROOT / "iso4217.parquet")
         values = t.column("pegged_to").to_pylist()
         nulls = sum(1 for v in values if v is None)
-        assert nulls == 259, f"expected 259 nulls, got {nulls}"
+        assert nulls == 260, f"expected 260 nulls, got {nulls}"
 
 
 # ===========================================================================
@@ -1339,7 +1339,7 @@ class TestPandasRead:
         if not path.exists():
             pytest.skip("iso4217.parquet not present")
         df = pd.read_parquet(path)
-        assert df.shape == (302, 11), df.shape
+        assert df.shape == (303, 11), df.shape  # 164 active + 139 withdrawn (v1.9.7)
 
     def test_column_names_match(self):
         pd = pytest.importorskip("pandas")
@@ -1373,14 +1373,14 @@ class TestPandasRead:
         if not path.exists():
             pytest.skip("iso4217.parquet not present")
         df = pd.read_parquet(path)
-        # pegged_to and peg_type are null for the 259 currencies with no
-        # peg at all: 121 independent + 138 withdrawn (v1.9.7: CUC and USS withdrawn).
-        assert df["pegged_to"].isna().sum() == 259
-        assert df["peg_type"].isna().sum() == 259
+        # pegged_to and peg_type are null for the 260 currencies with no
+        # peg at all: 121 independent + 139 withdrawn (v1.9.7: CUC, USS and ANG withdrawn).
+        assert df["pegged_to"].isna().sum() == 260
+        assert df["peg_type"].isna().sum() == 260
         # peg_rate is additionally null for the 2 currencies that have a
         # pegged_to and a peg_type but no numeric rate: MAD (basket) and
-        # KWD (undisclosed). Total: 259 + 2 = 261.
-        assert df["peg_rate"].isna().sum() == 261
+        # KWD (undisclosed). Total: 260 + 2 = 262.
+        assert df["peg_rate"].isna().sum() == 262
 
     def test_independent_three_decimal_currencies(self):
         # Locks in the corrected value for docs/v1.5.2-verification.md

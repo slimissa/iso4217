@@ -85,6 +85,15 @@ Counts: `fix-in-4217` 4, `fix-in-3166` 1, `allow-list-with-reason` 18, `out-of-s
 | 24 | CU Cuba | CUC (4217-only) | `out-of-scope-historical` | CUC was demonetized in January 2021. 3166 lists CUP only. The registry keeps CUC because its own `source_url` still points at the ISO 4217 entry. | registry CUC note ('Demonetized January 2021'); 3166 snapshot `currency_codes`=[CUP]; date 2021-01 | Allow-list with date 2021-01. Whether CUC should move to `withdrawn`: yes, per SIX List Three (2026-01-01: WthdrwlDt 2021-06); moved in v1.9.7 per amendment 178 (see below), and the allow-list entry removed. | [Likely] |
 | 25 | SV El Salvador | SVC (4217-only) | `out-of-scope-historical` | El Salvador dollarized in 2001. 3166 lists USD only. The registry keeps SVC because ISO 4217 still lists it; the registry is a snapshot of ISO's list, not of circulation. | registry SVC note ('dollarized to USD in 2001', 'ISO 4217 continues to list as active'); 3166 snapshot `currency_codes`=[USD]; date 2001-01-01 | Allow-list with date 2001-01-01. | [Likely] |
 
+### Rows added in v1.9.7
+
+ANG moved to `withdrawn` and XCG became active (ISO 4217 List One and List Three; Centrale Bank van Curaçao en Sint Maarten: the Caribbean guilder is legal tender as of 31 March 2025). Each country gains two atoms. The 25 rows above are the original survey and keep their numbers.
+
+| # | Country | Disagreement | Category | Reason | Source | Action | Confidence |
+|---|---|---|---|---|---|---|---|
+| 26 | CW Curaçao | ANG (3166-only); XCG (4217-only) | `fix-in-3166` | ISO 3166 lags ISO 4217: List One (2026-09-17) lists XCG 532 for CURAÇAO and SINT MAARTEN (DUTCH PART); List Three (2026-01-01) lists ANG as withdrawn (2025-03). The registry follows ISO 4217. | SIX List One 2026-09-17; SIX List Three 2026-01-01; 3166 snapshot v1.8.0 and ISO 3166 v1.14.0 (latest tag) `currency_codes`=[ANG] | Allow-list both atoms until ISO 3166 lists XCG; then re-vendor, and the stale-entry check forces their removal. This repository does not edit ISO 3166. | [Confirmed] |
+| 27 | SX Sint Maarten | ANG (3166-only); XCG (4217-only) | `fix-in-3166` | ISO 3166 lags ISO 4217: List One (2026-09-17) lists XCG 532 for CURAÇAO and SINT MAARTEN (DUTCH PART); List Three (2026-01-01) lists ANG as withdrawn (2025-03). The registry follows ISO 4217. | SIX List One 2026-09-17; SIX List Three 2026-01-01; 3166 snapshot v1.8.0 and ISO 3166 v1.14.0 (latest tag) `currency_codes`=[ANG] | Allow-list both atoms until ISO 3166 lists XCG; then re-vendor, and the stale-entry check forces their removal. This repository does not edit ISO 3166. | [Confirmed] |
+
 ## Rationale
 
 Twenty-one of the 25 countries need no change to the data. They disagree because ISO 3166 lists one currency per

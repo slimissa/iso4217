@@ -3613,19 +3613,19 @@
         ]
       },
       {
-        "code": "ANG",
-        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:ANG",
-        "numeric_reused": false,
+        "code": "XCG",
+        "source_url": "https://www.caribbean-guilder.com/faq",
+        "numeric_reused": true,
         "classification": "circulating",
         "numeric": "532",
-        "name": "Netherlands Antillean Guilder",
+        "name": "Caribbean Guilder",
         "minor_units": 2,
-        "symbol": "ƒ",
+        "symbol": "Cg",
         "entity": "Curaçao and Sint Maarten",
         "central_bank": "Centrale Bank van Curaçao en Sint Maarten",
         "pegged_to": "USD",
         "peg_type": "single",
-        "pegged_since": "1971-01-01",
+        "pegged_since": "2025-03-31",
         "peg_rate": 1.79,
         "peg_band_pct": 0.0,
         "is_independent": false,
@@ -3641,7 +3641,7 @@
             "relationship": "issuing"
           }
         ],
-        "note": "Pegged to USD at 1.79 ANG per 1 USD since 1971. To be replaced by the Caribbean Guilder (XCG) — not yet active."
+        "note": "ISO List One (SIX, published 2026-09-17): CURAÇAO and SINT MAARTEN (DUTCH PART), Caribbean Guilder, XCG, 532, minor unit 2. Centrale Bank van Curaçao en Sint Maarten: \"The Caribbean guilder is legal tender as of March 31, 2025\"; it replaced the Netherlands Antillean Guilder (ANG) at 1:1 and took over its numeric code 532. Pegged to USD at 1.79 XCG per 1 USD: \"The Caribbean guilder is legally pegged to the U.S. dollar at a fixed exchange rate of US$1 = 1.79.\" Symbol Cg, \"as laid down in the mutual agreement\" Regeling valutateken Caribische gulden. pegged_since is the day XCG became legal tender; the CBCS page gives no earlier date for the guilder's peg."
       },
       {
         "code": "AWG",
@@ -6148,6 +6148,20 @@
         "replaced_by": "USD",
         "conversion_rate": 1.0,
         "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2014-03. ISO 4217 amendment 158 (SIX, 28 March 2014), with immediate effect, removed USS 998 from Tables A.1 and A.2 and added it to Table A.3: \"The US Dollar (Same day) is no longer in use and therefore will be removed from the ISO 4217 lists.\" USS was a funds code for same-day settlement of the US dollar, not a separate currency: one USS was one USD, so conversion_rate is 1.0, as for the funds codes BEC, BEL, LUC, LUL, ESA and ESB, whose rate is their currency's."
+      },
+      {
+        "code": "ANG",
+        "code_lifetime": {"from": null, "to": "2025-06-30"},
+        "source_url": "https://www.caribbean-guilder.com/faq",
+        "numeric": "532",
+        "name": "Netherlands Antillean Guilder",
+        "minor_units": 2,
+        "symbol": "ƒ",
+        "entity": "Curaçao and Sint Maarten",
+        "withdrawn_date": "2025-06-30",
+        "replaced_by": "XCG",
+        "conversion_rate": 1.0,
+        "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2025-03 for CURAÇAO and for SINT MAARTEN (DUTCH PART); an earlier entry for NETHERLANDS ANTILLES reads 2010-10. Replaced by the Caribbean Guilder (XCG), legal tender as of 31 March 2025. Centrale Bank van Curaçao en Sint Maarten: \"The two currencies will co-circulate for 3 months as of March 31, 2025.\" \"This means that you can make cash payments in NAf until June 30, 2025.\" \"The exchange rate between the Netherlands-Antillean guilder and the Caribbean guilder is 1:1.\" withdrawn_date is that last day of cash payment; List Three's month is the introduction of XCG. ANG can still be exchanged at the CBCS until 31 March 2055."
       },
       {
         "code": "XEU",

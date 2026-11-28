@@ -12,7 +12,12 @@ Each record moved to `withdrawn` is pinned to what its source states, quoted in 
        and therefore will be removed from the ISO 4217 lists." A funds code of the US dollar, so one USS is one USD:
        conversion_rate 1.0, as for the withdrawn funds codes BEC, BEL, LUC, LUL, ESA and ESB (their currency's rate).
 
-ANG/XCG did not land with these (no source yet gives ANG's last day); tests/test_six_list_one_parity.py holds them.
+  ANG  Centrale Bank van Curaçao en Sint Maarten (caribbean-guilder.com/faq): "This means that you can make cash payments
+       in NAf until June 30, 2025." "The exchange rate between the Netherlands-Antillean guilder and the Caribbean guilder
+       is 1:1." Replaced by XCG.
+  XCG  SIX List One (published 2026-09-17): Caribbean Guilder, XCG, 532, minor unit 2, for CURAÇAO and SINT MAARTEN (DUTCH
+       PART). CBCS: "The Caribbean guilder is legal tender as of March 31, 2025"; "legally pegged to the U.S. dollar at a
+       fixed exchange rate of US$1 = 1.79"; symbol Cg.
 """
 
 from __future__ import annotations
@@ -92,6 +97,73 @@ class TestUSS:
 
     def test_usn_is_untouched(self):
         assert ACTIVE["USN"]["numeric"] == "997" and "USN" not in WITHDRAWN
+
+
+FAQ = "https://www.caribbean-guilder.com/faq"
+
+
+class TestANG:
+    def test_it_is_withdrawn_and_no_longer_active(self):
+        assert "ANG" in WITHDRAWN and "ANG" not in ACTIVE
+
+    def test_the_day_is_the_last_day_of_cash_payment_in_naf(self):
+        ang = WITHDRAWN["ANG"]
+        assert ang["withdrawn_date"] == "2025-06-30"
+        assert ang["code_lifetime"] == {"from": None, "to": "2025-06-30"}
+
+    def test_replaced_by_xcg_one_for_one(self):
+        ang = WITHDRAWN["ANG"]
+        assert (ang["replaced_by"], ang["conversion_rate"]) == ("XCG", 1.0)
+
+    def test_the_identity_fields_are_those_it_had_as_active(self):
+        ang = WITHDRAWN["ANG"]
+        # The symbol stays the registry's (v1.9.7 changes no symbol); the CBCS says NAf was used.
+        assert (ang["numeric"], ang["minor_units"], ang["name"], ang["symbol"], ang["entity"]) == (
+            "532", 2, "Netherlands Antillean Guilder", "ƒ", "Curaçao and Sint Maarten")
+
+    def test_the_note_quotes_list_three_and_the_cbcs_and_drops_the_stale_note(self):
+        note = WITHDRAWN["ANG"]["note"]
+        assert note.startswith(f"ISO List Three (SIX, published {LIST_THREE_PUBLISHED}): WthdrwlDt 2025-03")
+        assert "This means that you can make cash payments in NAf until June 30, 2025." in note
+        assert "The exchange rate between the Netherlands-Antillean guilder and the Caribbean guilder is 1:1." in note
+        assert "not yet active" not in note
+
+    def test_the_source_is_the_central_bank(self):
+        assert WITHDRAWN["ANG"]["source_url"] == FAQ
+
+
+class TestXCG:
+    def test_it_is_active(self):
+        assert "XCG" in ACTIVE and "XCG" not in WITHDRAWN
+
+    def test_the_iso_fields_are_list_ones(self):
+        x = ACTIVE["XCG"]
+        assert (x["numeric"], x["minor_units"], x["name"], x["classification"]) == ("532", 2, "Caribbean Guilder", "circulating")
+
+    def test_it_is_issued_for_curacao_and_sint_maarten_as_ang_was(self):
+        x = ACTIVE["XCG"]
+        assert x["countries"] == [{"code": "CW", "name": "Curaçao", "relationship": "issuing"},
+                                  {"code": "SX", "name": "Sint Maarten", "relationship": "issuing"}]
+        assert x["entity"] == WITHDRAWN["ANG"]["entity"]
+        assert x["central_bank"] == "Centrale Bank van Curaçao en Sint Maarten"
+
+    def test_the_peg_is_the_cbcs_statement(self):
+        x = ACTIVE["XCG"]
+        assert (x["pegged_to"], x["peg_type"], x["peg_rate"], x["peg_band_pct"], x["is_independent"]) == (
+            "USD", "single", 1.79, 0.0, False)
+        assert x["pegged_since"] == "2025-03-31", "the day XCG became legal tender; the source gives no earlier date"
+
+    def test_symbol_and_numeric_reuse(self):
+        x = ACTIVE["XCG"]
+        assert x["symbol"] == "Cg"
+        assert x["numeric_reused"] is True and WITHDRAWN["ANG"]["numeric"] == x["numeric"]
+
+    def test_the_note_quotes_list_one_and_the_cbcs(self):
+        note = ACTIVE["XCG"]["note"]
+        assert note.startswith("ISO List One (SIX, published 2026-09-17): CURAÇAO and SINT MAARTEN (DUTCH PART)")
+        assert "The Caribbean guilder is legal tender as of March 31, 2025" in note
+        assert "fixed exchange rate of US$1 = 1.79." in note
+        assert ACTIVE["XCG"]["source_url"] == FAQ
 
 
 class TestReadmeCounts:

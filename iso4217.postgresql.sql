@@ -5,7 +5,7 @@
 -- Repository:  https://github.com/slimissa/iso4217
 -- License:     Apache 2.0
 --
--- Contents:    164 active + 138 withdrawn = 302 rows
+-- Contents:    164 active + 139 withdrawn = 303 rows
 --
 -- Note:        Active codes are 3 chars (e.g., USD). Withdrawn codes
 --              may be up to 7 chars (e.g., MXN_OLD) for revaluation cases.
@@ -43,7 +43,6 @@ INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, s
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('AFN', '971', 'Afghan Afghani', 2, '؋', 'Afghanistan', 'active');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('ALL', '008', 'Albanian Lek', 2, 'L', 'Albania', 'active');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('AMD', '051', 'Armenian Dram', 2, '֏', 'Armenia', 'active');
-INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('ANG', '532', 'Netherlands Antillean Guilder', 2, 'ƒ', 'Curaçao and Sint Maarten', 'active');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('AOA', '973', 'Angolan Kwanza', 2, 'Kz', 'Angola', 'active');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('ARS', '032', 'Argentine Peso', 2, '$', 'Argentina', 'active');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('AUD', '036', 'Australian Dollar', 2, '$', 'Australia', 'active');
@@ -197,6 +196,7 @@ INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, s
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('WST', '882', 'Samoan Tala', 2, 'WS$', 'Samoa', 'active');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('XAF', '950', 'Central African CFA Franc', 0, 'CFA', 'Economic and Monetary Community of Central Africa (CEMAC)', 'active');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('XCD', '951', 'East Caribbean Dollar', 2, 'EC$', 'Eastern Caribbean Currency Union', 'active');
+INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('XCG', '532', 'Caribbean Guilder', 2, 'Cg', 'Curaçao and Sint Maarten', 'active');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('XOF', '952', 'West African CFA Franc', 0, 'CFA', 'West African Economic and Monetary Union (UEMOA)', 'active');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('XPF', '953', 'CFP Franc', 0, '₣', 'French Pacific Territories', 'active');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('YER', '886', 'Yemeni Rial', 2, '﷼', 'Yemen', 'active');
@@ -207,6 +207,7 @@ INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, s
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('ADP', '020', 'Andorran Peseta', 0, 'Pts', 'Andorra', 'withdrawn');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('AFA', '004', 'Afghan Afghani (old)', 2, '؋', 'Afghanistan', 'withdrawn');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('ALK', '008', 'Albanian Lek (old)', 0, 'L', 'Albania', 'withdrawn');
+INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('ANG', '532', 'Netherlands Antillean Guilder', 2, 'ƒ', 'Curaçao and Sint Maarten', 'withdrawn');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('AOK', '024', 'Angolan Kwanza (1977)', 0, 'Kz', 'Angola', 'withdrawn');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('AON', '024', 'Angolan Novo Kwanza', 0, 'Kz', 'Angola', 'withdrawn');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('AOR', '982', 'Angolan Kwanza Reajustado', 0, 'Kz', 'Angola', 'withdrawn');
@@ -344,5 +345,5 @@ INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, s
 
 -- End of export
 -- Active rows:    164
--- Withdrawn rows: 138
--- Total rows:     302
+-- Withdrawn rows: 139
+-- Total rows:     303
