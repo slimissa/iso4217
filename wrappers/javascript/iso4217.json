@@ -1927,32 +1927,6 @@
         "note": "US Dollar (next day) — funds code for settlement purposes. Pegged 1:1 to USD. Not a separate currency."
       },
       {
-        "code": "USS",
-        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:USS",
-        "numeric_reused": false,
-        "classification": "fund",
-        "numeric": "998",
-        "name": "US Dollar (same day)",
-        "minor_units": 2,
-        "symbol": "USS",
-        "entity": "United States",
-        "central_bank": "Federal Reserve System",
-        "pegged_to": "USD",
-        "peg_type": "single",
-        "pegged_since": "1970-01-01",
-        "peg_rate": 1.0,
-        "peg_band_pct": 0.0,
-        "is_independent": false,
-        "countries": [
-          {
-            "code": "US",
-            "name": "United States",
-            "relationship": "issuing"
-          }
-        ],
-        "note": "US Dollar (same day) — funds code for settlement purposes. Pegged 1:1 to USD. Not a separate currency."
-      },
-      {
         "code": "UYI",
         "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:UYI",
         "numeric_reused": false,
@@ -6160,6 +6134,20 @@
         "replaced_by": "CUP",
         "conversion_rate": 0.041666666666666664,
         "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2021-06. ISO 4217 amendment 178 (SIX, 4 February 2025) moved CUC to List Three: withdrawal from circulation began on 1 January 2021 under Resolución 177/2020 of the Banco Central de Cuba and was completed on 30 June 2021. Conversion rate from Resolución 177/2020 (Gaceta Oficial No. 73 Extraordinaria, 10 December 2020; source_url is a mirror of that issue), artículo TERCERO: banks and exchange houses exchanged CUC at \"veinticuatro (24) pesos cubanos por un (1) peso convertible\", hence 1/24 CUC per CUP. Artículo UNDÉCIMO converted the bank balances of state bodies and state enterprises at one CUP per CUC, and other balances at 24."
+      },
+      {
+        "code": "USS",
+        "code_lifetime": {"from": null, "to": "2014-03-28"},
+        "source_url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf",
+        "numeric": "998",
+        "name": "US Dollar (same day)",
+        "minor_units": 2,
+        "symbol": "USS",
+        "entity": "United States",
+        "withdrawn_date": "2014-03-28",
+        "replaced_by": "USD",
+        "conversion_rate": 1.0,
+        "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2014-03. ISO 4217 amendment 158 (SIX, 28 March 2014), with immediate effect, removed USS 998 from Tables A.1 and A.2 and added it to Table A.3: \"The US Dollar (Same day) is no longer in use and therefore will be removed from the ISO 4217 lists.\" USS was a funds code for same-day settlement of the US dollar, not a separate currency: one USS was one USD, so conversion_rate is 1.0, as for the funds codes BEC, BEL, LUC, LUL, ESA and ESB, whose rate is their currency's."
       },
       {
         "code": "XEU",

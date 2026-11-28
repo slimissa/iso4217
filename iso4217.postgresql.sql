@@ -5,7 +5,7 @@
 -- Repository:  https://github.com/slimissa/iso4217
 -- License:     Apache 2.0
 --
--- Contents:    165 active + 137 withdrawn = 302 rows
+-- Contents:    164 active + 138 withdrawn = 302 rows
 --
 -- Note:        Active codes are 3 chars (e.g., USD). Withdrawn codes
 --              may be up to 7 chars (e.g., MXN_OLD) for revaluation cases.
@@ -186,7 +186,6 @@ INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, s
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('UGX', '800', 'Ugandan Shilling', 0, 'USh', 'Uganda', 'active');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('USD', '840', 'US Dollar', 2, '$', 'United States', 'active');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('USN', '997', 'US Dollar (next day)', 2, 'USN', 'United States', 'active');
-INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('USS', '998', 'US Dollar (same day)', 2, 'USS', 'United States', 'active');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('UYI', '940', 'Uruguay Peso en Unidades Indexadas', 0, 'UYI', 'Uruguay', 'active');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('UYU', '858', 'Uruguayan Peso', 2, '$U', 'Uruguay', 'active');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('UYW', '927', 'Unidad Previsional', 4, 'UYW', 'Uruguay', 'active');
@@ -315,6 +314,7 @@ INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, s
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('UAK', '804', 'Ukrainian Karbovanets', 2, 'UAK', 'Ukraine', 'withdrawn');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('UGS', '800', 'Ugandan Shilling (old)', 0, 'UGS', 'Uganda', 'withdrawn');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('UGW', '800', 'Ugandan Shilling (old, alternative)', 0, 'UGW', 'Uganda', 'withdrawn');
+INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('USS', '998', 'US Dollar (same day)', 2, 'USS', 'United States', 'withdrawn');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('UYN', '858', 'Uruguayan Peso (old)', 2, 'UYN', 'Uruguay', 'withdrawn');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('UYP', '858', 'Uruguayan New Peso', 0, 'UYP', 'Uruguay', 'withdrawn');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('VAL', '380', 'Vatican Lira', 0, '₤', 'Italy', 'withdrawn');
@@ -343,6 +343,6 @@ INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, s
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('ZWR', '935', 'Zimbabwean Dollar (2008)', 2, 'Z$', 'Zimbabwe', 'withdrawn');
 
 -- End of export
--- Active rows:    165
--- Withdrawn rows: 137
+-- Active rows:    164
+-- Withdrawn rows: 138
 -- Total rows:     302

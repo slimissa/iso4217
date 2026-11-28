@@ -8,7 +8,11 @@ Each record moved to `withdrawn` is pinned to what its source states, quoted in 
        2020), artículo TERCERO: "la tasa de cambio de veinticuatro (24) pesos cubanos por un (1) peso convertible".
        conversion_rate is "units of this currency per 1 unit of replacement" (schema.json; BGN 1.95583 per EUR), so 1/24.
 
-USS and ANG/XCG did not land in v1.9.7 (no attached source gives the day); tests/test_six_list_one_parity.py holds them.
+  USS  ISO 4217 amendment 158 (SIX, 28 March 2014), "With immediate effect": "The US Dollar (Same day) is no longer in use
+       and therefore will be removed from the ISO 4217 lists." A funds code of the US dollar, so one USS is one USD:
+       conversion_rate 1.0, as for the withdrawn funds codes BEC, BEL, LUC, LUL, ESA and ESB (their currency's rate).
+
+ANG/XCG did not land with these (no source yet gives ANG's last day); tests/test_six_list_one_parity.py holds them.
 """
 
 from __future__ import annotations
@@ -54,6 +58,40 @@ class TestCUC:
     def test_the_source_is_the_resolution_not_the_unread_iso_page(self):
         url = WITHDRAWN["CUC"]["source_url"]
         assert url.endswith("/goc-2020-ex73.pdf") and "iso.org/obp" not in url
+
+
+class TestUSS:
+    def test_it_is_withdrawn_and_no_longer_active(self):
+        assert "USS" in WITHDRAWN and "USS" not in ACTIVE
+
+    def test_the_day_is_the_date_of_amendment_158_with_immediate_effect(self):
+        uss = WITHDRAWN["USS"]
+        assert uss["withdrawn_date"] == "2014-03-28"
+        assert uss["code_lifetime"] == {"from": None, "to": "2014-03-28"}
+
+    def test_replaced_by_usd_one_for_one_as_a_funds_code(self):
+        uss = WITHDRAWN["USS"]
+        assert (uss["replaced_by"], uss["conversion_rate"]) == ("USD", 1.0)
+        # The precedent the rate follows: a withdrawn funds code carries its currency's rate.
+        assert WITHDRAWN["BEC"]["conversion_rate"] == WITHDRAWN["BEF"]["conversion_rate"]
+
+    def test_the_identity_fields_are_those_it_had_as_active(self):
+        uss = WITHDRAWN["USS"]
+        assert (uss["numeric"], uss["minor_units"], uss["name"], uss["entity"]) == (
+            "998", 2, "US Dollar (same day)", "United States")
+
+    def test_the_note_quotes_list_three_and_amendment_158(self):
+        note = WITHDRAWN["USS"]["note"]
+        assert note.startswith(f"ISO List Three (SIX, published {LIST_THREE_PUBLISHED}): WthdrwlDt 2014-03.")
+        assert "amendment 158 (SIX, 28 March 2014), with immediate effect" in note
+        assert "is no longer in use and therefore will be removed from the ISO 4217 lists." in note
+        assert "Not a separate currency." not in note and "Pegged 1:1" not in note
+
+    def test_the_source_is_amendment_158(self):
+        assert WITHDRAWN["USS"]["source_url"].endswith("/dl_currency_iso_amendment_158.pdf")
+
+    def test_usn_is_untouched(self):
+        assert ACTIVE["USN"]["numeric"] == "997" and "USN" not in WITHDRAWN
 
 
 class TestReadmeCounts:
@@ -107,6 +145,7 @@ class TestTheCuratedActiveSet:
     def test_cuc_is_not_in_it(self):
         assert "CUC" not in self._curated()
 
-    def test_it_is_the_active_section_but_for_uss(self):
-        # USS: absent from the curated set before v1.9.7, still active in the registry (no source yet for its day).
-        assert self._curated() == set(ACTIVE) - {"USS"}
+    def test_it_is_the_active_section(self):
+        # USS was the one difference until it moved to `withdrawn` (v1.9.7, amendment 158); it was never in the curated set.
+        assert "USS" not in self._curated()
+        assert self._curated() == set(ACTIVE)

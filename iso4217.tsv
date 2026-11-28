@@ -146,7 +146,6 @@ UAH	980	Ukrainian Hryvnia	2	₴	Ukraine	active	true
 UGX	800	Ugandan Shilling	0	USh	Uganda	active	true			
 USD	840	US Dollar	2	$	United States	active	true			
 USN	997	US Dollar (next day)	2	USN	United States	active	false	USD	single	1.0
-USS	998	US Dollar (same day)	2	USS	United States	active	false	USD	single	1.0
 UYI	940	Uruguay Peso en Unidades Indexadas	0	UYI	Uruguay	active	true			
 UYU	858	Uruguayan Peso	2	$U	Uruguay	active	true			
 UYW	927	Unidad Previsional	4	UYW	Uruguay	active	true			
@@ -275,6 +274,7 @@ TRL	792	Turkish Lira (old)	0	TL	Turkey	withdrawn	false
 UAK	804	Ukrainian Karbovanets	2	UAK	Ukraine	withdrawn	false			
 UGS	800	Ugandan Shilling (old)	0	UGS	Uganda	withdrawn	false			
 UGW	800	Ugandan Shilling (old, alternative)	0	UGW	Uganda	withdrawn	false			
+USS	998	US Dollar (same day)	2	USS	United States	withdrawn	false			
 UYN	858	Uruguayan Peso (old)	2	UYN	Uruguay	withdrawn	false			
 UYP	858	Uruguayan New Peso	0	UYP	Uruguay	withdrawn	false			
 VAL	380	Vatican Lira	0	₤	Italy	withdrawn	false			

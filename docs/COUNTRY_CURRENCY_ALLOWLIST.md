@@ -162,15 +162,7 @@ disagreement, so this file cannot rot.
       "side": "4217-only",
       "category": "allow-list-with-reason",
       "reason": "3166 `currency_codes` lists the circulating currency only. The ISO 4217 code is a funds/indexation unit issued for the same country, not a currency of general circulation (registry `classification` = fund or indexation).",
-      "source": "registry USN/USS `classification`=fund; 3166 snapshot v1.8.0 `currency_codes`=[USD]"
-    },
-    {
-      "country": "US",
-      "currency": "USS",
-      "side": "4217-only",
-      "category": "allow-list-with-reason",
-      "reason": "3166 `currency_codes` lists the circulating currency only. The ISO 4217 code is a funds/indexation unit issued for the same country, not a currency of general circulation (registry `classification` = fund or indexation).",
-      "source": "registry USN/USS `classification`=fund; 3166 snapshot v1.8.0 `currency_codes`=[USD]"
+      "source": "registry USN `classification`=fund; 3166 snapshot v1.8.0 `currency_codes`=[USD]"
     },
     {
       "country": "UY",
