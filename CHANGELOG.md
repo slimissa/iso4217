@@ -6,6 +6,105 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [1.9.7] — Unreleased
+
+The registry says what the maintenance agency says, and a test now says when it does not. SIX's List One (published
+2026-09-17) and List Three (published 2026-01-01) show four codes this registry had wrong on the active side: CUC, USS and
+ANG are withdrawn, and XCG, which replaced ANG, is current. This release corrects all four, each with its day and rate taken
+from a primary source, pins the active section to List One with a test, names both lists as verification sources, and fixes
+the coverage and harness defects found while releasing v1.9.6.
+
+**For consumers.** `all_active()` has 164 entries and `all_withdrawn()` 139.
+
+- **CUC** is withdrawn: on 2021-06-30, replaced by CUP, `conversion_rate` 1/24. That is 24 CUP per CUC; the field counts units
+  of the old currency per unit of the new.
+- **USS** is withdrawn: on 2014-03-28, replaced by USD at 1.0. USN is unchanged.
+- **ANG** is withdrawn: on 2025-06-30, replaced by XCG at 1.0.
+- **XCG** (Caribbean Guilder, 532, 2 minor units) is active for Curaçao and Sint Maarten, pegged to USD at 1.79. Its
+  `numeric_reused` is true: 532 was ANG's, so a join on numeric codes must check the section.
+- CUC and USS no longer appear in `pegged_to("USD")`. XCG takes ANG's place there.
+
+### Fixed
+
+- **CUC was listed as active five years after its withdrawal.** It is in `withdrawn`.
+  - The day comes from ISO 4217 amendment 178 (SIX, 4 February 2025): the withdrawal "was completed within 180 days, ending on
+    June 30, 2021".
+  - The rate comes from Resolución 177/2020 of the Banco Central de Cuba (Gaceta Oficial No. 73 Extraordinaria, 10 December
+    2020), artículo TERCERO: "veinticuatro (24) pesos cubanos por un (1) peso convertible". Artículo UNDÉCIMO converted
+    state-sector balances at 1:1; the note says so.
+  - `source_url` is a public copy of that Gaceta issue.
+- **USS was listed as active twelve years after ISO removed it.**
+  - ISO 4217 amendment 158 (SIX, 28 March 2014) says, "With immediate effect": "The US Dollar (Same day) is no longer in use and
+    therefore will be removed from the ISO 4217 lists."
+  - USS was a funds code of the US dollar, so its rate is 1.0. The withdrawn funds codes BEC, BEL, LUC, LUL, ESA and ESB
+    likewise carry their currency's rate.
+- **ANG was listed as active and XCG was missing, after the Caribbean guilder replaced the Netherlands Antillean guilder.**
+  - The Centrale Bank van Curaçao en Sint Maarten states that XCG "is legal tender as of March 31, 2025".
+  - NAf cash payments were possible "until June 30, 2025", which is ANG's `withdrawn_date`.
+  - The rate is 1:1.
+  - XCG is "legally pegged to the U.S. dollar at a fixed exchange rate of US$1 = 1.79", and its symbol is Cg.
+  - ANG's stale "not yet active" note is gone.
+- **The moved records' allow-list entries.**
+  - The CU/CUC and US/USS entries are removed.
+  - CW and SX each gain two `fix-in-3166` atoms (ANG 3166-only, XCG 4217-only). ISO 3166 still lists ANG for both, in the
+    vendored snapshot v1.8.0 and in its latest tag, v1.14.0.
+- **`tools/parse_source.py`'s curated active set** now equals the active section: it drops CUC and ANG and adds XCG.
+- **`npm test` ran two of the four JavaScript suites.** It now runs `test.js`, `numeric_contract.test.js`,
+  `lookup_contract.test.js` and `collection_order.test.js`, so CI's JavaScript leg runs all four.
+- **`check_cross_language.sh` printed a literal `✓` instead of ✓ under a C or POSIX locale.** The marks are now written as
+  UTF-8 bytes.
+- **The release script's CI wait was shorter than CI.** `validate.yml` took 8m16s on the 1.9.6 release commit; the default
+  `--poll-timeout` is now 1200 s (it was 300).
+
+### Added
+
+- **`tests/test_six_list_one_parity.py`.**
+  - Every active code is in SIX's List One with the same numeric code and minor units, and every List One code is active.
+  - The only exceptions are named, each with a reason and an expiry date (2027-03-31): the 14 X-codes deferred to v1.10.0.
+    XBA, XBB, XBC, XBD, XTS and XXX are absent; XAU, XAG, XPT, XPD, XDR, XUA, XSU and XAD are in `non_iso`.
+  - An expired exception, or one no longer needed, fails the test. The four corrections were held there as dated exceptions
+    until each landed; none remains.
+  - While a correction is blocked, `source.verified_against` may not name a SIX list.
+- **`tools/six_facts.py` and `tests/fixtures/six_list_one_facts.json`.** The facts of List One (178 codes: code, numeric code,
+  minor units, publication date), derived from SIX's XML, which is not committed. `--check` compares a downloaded copy with the
+  fixture.
+- **`tests/test_v197_data_corrections.py`.** It holds:
+  - the CUC, USS, ANG and XCG records to their sources;
+  - every count the README states to the registry (the drift check reads only the summary sentence);
+  - the curated active set to the registry;
+  - the source metadata to the lists it names.
+- **A `cross-language` job in `validate.yml`.** `tools/check_cross_language.sh` (four wrappers, one fixture) runs on every
+  push, with all four toolchains and no excused suite. Before, it ran only as a gate step.
+- **41 mutants in `tests/test_v197_mutations.py`**, at least one per item; every one is killed. The suite is 2465 tests, from
+  2329 at v1.9.6.
+
+### Changed
+
+- **`source.verified_against`** names "SIX ISO 4217 List One (published 2026-09-17)" and "SIX ISO 4217 List Three (published
+  2026-01-01)", and `source.last_verified` is 2026-11-28. `source.last_amendment_applied` stays 180: the lists are a
+  verification source, not an amendment.
+- **Counts:**
+  - 164 active (was 166) and 139 withdrawn (was 136);
+  - 154 circulating, 9 fund, 1 indexation;
+  - 43 pegged, 41 single-anchor;
+  - 41 currencies across 8 anchors in `pegs_summary.parquet`;
+  - 303 rows in `iso4217.parquet`.
+
+  Every export and the four wrapper copies of `iso4217.json` were regenerated.
+- **ADR 0015 (Proposed)** gains Amendment 1: every collection is in file order in all four languages, as 1.9.6 enforced. It
+  corrects the ADR's claim that Go already returned file order.
+- **ADR 0010 (Proposed)** answers its CUC question from List Three and records the move. Row 19 (US) keeps USN only. Rows 26-27
+  record the CW and SX lag in ISO 3166.
+- **`CONTRIBUTING.md`** no longer states a test count (it said 768, as of 1.5.0); the suite is run with `--fail-on-skip`.
+
+### Not changed
+
+- **The ISO 3166 snapshot** stays the vendored v1.8.0. slimissa/iso3166 needs XCG for CW and SX, and this repository does not
+  edit it.
+- **ANG's symbol** stays "ƒ"; the central bank says "NAf" was used.
+- **The rest of the withdrawn section, `non_iso` and `schema.json`** wait for v1.10.0. That includes ZWL's and TPE's
+  placeholder `conversion_rate` of 1.0, which needs the schema to allow a null rate.
+
 ## [1.9.6] — 2026-11-27
 
 One registry, one answer, in every language. This release closes the two items the third audit pass left open (items 6 and 7 of the fourth
