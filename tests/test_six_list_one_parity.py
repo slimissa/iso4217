@@ -123,8 +123,8 @@ class TestTheExceptions:
 
 class TestTheSourceMetadataClaimsNoMoreThanTheData:
     def test_list_one_is_not_named_as_verified_while_a_correction_is_blocked(self):
-        # v1.9.7, patch 05 (stopped with the data patches it depends on): `source.verified_against` and `last_verified` say the
-        # data matches what they name. While a BLOCKED exception stands, the registry knowingly differs from List One.
+        # v1.9.7: `source.verified_against` and `last_verified` say the data matches what they name. While a BLOCKED exception
+        # stands, the registry knowingly differs from List One. Since the third v1.9.7 bundle none stands and both lists are named.
         blocked = sorted(c for c, (_d, reason, _e) in EXCEPTIONS.items() if reason == BLOCKED)
         named = [s for s in REGISTRY["source"]["verified_against"] if "List One" in s or "List Three" in s]
         assert not (blocked and named), f"verified_against names {named} while {blocked} still differ from List One"

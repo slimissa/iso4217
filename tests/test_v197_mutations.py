@@ -98,11 +98,9 @@ MUTANTS = [
         '    "XAD": ("not_active", DEFERRED, "2027-03-31"),\n    "XCG": ("not_active", BLOCKED, "2027-03-31"),\n')],
       PARITY, "each_is_still_needed"),
     # -- 05: the source metadata claims no more than the data ---------------------------------------------------------
-    # X07 since the third v1.9.7 bundle: no correction is blocked any more, so the mutant puts one back with the claim.
+    # X07 since the third v1.9.7 bundle: verified_against names List One (patch 04), so the mutant puts a blocked correction back.
     M("X07-list-one-claimed-as-verified", "05", "verified_against names SIX List One while a correction is blocked",
-      [(REG, '      "SWIFT ISO 4217 public table",\n',
-        '      "SWIFT ISO 4217 public table",\n      "SIX ISO 4217 List One (published 2026-09-17)",\n'),
-       (PARITY, '    "XAD": ("not_active", DEFERRED, "2027-03-31"),\n',
+      [(PARITY, '    "XAD": ("not_active", DEFERRED, "2027-03-31"),\n',
         '    "XAD": ("not_active", DEFERRED, "2027-03-31"),\n    "ANG": ("not_in_list_one", BLOCKED, "2027-03-31"),\n')],
       PARITY, "SourceMetadata"),
     # -- 06: the parity guard and its tool ----------------------------------------------------------------------------

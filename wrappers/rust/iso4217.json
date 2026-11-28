@@ -15,11 +15,13 @@
     "maintenance_agency_url": "https://www.currency-iso.org",
     "last_amendment_applied": 180,
     "last_amendment_date": "2025-09-22",
-    "last_verified": "2026-10-15",
+    "last_verified": "2026-11-28",
     "verified_against": [
       "SWIFT ISO 4217 public table",
       "SIX Group amendment summaries",
-      "Central bank official websites for minor unit verification"
+      "Central bank official websites for minor unit verification",
+      "SIX ISO 4217 List One (published 2026-09-17)",
+      "SIX ISO 4217 List Three (published 2026-01-01)"
     ],
     "crypto_source": "CoinGecko top 10 by market capitalization, 2026-07-29",
     "stablecoin_source": "CoinGecko top 5 stablecoins by market capitalization, 2026-07-29",

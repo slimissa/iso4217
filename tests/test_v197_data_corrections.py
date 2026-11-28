@@ -202,6 +202,24 @@ def test_conversion_rate_has_one_direction_everywhere():
     assert WITHDRAWN["SLL"]["conversion_rate"] == 1000.0 and WITHDRAWN["BGN"]["conversion_rate"] == 1.95583
 
 
+class TestTheSourceMetadata:
+    """`source.verified_against` names SIX's lists once every v1.9.7 correction has landed (third v1.9.7 bundle, patch 04)."""
+
+    SOURCE = REGISTRY["source"]
+
+    def test_both_six_lists_are_named_with_their_publication_dates(self):
+        named = self.SOURCE["verified_against"]
+        assert "SIX ISO 4217 List One (published 2026-09-17)" in named
+        assert f"SIX ISO 4217 List Three (published {LIST_THREE_PUBLISHED})" in named
+
+    def test_last_verified_is_not_before_either_list(self):
+        assert self.SOURCE["last_verified"] >= "2026-09-17" >= LIST_THREE_PUBLISHED
+
+    def test_the_amendment_is_unchanged(self):
+        # The lists are a verification source, not an amendment: amendment 180 is still the last one applied.
+        assert self.SOURCE["last_amendment_applied"] == 180 and REGISTRY["meta"]["amendment"] == 180
+
+
 class TestTheCuratedActiveSet:
     """tools/parse_source.py's ACTIVE_ISO_CODES follows the registry's active section (v1.9.7, patch 05)."""
 
