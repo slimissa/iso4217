@@ -2238,11 +2238,11 @@
     },
     {
       "file": "README.md",
-      "contains": "| **Active ISO 4217 currencies** | 165 —"
+      "contains": "| **Active ISO 4217 currencies** | 164 —"
     },
     {
       "file": "README.md",
-      "contains": "| **Withdrawn ISO 4217 currencies** | 137 —"
+      "contains": "| **Withdrawn ISO 4217 currencies** | 139 —"
     },
     {
       "file": "tests/test_v197_data_corrections.py",
@@ -2263,15 +2263,56 @@
     },
     {
       "file": "tests/test_six_list_one_parity.py",
-      "contains": "\"USS\": (\"not_in_list_one\", BLOCKED, \"2027-03-31\")"
+      "absent": "BLOCKED, \"2027-03-31\")"
     },
     {
-      "file": "tests/test_six_list_one_parity.py",
-      "contains": "\"ANG\": (\"not_in_list_one\", BLOCKED, \"2027-03-31\")"
+      "file": "iso4217.json",
+      "contains": "\"withdrawn_date\": \"2014-03-28\",\n        \"replaced_by\": \"USD\",\n        \"conversion_rate\": 1.0,"
     },
     {
-      "file": "tests/test_six_list_one_parity.py",
-      "contains": "\"XCG\": (\"not_active\", BLOCKED, \"2027-03-31\")"
+      "file": "iso4217.json",
+      "contains": "\"source_url\": \"https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf\","
+    },
+    {
+      "file": "docs/COUNTRY_CURRENCY_ALLOWLIST.md",
+      "absent": "\"currency\": \"USS\""
+    },
+    {
+      "file": "iso4217.json",
+      "contains": "\"withdrawn_date\": \"2025-06-30\",\n        \"replaced_by\": \"XCG\",\n        \"conversion_rate\": 1.0,"
+    },
+    {
+      "file": "iso4217.json",
+      "absent": "not yet active"
+    },
+    {
+      "file": "iso4217.json",
+      "contains": "\"code\": \"XCG\",\n        \"source_url\": \"https://www.caribbean-guilder.com/faq\",\n        \"numeric_reused\": true,\n        \"classification\": \"circulating\",\n        \"numeric\": \"532\","
+    },
+    {
+      "file": "iso4217.json",
+      "contains": "\"symbol\": \"Cg\","
+    },
+    {
+      "file": "iso4217.json",
+      "contains": "\"pegged_since\": \"2025-03-31\",\n        \"peg_rate\": 1.79,"
+    },
+    {
+      "file": "docs/COUNTRY_CURRENCY_ALLOWLIST.md",
+      "contains": "\"country\": \"CW\",\n      \"currency\": \"XCG\","
+    },
+    {
+      "file": "docs/COUNTRY_CURRENCY_ALLOWLIST.md",
+      "contains": "\"country\": \"SX\",\n      \"currency\": \"XCG\","
+    },
+    {
+      "file": "tools/parse_source.py",
+      "contains": "\"XAF\", \"XCD\", \"XCG\", \"XOF\", \"XPF\",",
+      "absent": "\"AMD\", \"ANG\","
+    },
+    {
+      "file": "tests/test_v197_mutations.py",
+      "contains": "Z14-amendment-bumped-for-the-lists"
     },
     {
       "file": "tools/iso3166_snapshot.meta.json",
@@ -2283,7 +2324,15 @@
     },
     {
       "file": "iso4217.json",
-      "absent": "SIX ISO 4217 List One"
+      "contains": "\"SIX ISO 4217 List One (published 2026-09-17)\",\n      \"SIX ISO 4217 List Three (published 2026-01-01)\""
+    },
+    {
+      "file": "iso4217.json",
+      "contains": "\"last_amendment_applied\": 180,"
+    },
+    {
+      "file": "iso4217.json",
+      "contains": "\"last_verified\": \"2026-11-28\","
     },
     {
       "file": "tools/six_facts.py",
