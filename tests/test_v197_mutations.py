@@ -4,10 +4,12 @@ The v1.9.7 mutation sweep (hygiene rule 10: a check that cannot fail is not a ch
 Every v1.9.7 item has at least one mutant here: a copy of the project with one defect put in, run against the test or check
 that must notice. Killed = that command passes on the unmutated copy (the control) and fails on the mutated one.
 
-Items 01 to 05 (the data corrections and what depends on them) stopped under the release's rule D2: no attached primary
-source gives the day CUC, USS or ANG ceased to be legal tender. Their mutants therefore attack the guards that hold the
+Items 01 to 05 (the data corrections and what depends on them) stopped under the release's rule D2 in the first bundle: no
+attached primary source gave the day CUC, USS or ANG ceased to be legal tender. Their X-mutants attack the guards that held the
 stopped state: the dated exceptions of tests/test_six_list_one_parity.py, the ISO 3166 snapshot's checksum, and the rule that
-`source.verified_against` names no SIX list while a correction is blocked.
+`source.verified_against` names no SIX list while a correction is blocked. The corrections landed in the second bundle (CUC,
+Y-mutants, items b01 and b05) and the third (USS, ANG and XCG, the source metadata: Z-mutants, items c01 to c04); since then
+the X-mutants put a removed exception back, and the Y- and Z-mutants attack each landed record against its source.
 
 Kinds: "pytest" (a test file, optionally -k) and "shell" (a command run from the copy's root). The machinery is the v1.9.6
 sweep's: the same project copy, edits in the copy only, an anchor that must match exactly once.
@@ -141,7 +143,7 @@ MUTANTS = [
     M("X18-cuc-question-reopened", "11", "ADR 0010 says again that the CUC question is not decided",
       [(ADR10, "Open question, answered in v1.9.7:** whether CUC", "Open question, not decided here:** whether CUC")],
       "tests/test_decision_records_v197.py", ""),
-    # -- the second v1.9.7 bundle: the CUC correction (items b01, b05; b02 to b04 stopped, held by X02, X03, X05, X06) ------
+    # -- the second v1.9.7 bundle: the CUC correction (items b01, b05; b02 to b04 stopped then, landed in the third) ------
     M("Y01-cuc-rate-stored-the-wrong-way-round", "b01", "conversion_rate is 24 (CUP per CUC), against the field's direction",
       [(REG, '"conversion_rate": 0.041666666666666664,', '"conversion_rate": 24.0,')],
       DATA_T, "TestCUC"),
@@ -167,6 +169,58 @@ MUTANTS = [
     M("Y08-the-curated-set-drifts-further", "b05", "a code the registry has is dropped from ACTIVE_ISO_CODES",
       [(PARSE, '    "CRC", "CUP", "CVE", "CZK",', '    "CRC", "CVE", "CZK",')],
       DATA_T, "TestTheCuratedActiveSet"),
+    # -- the third v1.9.7 bundle: USS (c01), CW/SX in the allow-list and ANG -> XCG (c03), the source metadata (c04) --------
+    M("Z01-uss-day-derived-from-the-month", "c01", "USS withdrawn_date is List Three's month, made a day (2014-03-01)",
+      [(REG, '"withdrawn_date": "2014-03-28",', '"withdrawn_date": "2014-03-01",')],
+      DATA_T, "TestUSS"),
+    M("Z02-uss-replaced-by-the-next-day-code", "c01", "USS is said to be replaced by USN, not USD",
+      [(REG, '"replaced_by": "USD",\n        "conversion_rate": 1.0,\n        "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2014-03.',
+        '"replaced_by": "USN",\n        "conversion_rate": 1.0,\n        "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2014-03.')],
+      DATA_T, "TestUSS"),
+    M("Z03-uss-stale-active-note-kept", "c01", "the moved USS record keeps its active note",
+      [(REG, '"note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2014-03.',
+        '"note": "US Dollar (same day) — funds code for settlement purposes. Pegged 1:1 to USD. Not a separate currency. ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2014-03.')],
+      DATA_T, "TestUSS"),
+    M("Z04-uss-allowlist-entry-kept", "c01", "the US/USS allow-list entry outlives the active record it excused",
+      [(ALLOW, '    {\n      "country": "UY",\n      "currency": "UYI",',
+        '    {\n      "country": "US",\n      "currency": "USS",\n      "side": "4217-only",\n'
+        '      "category": "allow-list-with-reason",\n      "reason": "funds code",\n      "source": "registry USS"\n    },\n'
+        '    {\n      "country": "UY",\n      "currency": "UYI",')],
+      "python3 tools/check_country_codes.py --membership", kind="shell"),
+    M("Z05-ang-day-derived-from-the-month", "c03", "ANG withdrawn_date is List Three's month, made a day (2025-03-31)",
+      [(REG, '"withdrawn_date": "2025-06-30",', '"withdrawn_date": "2025-03-31",')],
+      DATA_T, "TestANG"),
+    M("Z06-ang-stale-note-kept", "c03", "the moved ANG record still says XCG is not yet active",
+      [(REG, '"withdrawn_date": "2025-06-30",\n        "replaced_by": "XCG",\n        "conversion_rate": 1.0,\n        "note": "',
+        '"withdrawn_date": "2025-06-30",\n        "replaced_by": "XCG",\n        "conversion_rate": 1.0,\n        "note": "To be replaced by the Caribbean Guilder (XCG) — not yet active. ')],
+      DATA_T, "TestANG"),
+    M("Z07-xcg-peg-date-carried-from-ang", "c03", "XCG's pegged_since is ANG's 1971-01-01, which no source gives for XCG",
+      [(REG, '"pegged_since": "2025-03-31",', '"pegged_since": "1971-01-01",')],
+      DATA_T, "TestXCG"),
+    M("Z08-xcg-numeric-reuse-not-flagged", "c03", "XCG says numeric_reused false although 532 was ANG's",
+      [(REG, '"code": "XCG",\n        "source_url": "https://www.caribbean-guilder.com/faq",\n        "numeric_reused": true,',
+        '"code": "XCG",\n        "source_url": "https://www.caribbean-guilder.com/faq",\n        "numeric_reused": false,')],
+      # Not `enrich_field.py --field numeric_reused --check`: it inserts a missing field and never re-derives one that is
+      # present, so this defect passes it (finding recorded for v1.10.0).
+      DATA_T, "TestXCG"),
+    M("Z09-xcg-symbol-carried-from-ang", "c03", "XCG keeps ANG's symbol instead of Cg",
+      [(REG, '"symbol": "Cg",', '"symbol": "ƒ",')],
+      DATA_T, "TestXCG"),
+    M("Z10-cw-3166-lag-not-recorded", "c03", "the CW/XCG disagreement has no allow-list entry",
+      [(ALLOW, '      "country": "CW",\n      "currency": "XCG",', '      "country": "CW",\n      "currency": "XCX",')],
+      "python3 tools/check_country_codes.py --membership", kind="shell"),
+    M("Z11-ang-back-in-the-curated-set", "c03", "ACTIVE_ISO_CODES still lists ANG",
+      [(PARSE, '"AED", "AFN", "ALL", "AMD", "AOA",', '"AED", "AFN", "ALL", "AMD", "ANG", "AOA",')],
+      DATA_T, "TestTheCuratedActiveSet"),
+    M("Z12-readme-withdrawn-count-not-updated", "c03", "README still says 138 withdrawn after the ANG move",
+      [("README.md", "| **Withdrawn ISO 4217 currencies** | 139 —", "| **Withdrawn ISO 4217 currencies** | 138 —")],
+      DATA_T, "TestReadmeCounts"),
+    M("Z13-list-three-not-named", "c04", "verified_against names List One but drops List Three",
+      [(REG, ',\n      "SIX ISO 4217 List Three (published 2026-01-01)"\n    ],', '\n    ],')],
+      DATA_T, "TestTheSourceMetadata"),
+    M("Z14-amendment-bumped-for-the-lists", "c04", "the lists are recorded as an amendment (last_amendment_applied 181)",
+      [(REG, '"last_amendment_applied": 180,', '"last_amendment_applied": 181,')],
+      DATA_T, "TestTheSourceMetadata"),
     M("X19-the-stale-count-is-back", "12", "CONTRIBUTING states a test count again",
       [(CONTRIB, "Every test must pass and none may be skipped", "Expect **768 tests passing**. Every test must pass and none may be skipped")],
       "tests/test_contributing_counts.py", ""),
@@ -216,6 +270,7 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     assert len(ids) == len(set(ids))
     assert {m.fix for m in MUTANTS} >= {f"{n:02d}" for n in range(1, 13)}, "items 01 to 12 each need at least one mutant"
     assert {m.fix for m in MUTANTS} >= {"b01", "b05"}, "the second bundle's landed items each need a mutant"
+    assert {m.fix for m in MUTANTS} >= {"c01", "c03", "c04"}, "the third bundle's data items each need a mutant"
 
 
 def test_every_target_file_exists():
