@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
-## [1.9.7] — Unreleased
+## [1.9.7] — 2026-11-28
 
 The registry says what the maintenance agency says, and a test now says when it does not. SIX's List One (published
 2026-09-17) and List Three (published 2026-01-01) show four codes this registry had wrong on the active side: CUC, USS and
