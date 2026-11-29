@@ -45,7 +45,24 @@ def _fixture_v167_plus(version: str = "9.9.9") -> bytes:
     return text.encode("utf-8")
 
 
-FIXTURES = {"iso3166-1.6.7+": _fixture_v167_plus}
+def _fixture_v1140_plus(version: str = "9.9.9") -> bytes:
+    """A small source in the ISO 3166 v1.14.0+ shape (schema 1.1.0): withdrawn entries carry alpha_4 and reservation,
+    and one withdrawn alpha-2 (GE) is also active, as in v1.14.1. Not json.dumps-stable either."""
+    text = (
+        "{\n"
+        '\t"meta" : {"version":"' + version + '", "schema_version": "1.1.0", "updated": "2026-11-29"},\n'
+        '\t"countries": {\n'
+        '\t\t"active": [ {"alpha_2": "CW", "currency_codes": ["XCG"]},\n'
+        '\t\t\t{"alpha_2":"GE","currency_codes":["GEL"],"note": "caf\u00e9 \u20ac"} ],\n'
+        '\t\t"withdrawn": [ {"alpha_2": "GE", "alpha_4":"GEHH", "reservation": null},\n'
+        '\t\t\t{"alpha_2":"FX","alpha_4":"FXFR","reservation":"exceptionally-reserved"} ]\n'
+        "\t}\n"
+        "}\n"
+    )
+    return text.encode("utf-8")
+
+
+FIXTURES = {"iso3166-1.6.7+": _fixture_v167_plus, "iso3166-1.14.0+": _fixture_v1140_plus}
 
 META_WITH_REVIEW = {
     "$comment": "kept comment",
@@ -97,8 +114,24 @@ def test_each_schema_fixture_is_recognised_and_vendored_verbatim(name):
     assert meta["vendored_from"] == "https://github.com/slimissa/iso3166/blob/v9.9.9/iso3166.json"
 
 
+@pytest.mark.parametrize("name", sorted(FIXTURES))
+def test_each_fixture_matches_exactly_one_schema(name):
+    # The two schemas differ only in the declared version; neither detector may accept the other's document.
+    doc = json.loads(FIXTURES[name]())
+    assert [s for s, matches in v.SCHEMAS.items() if matches(doc)] == [name]
+
+
+@pytest.mark.parametrize("declared", ["1.0.0", "1.1.0"])
+def test_a_known_version_with_the_wrong_shape_is_still_fatal(declared):
+    # The version alone is not enough: an empty active list fails both detectors.
+    with pytest.raises(v.Fatal):
+        v.detect_schema({"meta": {"version": "1", "schema_version": declared}, "countries": {"active": [], "withdrawn": []}})
+
+
 @pytest.mark.parametrize("doc", [[], {}, {"meta": {"version": "1"}}, {"meta": {"version": "1", "schema_version": "2.0.0"},
-                                                                        "countries": {"active": [], "withdrawn": []}}])
+                                                                        "countries": {"active": [], "withdrawn": []}},
+                                 {"meta": {"version": "1", "schema_version": "1.2.0"},
+                                  "countries": {"active": [{"alpha_2": "AD"}], "withdrawn": []}}])
 def test_an_unknown_schema_is_fatal(doc):
     with pytest.raises(v.Fatal):
         v.detect_schema(doc)

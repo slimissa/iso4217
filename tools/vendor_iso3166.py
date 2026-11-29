@@ -37,9 +37,10 @@ and fails on either mismatch. The write path records snapshot_sha256, the SHA-25
 compares it with source_version in the meta file. It reads no snapshot bytes and writes nothing. It is not a gate step:
 it needs the network, and a new upstream tag that changes no data would block a release with nothing to re-vendor.
 
-One source schema is known today (ISO 3166 v1.6.7 and later). A second schema
-needs an entry in SCHEMAS and a fixture in tests/test_vendor_iso3166.py; a test
-fails until both exist.
+Two source schemas are known: schema_version "1.0.0" (ISO 3166 v1.6.7 to v1.13.x) and "1.1.0" (v1.14.0 and later). The
+1.1.0 change is additive (withdrawn entries gain `alpha_4` and `reservation`, and the withdrawn list gains entries whose
+alpha-2 is also active), so the shape checked here is the same for both; only the declared version differs. A further
+schema needs an entry in SCHEMAS and a fixture in tests/test_vendor_iso3166.py; a test fails until both exist.
 
 Exit codes:
     0  wrote the snapshot, --check matched, or --check-upstream found the vendored release current
@@ -106,13 +107,15 @@ class VersionMismatch(Exception):
 # Source schemas
 # ---------------------------------------------------------------------------
 
-def _is_iso3166_1_6_7_plus(doc: Any) -> bool:
+def _has_iso3166_shape(doc: Any, schema_version: str) -> bool:
+    """The shape this repository reads, declared as `schema_version`: meta.version, countries.active (non-empty, each
+    with an alpha_2) and countries.withdrawn (a list)."""
     if not isinstance(doc, dict):
         return False
     meta, countries = doc.get("meta"), doc.get("countries")
     if not isinstance(meta, dict) or not isinstance(meta.get("version"), str):
         return False
-    if meta.get("schema_version") != "1.0.0":
+    if meta.get("schema_version") != schema_version:
         return False
     if not isinstance(countries, dict):
         return False
@@ -122,8 +125,19 @@ def _is_iso3166_1_6_7_plus(doc: Any) -> bool:
     return all(isinstance(c, dict) and isinstance(c.get("alpha_2"), str) for c in active)
 
 
+def _is_iso3166_1_6_7_plus(doc: Any) -> bool:
+    return _has_iso3166_shape(doc, "1.0.0")
+
+
+def _is_iso3166_1_14_0_plus(doc: Any) -> bool:
+    # Schema 1.1.0 (ISO 3166 v1.14.0): additive. Withdrawn entries carry alpha_4 and reservation, which this repository
+    # does not read; GE, BQ, BY, PU and FX join the withdrawn list (GE, BQ and BY are also active, as AI and SK are).
+    return _has_iso3166_shape(doc, "1.1.0")
+
+
 SCHEMAS: dict[str, Callable[[Any], bool]] = {
     "iso3166-1.6.7+": _is_iso3166_1_6_7_plus,
+    "iso3166-1.14.0+": _is_iso3166_1_14_0_plus,
 }
 
 
