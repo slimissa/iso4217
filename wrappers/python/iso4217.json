@@ -4,7 +4,7 @@
     "updated": "2026-11-28",
     "amendment": 180,
     "amendment_date": "2025-09-22",
-    "schema_version": "1.4.0",
+    "schema_version": "1.5.0",
     "description": "Canonical ISO 4217 currency registry. Active ISO currencies, withdrawn ISO currencies, and commonly-used non-ISO currencies maintained as separate arrays. This file is the single source of truth — all wrappers, bindings, and downstream databases derive from this file.",
     "project": "https://github.com/slimissa/iso4217",
     "license": "Apache-2.0"

@@ -1,0 +1,151 @@
+"""ADR 0018 (Accepted 2026-11-29), additive half (v1.10.0 session A1): schema 1.5.0 adds the withdrawn record's new fields
+as optional, and defines the empty `historical_non_iso` section.
+
+Every new field is checked both ways: a well-formed value validates, and each malformed one is refused. tools/validate.py
+runs jsonschema's Draft7Validator without a format checker, so every date here also carries a pattern.
+"""
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+
+import jsonschema
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+SCHEMA = json.loads((ROOT / "schema.json").read_text(encoding="utf-8"))
+REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
+VALIDATOR = jsonschema.Draft7Validator(SCHEMA)  # as tools/validate.py builds it
+WITHDRAWN_PROPS = SCHEMA["definitions"]["withdrawnCurrency"]["properties"]
+NEW_FIELDS = ("iso_withdrawn", "iso_entries", "legal_tender_end", "legal_tender_end_source", "recheck_date")
+OLD_FIELDS = ("withdrawn_date", "conversion_rate", "code_lifetime")
+
+
+def _with_record(**fields) -> dict:
+    """The real registry with the first withdrawn record (ADP) carrying `fields`."""
+    doc = copy.deepcopy(REGISTRY)
+    doc["currencies"]["withdrawn"][0].update(fields)
+    return doc
+
+
+def _errors(doc: dict) -> list[str]:
+    return [e.message for e in VALIDATOR.iter_errors(doc)]
+
+
+GOOD_ISO = {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"}
+GOOD_ENTRIES = [{"entity": "ANDORRA", "numeric": "020", "text": "2003-07"}]
+
+
+class TestTheSchemaVersion:
+    def test_the_bump_is_minor_and_every_site_follows(self):
+        assert SCHEMA["$id"].endswith("/v1.5.0/schema.json")
+        assert REGISTRY["meta"]["schema_version"] == "1.5.0"
+
+    def test_the_registry_still_validates(self):
+        assert _errors(REGISTRY) == []
+
+
+class TestTheNewFieldsAreOptional:
+    @pytest.mark.parametrize("field", NEW_FIELDS)
+    def test_each_is_defined_and_not_required(self, field):
+        assert field in WITHDRAWN_PROPS
+        assert field not in SCHEMA["definitions"]["withdrawnCurrency"]["required"]
+
+    @pytest.mark.parametrize("field", OLD_FIELDS)
+    def test_the_old_fields_are_untouched_and_still_required(self, field):
+        assert field in SCHEMA["definitions"]["withdrawnCurrency"]["required"]
+
+    def test_the_old_definitions_are_unchanged(self):
+        assert WITHDRAWN_PROPS["withdrawn_date"] == {"type": "string", "format": "date",
+                                                     "description": "Date the currency ceased to be legal tender."}
+        assert WITHDRAWN_PROPS["conversion_rate"]["exclusiveMinimum"] == 0
+
+
+class TestIsoWithdrawn:
+    @pytest.mark.parametrize("value", [
+        GOOD_ISO,
+        {"text": "1989 to 1990", "from": "1989-01", "to": "1990-12", "list_published": "2026-01-01"},
+        {"text": "1990-07 to 1990-09", "from": "1990-07", "to": "1990-09", "list_published": "2026-01-01"},
+    ])
+    def test_well_formed_values_validate(self, value):
+        assert _errors(_with_record(iso_withdrawn=value)) == []
+
+    @pytest.mark.parametrize("bad", [
+        {**GOOD_ISO, "from": "2002-3"},
+        {**GOOD_ISO, "to": "2002-13"},
+        {**GOOD_ISO, "to": "2002-03-31"},  # a month, never a day
+        {**GOOD_ISO, "from": "2002-03-01"},
+        {**GOOD_ISO, "list_published": "2026-01"},
+        {**GOOD_ISO, "text": ""},
+        {k: v for k, v in GOOD_ISO.items() if k != "list_published"},
+        {**GOOD_ISO, "source": "https://www.iso.org/"},
+    ])
+    def test_malformed_values_are_refused(self, bad):
+        assert _errors(_with_record(iso_withdrawn=bad))
+
+
+class TestIsoEntries:
+    def test_a_one_entry_list_validates(self):
+        assert _errors(_with_record(iso_entries=GOOD_ENTRIES)) == []
+
+    def test_a_row_without_a_numeric_validates_with_null(self):
+        # List Three gives no CcyNbr for XFO, XFU and XRE.
+        assert _errors(_with_record(iso_entries=[{"entity": "ZZ09_Gold-Franc", "numeric": None, "text": "2006-10"}])) == []
+
+    @pytest.mark.parametrize("bad", [
+        [],
+        [{"entity": "ANDORRA", "numeric": "20", "text": "2003-07"}],
+        [{"entity": "ANDORRA", "text": "2003-07"}],
+        [{"entity": "ANDORRA", "numeric": "020", "text": "2003-07", "from": "2003-07"}],
+    ])
+    def test_malformed_lists_are_refused(self, bad):
+        assert _errors(_with_record(iso_entries=bad))
+
+
+class TestLegalTenderEnd:
+    def test_null_with_a_recheck_date_validates(self):
+        assert _errors(_with_record(legal_tender_end=None, legal_tender_end_source=None, recheck_date="2027-06-30")) == []
+
+    def test_a_day_with_its_source_validates(self):
+        assert _errors(_with_record(legal_tender_end="2003-06-30",
+                                    legal_tender_end_source="https://example.org/gazette.pdf")) == []
+
+    @pytest.mark.parametrize("fields", [
+        {"legal_tender_end": "2003-06-30"},                                    # a day with no source field
+        {"legal_tender_end": "2003-06-30", "legal_tender_end_source": None},  # a day with a null source
+        {"legal_tender_end": "2003-06"},                                       # a month is not a day
+        {"legal_tender_end": "2003-02-30x", "legal_tender_end_source": "https://example.org/"},
+        {"recheck_date": "2027"},
+    ])
+    def test_malformed_values_are_refused(self, fields):
+        assert _errors(_with_record(**fields))
+
+
+class TestHistoricalNonIso:
+    GOOD = {"code": "MXN_OLD", "name": "Mexican Peso (old)", "entity": "Mexico", "synthetic": True, "iso_code": "MXP",
+            "origin": {"kind": "synthetic", "source": "https://example.org/adr-0001"},
+            "legal_tender_end": None, "legal_tender_end_source": None, "recheck_date": "2027-06-30",
+            "replaced_by": "MXN", "conversion_rate": 1000}
+
+    def _doc(self, *records):
+        doc = copy.deepcopy(REGISTRY)
+        doc["currencies"]["historical_non_iso"] = list(records)
+        return doc
+
+    def test_the_section_is_defined_and_empty_in_the_data(self):
+        assert "historical_non_iso" in SCHEMA["properties"]["currencies"]["properties"]
+        assert "historical_non_iso" not in SCHEMA["properties"]["currencies"]["required"]
+        assert REGISTRY["currencies"].get("historical_non_iso", []) == []
+
+    def test_a_well_formed_record_validates(self):
+        assert _errors(self._doc(self.GOOD)) == []
+
+    @pytest.mark.parametrize("change", [
+        {"iso_withdrawn": GOOD_ISO},            # no ISO claim outside List Three
+        {"conversion_rate": 1.0, "origin": {"kind": "synthetic"}},
+        {"legal_tender_end": "1992-12-31", "legal_tender_end_source": None},
+        {"withdrawn_date": "1993-01-01"},
+    ])
+    def test_malformed_records_are_refused(self, change):
+        assert _errors(self._doc({**self.GOOD, **change}))

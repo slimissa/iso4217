@@ -117,7 +117,8 @@ class TestTheCheckCanFail:
     def test_a_wheel_that_ships_the_stale_schema_fails(self, tmp_path):
         src = self._copy(tmp_path)
         stale = json.loads(ROOT_SCHEMA.read_text(encoding="utf-8"))
-        stale["$id"] = stale["$id"].replace("/v1.4.0/", "/v1.3.0/")
+        # Whatever the current schema version, the shipped copy claims an older one (v1.3.0, as v1.9.1 shipped).
+        stale["$id"] = stale["$id"].rsplit("/v", 1)[0] + "/v1.3.0/schema.json"
         (src / "schema.json").write_text(json.dumps(stale, indent=2), encoding="utf-8")
         (src / "setup.py").write_text(
             (src / "setup.py").read_text(encoding="utf-8").replace(

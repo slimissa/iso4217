@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://raw.githubusercontent.com/slimissa/iso4217/v1.4.0/schema.json",
+  "$id": "https://raw.githubusercontent.com/slimissa/iso4217/v1.5.0/schema.json",
   "title": "ISO 4217 Currency Registry Schema",
   "description": "JSON Schema for the canonical ISO 4217 currency registry. Validates structure, types, patterns, and constraints for active ISO currencies, withdrawn currencies, and non-ISO financial instruments.",
   "type": "object",
@@ -151,6 +151,13 @@
           "minItems": 1,
           "items": {
             "$ref": "#/definitions/withdrawnCurrency"
+          }
+        },
+        "historical_non_iso": {
+          "type": "array",
+          "description": "ADR 0018: codes ISO never listed in List Three (pre-ISO national codes, synthetic identifiers). Makes no ISO claim. Defined in schema 1.5.0; empty until v1.10.0 moves the records.",
+          "items": {
+            "$ref": "#/definitions/historicalNonIsoCurrency"
           }
         }
       }
@@ -530,7 +537,128 @@
             }
           },
           "description": "The code's full valid range. from may be null. Required."
+        },
+        "iso_withdrawn": {
+          "type": "object",
+          "required": ["text", "from", "to", "list_published"],
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "description": "List Three's WthdrwlDt for the code's latest entry, copied exactly (trailing spaces trimmed): '2002-03', '1989 to 1990', '1990-07 to 1990-09'."
+            },
+            "from": {
+              "type": "string",
+              "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+              "description": "First month the text covers, YYYY-MM. A year range starts in January of its first year."
+            },
+            "to": {
+              "type": "string",
+              "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+              "description": "Last month the text covers, YYYY-MM. A year range ends in December of its last year."
+            },
+            "list_published": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+              "description": "Pblshd date of the List Three the text was copied from."
+            }
+          },
+          "description": "ADR 0018: when ISO moved the code to List Three. Derived from List Three by tools/fill_iso_withdrawn.py, never edited by hand. Optional in schema 1.5.0; required once every withdrawn record has it."
+        },
+        "iso_entries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["entity", "numeric", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "entity": {"type": "string", "minLength": 1, "description": "List Three's CtryNm."},
+              "numeric": {"oneOf": [{"type": "null"}, {"type": "string", "pattern": "^\\d{3}$"}], "description": "List Three's CcyNbr, or null where the row has none (XFO, XFU, XRE)."},
+              "text": {"type": "string", "minLength": 1, "description": "List Three's WthdrwlDt, copied exactly."}
+            }
+          },
+          "description": "ADR 0018: every List Three entry for the code, in List Three order (FRF has ten). Optional in schema 1.5.0."
+        },
+        "legal_tender_end": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "string", "format": "date", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"}
+          ],
+          "description": "ADR 0018: the issuer's last legal-tender day, or null when no issuer document states it. Never derived from iso_withdrawn. Optional in schema 1.5.0."
+        },
+        "legal_tender_end_source": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "string", "format": "uri", "minLength": 1}
+          ],
+          "description": "ADR 0018: public URL of the issuer's document for legal_tender_end. Required (non-null) when legal_tender_end is set."
+        },
+        "recheck_date": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "string", "format": "date", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"}
+          ],
+          "description": "ADR 0018: when to look again for an issuer source while legal_tender_end is null. Optional in schema 1.5.0."
         }
+      },
+      "if": {
+        "required": ["legal_tender_end"],
+        "properties": {"legal_tender_end": {"type": "string"}}
+      },
+      "then": {
+        "required": ["legal_tender_end_source"],
+        "properties": {"legal_tender_end_source": {"type": "string"}}
+      }
+    },
+    "historicalNonIsoCurrency": {
+      "type": "object",
+      "description": "ADR 0018: a code ISO never listed in List Three. Carries no iso_withdrawn and no iso.org source. Defined in schema 1.5.0; v1.10.0 moves the records here.",
+      "required": ["code", "name", "entity", "origin", "legal_tender_end", "legal_tender_end_source", "recheck_date"],
+      "additionalProperties": false,
+      "properties": {
+        "code": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]{2,6}$", "description": "The code as used by its origin, or a synthetic identifier (ADR 0001, e.g. MXN_OLD)."},
+        "numeric": {"oneOf": [{"type": "null"}, {"type": "string", "pattern": "^\\d{3}$"}]},
+        "name": {"type": "string", "minLength": 3},
+        "minor_units": {"oneOf": [{"type": "null"}, {"type": "integer", "minimum": 0, "maximum": 18}]},
+        "symbol": {"type": "string"},
+        "entity": {"type": "string", "minLength": 2},
+        "synthetic": {"type": "boolean", "description": "True for an identifier this registry made up (ADR 0001)."},
+        "iso_code": {"oneOf": [{"type": "null"}, {"type": "string", "pattern": "^[A-Z]{3}$"}], "description": "The ISO code a synthetic identifier stands for (MXN_OLD: MXP), or null."},
+        "origin": {
+          "type": "object",
+          "required": ["kind", "source"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {"type": "string", "minLength": 1, "description": "Where the code comes from, e.g. 'pre-ISO national code', 'library convention', 'synthetic'."},
+            "source": {"type": "string", "format": "uri", "minLength": 1, "description": "Public URL that shows the code's existence."}
+          }
+        },
+        "legal_tender_end": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "string", "format": "date", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"}
+          ]
+        },
+        "legal_tender_end_source": {"oneOf": [{"type": "null"}, {"type": "string", "format": "uri", "minLength": 1}]},
+        "recheck_date": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "string", "format": "date", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"}
+          ]
+        },
+        "replaced_by": {"oneOf": [{"type": "null"}, {"type": "string", "pattern": "^[A-Z]{3}$"}]},
+        "conversion_rate": {"oneOf": [{"type": "null"}, {"type": "number", "exclusiveMinimum": 0}], "description": "Units of this currency per 1 unit of replacement, or null when no official rate exists (ADR 0018)."},
+        "note": {"type": "string"}
+      },
+      "if": {
+        "required": ["legal_tender_end"],
+        "properties": {"legal_tender_end": {"type": "string"}}
+      },
+      "then": {
+        "properties": {"legal_tender_end_source": {"type": "string"}}
       }
     },
     "cryptocurrency": {
