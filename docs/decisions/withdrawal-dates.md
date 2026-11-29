@@ -1,0 +1,112 @@
+# ADR 0018 - Meaning of withdrawal dates
+
+**Status:** Accepted 2026-11-29 by the CTO. Target release: v1.10.0 (minor; changes the schema). Owner: LASS.
+
+**Relation to earlier ADRs:** amends ADR 0001 (Withdrawn currency codes and synthetic identifiers) on where synthetic identifiers live; amends ADR 0006 (`code_lifetime`) only if its end date is derived from `withdrawn_date`, to be checked when this ADR is implemented. Amended 2026-11-29 after approval: the `MXN_OLD` rule follows ADR 0001 instead of dropping the code.
+
+## Decision in three lines
+
+1. Replace the single `withdrawn_date` with two fields: `iso_withdrawn` (ISO's List Three value, copied exactly) and `legal_tender_end` (the issuer's last legal-tender day, sourced or null).
+2. Codes that ISO never listed leave `withdrawn` for a new `historical_non_iso` section that makes no ISO claim.
+3. `conversion_rate` becomes optional: null when no official rate exists, never a placeholder.
+
+## Context
+
+In v1.9.7 the registry was compared record by record against SIX's own lists, and the withdrawn side does not match them. The comparison used List One (published 2026-09-17) and List Three (published 2026-01-01), as provided by SIX, the ISO 4217 Maintenance Agency.
+
+The schema defines `withdrawn_date` as "Date the currency ceased to be legal tender". ISO's List Three records something else: `WthdrwlDt`, the month the code left the list, sometimes as a range ("1989 to 1990", "1990-07 to 1990-09"). One field cannot hold both, and the data mixes them.
+
+| Finding (on tag `v1.9.7`) | Count | Examples |
+| --- | --- | --- |
+| Withdrawal dates that disagree with List Three's month | 98 of 136 compared | DEM, FRF, ITL dated 1999-01-01 (List Three: 2002-03) |
+| Dates wrong even by the schema's own meaning | at least 3 classes | Euro legacy currencies dated 1999-01-01, the day the conversion rates were fixed; the old notes stayed legal tender into 2002. ZWL dated 2009-04-11; List Three gives 2024-09 for numeric 932. SLL dated 2021-12-31; List Three gives 2023-12 |
+| Codes in `withdrawn` that List Three does not contain, each citing an iso.org URL | 11 | ADF, MCF, SML, VAL, ARL, ARM, MKN, YUG, YUO, YUR, `MXN_OLD` (a synthetic identifier, ADR 0001) |
+| List Three codes missing from the registry | 1 | AYM (945, withdrawn 2005-10): assigned briefly, never circulated, so it has no legal-tender end |
+| `conversion_rate` placeholders | 2 known | ZWL, TPE carry 1.0 with no official rate behind it |
+
+Root cause [Likely]: the registry was first built from Wikipedia (`tools/parse_source.py`), and the amendment monitor checks only the latest amendment number. v1.9.7 fixed the active side and added a parity test against List One; nothing yet checks the withdrawn side.
+
+## Decision: two dates, two sources
+
+Each withdrawn record carries both dates, and each date answers to exactly one kind of source.
+
+| Field | Meaning | Source allowed | Format | Required |
+| --- | --- | --- | --- | --- |
+| `iso_withdrawn` | When ISO moved the code to List Three | SIX List Three, the `WthdrwlDt` text copied exactly, with List Three's publication date | `{"text": "2002-03", "from": "2002-03", "to": "2002-03"}`; ranges keep their text ("1989 to 1990") with `from` 1989-01 and `to` 1990-12 | Yes, for every record in `withdrawn` |
+| `legal_tender_end` | Last day the currency was legal tender | The issuer: a central bank, an official gazette, or a SIX amendment that states a day | `YYYY-MM-DD`, or null | Field required; value may be null |
+| `legal_tender_end_source` | Where that day comes from | Public URL of the issuer's document | URL | Required when `legal_tender_end` is not null |
+
+Rules:
+
+1. `iso_withdrawn` is never edited by hand. A gate check derives it from List Three and fails on any difference.
+2. `legal_tender_end` is never derived from `iso_withdrawn`. A month is not a day; when the issuer's day is unknown the value is null, with a `recheck_date`.
+3. A code that List Three lists more than once (FRF under ten entities, VEF three times, HRK twice) gets the latest `WthdrwlDt` for the code; the per-entity entries go in an `iso_entries` list with entity, numeric and `WthdrwlDt`.
+4. `withdrawn_date` stays as a deprecated alias equal to `legal_tender_end` through the v1.10.x line, and is removed in v2.0.0.
+
+The three records moved in v1.9.7 already meet this rule: CUC 2021-06-30 (Gaceta Oficial No. 73 Extraordinaria, Resolución 177/2020), USS 2014-03-28 (SIX amendment 158), ANG 2025-06-30 (CBCS). BGN does not yet: it is dated 2026-01-01, the euro changeover day, while [Likely] the lev stayed legal tender during a dual-circulation month; its day needs the Bulgarian National Bank's source.
+
+## Codes ISO never listed, and optional conversion rates
+
+**A new `historical_non_iso` section.** The 11 codes that are absent from List Three move out of `withdrawn` into a section that makes no ISO claim. Each record keeps `legal_tender_end` and its issuer source; `iso_withdrawn` does not exist there. Their `source_url` values pointing at iso.org are removed, because List Three does not contain these codes.
+
+- `MXN_OLD` stays, as ADR 0001 (Accepted 2026-09-15) allows: a synthetic identifier for the pre-1993 peso, which ISO lists as `MXP`. It moves to `historical_non_iso`, marked synthetic, linked to `MXP` instead of an iso.org URL. This ADR supersedes ADR 0001 only where ADR 0001 places synthetic identifiers in `withdrawn`.
+- Each code's origin is recorded (for example, a pre-ISO national code or a library convention), with a source. A code with no source for its existence is removed and listed in the CHANGELOG.
+- AYM is added to `withdrawn` with `iso_withdrawn` 2005-10 and `legal_tender_end` null, because it never circulated.
+
+**`conversion_rate` becomes optional.** Its meaning is unchanged: units of this currency per one unit of the replacement. When no official rate exists, the value is null and a note says why. Placeholder 1.0 values (ZWL, TPE, and any others the sweep finds) are replaced by null or by a sourced rate. A rate of 1.0 stays where a source states it (ANG to XCG, CBCS: "1:1") or where the code is a funds code of the same currency (USS to USD).
+
+## Consumer impact and migration
+
+v1.10.0 adds fields and keeps the old ones, so existing consumers keep working; v2.0.0 removes the deprecated ones.
+
+| Change | v1.10.0 | v2.0.0 |
+| --- | --- | --- |
+| `iso_withdrawn`, `legal_tender_end`, `legal_tender_end_source` | Added to every `withdrawn` record | Kept |
+| `withdrawn_date` | Kept, equal to `legal_tender_end`; null where that is null | Removed |
+| `historical_non_iso` section | Added; the 11 codes move there | Kept |
+| Codes leaving `withdrawn` | A lookup by code still finds them through `all_currencies()` and the per-section lookups | Same |
+| `conversion_rate` | May be null | Same |
+
+What a consumer sees change:
+
+- **Values change**: `withdrawn_date` values move to the issuer's day or to null. Anyone joining on that date gets different rows. The CHANGELOG lists every changed record.
+- **Null where there used to be a number**: `withdrawn_date` and `conversion_rate` can be null. All four wrappers, SQL (nullable columns), CSV (empty field) and Parquet (nullable type) must handle it; the cross-language fixture gains null cases.
+- **Counts change**: `withdrawn` loses 11 codes and gains AYM (a lead to recompute); `historical_non_iso` holds 11.
+
+Semver [Likely]: values that were wrong are corrected and fields are added, so v1.10.0 is a minor release. The null values are the edge case: a strict consumer that assumed a number may break. That is why the CHANGELOG names it under "Changed" with the list of affected records, and why the field removal waits for v2.0.0.
+
+## Enforcement
+
+Every rule above is checked by a test or a gate step; none relies on a reviewer noticing.
+
+| Check | Fails when | Where |
+| --- | --- | --- |
+| List Three parity (new) | Any `withdrawn` code is absent from List Three, a List Three code is absent from the registry, or `iso_withdrawn` differs from `WthdrwlDt` | pytest plus the `release.sh` gate, reading a committed facts fixture derived from List Three (as the v1.9.7 List One parity test does) |
+| No month-derived days | `legal_tender_end` equals the first or last day of the `iso_withdrawn` month and its source is not an issuer document | pytest |
+| Source required | `legal_tender_end` is set and `legal_tender_end_source` is empty, or points at iso.org | `check_provenance.py` |
+| No ISO claim outside List Three | A `historical_non_iso` record has an iso.org URL | `check_provenance.py` |
+| No placeholder rates | `conversion_rate` is 1.0 with no source and no same-currency funds-code reason | pytest |
+| Re-check existing values | `enrich_field.py --check` skips a value that is already set (the v1.9.7 `numeric_reused` gap) | Fix the tool; a mutant proves it |
+| Fixture freshness | The List One or List Three facts fixture is older than 365 days | A recheck-date check, as in exchange-calendar |
+
+The SIX XML files are not committed; only facts derived from them are (code, numeric, dates). SIX publishes no reuse terms for the files themselves; a request was sent on 2026-11-29.
+
+## Alternatives rejected
+
+| Alternative | Why rejected |
+| --- | --- |
+| Keep one field, redefine it as ISO's withdrawal month | Loses the legal-tender day, which is what payment and accounting consumers need; CUC, USS and ANG were just sourced to the day |
+| Keep one field, fill it with ISO's month as the first day (2002-03-01) | Invents a day no source states; this is the error class v1.9.7 refused under its rule D2 |
+| Keep the 11 non-List-Three codes in `withdrawn` with a flag | `withdrawn` would still mean "ISO withdrew it" for most records but not all; consumers filter by section, not by flag |
+| Delete the 11 codes | Some have real use as historical codes; delete only those with no source for their existence |
+| Commit the SIX XML files | SIX publishes no reuse terms for them; facts derived from them are enough for every check |
+| Do it all in v2.0.0 at once | The wrong dates stay wrong until then; v1.10.0 fixes the values now and keeps the old field |
+
+## Decisions on the open questions (approved 2026-11-29)
+
+1. **Scope of v1.10.0:** v1.10.0 also carries the X-codes (8 ISO codes out of `non_iso`; XBA to XBD, XTS, XXX added) and `iso_name`, before the List One parity test's 2027-03-31 expiry.
+2. **Sourcing legal-tender days:** where no issuer document is found, `legal_tender_end` is null with a `recheck_date`; the current unsourced value is not kept.
+3. **Deprecation:** `withdrawn_date` stays as an alias through the v1.10.x line and is removed in v2.0.0.
+4. **SIX reuse terms:** a request was sent to SIX on 2026-11-29. Until an answer, only derived facts are committed.
+5. **`verified_against`:** "SWIFT ISO 4217 public table" and "SIX Group amendment summaries" are removed in v1.10.0 unless evidence is added.
+6. **ISO 3166 dependency:** done. iso3166 v1.14.1 (2026-11-29) lists CW and SX with XCG; iso4217 v1.10.0 re-vendors it and removes the v1.9.7 allowlist entries.
