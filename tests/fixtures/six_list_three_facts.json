@@ -1,0 +1,1023 @@
+{
+  "description": "Facts derived from SIX's ISO 4217 List Three by tools/six_facts.py --list three: one row per List Three entry, in the list's order, WthdrwlDt copied as text (trailing whitespace trimmed). The XML itself is not committed. Regenerate with the tool when SIX publishes a new list.",
+  "source": "SIX ISO 4217 List Three (List Three: Historic Denominations), XML",
+  "published": "2026-01-01",
+  "row_count": 169,
+  "code_count": 137,
+  "rows": [
+    {
+      "code": "AFA",
+      "numeric": "004",
+      "entity": "AFGHANISTAN",
+      "text": "2003-01"
+    },
+    {
+      "code": "FIM",
+      "numeric": "246",
+      "entity": "ÅLAND ISLANDS",
+      "text": "2002-03"
+    },
+    {
+      "code": "ALK",
+      "numeric": "008",
+      "entity": "ALBANIA",
+      "text": "1989-12"
+    },
+    {
+      "code": "ADP",
+      "numeric": "020",
+      "entity": "ANDORRA",
+      "text": "2003-07"
+    },
+    {
+      "code": "ESP",
+      "numeric": "724",
+      "entity": "ANDORRA",
+      "text": "2002-03"
+    },
+    {
+      "code": "FRF",
+      "numeric": "250",
+      "entity": "ANDORRA",
+      "text": "2002-03"
+    },
+    {
+      "code": "AOK",
+      "numeric": "024",
+      "entity": "ANGOLA",
+      "text": "1991-03"
+    },
+    {
+      "code": "AON",
+      "numeric": "024",
+      "entity": "ANGOLA",
+      "text": "2000-02"
+    },
+    {
+      "code": "AOR",
+      "numeric": "982",
+      "entity": "ANGOLA",
+      "text": "2000-02"
+    },
+    {
+      "code": "ARA",
+      "numeric": "032",
+      "entity": "ARGENTINA",
+      "text": "1992-01"
+    },
+    {
+      "code": "ARP",
+      "numeric": "032",
+      "entity": "ARGENTINA",
+      "text": "1985-07"
+    },
+    {
+      "code": "ARY",
+      "numeric": "032",
+      "entity": "ARGENTINA",
+      "text": "1989 to 1990"
+    },
+    {
+      "code": "RUR",
+      "numeric": "810",
+      "entity": "ARMENIA",
+      "text": "1994-08"
+    },
+    {
+      "code": "ATS",
+      "numeric": "040",
+      "entity": "AUSTRIA",
+      "text": "2002-03"
+    },
+    {
+      "code": "AYM",
+      "numeric": "945",
+      "entity": "AZERBAIJAN",
+      "text": "2005-10"
+    },
+    {
+      "code": "AZM",
+      "numeric": "031",
+      "entity": "AZERBAIJAN",
+      "text": "2005-12"
+    },
+    {
+      "code": "RUR",
+      "numeric": "810",
+      "entity": "AZERBAIJAN",
+      "text": "1994-08"
+    },
+    {
+      "code": "BYB",
+      "numeric": "112",
+      "entity": "BELARUS",
+      "text": "2001-01"
+    },
+    {
+      "code": "BYR",
+      "numeric": "974",
+      "entity": "BELARUS",
+      "text": "2017-01"
+    },
+    {
+      "code": "RUR",
+      "numeric": "810",
+      "entity": "BELARUS",
+      "text": "1994-06"
+    },
+    {
+      "code": "BEC",
+      "numeric": "993",
+      "entity": "BELGIUM",
+      "text": "1990-03"
+    },
+    {
+      "code": "BEF",
+      "numeric": "056",
+      "entity": "BELGIUM",
+      "text": "2002-03"
+    },
+    {
+      "code": "BEL",
+      "numeric": "992",
+      "entity": "BELGIUM",
+      "text": "1990-03"
+    },
+    {
+      "code": "BOP",
+      "numeric": "068",
+      "entity": "BOLIVIA",
+      "text": "1987-02"
+    },
+    {
+      "code": "BAD",
+      "numeric": "070",
+      "entity": "BOSNIA AND HERZEGOVINA",
+      "text": "1998-07"
+    },
+    {
+      "code": "BRB",
+      "numeric": "076",
+      "entity": "BRAZIL",
+      "text": "1986-03"
+    },
+    {
+      "code": "BRC",
+      "numeric": "076",
+      "entity": "BRAZIL",
+      "text": "1989-02"
+    },
+    {
+      "code": "BRE",
+      "numeric": "076",
+      "entity": "BRAZIL",
+      "text": "1993-03"
+    },
+    {
+      "code": "BRN",
+      "numeric": "076",
+      "entity": "BRAZIL",
+      "text": "1990-03"
+    },
+    {
+      "code": "BRR",
+      "numeric": "987",
+      "entity": "BRAZIL",
+      "text": "1994-07"
+    },
+    {
+      "code": "BGJ",
+      "numeric": "100",
+      "entity": "BULGARIA",
+      "text": "1989 to 1990"
+    },
+    {
+      "code": "BGK",
+      "numeric": "100",
+      "entity": "BULGARIA",
+      "text": "1989 to 1990"
+    },
+    {
+      "code": "BGL",
+      "numeric": "100",
+      "entity": "BULGARIA",
+      "text": "2003-11"
+    },
+    {
+      "code": "BGN",
+      "numeric": "975",
+      "entity": "BULGARIA",
+      "text": "2026-01"
+    },
+    {
+      "code": "BUK",
+      "numeric": "104",
+      "entity": "BURMA",
+      "text": "1990-02"
+    },
+    {
+      "code": "HRD",
+      "numeric": "191",
+      "entity": "CROATIA",
+      "text": "1995-01"
+    },
+    {
+      "code": "HRK",
+      "numeric": "191",
+      "entity": "CROATIA",
+      "text": "2015-06"
+    },
+    {
+      "code": "HRK",
+      "numeric": "191",
+      "entity": "CROATIA",
+      "text": "2023-01"
+    },
+    {
+      "code": "CUC",
+      "numeric": "931",
+      "entity": "CUBA",
+      "text": "2021-06"
+    },
+    {
+      "code": "ANG",
+      "numeric": "532",
+      "entity": "CURAÇAO",
+      "text": "2025-03"
+    },
+    {
+      "code": "CYP",
+      "numeric": "196",
+      "entity": "CYPRUS",
+      "text": "2008-01"
+    },
+    {
+      "code": "CSJ",
+      "numeric": "203",
+      "entity": "CZECHOSLOVAKIA",
+      "text": "1989 to 1990"
+    },
+    {
+      "code": "CSK",
+      "numeric": "200",
+      "entity": "CZECHOSLOVAKIA",
+      "text": "1993-03"
+    },
+    {
+      "code": "ECS",
+      "numeric": "218",
+      "entity": "ECUADOR",
+      "text": "2000-09"
+    },
+    {
+      "code": "ECV",
+      "numeric": "983",
+      "entity": "ECUADOR",
+      "text": "2000-09"
+    },
+    {
+      "code": "GQE",
+      "numeric": "226",
+      "entity": "EQUATORIAL GUINEA",
+      "text": "1986-06"
+    },
+    {
+      "code": "EEK",
+      "numeric": "233",
+      "entity": "ESTONIA",
+      "text": "2011-01"
+    },
+    {
+      "code": "XEU",
+      "numeric": "954",
+      "entity": "EUROPEAN MONETARY CO-OPERATION FUND (EMCF)",
+      "text": "1999-01"
+    },
+    {
+      "code": "FIM",
+      "numeric": "246",
+      "entity": "FINLAND",
+      "text": "2002-03"
+    },
+    {
+      "code": "FRF",
+      "numeric": "250",
+      "entity": "FRANCE",
+      "text": "2002-03"
+    },
+    {
+      "code": "FRF",
+      "numeric": "250",
+      "entity": "FRENCH  GUIANA",
+      "text": "2002-03"
+    },
+    {
+      "code": "FRF",
+      "numeric": "250",
+      "entity": "FRENCH SOUTHERN TERRITORIES",
+      "text": "2002-03"
+    },
+    {
+      "code": "GEK",
+      "numeric": "268",
+      "entity": "GEORGIA",
+      "text": "1995-10"
+    },
+    {
+      "code": "RUR",
+      "numeric": "810",
+      "entity": "GEORGIA",
+      "text": "1994-04"
+    },
+    {
+      "code": "DDM",
+      "numeric": "278",
+      "entity": "GERMAN DEMOCRATIC REPUBLIC",
+      "text": "1990-07 to 1990-09"
+    },
+    {
+      "code": "DEM",
+      "numeric": "276",
+      "entity": "GERMANY",
+      "text": "2002-03"
+    },
+    {
+      "code": "GHC",
+      "numeric": "288",
+      "entity": "GHANA",
+      "text": "2008-01"
+    },
+    {
+      "code": "GHP",
+      "numeric": "939",
+      "entity": "GHANA",
+      "text": "2007-06"
+    },
+    {
+      "code": "GRD",
+      "numeric": "300",
+      "entity": "GREECE",
+      "text": "2002-03"
+    },
+    {
+      "code": "FRF",
+      "numeric": "250",
+      "entity": "GUADELOUPE",
+      "text": "2002-03"
+    },
+    {
+      "code": "GNE",
+      "numeric": "324",
+      "entity": "GUINEA",
+      "text": "1989-12"
+    },
+    {
+      "code": "GNS",
+      "numeric": "324",
+      "entity": "GUINEA",
+      "text": "1986-02"
+    },
+    {
+      "code": "GWE",
+      "numeric": "624",
+      "entity": "GUINEA-BISSAU",
+      "text": "1978 to 1981"
+    },
+    {
+      "code": "GWP",
+      "numeric": "624",
+      "entity": "GUINEA-BISSAU",
+      "text": "1997-05"
+    },
+    {
+      "code": "ITL",
+      "numeric": "380",
+      "entity": "HOLY SEE (VATICAN CITY STATE)",
+      "text": "2002-03"
+    },
+    {
+      "code": "ISJ",
+      "numeric": "352",
+      "entity": "ICELAND",
+      "text": "1989 to 1990"
+    },
+    {
+      "code": "IEP",
+      "numeric": "372",
+      "entity": "IRELAND",
+      "text": "2002-03"
+    },
+    {
+      "code": "ILP",
+      "numeric": "376",
+      "entity": "ISRAEL",
+      "text": "1978 to 1981"
+    },
+    {
+      "code": "ILR",
+      "numeric": "376",
+      "entity": "ISRAEL",
+      "text": "1989 to 1990"
+    },
+    {
+      "code": "ITL",
+      "numeric": "380",
+      "entity": "ITALY",
+      "text": "2002-03"
+    },
+    {
+      "code": "RUR",
+      "numeric": "810",
+      "entity": "KAZAKHSTAN",
+      "text": "1994-05"
+    },
+    {
+      "code": "RUR",
+      "numeric": "810",
+      "entity": "KYRGYZSTAN",
+      "text": "1993-01"
+    },
+    {
+      "code": "LAJ",
+      "numeric": "418",
+      "entity": "LAO",
+      "text": "1979-12"
+    },
+    {
+      "code": "LVL",
+      "numeric": "428",
+      "entity": "LATVIA",
+      "text": "2014-01"
+    },
+    {
+      "code": "LVR",
+      "numeric": "428",
+      "entity": "LATVIA",
+      "text": "1994-12"
+    },
+    {
+      "code": "LSM",
+      "numeric": "426",
+      "entity": "LESOTHO",
+      "text": "1985-05"
+    },
+    {
+      "code": "ZAL",
+      "numeric": "991",
+      "entity": "LESOTHO",
+      "text": "1995-03"
+    },
+    {
+      "code": "LTL",
+      "numeric": "440",
+      "entity": "LITHUANIA",
+      "text": "2014-12"
+    },
+    {
+      "code": "LTT",
+      "numeric": "440",
+      "entity": "LITHUANIA",
+      "text": "1993-07"
+    },
+    {
+      "code": "LUC",
+      "numeric": "989",
+      "entity": "LUXEMBOURG",
+      "text": "1990-03"
+    },
+    {
+      "code": "LUF",
+      "numeric": "442",
+      "entity": "LUXEMBOURG",
+      "text": "2002-03"
+    },
+    {
+      "code": "LUL",
+      "numeric": "988",
+      "entity": "LUXEMBOURG",
+      "text": "1990-03"
+    },
+    {
+      "code": "MGF",
+      "numeric": "450",
+      "entity": "MADAGASCAR",
+      "text": "2004-12"
+    },
+    {
+      "code": "MWK",
+      "numeric": "454",
+      "entity": "MALAWI",
+      "text": "2016-02"
+    },
+    {
+      "code": "MVQ",
+      "numeric": "462",
+      "entity": "MALDIVES",
+      "text": "1989-12"
+    },
+    {
+      "code": "MLF",
+      "numeric": "466",
+      "entity": "MALI",
+      "text": "1984-11"
+    },
+    {
+      "code": "MTL",
+      "numeric": "470",
+      "entity": "MALTA",
+      "text": "2008-01"
+    },
+    {
+      "code": "MTP",
+      "numeric": "470",
+      "entity": "MALTA",
+      "text": "1983-06"
+    },
+    {
+      "code": "FRF",
+      "numeric": "250",
+      "entity": "MARTINIQUE",
+      "text": "2002-03"
+    },
+    {
+      "code": "MRO",
+      "numeric": "478",
+      "entity": "MAURITANIA",
+      "text": "2017-12"
+    },
+    {
+      "code": "FRF",
+      "numeric": "250",
+      "entity": "MAYOTTE",
+      "text": "2002-03"
+    },
+    {
+      "code": "MXP",
+      "numeric": "484",
+      "entity": "MEXICO",
+      "text": "1993-01"
+    },
+    {
+      "code": "RUR",
+      "numeric": "810",
+      "entity": "MOLDOVA, REPUBLIC OF",
+      "text": "1993-12"
+    },
+    {
+      "code": "FRF",
+      "numeric": "250",
+      "entity": "MONACO",
+      "text": "2002-03"
+    },
+    {
+      "code": "MZE",
+      "numeric": "508",
+      "entity": "MOZAMBIQUE",
+      "text": "1978 to 1981"
+    },
+    {
+      "code": "MZM",
+      "numeric": "508",
+      "entity": "MOZAMBIQUE",
+      "text": "2006-06"
+    },
+    {
+      "code": "NLG",
+      "numeric": "528",
+      "entity": "NETHERLANDS",
+      "text": "2002-03"
+    },
+    {
+      "code": "ANG",
+      "numeric": "532",
+      "entity": "NETHERLANDS ANTILLES",
+      "text": "2010-10"
+    },
+    {
+      "code": "NIC",
+      "numeric": "558",
+      "entity": "NICARAGUA",
+      "text": "1990-10"
+    },
+    {
+      "code": "PEH",
+      "numeric": "604",
+      "entity": "PERU",
+      "text": "1989 to 1990"
+    },
+    {
+      "code": "PEI",
+      "numeric": "604",
+      "entity": "PERU",
+      "text": "1991-07"
+    },
+    {
+      "code": "PEN",
+      "numeric": "604",
+      "entity": "PERU",
+      "text": "2015-12"
+    },
+    {
+      "code": "PES",
+      "numeric": "604",
+      "entity": "PERU",
+      "text": "1986-02"
+    },
+    {
+      "code": "PLZ",
+      "numeric": "616",
+      "entity": "POLAND",
+      "text": "1997-01"
+    },
+    {
+      "code": "PTE",
+      "numeric": "620",
+      "entity": "PORTUGAL",
+      "text": "2002-03"
+    },
+    {
+      "code": "FRF",
+      "numeric": "250",
+      "entity": "RÉUNION",
+      "text": "2002-03"
+    },
+    {
+      "code": "ROK",
+      "numeric": "642",
+      "entity": "ROMANIA",
+      "text": "1989 to 1990"
+    },
+    {
+      "code": "ROL",
+      "numeric": "642",
+      "entity": "ROMANIA",
+      "text": "2005-06"
+    },
+    {
+      "code": "RON",
+      "numeric": "946",
+      "entity": "ROMANIA",
+      "text": "2015-06"
+    },
+    {
+      "code": "RUR",
+      "numeric": "810",
+      "entity": "RUSSIAN FEDERATION",
+      "text": "2004-01"
+    },
+    {
+      "code": "FRF",
+      "numeric": "250",
+      "entity": "SAINT MARTIN",
+      "text": "1999-01"
+    },
+    {
+      "code": "FRF",
+      "numeric": "250",
+      "entity": "SAINT PIERRE AND MIQUELON",
+      "text": "2002-03"
+    },
+    {
+      "code": "FRF",
+      "numeric": "250",
+      "entity": "SAINT-BARTHÉLEMY",
+      "text": "1999-01"
+    },
+    {
+      "code": "ITL",
+      "numeric": "380",
+      "entity": "SAN MARINO",
+      "text": "2002-03"
+    },
+    {
+      "code": "STD",
+      "numeric": "678",
+      "entity": "SAO TOME AND PRINCIPE",
+      "text": "2017-12"
+    },
+    {
+      "code": "CSD",
+      "numeric": "891",
+      "entity": "SERBIA AND MONTENEGRO",
+      "text": "2006-10"
+    },
+    {
+      "code": "EUR",
+      "numeric": "978",
+      "entity": "SERBIA AND MONTENEGRO",
+      "text": "2006-10"
+    },
+    {
+      "code": "SLL",
+      "numeric": "694",
+      "entity": "SIERRA LEONE",
+      "text": "2023-12"
+    },
+    {
+      "code": "ANG",
+      "numeric": "532",
+      "entity": "SINT MAARTEN (DUTCH PART)",
+      "text": "2025-03"
+    },
+    {
+      "code": "SKK",
+      "numeric": "703",
+      "entity": "SLOVAKIA",
+      "text": "2009-01"
+    },
+    {
+      "code": "SIT",
+      "numeric": "705",
+      "entity": "SLOVENIA",
+      "text": "2007-01"
+    },
+    {
+      "code": "ZAL",
+      "numeric": "991",
+      "entity": "SOUTH AFRICA",
+      "text": "1995-03"
+    },
+    {
+      "code": "SDG",
+      "numeric": "938",
+      "entity": "SOUTH SUDAN",
+      "text": "2012-09"
+    },
+    {
+      "code": "RHD",
+      "numeric": "716",
+      "entity": "SOUTHERN RHODESIA",
+      "text": "1978 to 1981"
+    },
+    {
+      "code": "ESA",
+      "numeric": "996",
+      "entity": "SPAIN",
+      "text": "1978 to 1981"
+    },
+    {
+      "code": "ESB",
+      "numeric": "995",
+      "entity": "SPAIN",
+      "text": "1994-12"
+    },
+    {
+      "code": "ESP",
+      "numeric": "724",
+      "entity": "SPAIN",
+      "text": "2002-03"
+    },
+    {
+      "code": "SDD",
+      "numeric": "736",
+      "entity": "SUDAN",
+      "text": "2007-07"
+    },
+    {
+      "code": "SDP",
+      "numeric": "736",
+      "entity": "SUDAN",
+      "text": "1998-06"
+    },
+    {
+      "code": "SRG",
+      "numeric": "740",
+      "entity": "SURINAME",
+      "text": "2003-12"
+    },
+    {
+      "code": "SZL",
+      "numeric": "748",
+      "entity": "SWAZILAND",
+      "text": "2018-08"
+    },
+    {
+      "code": "CHC",
+      "numeric": "948",
+      "entity": "SWITZERLAND",
+      "text": "2004-11"
+    },
+    {
+      "code": "RUR",
+      "numeric": "810",
+      "entity": "TAJIKISTAN",
+      "text": "1995-05"
+    },
+    {
+      "code": "TJR",
+      "numeric": "762",
+      "entity": "TAJIKISTAN",
+      "text": "2001-04"
+    },
+    {
+      "code": "IDR",
+      "numeric": "360",
+      "entity": "TIMOR-LESTE",
+      "text": "2002-07"
+    },
+    {
+      "code": "TPE",
+      "numeric": "626",
+      "entity": "TIMOR-LESTE",
+      "text": "2002-11"
+    },
+    {
+      "code": "TRL",
+      "numeric": "792",
+      "entity": "TURKEY",
+      "text": "2005-12"
+    },
+    {
+      "code": "TRY",
+      "numeric": "949",
+      "entity": "TURKEY",
+      "text": "2009-01"
+    },
+    {
+      "code": "RUR",
+      "numeric": "810",
+      "entity": "TURKMENISTAN",
+      "text": "1993-10"
+    },
+    {
+      "code": "TMM",
+      "numeric": "795",
+      "entity": "TURKMENISTAN",
+      "text": "2009-01"
+    },
+    {
+      "code": "UGS",
+      "numeric": "800",
+      "entity": "UGANDA",
+      "text": "1987-05"
+    },
+    {
+      "code": "UGW",
+      "numeric": "800",
+      "entity": "UGANDA",
+      "text": "1989 to 1990"
+    },
+    {
+      "code": "UAK",
+      "numeric": "804",
+      "entity": "UKRAINE",
+      "text": "1996-09"
+    },
+    {
+      "code": "SUR",
+      "numeric": "810",
+      "entity": "UNION OF SOVIET SOCIALIST REPUBLICS",
+      "text": "1990-12"
+    },
+    {
+      "code": "USS",
+      "numeric": "998",
+      "entity": "UNITED STATES",
+      "text": "2014-03"
+    },
+    {
+      "code": "UYN",
+      "numeric": "858",
+      "entity": "URUGUAY",
+      "text": "1989-12"
+    },
+    {
+      "code": "UYP",
+      "numeric": "858",
+      "entity": "URUGUAY",
+      "text": "1993-03"
+    },
+    {
+      "code": "RUR",
+      "numeric": "810",
+      "entity": "UZBEKISTAN",
+      "text": "1994-07"
+    },
+    {
+      "code": "VEB",
+      "numeric": "862",
+      "entity": "VENEZUELA",
+      "text": "2008-01"
+    },
+    {
+      "code": "VEF",
+      "numeric": "937",
+      "entity": "VENEZUELA",
+      "text": "2011-12"
+    },
+    {
+      "code": "VEF",
+      "numeric": "937",
+      "entity": "VENEZUELA (BOLIVARIAN REPUBLIC OF)",
+      "text": "2016-02"
+    },
+    {
+      "code": "VEF",
+      "numeric": "937",
+      "entity": "VENEZUELA (BOLIVARIAN REPUBLIC OF)",
+      "text": "2018-08"
+    },
+    {
+      "code": "VNC",
+      "numeric": "704",
+      "entity": "VIETNAM",
+      "text": "1989-1990"
+    },
+    {
+      "code": "YDD",
+      "numeric": "720",
+      "entity": "YEMEN, DEMOCRATIC",
+      "text": "1991-09"
+    },
+    {
+      "code": "YUD",
+      "numeric": "890",
+      "entity": "YUGOSLAVIA",
+      "text": "1990-01"
+    },
+    {
+      "code": "YUM",
+      "numeric": "891",
+      "entity": "YUGOSLAVIA",
+      "text": "2003-07"
+    },
+    {
+      "code": "YUN",
+      "numeric": "890",
+      "entity": "YUGOSLAVIA",
+      "text": "1995-11"
+    },
+    {
+      "code": "ZRN",
+      "numeric": "180",
+      "entity": "ZAIRE",
+      "text": "1999-06"
+    },
+    {
+      "code": "ZRZ",
+      "numeric": "180",
+      "entity": "ZAIRE",
+      "text": "1994-02"
+    },
+    {
+      "code": "ZMK",
+      "numeric": "894",
+      "entity": "ZAMBIA",
+      "text": "2012-12"
+    },
+    {
+      "code": "ZWC",
+      "numeric": "716",
+      "entity": "ZIMBABWE",
+      "text": "1989-12"
+    },
+    {
+      "code": "ZWD",
+      "numeric": "716",
+      "entity": "ZIMBABWE",
+      "text": "2006-08"
+    },
+    {
+      "code": "ZWD",
+      "numeric": "716",
+      "entity": "ZIMBABWE",
+      "text": "2008-08"
+    },
+    {
+      "code": "ZWN",
+      "numeric": "942",
+      "entity": "ZIMBABWE",
+      "text": "2006-09"
+    },
+    {
+      "code": "ZWR",
+      "numeric": "935",
+      "entity": "ZIMBABWE",
+      "text": "2009-06"
+    },
+    {
+      "code": "ZWL",
+      "numeric": "932",
+      "entity": "ZIMBABWE",
+      "text": "2024-09"
+    },
+    {
+      "code": "XFO",
+      "numeric": null,
+      "entity": "ZZ01_Gold-Franc",
+      "text": "2006-10"
+    },
+    {
+      "code": "XRE",
+      "numeric": null,
+      "entity": "ZZ02_RINET Funds Code",
+      "text": "1999-11"
+    },
+    {
+      "code": "XFU",
+      "numeric": null,
+      "entity": "ZZ05_UIC-Franc",
+      "text": "2013-11"
+    }
+  ]
+}

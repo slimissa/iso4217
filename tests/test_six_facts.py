@@ -78,3 +78,91 @@ def test_anything_but_list_one_is_a_usage_error(tmp_path, text):
 def test_the_committed_fixture_has_the_shape_the_tool_writes():
     data = json.loads((PROJECT_ROOT / "tests" / "fixtures" / "six_list_one_facts.json").read_text(encoding="utf-8"))
     assert list(data) == ["description", "source", "published", "code_count", "codes"]
+
+
+# ---------------------------------------------------------------------------
+# v1.10.0 (ADR 0018): the List Three mode, `--list three`
+# ---------------------------------------------------------------------------
+
+HSTRC = "<HstrcCcyNtry><CtryNm>{c}</CtryNm><CcyNm>x</CcyNm><Ccy>{a}</Ccy>{n}<WthdrwlDt>{w}</WthdrwlDt></HstrcCcyNtry>"
+
+
+def list_three(tmp_path: Path, entries: list[tuple], published: str = "2026-01-01", name: str = "three.xml") -> Path:
+    body = "".join(HSTRC.format(c=c, a=a, n="" if n is None else f"<CcyNbr>{n}</CcyNbr>", w=w) for c, a, n, w in entries)
+    p = tmp_path / name
+    p.write_text(f'<?xml version="1.0" encoding="UTF-8"?><ISO_4217 Pblshd="{published}"><HstrcCcyTbl>{body}'
+                 f'</HstrcCcyTbl></ISO_4217>', encoding="utf-8")
+    return p
+
+
+SAMPLE_THREE = [
+    ("FRANCE", "FRF", "250", "2002-03"),
+    ("ANDORRA", "FRF", "250", "2002-03"),
+    ("BURMA ", "BUK", "104", "1990-02"),
+    ("UZBEKISTAN", "SUR", "810", "1990-07 to 1990-09"),
+    ("YEMEN", "YDD", "720", "1989 to 1990"),
+    ("SOUTHERN RHODESIA", "RHD", "716", "1978 to 1981"),
+    ("TURKMENISTAN", "RUR", "810", "1989-1990   "),
+    ("ZZ09_Gold-Franc", "XFO", None, "2006-10"),
+]
+
+
+def test_three_keeps_every_row_in_the_lists_order_with_the_text_exact(tmp_path):
+    out = tmp_path / "three.json"
+    r = run(list_three(tmp_path, SAMPLE_THREE), "--list", "three", "--out", out)
+    assert r.returncode == 0, r.stderr
+    data = json.loads(out.read_text(encoding="utf-8"))
+    assert list(data) == ["description", "source", "published", "row_count", "code_count", "rows"]
+    assert (data["published"], data["row_count"], data["code_count"]) == ("2026-01-01", 8, 7)
+    assert [r["code"] for r in data["rows"]] == ["FRF", "FRF", "BUK", "SUR", "YDD", "RHD", "RUR", "XFO"]
+    texts = {r["code"] + r["entity"]: r["text"] for r in data["rows"]}
+    assert texts["SURUZBEKISTAN"] == "1990-07 to 1990-09" and texts["YDDYEMEN"] == "1989 to 1990"
+    assert texts["RURTURKMENISTAN"] == "1989-1990"  # trailing spaces trimmed, nothing else
+
+
+def test_three_trims_trailing_whitespace_only_and_writes_a_missing_numeric_as_null(tmp_path):
+    out = tmp_path / "three.json"
+    run(list_three(tmp_path, SAMPLE_THREE), "--list", "three", "--out", out)
+    rows = json.loads(out.read_text(encoding="utf-8"))["rows"]
+    assert rows[2]["entity"] == "BURMA"  # List Three writes a trailing no-break space
+    assert rows[-1] == {"code": "XFO", "numeric": None, "entity": "ZZ09_Gold-Franc", "text": "2006-10"}
+
+
+def test_three_check_passes_on_what_it_wrote_and_fails_on_any_difference(tmp_path):
+    out = tmp_path / "three.json"
+    xml = list_three(tmp_path, SAMPLE_THREE)
+    assert run(xml, "--list", "three", "--out", out).returncode == 0
+    assert run(xml, "--list", "three", "--check", "--out", out).returncode == 0
+    changed = list_three(tmp_path, SAMPLE_THREE[:-1] + [("ZZ09_Gold-Franc", "XFO", None, "2006-11")], name="c.xml")
+    r = run(changed, "--list", "three", "--check", "--out", out)
+    assert r.returncode == 1 and "is not what" in r.stdout
+    reordered = list_three(tmp_path, [SAMPLE_THREE[1], SAMPLE_THREE[0]] + SAMPLE_THREE[2:], name="r.xml")
+    assert run(reordered, "--list", "three", "--check", "--out", out).returncode == 1  # order is a fact too
+
+
+@pytest.mark.parametrize("text", [
+    '<ISO_4217 Pblshd="2026-09-17"><CcyTbl></CcyTbl></ISO_4217>',            # List One
+    '<ISO_4217><HstrcCcyTbl></HstrcCcyTbl></ISO_4217>',                      # no publication date
+    "not xml",
+])
+def test_anything_but_list_three_is_a_usage_error_in_three_mode(tmp_path, text):
+    p = tmp_path / "x.xml"
+    p.write_text(text, encoding="utf-8")
+    r = run(p, "--list", "three", "--out", tmp_path / "f.json")
+    assert r.returncode == 2 and "FATAL" in r.stderr
+    assert not (tmp_path / "f.json").exists()
+
+
+def test_a_list_three_row_without_a_date_is_refused(tmp_path):
+    p = list_three(tmp_path, [("FRANCE", "FRF", "250", "")])
+    r = run(p, "--list", "three", "--out", tmp_path / "f.json")
+    assert r.returncode == 1 and "no code or no WthdrwlDt" in r.stderr
+
+
+def test_the_committed_list_three_fixture_has_the_shape_the_tool_writes():
+    data = json.loads((PROJECT_ROOT / "tests" / "fixtures" / "six_list_three_facts.json").read_text(encoding="utf-8"))
+    assert list(data) == ["description", "source", "published", "row_count", "code_count", "rows"]
+    assert data["published"] == "2026-01-01" and data["row_count"] == len(data["rows"])
+    assert data["code_count"] == len({r["code"] for r in data["rows"]})
+    assert all(list(r) == ["code", "numeric", "entity", "text"] for r in data["rows"])
+    assert all(r["text"] == r["text"].rstrip() and r["entity"] == r["entity"].rstrip() for r in data["rows"])

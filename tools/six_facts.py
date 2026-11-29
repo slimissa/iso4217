@@ -14,15 +14,24 @@ whether the committed fixture is what that copy gives.
 Read from each <CcyNtry>: <Ccy>, <CcyNbr>, <CcyMnrUnts>. An entry without <Ccy> ("No universal currency") is skipped; a code
 listed for several entities is one row, and the rows must agree (else exit 1). "N.A." minor units is written as null.
 
+v1.10.0 (ADR 0018) adds a List Three mode, `--list three`, writing tests/fixtures/six_list_three_facts.json for
+tests/test_six_list_three_parity.py and tools/fill_iso_withdrawn.py. List Three is kept row by row, in the list's order,
+because a code can have several rows (FRF has ten): from each <HstrcCcyNtry>, <Ccy> as `code`, <CcyNbr> as `numeric` (null
+where the row has none: XFO, XFU, XRE), <CtryNm> as `entity` and <WthdrwlDt> as `text`, exactly as written ("1989 to 1990",
+"1990-07 to 1990-09", "1989-1990") but for trailing whitespace, which is trimmed (List Three writes "BURMA" with a trailing
+no-break space). Nothing is parsed here; the dates stay text.
+
 Usage:
-  python3 tools/six_facts.py list-one.xml                 # write the fixture
-  python3 tools/six_facts.py list-one.xml --check         # compare with the committed fixture, write nothing
-  python3 tools/six_facts.py list-one.xml --out PATH      # write elsewhere
+  python3 tools/six_facts.py list-one.xml                         # write the List One fixture
+  python3 tools/six_facts.py list-one.xml --check                 # compare with the committed fixture, write nothing
+  python3 tools/six_facts.py list-three.xml --list three          # write the List Three fixture
+  python3 tools/six_facts.py list-three.xml --list three --check
+  python3 tools/six_facts.py XML [--list one|three] --out PATH    # write elsewhere
 
 Exit codes (the convention in RELEASE_PATTERN.md):
   0  written, or --check: the committed fixture is what the XML gives
   1  --check: the fixture differs (or is missing); or the XML contradicts itself for one code
-  2  usage error: the XML is missing, not List One, or not readable
+  2  usage error: the XML is missing, not the list asked for, or not readable
 """
 from __future__ import annotations
 
@@ -35,6 +44,7 @@ from pathlib import Path
 EXIT_OK, EXIT_DIFF, EXIT_USAGE = 0, 1, 2
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURE = ROOT / "tests" / "fixtures" / "six_list_one_facts.json"
+FIXTURE_THREE = ROOT / "tests" / "fixtures" / "six_list_three_facts.json"
 
 
 class ListError(Exception):
@@ -74,19 +84,53 @@ def facts(xml_path: Path) -> dict:
     }
 
 
+def facts_three(xml_path: Path) -> dict:
+    """The List Three fixture's content: one row per <HstrcCcyNtry>, in the list's order."""
+    try:
+        root = ET.parse(xml_path).getroot()
+    except (ET.ParseError, OSError) as e:
+        raise ListError(f"cannot read {xml_path}: {e}") from e
+    published = root.get("Pblshd")
+    if root.tag != "ISO_4217" or root.find("HstrcCcyTbl") is None or not published:
+        raise ListError(f"{xml_path} is not SIX List Three (no <ISO_4217 Pblshd=...><HstrcCcyTbl>)")
+    rows = []
+    for entry in root.iter("HstrcCcyNtry"):
+        def text(tag: str) -> str | None:
+            value = entry.findtext(tag)
+            return None if value is None else value.rstrip()
+        code, withdrawn = text("Ccy"), text("WthdrwlDt")
+        if not code or not withdrawn:
+            raise ValueError(f"a List Three row has no code or no WthdrwlDt: entity {text('CtryNm')!r}, code {code!r}")
+        rows.append({"code": code, "numeric": text("CcyNbr") or None, "entity": text("CtryNm"), "text": withdrawn})
+    return {
+        "description": "Facts derived from SIX's ISO 4217 List Three by tools/six_facts.py --list three: one row per "
+                       "List Three entry, in the list's order, WthdrwlDt copied as text (trailing whitespace trimmed). "
+                       "The XML itself is not committed. Regenerate with the tool when SIX publishes a new list.",
+        "source": "SIX ISO 4217 List Three (List Three: Historic Denominations), XML",
+        "published": published,
+        "row_count": len(rows),
+        "code_count": len({r["code"] for r in rows}),
+        "rows": rows,
+    }
+
+
 def render(data: dict) -> str:
     return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="six_facts.py", description="derive the List One facts fixture")
-    p.add_argument("xml", help="a downloaded copy of SIX's list-one.xml")
+    p.add_argument("xml", help="a downloaded copy of SIX's list-one.xml (or list-three.xml with --list three)")
+    p.add_argument("--list", choices=("one", "three"), default="one", help="which list the XML is (default one)")
     p.add_argument("--check", action="store_true", help="compare with the committed fixture; write nothing")
-    p.add_argument("--out", default=str(FIXTURE), help=f"where to write (default {FIXTURE.relative_to(ROOT)})")
+    p.add_argument("--out", help=f"where to write (default {FIXTURE.relative_to(ROOT)}, or "
+                                 f"{FIXTURE_THREE.relative_to(ROOT)} with --list three)")
     args = p.parse_args(argv)
+    if args.out is None:
+        args.out = str(FIXTURE_THREE if args.list == "three" else FIXTURE)
 
     try:
-        text = render(facts(Path(args.xml)))
+        text = render((facts_three if args.list == "three" else facts)(Path(args.xml)))
     except ListError as e:
         print(f"FATAL: {e}", file=sys.stderr)
         return EXIT_USAGE
@@ -105,7 +149,9 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_OK
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text, encoding="utf-8")
-    print(f"wrote {out} ({json.loads(text)['code_count']} codes, published {json.loads(text)['published']})")
+    data = json.loads(text)
+    rows = f"{data['row_count']} rows, " if "row_count" in data else ""
+    print(f"wrote {out} ({rows}{data['code_count']} codes, published {data['published']})")
     return EXIT_OK
 
 
