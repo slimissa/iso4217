@@ -89,6 +89,9 @@ Counts: `fix-in-4217` 4, `fix-in-3166` 1, `allow-list-with-reason` 18, `out-of-s
 
 ANG moved to `withdrawn` and XCG became active (ISO 4217 List One and List Three; Centrale Bank van Curaçao en Sint Maarten: the Caribbean guilder is legal tender as of 31 March 2025). Each country gains two atoms. The 25 rows above are the original survey and keep their numbers.
 
+**Update (v1.10.0):** ISO 3166 v1.14.1 (2026-11-29) lists XCG for CW and SX. The snapshot was re-vendored from it, and the
+four atoms of rows 26 and 27 left the allow-list, which the stale-entry check required.
+
 | # | Country | Disagreement | Category | Reason | Source | Action | Confidence |
 |---|---|---|---|---|---|---|---|
 | 26 | CW Curaçao | ANG (3166-only); XCG (4217-only) | `fix-in-3166` | ISO 3166 lags ISO 4217: List One (2026-09-17) lists XCG 532 for CURAÇAO and SINT MAARTEN (DUTCH PART); List Three (2026-01-01) lists ANG as withdrawn (2025-03). The registry follows ISO 4217. | SIX List One 2026-09-17; SIX List Three 2026-01-01; 3166 snapshot v1.8.0 and ISO 3166 v1.14.0 (latest tag) `currency_codes`=[ANG] | Allow-list both atoms until ISO 3166 lists XCG; then re-vendor, and the stale-entry check forces their removal. This repository does not edit ISO 3166. | [Confirmed] |

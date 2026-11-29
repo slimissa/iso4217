@@ -14,8 +14,18 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "1991-01-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "cat"
         ],
@@ -46,8 +56,13 @@
         "currency_codes": [
           "AED"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ara"
         ],
@@ -82,8 +97,13 @@
         "currency_codes": [
           "AFN"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "prs",
           "pus"
@@ -112,8 +132,13 @@
         "currency_codes": [
           "XCD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Caribbean",
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -141,20 +166,25 @@
         "currency_codes": [
           "XCD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Caribbean",
+        "introduced": null,
         "languages": [
           "eng"
         ],
         "last_verified": "2026-09-23",
         "name": "Anguilla",
-        "note": "official_name source: https://www.iso.org/obp/ui/#iso:code:3166:AI\ncurrency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:AI\ncalling_codes source: https://www.itu.int/oth/T02020000E8/en\nborders source: https://www.cia.gov/the-world-factbook/countries/AI/\nlanguages source: https://www.cia.gov/the-world-factbook/countries/AI/\ntlds source: https://www.iana.org/domains/root/db\nsubregion source: https://unstats.un.org/unsd/methodology/m49/\nintermediate_region source: https://unstats.un.org/unsd/methodology/m49/\n# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",
+        "note": "official_name source: https://www.iso.org/obp/ui/#iso:code:3166:AI\ncurrency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:AI\ncalling_codes source: https://www.itu.int/oth/T02020000E8/en\nborders source: https://www.cia.gov/the-world-factbook/countries/AI/\nlanguages source: https://www.cia.gov/the-world-factbook/countries/AI/\ntlds source: https://www.iana.org/domains/root/db\nsubregion source: https://unstats.un.org/unsd/methodology/m49/\nintermediate_region source: https://unstats.un.org/unsd/methodology/m49/\n# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source\nsubregion corrected 2026-10-25: Caribbean -> Latin America and the Caribbean (M49 subregion name; the 27 other Caribbean entries already used this form)",
         "numeric": "660",
         "official_name": "Anguilla",
         "region": "Americas",
         "replaced_by": null,
         "status": "officially-assigned",
-        "subregion": "Caribbean",
+        "subregion": "Latin America and the Caribbean",
         "tlds": [
           ".ai"
         ],
@@ -175,8 +205,13 @@
         "currency_codes": [
           "ALL"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "sqi"
         ],
@@ -209,8 +244,13 @@
         "currency_codes": [
           "AMD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "hye"
         ],
@@ -243,8 +283,13 @@
         "currency_codes": [
           "AOA"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Middle Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "por"
         ],
@@ -270,8 +315,13 @@
           "672"
         ],
         "currency_codes": [],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [],
         "last_verified": "2026-09-23",
         "name": "Antarctica",
@@ -303,8 +353,13 @@
         "currency_codes": [
           "ARS"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "South America",
+        "introduced": "1974-09-15",
         "languages": [
           "spa"
         ],
@@ -332,8 +387,13 @@
         "currency_codes": [
           "USD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "eng",
           "smo"
@@ -371,8 +431,33 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "1995-01-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "1994-01-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "1995-01-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [
+          {
+            "from": "1999-01-01",
+            "to": null
+          }
+        ],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "deu"
         ],
@@ -400,8 +485,13 @@
         "currency_codes": [
           "AUD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -429,8 +519,13 @@
         "currency_codes": [
           "AWG"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Caribbean",
+        "introduced": null,
         "languages": [
           "nld",
           "pap"
@@ -459,8 +554,13 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": "2004-02-13",
         "languages": [
           "swe"
         ],
@@ -494,8 +594,13 @@
         "currency_codes": [
           "AZN"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "aze"
         ],
@@ -527,8 +632,13 @@
         "currency_codes": [
           "BAM"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "bos",
           "hrv",
@@ -558,8 +668,13 @@
         "currency_codes": [
           "BBD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Caribbean",
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -590,8 +705,13 @@
         "currency_codes": [
           "BDT"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ben"
         ],
@@ -624,8 +744,33 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "1968-07-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "1994-01-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "1958-01-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [
+          {
+            "from": "1999-01-01",
+            "to": null
+          }
+        ],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "deu",
           "fra",
@@ -662,8 +807,13 @@
         "currency_codes": [
           "XOF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Western Africa",
+        "introduced": null,
         "languages": [
           "fra"
         ],
@@ -697,8 +847,33 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "2007-01-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "2007-08-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "2007-01-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [
+          {
+            "from": "2026-01-01",
+            "to": null
+          }
+        ],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "bul"
         ],
@@ -726,8 +901,13 @@
         "currency_codes": [
           "BHD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ara"
         ],
@@ -759,8 +939,13 @@
         "currency_codes": [
           "BIF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Eastern Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "fra",
           "run"
@@ -794,8 +979,13 @@
         "currency_codes": [
           "XOF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Western Africa",
+        "introduced": null,
         "languages": [
           "fra"
         ],
@@ -823,8 +1013,13 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Caribbean",
+        "introduced": "2007-09-21",
         "languages": [
           "fra"
         ],
@@ -850,8 +1045,13 @@
         "currency_codes": [
           "BMD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -881,8 +1081,13 @@
         "currency_codes": [
           "BND"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "msa"
         ],
@@ -916,8 +1121,13 @@
         "currency_codes": [
           "BOB"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "South America",
+        "introduced": "1974-09-15",
         "languages": [
           "aym",
           "que",
@@ -947,8 +1157,13 @@
         "currency_codes": [
           "USD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Caribbean",
+        "introduced": "2010-12-15",
         "languages": [
           "nld"
         ],
@@ -985,8 +1200,13 @@
         "currency_codes": [
           "BRL"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "South America",
+        "introduced": "1974-09-15",
         "languages": [
           "por"
         ],
@@ -1014,8 +1234,13 @@
         "currency_codes": [
           "BSD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Caribbean",
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -1046,8 +1271,13 @@
         "currency_codes": [
           "BTN"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "dzo"
         ],
@@ -1075,8 +1305,13 @@
         "currency_codes": [
           "NOK"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "South America",
+        "introduced": null,
         "languages": [
           "nor"
         ],
@@ -1109,8 +1344,13 @@
         "currency_codes": [
           "BWP"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Southern Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "tsn"
@@ -1145,8 +1385,13 @@
         "currency_codes": [
           "BYN"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "bel",
           "rus"
@@ -1178,8 +1423,13 @@
         "currency_codes": [
           "BZD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Central America",
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -1209,8 +1459,13 @@
         "currency_codes": [
           "CAD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "fra"
@@ -1239,8 +1494,13 @@
         "currency_codes": [
           "AUD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "eng"
         ],
@@ -1278,8 +1538,13 @@
         "currency_codes": [
           "CDF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Middle Africa",
+        "introduced": null,
         "languages": [
           "fra",
           "lin",
@@ -1316,8 +1581,13 @@
         "currency_codes": [
           "XAF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Middle Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "fra",
           "sag"
@@ -1352,8 +1622,13 @@
         "currency_codes": [
           "XAF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Middle Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "fra",
           "lin"
@@ -1388,8 +1663,13 @@
         "currency_codes": [
           "CHF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "deu",
           "fra",
@@ -1426,8 +1706,13 @@
         "currency_codes": [
           "XOF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Western Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "fra"
         ],
@@ -1455,8 +1740,13 @@
         "currency_codes": [
           "NZD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "eng",
           "rar"
@@ -1489,8 +1779,13 @@
         "currency_codes": [
           "CLP"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "South America",
+        "introduced": "1974-09-15",
         "languages": [
           "spa"
         ],
@@ -1524,8 +1819,13 @@
         "currency_codes": [
           "XAF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Middle Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "fra"
@@ -1571,8 +1871,13 @@
         "currency_codes": [
           "CNY"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "cmn"
         ],
@@ -1606,8 +1911,13 @@
         "currency_codes": [
           "COP"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "South America",
+        "introduced": "1974-09-15",
         "languages": [
           "spa"
         ],
@@ -1638,8 +1948,13 @@
         "currency_codes": [
           "CRC"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Central America",
+        "introduced": "1974-09-15",
         "languages": [
           "spa"
         ],
@@ -1667,8 +1982,13 @@
         "currency_codes": [
           "CUP"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Caribbean",
+        "introduced": "1974-09-15",
         "languages": [
           "spa"
         ],
@@ -1696,8 +2016,13 @@
         "currency_codes": [
           "CVE"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Western Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "por"
         ],
@@ -1723,17 +2048,22 @@
           "599"
         ],
         "currency_codes": [
-          "ANG"
+          "XCG"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Caribbean",
+        "introduced": "2010-12-15",
         "languages": [
           "nld",
           "pap"
         ],
         "last_verified": "2026-09-23",
         "name": "Curaçao",
-        "note": "official_name source: https://www.iso.org/obp/ui/#iso:code:3166:CW\ncurrency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:CW\ncalling_codes source: https://www.itu.int/oth/T02020000E8/en\nborders source: https://www.cia.gov/the-world-factbook/countries/CW/\nlanguages source: https://www.cia.gov/the-world-factbook/countries/CW/\ntlds source: https://www.iana.org/domains/root/db\nsubregion source: https://unstats.un.org/unsd/methodology/m49/\nintermediate_region source: https://unstats.un.org/unsd/methodology/m49/\n# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",
+        "note": "official_name source: https://www.iso.org/obp/ui/#iso:code:3166:CW\ncurrency_codes source: ISO 4217 List One (SIX, ISO 4217 Maintenance Agency), published 2026-09-17\ncalling_codes source: https://www.itu.int/oth/T02020000E8/en\nborders source: https://www.cia.gov/the-world-factbook/countries/CW/\nlanguages source: https://www.cia.gov/the-world-factbook/countries/CW/\ntlds source: https://www.iana.org/domains/root/db\nsubregion source: https://unstats.un.org/unsd/methodology/m49/\nintermediate_region source: https://unstats.un.org/unsd/methodology/m49/\n# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",
         "numeric": "531",
         "official_name": "Curaçao",
         "region": "Americas",
@@ -1755,8 +2085,13 @@
         "currency_codes": [
           "AUD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "eng"
         ],
@@ -1784,8 +2119,33 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [
+          {
+            "from": "2008-01-01",
+            "to": null
+          }
+        ],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ell",
           "tur"
@@ -1819,8 +2179,28 @@
         "currency_codes": [
           "CZK"
         ],
+        "customs_union": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "ces"
         ],
@@ -1858,8 +2238,33 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "1968-07-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "1994-01-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "1958-01-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [
+          {
+            "from": "1999-01-01",
+            "to": null
+          }
+        ],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "deu"
         ],
@@ -1891,8 +2296,13 @@
         "currency_codes": [
           "DJF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Eastern Africa",
+        "introduced": null,
         "languages": [
           "ara",
           "fra"
@@ -1923,8 +2333,28 @@
         "currency_codes": [
           "DKK"
         ],
+        "customs_union": [
+          {
+            "from": "1973-01-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "1994-01-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "1973-01-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "dan"
         ],
@@ -1952,8 +2382,13 @@
         "currency_codes": [
           "XCD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Caribbean",
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -1983,8 +2418,13 @@
         "currency_codes": [
           "DOP"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Caribbean",
+        "introduced": "1974-09-15",
         "languages": [
           "spa"
         ],
@@ -2020,8 +2460,13 @@
         "currency_codes": [
           "DZD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ara"
         ],
@@ -2052,8 +2497,13 @@
         "currency_codes": [
           "USD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "South America",
+        "introduced": "1974-09-15",
         "languages": [
           "spa"
         ],
@@ -2084,8 +2534,33 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [
+          {
+            "from": "2011-01-01",
+            "to": null
+          }
+        ],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "est"
         ],
@@ -2118,8 +2593,13 @@
         "currency_codes": [
           "EGP"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ara"
         ],
@@ -2150,8 +2630,13 @@
         "currency_codes": [
           "MAD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "ara"
         ],
@@ -2181,8 +2666,13 @@
         "currency_codes": [
           "ERN"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Eastern Africa",
+        "introduced": null,
         "languages": [
           "ara",
           "eng",
@@ -2218,8 +2708,33 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "1986-01-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "1994-01-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "1986-01-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [
+          {
+            "from": "1999-01-01",
+            "to": null
+          }
+        ],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "spa"
         ],
@@ -2254,8 +2769,13 @@
         "currency_codes": [
           "ETB"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Eastern Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "amh"
         ],
@@ -2279,8 +2799,13 @@
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-22",
         "name": "European Union",
@@ -2308,8 +2833,33 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "1995-01-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "1994-01-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "1995-01-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [
+          {
+            "from": "1999-01-01",
+            "to": null
+          }
+        ],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "fin",
           "swe"
@@ -2338,8 +2888,13 @@
         "currency_codes": [
           "FJD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "fij",
@@ -2369,8 +2924,13 @@
         "currency_codes": [
           "FKP"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "South America",
+        "introduced": null,
         "languages": [
           "eng"
         ],
@@ -2398,8 +2958,13 @@
         "currency_codes": [
           "USD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "eng"
         ],
@@ -2427,8 +2992,13 @@
         "currency_codes": [
           "DKK"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "dan",
           "fao"
@@ -2466,8 +3036,33 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "1968-07-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "1994-01-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "1958-01-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [
+          {
+            "from": "1999-01-01",
+            "to": null
+          }
+        ],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "fra"
         ],
@@ -2499,8 +3094,13 @@
         "currency_codes": [
           "XAF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Middle Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "fra"
         ],
@@ -2530,8 +3130,28 @@
         "currency_codes": [
           "GBP"
         ],
+        "customs_union": [
+          {
+            "from": "1973-01-01",
+            "to": "2020-12-31"
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "1994-01-01",
+            "to": "2020-12-31"
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "1973-01-01",
+            "to": "2020-01-31"
+          }
+        ],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -2559,8 +3179,13 @@
         "currency_codes": [
           "XCD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Caribbean",
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -2593,8 +3218,13 @@
         "currency_codes": [
           "GEL"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "kat"
         ],
@@ -2625,8 +3255,13 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "South America",
+        "introduced": null,
         "languages": [
           "fra"
         ],
@@ -2654,8 +3289,13 @@
         "currency_codes": [
           "GBP"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": "2006-03-29",
         "languages": [
           "eng"
         ],
@@ -2687,8 +3327,13 @@
         "currency_codes": [
           "GHS"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Western Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -2718,8 +3363,13 @@
         "currency_codes": [
           "GIP"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "eng"
         ],
@@ -2747,8 +3397,13 @@
         "currency_codes": [
           "DKK"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "dan",
           "kal"
@@ -2779,8 +3434,13 @@
         "currency_codes": [
           "GMD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Western Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -2815,8 +3475,13 @@
         "currency_codes": [
           "GNF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Western Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "fra"
         ],
@@ -2844,8 +3509,13 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Caribbean",
+        "introduced": null,
         "languages": [
           "fra"
         ],
@@ -2876,8 +3546,13 @@
         "currency_codes": [
           "XAF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Middle Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "fra",
           "por",
@@ -2912,8 +3587,33 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "1981-01-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "1994-01-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "1981-01-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [
+          {
+            "from": "2001-01-01",
+            "to": null
+          }
+        ],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ell"
         ],
@@ -2941,8 +3641,13 @@
         "currency_codes": [
           "FKP"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "South America",
+        "introduced": null,
         "languages": [
           "eng"
         ],
@@ -2975,8 +3680,13 @@
         "currency_codes": [
           "GTQ"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Central America",
+        "introduced": "1974-09-15",
         "languages": [
           "spa"
         ],
@@ -3004,8 +3714,13 @@
         "currency_codes": [
           "USD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "cha",
           "eng"
@@ -3037,8 +3752,13 @@
         "currency_codes": [
           "XOF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Western Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "por"
         ],
@@ -3070,8 +3790,13 @@
         "currency_codes": [
           "GYD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "South America",
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -3101,8 +3826,13 @@
         "currency_codes": [
           "HKD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "cmn",
           "eng"
@@ -3131,8 +3861,13 @@
         "currency_codes": [
           "AUD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "eng"
         ],
@@ -3164,8 +3899,13 @@
         "currency_codes": [
           "HNL"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Central America",
+        "introduced": "1974-09-15",
         "languages": [
           "spa"
         ],
@@ -3199,8 +3939,33 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "2013-07-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "2025-02-19",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "2013-07-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [
+          {
+            "from": "2023-01-01",
+            "to": null
+          }
+        ],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "hrv"
         ],
@@ -3230,8 +3995,13 @@
         "currency_codes": [
           "HTG"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Caribbean",
+        "introduced": "1974-09-15",
         "languages": [
           "fra",
           "hat"
@@ -3268,8 +4038,28 @@
         "currency_codes": [
           "HUF"
         ],
+        "customs_union": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "hun"
         ],
@@ -3301,8 +4091,13 @@
         "currency_codes": [
           "IDR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ind"
         ],
@@ -3332,8 +4127,33 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "1973-01-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "1994-01-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "1973-01-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [
+          {
+            "from": "1999-01-01",
+            "to": null
+          }
+        ],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "gle"
@@ -3368,8 +4188,13 @@
         "currency_codes": [
           "ILS"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ara",
           "heb"
@@ -3398,8 +4223,13 @@
         "currency_codes": [
           "GBP"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": "2006-03-29",
         "languages": [
           "eng",
           "glv"
@@ -3435,8 +4265,13 @@
         "currency_codes": [
           "INR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "hin"
@@ -3465,8 +4300,13 @@
         "currency_codes": [
           "USD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Eastern Africa",
+        "introduced": null,
         "languages": [
           "eng"
         ],
@@ -3501,8 +4341,13 @@
         "currency_codes": [
           "IQD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ara",
           "kur"
@@ -3539,8 +4384,13 @@
         "currency_codes": [
           "IRR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "pes"
         ],
@@ -3568,8 +4418,18 @@
         "currency_codes": [
           "ISK"
         ],
+        "customs_union": [],
+        "eea_membership": [
+          {
+            "from": "1994-01-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "isl"
         ],
@@ -3604,8 +4464,33 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "1968-07-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "1994-01-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "1958-01-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [
+          {
+            "from": "1999-01-01",
+            "to": null
+          }
+        ],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ita"
         ],
@@ -3633,8 +4518,13 @@
         "currency_codes": [
           "GBP"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": "2006-03-29",
         "languages": [
           "eng"
         ],
@@ -3662,8 +4552,13 @@
         "currency_codes": [
           "JMD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Caribbean",
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -3697,8 +4592,13 @@
         "currency_codes": [
           "JOD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ara"
         ],
@@ -3726,8 +4626,13 @@
         "currency_codes": [
           "JPY"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "jpn"
         ],
@@ -3761,8 +4666,13 @@
         "currency_codes": [
           "KES"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Eastern Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "swa"
@@ -3796,8 +4706,13 @@
         "currency_codes": [
           "KGS"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "kir",
           "rus"
@@ -3830,8 +4745,13 @@
         "currency_codes": [
           "KHR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "khm"
         ],
@@ -3859,8 +4779,13 @@
         "currency_codes": [
           "AUD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "eng",
           "gil"
@@ -3889,8 +4814,13 @@
         "currency_codes": [
           "KMF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Eastern Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "ara",
           "fra"
@@ -3919,8 +4849,13 @@
         "currency_codes": [
           "XCD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Caribbean",
+        "introduced": null,
         "languages": [
           "eng"
         ],
@@ -3952,8 +4887,13 @@
         "currency_codes": [
           "KPW"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "kor"
         ],
@@ -3983,8 +4923,13 @@
         "currency_codes": [
           "KRW"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "kor"
         ],
@@ -4015,8 +4960,13 @@
         "currency_codes": [
           "KWD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ara"
         ],
@@ -4044,8 +4994,13 @@
         "currency_codes": [
           "KYD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Caribbean",
+        "introduced": null,
         "languages": [
           "eng"
         ],
@@ -4079,8 +5034,13 @@
         "currency_codes": [
           "KZT"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "kaz",
           "rus"
@@ -4115,8 +5075,13 @@
         "currency_codes": [
           "LAK"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "lao"
         ],
@@ -4147,8 +5112,13 @@
         "currency_codes": [
           "LBP"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ara",
           "fra"
@@ -4177,8 +5147,13 @@
         "currency_codes": [
           "XCD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Caribbean",
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -4209,8 +5184,18 @@
         "currency_codes": [
           "CHF"
         ],
+        "customs_union": [],
+        "eea_membership": [
+          {
+            "from": "1995-05-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "deu"
         ],
@@ -4238,8 +5223,13 @@
         "currency_codes": [
           "LKR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "sin",
           "tam"
@@ -4272,8 +5262,13 @@
         "currency_codes": [
           "LRD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Western Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -4303,8 +5298,13 @@
         "currency_codes": [
           "LSL"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Southern Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "sot"
@@ -4338,8 +5338,33 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [
+          {
+            "from": "2015-01-01",
+            "to": null
+          }
+        ],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "lit"
         ],
@@ -4371,8 +5396,33 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "1968-07-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "1994-01-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "1958-01-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [
+          {
+            "from": "1999-01-01",
+            "to": null
+          }
+        ],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "deu",
           "fra",
@@ -4407,8 +5457,33 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [
+          {
+            "from": "2014-01-01",
+            "to": null
+          }
+        ],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "lav"
         ],
@@ -4443,8 +5518,13 @@
         "currency_codes": [
           "LYD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ara"
         ],
@@ -4476,8 +5556,13 @@
         "currency_codes": [
           "MAD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ara"
         ],
@@ -4507,8 +5592,18 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "1968-07-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "fra"
         ],
@@ -4539,8 +5634,13 @@
         "currency_codes": [
           "MDL"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "ron"
         ],
@@ -4574,8 +5674,13 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "2006-09-26",
         "languages": [
           "cnr"
         ],
@@ -4603,8 +5708,13 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Caribbean",
+        "introduced": "2007-09-21",
         "languages": [
           "fra"
         ],
@@ -4630,8 +5740,13 @@
         "currency_codes": [
           "MGA"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Eastern Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "fra",
           "mlg"
@@ -4660,8 +5775,13 @@
         "currency_codes": [
           "USD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "eng",
           "mah"
@@ -4696,8 +5816,13 @@
         "currency_codes": [
           "MKD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "mkd"
         ],
@@ -4733,8 +5858,13 @@
         "currency_codes": [
           "XOF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Western Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "fra"
         ],
@@ -4768,8 +5898,13 @@
         "currency_codes": [
           "MMK"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "mya"
         ],
@@ -4800,8 +5935,13 @@
         "currency_codes": [
           "MNT"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "mon"
         ],
@@ -4831,8 +5971,13 @@
         "currency_codes": [
           "MOP"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "cmn",
           "por"
@@ -4861,8 +6006,13 @@
         "currency_codes": [
           "USD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "cha",
           "eng"
@@ -4891,8 +6041,13 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Caribbean",
+        "introduced": null,
         "languages": [
           "fra"
         ],
@@ -4924,8 +6079,13 @@
         "currency_codes": [
           "MRU"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Western Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "ara"
         ],
@@ -4953,8 +6113,13 @@
         "currency_codes": [
           "XCD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Caribbean",
+        "introduced": null,
         "languages": [
           "eng"
         ],
@@ -4982,8 +6147,33 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [
+          {
+            "from": "2008-01-01",
+            "to": null
+          }
+        ],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "mlt"
@@ -5012,8 +6202,13 @@
         "currency_codes": [
           "MUR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Eastern Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "fra"
@@ -5042,8 +6237,13 @@
         "currency_codes": [
           "MVR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "div"
         ],
@@ -5075,8 +6275,13 @@
         "currency_codes": [
           "MWK"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Eastern Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "nya"
@@ -5109,8 +6314,13 @@
         "currency_codes": [
           "MXN"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Central America",
+        "introduced": "1974-09-15",
         "languages": [
           "spa"
         ],
@@ -5142,8 +6352,13 @@
         "currency_codes": [
           "MYR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "msa"
         ],
@@ -5178,8 +6393,13 @@
         "currency_codes": [
           "MZN"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Eastern Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "por"
         ],
@@ -5212,8 +6432,13 @@
         "currency_codes": [
           "NAD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Southern Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -5241,8 +6466,13 @@
         "currency_codes": [
           "XPF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "fra"
         ],
@@ -5278,8 +6508,13 @@
         "currency_codes": [
           "XOF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Western Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "fra"
         ],
@@ -5307,8 +6542,13 @@
         "currency_codes": [
           "AUD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "eng"
         ],
@@ -5341,8 +6581,13 @@
         "currency_codes": [
           "NGN"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Western Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -5373,8 +6618,13 @@
         "currency_codes": [
           "NIO"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Central America",
+        "introduced": "1974-09-15",
         "languages": [
           "spa"
         ],
@@ -5405,8 +6655,33 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "1968-07-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "1994-01-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "1958-01-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [
+          {
+            "from": "1999-01-01",
+            "to": null
+          }
+        ],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "nld"
         ],
@@ -5438,8 +6713,18 @@
         "currency_codes": [
           "NOK"
         ],
+        "customs_union": [],
+        "eea_membership": [
+          {
+            "from": "1994-01-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "nor"
         ],
@@ -5470,8 +6755,13 @@
         "currency_codes": [
           "NPR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "nep"
         ],
@@ -5499,8 +6789,13 @@
         "currency_codes": [
           "AUD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "nau"
@@ -5529,8 +6824,13 @@
         "currency_codes": [
           "NZD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "eng",
           "niu"
@@ -5559,8 +6859,13 @@
         "currency_codes": [
           "NZD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "mri"
@@ -5593,8 +6898,13 @@
         "currency_codes": [
           "OMR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ara"
         ],
@@ -5626,8 +6936,13 @@
           "PAB",
           "USD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Central America",
+        "introduced": "1974-09-15",
         "languages": [
           "spa"
         ],
@@ -5661,8 +6976,13 @@
         "currency_codes": [
           "PEN"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "South America",
+        "introduced": "1974-09-15",
         "languages": [
           "aym",
           "que",
@@ -5692,8 +7012,13 @@
         "currency_codes": [
           "XPF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "fra"
         ],
@@ -5723,8 +7048,13 @@
         "currency_codes": [
           "PGK"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "hmo",
@@ -5754,8 +7084,13 @@
         "currency_codes": [
           "PHP"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "fil"
@@ -5789,8 +7124,13 @@
         "currency_codes": [
           "PKR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "urd"
@@ -5827,8 +7167,28 @@
         "currency_codes": [
           "PLN"
         ],
+        "customs_union": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "pol"
         ],
@@ -5856,8 +7216,13 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "fra"
         ],
@@ -5885,8 +7250,13 @@
         "currency_codes": [
           "NZD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "eng"
         ],
@@ -5914,8 +7284,13 @@
         "currency_codes": [
           "USD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Caribbean",
+        "introduced": null,
         "languages": [
           "eng",
           "spa"
@@ -5948,8 +7323,13 @@
         "currency_codes": [
           "ILS"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": "1999-10-01",
         "languages": [
           "ara"
         ],
@@ -5979,8 +7359,33 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "1986-01-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "1994-01-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "1986-01-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [
+          {
+            "from": "1999-01-01",
+            "to": null
+          }
+        ],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "por"
         ],
@@ -6008,8 +7413,13 @@
         "currency_codes": [
           "USD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "eng",
           "pau"
@@ -6042,8 +7452,13 @@
         "currency_codes": [
           "PYG"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "South America",
+        "introduced": "1974-09-15",
         "languages": [
           "grn",
           "spa"
@@ -6074,8 +7489,13 @@
         "currency_codes": [
           "QAR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ara"
         ],
@@ -6103,8 +7523,13 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Eastern Africa",
+        "introduced": null,
         "languages": [
           "fra"
         ],
@@ -6138,8 +7563,28 @@
         "currency_codes": [
           "RON"
         ],
+        "customs_union": [
+          {
+            "from": "2007-01-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "2007-08-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "2007-01-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ron"
         ],
@@ -6176,8 +7621,13 @@
         "currency_codes": [
           "RSD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "2006-09-26",
         "languages": [
           "srp"
         ],
@@ -6220,8 +7670,13 @@
         "currency_codes": [
           "RUB"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "rus"
         ],
@@ -6254,8 +7709,13 @@
         "currency_codes": [
           "RWF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Eastern Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "fra",
@@ -6293,8 +7753,13 @@
         "currency_codes": [
           "SAR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ara"
         ],
@@ -6322,8 +7787,13 @@
         "currency_codes": [
           "SBD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -6351,8 +7821,13 @@
         "currency_codes": [
           "SCR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Eastern Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "fra"
@@ -6389,8 +7864,13 @@
         "currency_codes": [
           "SDG"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ara",
           "eng"
@@ -6422,8 +7902,28 @@
         "currency_codes": [
           "SEK"
         ],
+        "customs_union": [
+          {
+            "from": "1995-01-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "1994-01-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "1995-01-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "swe"
         ],
@@ -6451,8 +7951,13 @@
         "currency_codes": [
           "SGD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "cmn",
           "eng",
@@ -6483,8 +7988,13 @@
         "currency_codes": [
           "SHP"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Western Africa",
+        "introduced": null,
         "languages": [
           "eng"
         ],
@@ -6517,8 +8027,33 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [
+          {
+            "from": "2007-01-01",
+            "to": null
+          }
+        ],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "slv"
         ],
@@ -6546,8 +8081,13 @@
         "currency_codes": [
           "NOK"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "nor"
         ],
@@ -6581,8 +8121,33 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eu_membership": [
+          {
+            "from": "2004-05-01",
+            "to": null
+          }
+        ],
+        "eurozone_membership": [
+          {
+            "from": "2009-01-01",
+            "to": null
+          }
+        ],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "slk"
         ],
@@ -6613,8 +8178,13 @@
         "currency_codes": [
           "SLE"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Western Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -6644,8 +8214,18 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [
+          {
+            "from": "2002-04-01",
+            "to": null
+          }
+        ],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ita"
         ],
@@ -6679,8 +8259,13 @@
         "currency_codes": [
           "XOF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Western Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "fra"
         ],
@@ -6712,8 +8297,13 @@
         "currency_codes": [
           "SOS"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Eastern Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "ara",
           "som"
@@ -6746,8 +8336,13 @@
         "currency_codes": [
           "SRD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "South America",
+        "introduced": "1974-09-15",
         "languages": [
           "nld"
         ],
@@ -6782,8 +8377,13 @@
         "currency_codes": [
           "SSP"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Eastern Africa",
+        "introduced": "2011-08-09",
         "languages": [
           "eng"
         ],
@@ -6811,8 +8411,13 @@
         "currency_codes": [
           "STN"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Middle Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "por"
         ],
@@ -6843,8 +8448,13 @@
         "currency_codes": [
           "USD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Central America",
+        "introduced": "1974-09-15",
         "languages": [
           "spa"
         ],
@@ -6870,17 +8480,22 @@
           "1"
         ],
         "currency_codes": [
-          "ANG"
+          "XCG"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Caribbean",
+        "introduced": "2010-12-15",
         "languages": [
           "eng",
           "nld"
         ],
         "last_verified": "2026-09-23",
         "name": "Sint Maarten (Dutch part)",
-        "note": "official_name source: https://www.iso.org/obp/ui/#iso:code:3166:SX\ncurrency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:SX\ncalling_codes source: https://www.itu.int/oth/T02020000E8/en\nborders source: https://www.cia.gov/the-world-factbook/countries/SX/\nlanguages source: https://www.cia.gov/the-world-factbook/countries/SX/\ntlds source: https://www.iana.org/domains/root/db\nsubregion source: https://unstats.un.org/unsd/methodology/m49/\nintermediate_region source: https://unstats.un.org/unsd/methodology/m49/\n# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",
+        "note": "official_name source: https://www.iso.org/obp/ui/#iso:code:3166:SX\ncurrency_codes source: ISO 4217 List One (SIX, ISO 4217 Maintenance Agency), published 2026-09-17\ncalling_codes source: https://www.itu.int/oth/T02020000E8/en\nborders source: https://www.cia.gov/the-world-factbook/countries/SX/\nlanguages source: https://www.cia.gov/the-world-factbook/countries/SX/\ntlds source: https://www.iana.org/domains/root/db\nsubregion source: https://unstats.un.org/unsd/methodology/m49/\nintermediate_region source: https://unstats.un.org/unsd/methodology/m49/\n# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",
         "numeric": "534",
         "official_name": "Sint Maarten (Dutch part)",
         "region": "Americas",
@@ -6908,8 +8523,13 @@
         "currency_codes": [
           "SYP"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ara"
         ],
@@ -6940,8 +8560,13 @@
         "currency_codes": [
           "SZL"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Southern Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "ssw"
@@ -6970,8 +8595,13 @@
         "currency_codes": [
           "USD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Caribbean",
+        "introduced": null,
         "languages": [
           "eng"
         ],
@@ -7005,8 +8635,13 @@
         "currency_codes": [
           "XAF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Middle Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "ara",
           "fra"
@@ -7035,8 +8670,13 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Eastern Africa",
+        "introduced": null,
         "languages": [
           "fra"
         ],
@@ -7068,8 +8708,13 @@
         "currency_codes": [
           "XOF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Western Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "fra"
         ],
@@ -7102,8 +8747,13 @@
         "currency_codes": [
           "THB"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "tha"
         ],
@@ -7136,8 +8786,13 @@
         "currency_codes": [
           "TJS"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "rus",
           "tgk"
@@ -7166,8 +8821,13 @@
         "currency_codes": [
           "NZD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "eng",
           "tkl"
@@ -7198,8 +8858,13 @@
         "currency_codes": [
           "USD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "2002-05-20",
         "languages": [
           "por",
           "tet"
@@ -7233,8 +8898,13 @@
         "currency_codes": [
           "TMT"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "rus",
           "tuk"
@@ -7266,8 +8936,13 @@
         "currency_codes": [
           "TND"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ara"
         ],
@@ -7295,8 +8970,13 @@
         "currency_codes": [
           "TOP"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "ton"
@@ -7334,8 +9014,18 @@
         "currency_codes": [
           "TRY"
         ],
+        "customs_union": [
+          {
+            "from": "1995-12-31",
+            "to": null
+          }
+        ],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "tur"
         ],
@@ -7363,8 +9053,13 @@
         "currency_codes": [
           "TTD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Caribbean",
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -7392,8 +9087,13 @@
         "currency_codes": [
           "AUD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "tvl"
@@ -7422,8 +9122,13 @@
         "currency_codes": [
           "TWD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "cmn"
         ],
@@ -7460,8 +9165,13 @@
         "currency_codes": [
           "TZS"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Eastern Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "swa"
@@ -7498,8 +9208,13 @@
         "currency_codes": [
           "UAH"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "ukr"
         ],
@@ -7533,8 +9248,13 @@
         "currency_codes": [
           "UGX"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Eastern Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "swa"
@@ -7559,8 +9279,13 @@
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-22",
         "name": "United Kingdom (exceptionally reserved)",
@@ -7584,8 +9309,13 @@
         "currency_codes": [
           "USD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "eng"
         ],
@@ -7614,8 +9344,13 @@
         "currency_codes": [
           "USD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -7646,8 +9381,13 @@
         "currency_codes": [
           "UYU"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "South America",
+        "introduced": "1974-09-15",
         "languages": [
           "spa"
         ],
@@ -7681,8 +9421,13 @@
         "currency_codes": [
           "UZS"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "rus",
           "uzb"
@@ -7713,8 +9458,13 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ita"
         ],
@@ -7742,8 +9492,13 @@
         "currency_codes": [
           "XCD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Caribbean",
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -7775,8 +9530,13 @@
         "currency_codes": [
           "VES"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "South America",
+        "introduced": "1974-09-15",
         "languages": [
           "spa"
         ],
@@ -7804,8 +9564,13 @@
         "currency_codes": [
           "USD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Caribbean",
+        "introduced": null,
         "languages": [
           "eng"
         ],
@@ -7833,8 +9598,13 @@
         "currency_codes": [
           "USD"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Caribbean",
+        "introduced": null,
         "languages": [
           "eng"
         ],
@@ -7866,8 +9636,13 @@
         "currency_codes": [
           "VND"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "vie"
         ],
@@ -7895,8 +9670,13 @@
         "currency_codes": [
           "VUV"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "bis",
           "eng",
@@ -7926,8 +9706,13 @@
         "currency_codes": [
           "XPF"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": [
           "fra"
         ],
@@ -7955,8 +9740,13 @@
         "currency_codes": [
           "WST"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "eng",
           "smo"
@@ -7986,8 +9776,13 @@
         ],
         "calling_codes": null,
         "currency_codes": null,
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Kosovo",
@@ -8014,8 +9809,13 @@
         "currency_codes": [
           "YER"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
+        "introduced": "1974-09-15",
         "languages": [
           "ara"
         ],
@@ -8043,8 +9843,13 @@
         "currency_codes": [
           "EUR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Eastern Africa",
+        "introduced": null,
         "languages": [
           "fra"
         ],
@@ -8079,8 +9884,13 @@
         "currency_codes": [
           "ZAR"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Southern Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "afr",
           "eng",
@@ -8120,8 +9930,13 @@
         "currency_codes": [
           "ZMW"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Eastern Africa",
+        "introduced": "1974-09-15",
         "languages": [
           "eng"
         ],
@@ -8154,8 +9969,13 @@
         "currency_codes": [
           "ZWG"
         ],
+        "customs_union": [],
+        "eea_membership": [],
+        "eu_membership": [],
+        "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Eastern Africa",
+        "introduced": null,
         "languages": [
           "eng",
           "nde",
@@ -8180,11 +10000,13 @@
       {
         "alpha_2": "AI",
         "alpha_3": "AFI",
+        "alpha_4": "AIDJ",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-22",
         "name": "French Afars and Issas",
@@ -8195,6 +10017,7 @@
         "replaced_by": [
           "DJ"
         ],
+        "reservation": null,
         "status": "withdrawn",
         "subregion": "Eastern Africa",
         "tlds": null,
@@ -8203,15 +10026,17 @@
       {
         "alpha_2": "AN",
         "alpha_3": "ANT",
+        "alpha_4": "ANHH",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Netherlands Antilles",
-        "note": "source: https://unstats.un.org/unsd/methodology/m49/",
+        "note": "source: https://unstats.un.org/unsd/methodology/m49/\nISO 3166-1 status: Transitionally reserved. Reserved from 2010-12 to 2060-12. (https://www.iso.org/obp/ui/#iso:code:3166:AN)\nwithdrawal_date before v1.14.0: 2010-12-01",
         "numeric": "530",
         "official_name": null,
         "region": null,
@@ -8220,46 +10045,102 @@
           "CW",
           "SX"
         ],
+        "reservation": "transitionally-reserved",
         "status": "withdrawn",
         "subregion": "Caribbean",
         "tlds": null,
-        "withdrawal_date": "2010-12-01"
+        "withdrawal_date": "2010-12-15"
+      },
+      {
+        "alpha_2": "BQ",
+        "alpha_3": "ATB",
+        "alpha_4": "BQAQ",
+        "borders": null,
+        "calling_codes": null,
+        "currency_codes": null,
+        "independent": false,
+        "intermediate_region": null,
+        "introduced": null,
+        "languages": null,
+        "last_verified": "2026-11-25",
+        "name": "British Antarctic Territory",
+        "note": "source: ISO Online Browsing Platform, ISO 3166-3 entry BQAQ (formerly used)\nISO 3166-3: British Antarctic Territory is now part of the entry Antarctica (AQ, ATA, 010).\nindependent: not stated by ISO; false because British Antarctic Territory is a British overseas territory",
+        "numeric": "000",
+        "official_name": null,
+        "region": null,
+        "replaced_by": [
+          "AQ"
+        ],
+        "reservation": null,
+        "status": "withdrawn",
+        "subregion": null,
+        "tlds": null,
+        "withdrawal_date": null
       },
       {
         "alpha_2": "BU",
         "alpha_3": "BUR",
+        "alpha_4": "BUMM",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Burma",
-        "note": "source: https://unstats.un.org/unsd/methodology/m49/",
+        "note": "source: https://unstats.un.org/unsd/methodology/m49/\nISO 3166-1 status: Transitionally reserved. Reserved from 1989-12 to 2039-12. (https://www.iso.org/obp/ui/#iso:code:3166:BU)",
         "numeric": "104",
         "official_name": null,
         "region": null,
         "replaced_by": [
           "MM"
         ],
+        "reservation": "transitionally-reserved",
         "status": "withdrawn",
         "subregion": "South-eastern Asia",
         "tlds": null,
         "withdrawal_date": "1989-12-05"
       },
       {
+        "alpha_2": "BY",
+        "alpha_3": "BYS",
+        "alpha_4": "BYAA",
+        "borders": null,
+        "calling_codes": null,
+        "currency_codes": null,
+        "independent": false,
+        "intermediate_region": null,
+        "introduced": null,
+        "languages": null,
+        "last_verified": "2026-11-25",
+        "name": "Byelorussian SSR",
+        "note": "source: ISO Online Browsing Platform, ISO 3166-3 entry BYAA (formerly used)\nISO 3166-3: Name changed to Belarus (BY, BLR, 112). Code element BYS removed from ISO 3166-1.\nindependent: not stated by ISO; false is a guess: the Byelorussian SSR was a republic of the USSR, although it held its own seat at the United Nations",
+        "numeric": "112",
+        "official_name": null,
+        "region": null,
+        "replaced_by": null,
+        "reservation": null,
+        "status": "withdrawn",
+        "subregion": null,
+        "tlds": null,
+        "withdrawal_date": null
+      },
+      {
         "alpha_2": "CS",
         "alpha_3": "SCG",
+        "alpha_4": "CSXX",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": true,
         "intermediate_region": null,
+        "introduced": "2003-07-23",
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Serbia and Montenegro",
-        "note": "CS was used twice: Czechoslovakia (withdrawn 1993-01-01, replaced by CZ and SK) and Serbia and Montenegro (withdrawn 2006-09-26, replaced by ME and RS). This entry records the second use; replaced_by reflects the terminal successors of that use.\nsource: https://unstats.un.org/unsd/methodology/m49/",
+        "note": "CS was used twice: Czechoslovakia (withdrawn 1993-01-01, replaced by CZ and SK) and Serbia and Montenegro (withdrawn 2006-09-26, replaced by ME and RS). This entry records the second use; replaced_by reflects the terminal successors of that use.\nsource: https://unstats.un.org/unsd/methodology/m49/\nISO 3166-1 status: Transitionally reserved. Reserved from 2006-09 to 2056-09. (https://www.iso.org/obp/ui/#iso:code:3166:CS)",
         "numeric": "891",
         "official_name": null,
         "region": null,
@@ -8267,6 +10148,7 @@
           "RS",
           "ME"
         ],
+        "reservation": "transitionally-reserved",
         "status": "withdrawn",
         "subregion": "Southern Europe",
         "tlds": null,
@@ -8275,21 +10157,24 @@
       {
         "alpha_2": "CT",
         "alpha_3": "CTE",
+        "alpha_4": "CTKI",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Canton and Enderbury Islands",
-        "note": "source: https://www.iso.org/obp/ui/#iso:code:3166:CT",
-        "numeric": "000",
+        "note": "source: https://www.iso.org/obp/ui/#iso:code:3166:CT\nnumeric before v1.14.0: 000",
+        "numeric": "128",
         "official_name": null,
         "region": null,
         "replaced_by": [
           "KI"
         ],
+        "reservation": null,
         "status": "withdrawn",
         "subregion": null,
         "tlds": null,
@@ -8298,21 +10183,24 @@
       {
         "alpha_2": "DD",
         "alpha_3": "DDR",
+        "alpha_4": "DDDE",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-23",
-        "name": "East Germany",
-        "note": "source: https://unstats.un.org/unsd/methodology/m49/",
+        "name": "German Democratic Republic",
+        "note": "source: https://unstats.un.org/unsd/methodology/m49/\nname before v1.14.0: East Germany",
         "numeric": "278",
         "official_name": null,
         "region": null,
         "replaced_by": [
           "DE"
         ],
+        "reservation": null,
         "status": "withdrawn",
         "subregion": "Western Europe",
         "tlds": null,
@@ -8321,11 +10209,13 @@
       {
         "alpha_2": "DY",
         "alpha_3": "DHY",
+        "alpha_4": "DYBJ",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Dahomey",
@@ -8336,6 +10226,7 @@
         "replaced_by": [
           "BJ"
         ],
+        "reservation": null,
         "status": "withdrawn",
         "subregion": "Western Africa",
         "tlds": null,
@@ -8344,11 +10235,13 @@
       {
         "alpha_2": "FQ",
         "alpha_3": "ATF",
+        "alpha_4": "FQHH",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "French Southern and Antarctic Territories",
@@ -8359,19 +10252,75 @@
         "replaced_by": [
           "TF"
         ],
+        "reservation": null,
         "status": "withdrawn",
         "subregion": null,
         "tlds": null,
         "withdrawal_date": "1979-01-01"
       },
       {
+        "alpha_2": "FX",
+        "alpha_3": "FXX",
+        "alpha_4": "FXFR",
+        "borders": null,
+        "calling_codes": null,
+        "currency_codes": null,
+        "independent": false,
+        "intermediate_region": null,
+        "introduced": null,
+        "languages": null,
+        "last_verified": "2026-11-25",
+        "name": "France, Metropolitan",
+        "note": "source: ISO Online Browsing Platform, ISO 3166-3 entry FXFR (https://www.iso.org/obp/ui/#iso:code:3166:FX)\nISO 3166-1 status: Exceptionally reserved. Refers to Metropolitan France and reserved at the request of France.\nISO 3166-3: Metropolitan France is now incorporated into the entry for France (FR, FRA, 250).\nindependent: not stated by ISO; false because Metropolitan France is part of France (FR)",
+        "numeric": "249",
+        "official_name": null,
+        "region": null,
+        "replaced_by": [
+          "FR"
+        ],
+        "reservation": "exceptionally-reserved",
+        "status": "withdrawn",
+        "subregion": null,
+        "tlds": null,
+        "withdrawal_date": null
+      },
+      {
+        "alpha_2": "GE",
+        "alpha_3": "GEL",
+        "alpha_4": "GEHH",
+        "borders": null,
+        "calling_codes": null,
+        "currency_codes": null,
+        "independent": false,
+        "intermediate_region": null,
+        "introduced": null,
+        "languages": null,
+        "last_verified": "2026-11-25",
+        "name": "Gilbert and Ellice Islands",
+        "note": "source: ISO Online Browsing Platform, ISO 3166-3 entry GEHH (formerly used)\nISO 3166-3: The Gilbert and Ellice Islands were divided into: Gilbert Islands: Kiribati (KI, KIR, 296), and Ellice Islands: Tuvalu (TV, TUV, 798).\nindependent: not stated by ISO; false because the Gilbert and Ellice Islands were a British colony",
+        "numeric": "000",
+        "official_name": null,
+        "region": null,
+        "replaced_by": [
+          "KI",
+          "TV"
+        ],
+        "reservation": null,
+        "status": "withdrawn",
+        "subregion": null,
+        "tlds": null,
+        "withdrawal_date": null
+      },
+      {
         "alpha_2": "HV",
         "alpha_3": "HVO",
+        "alpha_4": "HVBF",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Upper Volta",
@@ -8382,6 +10331,7 @@
         "replaced_by": [
           "BF"
         ],
+        "reservation": null,
         "status": "withdrawn",
         "subregion": "Western Africa",
         "tlds": null,
@@ -8390,19 +10340,22 @@
       {
         "alpha_2": "JT",
         "alpha_3": "JTN",
+        "alpha_4": "JTUM",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Johnston Island",
-        "note": "source: https://www.iso.org/obp/ui/#iso:code:3166:JT",
-        "numeric": "000",
+        "note": "source: https://www.iso.org/obp/ui/#iso:code:3166:JT\nnumeric before v1.14.0: 000",
+        "numeric": "396",
         "official_name": null,
         "region": null,
         "replaced_by": null,
+        "reservation": null,
         "status": "withdrawn",
         "subregion": null,
         "tlds": null,
@@ -8411,19 +10364,22 @@
       {
         "alpha_2": "MI",
         "alpha_3": "MID",
+        "alpha_4": "MIUM",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Midway Islands",
-        "note": "source: https://www.iso.org/obp/ui/#iso:code:3166:MI",
-        "numeric": "000",
+        "note": "source: https://www.iso.org/obp/ui/#iso:code:3166:MI\nnumeric before v1.14.0: 000",
+        "numeric": "488",
         "official_name": null,
         "region": null,
         "replaced_by": null,
+        "reservation": null,
         "status": "withdrawn",
         "subregion": null,
         "tlds": null,
@@ -8432,11 +10388,13 @@
       {
         "alpha_2": "NH",
         "alpha_3": "NHB",
+        "alpha_4": "NHVU",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "New Hebrides",
@@ -8447,6 +10405,7 @@
         "replaced_by": [
           "VU"
         ],
+        "reservation": null,
         "status": "withdrawn",
         "subregion": "Melanesia",
         "tlds": null,
@@ -8455,21 +10414,24 @@
       {
         "alpha_2": "NQ",
         "alpha_3": "ATN",
+        "alpha_4": "NQAQ",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Dronning Maud Land",
-        "note": "source: https://www.iso.org/obp/ui/#iso:code:3166:NQ",
-        "numeric": "000",
+        "note": "source: https://www.iso.org/obp/ui/#iso:code:3166:NQ\nnumeric before v1.14.0: 000",
+        "numeric": "216",
         "official_name": null,
         "region": null,
         "replaced_by": [
           "AQ"
         ],
+        "reservation": null,
         "status": "withdrawn",
         "subregion": null,
         "tlds": null,
@@ -8478,19 +10440,22 @@
       {
         "alpha_2": "NT",
         "alpha_3": "NTZ",
+        "alpha_4": "NTHH",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Neutral Zone",
-        "note": "source: https://unstats.un.org/unsd/methodology/m49/",
-        "numeric": "000",
+        "note": "source: https://unstats.un.org/unsd/methodology/m49/\nISO 3166-1 status: Transitionally reserved. Reserved from 1993-07 to 2043-07. (https://www.iso.org/obp/ui/#iso:code:3166:NT)\nnumeric before v1.14.0: 000",
+        "numeric": "536",
         "official_name": null,
         "region": null,
         "replaced_by": null,
+        "reservation": "transitionally-reserved",
         "status": "withdrawn",
         "subregion": "Western Asia",
         "tlds": null,
@@ -8499,16 +10464,18 @@
       {
         "alpha_2": "PC",
         "alpha_3": "PCI",
+        "alpha_4": "PCHH",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Pacific Islands (Trust Territory)",
-        "note": "source: https://unstats.un.org/unsd/methodology/m49/",
-        "numeric": "000",
+        "note": "source: https://unstats.un.org/unsd/methodology/m49/\nnumeric before v1.14.0: 000",
+        "numeric": "582",
         "official_name": null,
         "region": null,
         "replaced_by": [
@@ -8517,19 +10484,48 @@
           "MP",
           "PW"
         ],
+        "reservation": null,
         "status": "withdrawn",
         "subregion": "Micronesia",
         "tlds": null,
         "withdrawal_date": "1986-11-03"
       },
       {
-        "alpha_2": "PZ",
-        "alpha_3": "PCZ",
+        "alpha_2": "PU",
+        "alpha_3": "PUS",
+        "alpha_4": "PUUM",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
+        "languages": null,
+        "last_verified": "2026-11-25",
+        "name": "United States Miscellaneous Pacific Islands",
+        "note": "source: ISO Online Browsing Platform, ISO 3166-3 entry PUUM (formerly used)\nISO 3166-3: United States Miscellaneous Pacific Islands are now part of the entry for US Minor Outlying Islands (UM, UMI, 581).\nindependent: not stated by ISO; false because the United States Miscellaneous Pacific Islands are United States territories",
+        "numeric": "849",
+        "official_name": null,
+        "region": null,
+        "replaced_by": [
+          "UM"
+        ],
+        "reservation": null,
+        "status": "withdrawn",
+        "subregion": null,
+        "tlds": null,
+        "withdrawal_date": null
+      },
+      {
+        "alpha_2": "PZ",
+        "alpha_3": "PCZ",
+        "alpha_4": "PZPA",
+        "borders": null,
+        "calling_codes": null,
+        "currency_codes": null,
+        "independent": false,
+        "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Panama Canal Zone",
@@ -8540,6 +10536,7 @@
         "replaced_by": [
           "PA"
         ],
+        "reservation": null,
         "status": "withdrawn",
         "subregion": "Central America",
         "tlds": null,
@@ -8548,11 +10545,13 @@
       {
         "alpha_2": "RH",
         "alpha_3": "RHO",
+        "alpha_4": "RHZW",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Southern Rhodesia",
@@ -8563,6 +10562,7 @@
         "replaced_by": [
           "ZW"
         ],
+        "reservation": null,
         "status": "withdrawn",
         "subregion": "Eastern Africa",
         "tlds": null,
@@ -8571,11 +10571,13 @@
       {
         "alpha_2": "SK",
         "alpha_3": "SKM",
+        "alpha_4": "SKIN",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-22",
         "name": "Sikkim",
@@ -8586,6 +10588,7 @@
         "replaced_by": [
           "IN"
         ],
+        "reservation": null,
         "status": "withdrawn",
         "subregion": "Southern Asia",
         "tlds": null,
@@ -8594,19 +10597,22 @@
       {
         "alpha_2": "SU",
         "alpha_3": "SUN",
+        "alpha_4": "SUHH",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-22",
         "name": "USSR",
-        "note": null,
+        "note": "ISO 3166-1 status: Exceptionally reserved. Refers to the former USSR and reserved at the request of the Foundation for Internet Development (FID). (https://www.iso.org/obp/ui/#iso:code:3166:SU)",
         "numeric": "810",
         "official_name": null,
         "region": null,
         "replaced_by": null,
+        "reservation": "exceptionally-reserved",
         "status": "withdrawn",
         "subregion": null,
         "tlds": null,
@@ -8615,21 +10621,24 @@
       {
         "alpha_2": "TP",
         "alpha_3": "TMP",
+        "alpha_4": "TPTL",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "East Timor",
-        "note": "source: https://unstats.un.org/unsd/methodology/m49/",
+        "note": "source: https://unstats.un.org/unsd/methodology/m49/\nISO 3166-1 status: Transitionally reserved. Reserved from 2002-05 to 2052-05. (https://www.iso.org/obp/ui/#iso:code:3166:TP)",
         "numeric": "626",
         "official_name": null,
         "region": null,
         "replaced_by": [
           "TL"
         ],
+        "reservation": "transitionally-reserved",
         "status": "withdrawn",
         "subregion": "South-eastern Asia",
         "tlds": null,
@@ -8638,21 +10647,24 @@
       {
         "alpha_2": "VD",
         "alpha_3": "VDR",
+        "alpha_4": "VDVN",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-23",
-        "name": "North Vietnam",
-        "note": "source: https://unstats.un.org/unsd/methodology/m49/",
+        "name": "Viet-Nam, Democratic Republic of",
+        "note": "source: https://unstats.un.org/unsd/methodology/m49/\nname before v1.14.0: North Vietnam",
         "numeric": "000",
         "official_name": null,
         "region": null,
         "replaced_by": [
           "VN"
         ],
+        "reservation": null,
         "status": "withdrawn",
         "subregion": "South-eastern Asia",
         "tlds": null,
@@ -8661,19 +10673,22 @@
       {
         "alpha_2": "WK",
         "alpha_3": "WAK",
+        "alpha_4": "WKUM",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": false,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Wake Island",
-        "note": "source: https://www.iso.org/obp/ui/#iso:code:3166:WK",
-        "numeric": "000",
+        "note": "source: https://www.iso.org/obp/ui/#iso:code:3166:WK\nnumeric before v1.14.0: 000",
+        "numeric": "872",
         "official_name": null,
         "region": null,
         "replaced_by": null,
+        "reservation": null,
         "status": "withdrawn",
         "subregion": null,
         "tlds": null,
@@ -8682,21 +10697,24 @@
       {
         "alpha_2": "YD",
         "alpha_3": "YMD",
+        "alpha_4": "YDYE",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-23",
-        "name": "South Yemen",
-        "note": "source: https://unstats.un.org/unsd/methodology/m49/",
+        "name": "Yemen, Democratic",
+        "note": "source: https://unstats.un.org/unsd/methodology/m49/\nname before v1.14.0: South Yemen",
         "numeric": "720",
         "official_name": null,
         "region": null,
         "replaced_by": [
           "YE"
         ],
+        "reservation": null,
         "status": "withdrawn",
         "subregion": "Western Asia",
         "tlds": null,
@@ -8705,21 +10723,24 @@
       {
         "alpha_2": "YU",
         "alpha_3": "YUG",
+        "alpha_4": "YUCS",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Yugoslavia",
-        "note": "source: https://unstats.un.org/unsd/methodology/m49/",
-        "numeric": "890",
+        "note": "source: https://unstats.un.org/unsd/methodology/m49/\nISO 3166-1 status: Transitionally reserved. Reserved from 2003-07 to 2053-07. (https://www.iso.org/obp/ui/#iso:code:3166:YU)\nnumeric before v1.14.0: 890",
+        "numeric": "891",
         "official_name": null,
         "region": null,
         "replaced_by": [
           "CS"
         ],
+        "reservation": "transitionally-reserved",
         "status": "withdrawn",
         "subregion": "Southern Europe",
         "tlds": null,
@@ -8728,21 +10749,24 @@
       {
         "alpha_2": "ZR",
         "alpha_3": "ZAR",
+        "alpha_4": "ZRCD",
         "borders": null,
         "calling_codes": null,
         "currency_codes": null,
         "independent": true,
         "intermediate_region": null,
+        "introduced": null,
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Zaire",
-        "note": "source: https://unstats.un.org/unsd/methodology/m49/",
+        "note": "source: https://unstats.un.org/unsd/methodology/m49/\nISO 3166-1 status: Transitionally reserved. Reserved from 1997-07 to 2047-07. (https://www.iso.org/obp/ui/#iso:code:3166:ZR)",
         "numeric": "180",
         "official_name": null,
         "region": null,
         "replaced_by": [
           "CD"
         ],
+        "reservation": "transitionally-reserved",
         "status": "withdrawn",
         "subregion": "Middle Africa",
         "tlds": null,
@@ -8752,10 +10776,10 @@
   },
   "meta": {
     "count_active": 252,
-    "count_withdrawn": 25,
-    "schema_version": "1.0.0",
+    "count_withdrawn": 30,
+    "schema_version": "1.1.0",
     "source": "ISO 3166-1:2020 (cross-checked against UN M49)",
-    "updated": "2026-10-22",
-    "version": "1.8.0"
+    "updated": "2026-11-29",
+    "version": "1.14.1"
   }
 }

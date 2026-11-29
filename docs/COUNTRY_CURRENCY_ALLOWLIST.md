@@ -15,7 +15,7 @@ disagreement, so this file cannot rot.
 
 ```json
 {
-  "snapshot_version": "1.8.0",
+  "snapshot_version": "1.14.1",
   "entries": [
     {
       "country": "BO",
@@ -64,24 +64,6 @@ disagreement, so this file cannot rot.
       "category": "allow-list-with-reason",
       "reason": "3166 `currency_codes` lists the circulating currency only. The ISO 4217 code is a funds/indexation unit issued for the same country, not a currency of general circulation (registry `classification` = fund or indexation).",
       "source": "registry COU `classification` field; 3166 snapshot v1.8.0 `currency_codes` excludes COU"
-    },
-    {
-      "country": "CW",
-      "currency": "ANG",
-      "side": "3166-only",
-      "category": "fix-in-3166",
-      "reason": "ISO 3166 lags ISO 4217. List One (SIX, published 2026-09-17) lists XCG (Caribbean Guilder, 532) for CURAÇAO and SINT MAARTEN (DUTCH PART) and List Three (published 2026-01-01) lists ANG as withdrawn for both (WthdrwlDt 2025-03); the registry follows ISO 4217. 3166 `currency_codes` still lists ANG, in the vendored snapshot v1.8.0 and in the latest ISO 3166 tag, v1.14.0.",
-      "source": "SIX List One 2026-09-17 (CW: XCG 532); SIX List Three 2026-01-01 (ANG, WthdrwlDt 2025-03); 3166 snapshot v1.8.0 `currency_codes`=[ANG]; ISO 3166 v1.14.0 `currency_codes`=[ANG]",
-      "reference": "ISO 3166 change to XCG not yet made (owner action; this repository never edits ISO 3166); ADR 0010, v1.9.7 rows CW and SX"
-    },
-    {
-      "country": "CW",
-      "currency": "XCG",
-      "side": "4217-only",
-      "category": "fix-in-3166",
-      "reason": "ISO 3166 lags ISO 4217. List One (SIX, published 2026-09-17) lists XCG (Caribbean Guilder, 532) for CURAÇAO and SINT MAARTEN (DUTCH PART) and List Three (published 2026-01-01) lists ANG as withdrawn for both (WthdrwlDt 2025-03); the registry follows ISO 4217. 3166 `currency_codes` still lists ANG, in the vendored snapshot v1.8.0 and in the latest ISO 3166 tag, v1.14.0.",
-      "source": "SIX List One 2026-09-17 (CW: XCG 532); SIX List Three 2026-01-01 (ANG, WthdrwlDt 2025-03); 3166 snapshot v1.8.0 `currency_codes`=[ANG]; ISO 3166 v1.14.0 `currency_codes`=[ANG]",
-      "reference": "ISO 3166 change to XCG not yet made (owner action; this repository never edits ISO 3166); ADR 0010, v1.9.7 rows CW and SX"
     },
     {
       "country": "FK",
@@ -165,24 +147,6 @@ disagreement, so this file cannot rot.
       "reason": "El Salvador dollarized in 2001. 3166 lists USD only. The registry keeps SVC because ISO 4217 still lists it; the registry is a snapshot of ISO's list, not of circulation.",
       "source": "registry SVC note ('dollarized to USD in 2001', 'ISO 4217 continues to list as active'); 3166 snapshot `currency_codes`=[USD]; date 2001-01-01",
       "date": "2001-01-01"
-    },
-    {
-      "country": "SX",
-      "currency": "ANG",
-      "side": "3166-only",
-      "category": "fix-in-3166",
-      "reason": "ISO 3166 lags ISO 4217. List One (SIX, published 2026-09-17) lists XCG (Caribbean Guilder, 532) for CURAÇAO and SINT MAARTEN (DUTCH PART) and List Three (published 2026-01-01) lists ANG as withdrawn for both (WthdrwlDt 2025-03); the registry follows ISO 4217. 3166 `currency_codes` still lists ANG, in the vendored snapshot v1.8.0 and in the latest ISO 3166 tag, v1.14.0.",
-      "source": "SIX List One 2026-09-17 (SX: XCG 532); SIX List Three 2026-01-01 (ANG, WthdrwlDt 2025-03); 3166 snapshot v1.8.0 `currency_codes`=[ANG]; ISO 3166 v1.14.0 `currency_codes`=[ANG]",
-      "reference": "ISO 3166 change to XCG not yet made (owner action; this repository never edits ISO 3166); ADR 0010, v1.9.7 rows CW and SX"
-    },
-    {
-      "country": "SX",
-      "currency": "XCG",
-      "side": "4217-only",
-      "category": "fix-in-3166",
-      "reason": "ISO 3166 lags ISO 4217. List One (SIX, published 2026-09-17) lists XCG (Caribbean Guilder, 532) for CURAÇAO and SINT MAARTEN (DUTCH PART) and List Three (published 2026-01-01) lists ANG as withdrawn for both (WthdrwlDt 2025-03); the registry follows ISO 4217. 3166 `currency_codes` still lists ANG, in the vendored snapshot v1.8.0 and in the latest ISO 3166 tag, v1.14.0.",
-      "source": "SIX List One 2026-09-17 (SX: XCG 532); SIX List Three 2026-01-01 (ANG, WthdrwlDt 2025-03); 3166 snapshot v1.8.0 `currency_codes`=[ANG]; ISO 3166 v1.14.0 `currency_codes`=[ANG]",
-      "reference": "ISO 3166 change to XCG not yet made (owner action; this repository never edits ISO 3166); ADR 0010, v1.9.7 rows CW and SX"
     },
     {
       "country": "SZ",

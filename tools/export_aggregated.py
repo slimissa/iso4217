@@ -85,12 +85,14 @@ Join: `iso4217.countries.parquet` x `iso3166_snapshot.json` x
 - Only `status = 'active'` country rows contribute. The region a
   *withdrawn* currency used to circulate in is history, not coverage.
 - **The join resolves against `countries.active` in the snapshot only.**
-  The snapshot's `countries.withdrawn` list reuses two live alpha-2 codes
-  for historical entities (`SK` was Sikkim, `AI` was Afars and Issas). A
+  The snapshot's `countries.withdrawn` list reuses five live alpha-2 codes
+  for historical entities (`SK` was Sikkim, `AI` was Afars and Issas, `GE`
+  the Gilbert and Ellice Islands, `BQ` the British Antarctic Territory,
+  `BY` the Byelorussian SSR; the last three since ISO 3166 v1.14.0). A
   naive merge of both lists would let the withdrawn record overwrite the
   live one and file Slovakia under Southern Asia and Anguilla under
-  Eastern Africa. A code that is found only in the withdrawn list is
-  reported as such and is fatal.
+  Eastern Africa. A code that is found only in the withdrawn list (`PU`,
+  `FX`, `YU`, ...) is reported as such and is fatal.
 - **Grain is (region, currency).** `subregion` is therefore a property of
   the group, not a key: it holds the subregion when every country in the
   group shares one, and is null when the countries span several

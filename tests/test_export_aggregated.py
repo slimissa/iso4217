@@ -408,6 +408,53 @@ def real_outputs(tmp_path_factory) -> Path:
     return out
 
 
+class TestTheVendoredSnapshot:
+    """ISO 3166 v1.14.1 (schema 1.1.0, re-vendored in v1.10.0): five alpha-2 codes are both active and withdrawn, and two
+    exist only as withdrawn entries. The join must resolve the five to the live countries and refuse the two."""
+
+    SNAPSHOT_PATH = PROJECT_ROOT / "tools" / "iso3166_snapshot.json"
+
+    @pytest.fixture(scope="class")
+    def snap(self):
+        return agg.load_snapshot(self.SNAPSHOT_PATH)
+
+    def test_five_live_codes_are_reused_by_withdrawn_entries(self, snap):
+        assert set(snap["active"]) & set(snap["withdrawn"]) == {"AI", "SK", "GE", "BQ", "BY"}
+
+    def test_the_tools_docstring_says_five_and_names_them(self):
+        doc = agg.__doc__
+        assert "reuses five live alpha-2 codes" in doc and "reuses two" not in doc
+        assert all(f"`{c}`" in doc for c in ("SK", "AI", "GE", "BQ", "BY"))
+
+    @pytest.mark.parametrize("code, name, region", [
+        ("GE", "Georgia", "Asia"),
+        ("BQ", "Bonaire, Sint Eustatius and Saba", "Americas"),
+        ("BY", "Belarus", "Europe"),
+    ])
+    def test_ge_bq_by_resolve_to_the_live_country(self, snap, code, name, region):
+        assert (snap["active"][code]["name"], snap["active"][code]["region"]) == (name, region)
+        assert snap["withdrawn"][code]["name"] != name  # Gilbert and Ellice Islands, ..., Byelorussian SSR
+
+    @pytest.mark.parametrize("code, currency, region", [("GE", "GEL", "Asia"), ("BQ", "USD", "Americas"),
+                                                        ("BY", "BYN", "Europe")])
+    def test_the_region_export_files_them_under_the_live_country(self, real_outputs, code, currency, region):
+        rows = pq.read_table(real_outputs / REGION_FILE).to_pylist()
+        assert any(r["region"] == region and r["currency_code"] == currency for r in rows)
+
+    @pytest.mark.parametrize("code", ["PU", "FX"])
+    def test_pu_and_fx_resolve_only_as_withdrawn(self, snap, code):
+        assert code in snap["withdrawn"] and code not in snap["active"]
+
+    def test_a_country_row_for_pu_is_fatal_with_the_withdrawn_hint(self, env, capsys):
+        # env's synthetic snapshot has no PU; give it one withdrawn PU entry, as v1.14.1 does.
+        snap = json.loads(env.snapshot.read_text(encoding="utf-8"))
+        snap["countries"]["withdrawn"].append({"alpha_2": "PU", "region": None, "subregion": None})
+        env.snapshot.write_text(json.dumps(snap), encoding="utf-8")
+        _tamper(env.countries, "country_code", "PU", row=0)
+        err = _fatal_message(env, capsys)
+        assert "'PU'" in err and "found only as a withdrawn ISO 3166 entry" in err
+
+
 # ---------------------------------------------------------------------------
 # pegs_summary
 # ---------------------------------------------------------------------------

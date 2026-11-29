@@ -66,8 +66,9 @@ CU_ALLOW = ('    {\n      "country": "CU",\n      "currency": "CUC",\n      "sid
             '      "category": "out-of-scope-historical",\n      "reason": "CUC was demonetized in January 2021.",\n'
             '      "source": "registry CUC note",\n      "date": "2021-01"\n    },\n')
 
+# Since v1.10.0 the snapshot is ISO 3166 v1.14.1, which lists XCG for CW; the hand edit puts ANG back.
 CW_SNAPSHOT = ('        "alpha_2": "CW",\n        "alpha_3": "CUW",\n        "borders": [],\n        "calling_codes": [\n'
-               '          "599"\n        ],\n        "currency_codes": [\n          "ANG"\n        ],')
+               '          "599"\n        ],\n        "currency_codes": [\n          "XCG"\n        ],')
 
 MUTANTS = [
     # -- 01, 02, 04: the stopped data corrections; the parity guard holds each code's state ---------------------------
@@ -81,8 +82,8 @@ MUTANTS = [
       [(PARITY, '    "XAD": ("not_active", DEFERRED, "2027-03-31"),\n',
         '    "XAD": ("not_active", DEFERRED, "2027-03-31"),\n    "USS": ("not_in_list_one", BLOCKED, "2027-03-31"),\n')],
       PARITY, "each_is_still_needed"),
-    M("X03-snapshot-cw-edited-by-hand", "03", "the ISO 3166 snapshot is edited to list XCG for CW (never by hand: re-vendor)",
-      [(SNAP, CW_SNAPSHOT, CW_SNAPSHOT.replace('"ANG"', '"XCG"'))],
+    M("X03-snapshot-cw-edited-by-hand", "03", "the ISO 3166 snapshot's CW currency is edited by hand (never by hand: re-vendor)",
+      [(SNAP, CW_SNAPSHOT, CW_SNAPSHOT.replace('"XCG"', '"ANG"'))],
       "python3 tools/vendor_iso3166.py --check", kind="shell"),
     # X04 to X06 since the third v1.9.7 bundle: ANG and XCG landed, so the mutants attack the landed state.
     M("X04-xcg-with-a-wrong-numeric", "04", "XCG is active with a numeric List One does not give",
@@ -206,8 +207,11 @@ MUTANTS = [
     M("Z09-xcg-symbol-carried-from-ang", "c03", "XCG keeps ANG's symbol instead of Cg",
       [(REG, '"symbol": "Cg",', '"symbol": "ƒ",')],
       DATA_T, "TestXCG"),
-    M("Z10-cw-3166-lag-not-recorded", "c03", "the CW/XCG disagreement has no allow-list entry",
-      [(ALLOW, '      "country": "CW",\n      "currency": "XCG",', '      "country": "CW",\n      "currency": "XCX",')],
+    # Z10 since v1.10.0: ISO 3166 v1.14.1 lists XCG for CW, so the v1.9.7 lag entry is gone; putting it back must fail as stale.
+    M("Z10-cw-lag-entry-outlives-the-3166-fix", "c03", "the CW/XCG lag entry is kept after ISO 3166 lists XCG",
+      [(ALLOW, '    {\n      "country": "FK",',
+        '    {\n      "country": "CW",\n      "currency": "XCG",\n      "side": "4217-only",\n      "category": "fix-in-3166",\n'
+        '      "reason": "ISO 3166 lags ISO 4217",\n      "source": "3166 snapshot v1.8.0"\n    },\n    {\n      "country": "FK",')],
       "python3 tools/check_country_codes.py --membership", kind="shell"),
     M("Z11-ang-back-in-the-curated-set", "c03", "ACTIVE_ISO_CODES still lists ANG",
       [(PARSE, '"AED", "AFN", "ALL", "AMD", "AOA",', '"AED", "AFN", "ALL", "AMD", "ANG", "AOA",')],
