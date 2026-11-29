@@ -192,8 +192,9 @@ MUTANTS = [
       [(REG, '"withdrawn_date": "2025-06-30",', '"withdrawn_date": "2025-03-31",')],
       DATA_T, "TestANG"),
     M("Z06-ang-stale-note-kept", "c03", "the moved ANG record still says XCG is not yet active",
-      [(REG, '"withdrawn_date": "2025-06-30",\n        "replaced_by": "XCG",\n        "conversion_rate": 1.0,\n        "note": "',
-        '"withdrawn_date": "2025-06-30",\n        "replaced_by": "XCG",\n        "conversion_rate": 1.0,\n        "note": "To be replaced by the Caribbean Guilder (XCG) — not yet active. ')],
+      # Anchored on replaced_by since v1.10.0, when iso_withdrawn and iso_entries came to sit after withdrawn_date.
+      [(REG, '"replaced_by": "XCG",\n        "conversion_rate": 1.0,\n        "note": "',
+        '"replaced_by": "XCG",\n        "conversion_rate": 1.0,\n        "note": "To be replaced by the Caribbean Guilder (XCG) — not yet active. ')],
       DATA_T, "TestANG"),
     M("Z07-xcg-peg-date-carried-from-ang", "c03", "XCG's pegged_since is ANG's 1971-01-01, which no source gives for XCG",
       [(REG, '"pegged_since": "2025-03-31",', '"pegged_since": "1971-01-01",')],

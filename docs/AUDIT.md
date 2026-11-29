@@ -62,11 +62,14 @@ re-run afterwards.
 | Tool | `--check` | CI | Gate |
 |------|-----------|----|------|
 | `enrich_field.py` | `--check` | version-and-hygiene.yml | yes (4 steps) |
+| `fill_iso_withdrawn.py` | `--check` | version-and-hygiene.yml | yes |
 | `update_from_iso.py` | `--check` | — | — |
 | `refresh_market_caps.py` | `--check` | — | — |
 
 Category C tools are manual and network-dependent. `update_from_iso.py` and `refresh_market_caps.py` are excluded from CI
-and the gate by design, not by omission. `enrich_field.py` is the exception within the category: it runs in both.
+and the gate by design, not by omission. `enrich_field.py` is the exception within the category: it runs in both, and so
+does `fill_iso_withdrawn.py` (v1.10.0), which writes `iso_withdrawn` and `iso_entries` from the committed List Three facts
+fixture, needs no network, and per ADR 0018 must fail the gate on any hand edit.
 
 ## Outside the three categories
 

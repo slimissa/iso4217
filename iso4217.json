@@ -4309,6 +4309,10 @@
         "symbol": "S",
         "entity": "Austria",
         "withdrawn_date": "1999-01-01",
+        "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "AUSTRIA", "numeric": "040", "text": "2002-03"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 13.7603
       },
@@ -4322,6 +4326,10 @@
         "symbol": "fr.",
         "entity": "Belgium",
         "withdrawn_date": "1999-01-01",
+        "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "BELGIUM", "numeric": "056", "text": "2002-03"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 40.3399
       },
@@ -4335,6 +4343,10 @@
         "symbol": "DM",
         "entity": "Germany",
         "withdrawn_date": "1999-01-01",
+        "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "GERMANY", "numeric": "276", "text": "2002-03"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 1.95583
       },
@@ -4348,6 +4360,11 @@
         "symbol": "Pts",
         "entity": "Spain",
         "withdrawn_date": "1999-01-01",
+        "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ANDORRA", "numeric": "724", "text": "2002-03"},
+          {"entity": "SPAIN", "numeric": "724", "text": "2002-03"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 166.386
       },
@@ -4361,6 +4378,11 @@
         "symbol": "mk",
         "entity": "Finland",
         "withdrawn_date": "1999-01-01",
+        "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ÅLAND ISLANDS", "numeric": "246", "text": "2002-03"},
+          {"entity": "FINLAND", "numeric": "246", "text": "2002-03"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 5.94573
       },
@@ -4374,6 +4396,21 @@
         "symbol": "F",
         "entity": "France",
         "withdrawn_date": "1999-01-01",
+        "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ANDORRA", "numeric": "250", "text": "2002-03"},
+          {"entity": "FRANCE", "numeric": "250", "text": "2002-03"},
+          {"entity": "FRENCH  GUIANA", "numeric": "250", "text": "2002-03"},
+          {"entity": "FRENCH SOUTHERN TERRITORIES", "numeric": "250", "text": "2002-03"},
+          {"entity": "GUADELOUPE", "numeric": "250", "text": "2002-03"},
+          {"entity": "MARTINIQUE", "numeric": "250", "text": "2002-03"},
+          {"entity": "MAYOTTE", "numeric": "250", "text": "2002-03"},
+          {"entity": "MONACO", "numeric": "250", "text": "2002-03"},
+          {"entity": "RÉUNION", "numeric": "250", "text": "2002-03"},
+          {"entity": "SAINT MARTIN", "numeric": "250", "text": "1999-01"},
+          {"entity": "SAINT PIERRE AND MIQUELON", "numeric": "250", "text": "2002-03"},
+          {"entity": "SAINT-BARTHÉLEMY", "numeric": "250", "text": "1999-01"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 6.55957
       },
@@ -4387,6 +4424,10 @@
         "symbol": "Δρχ",
         "entity": "Greece",
         "withdrawn_date": "2001-01-01",
+        "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "GREECE", "numeric": "300", "text": "2002-03"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 340.75
       },
@@ -4400,6 +4441,10 @@
         "symbol": "£",
         "entity": "Ireland",
         "withdrawn_date": "1999-01-01",
+        "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "IRELAND", "numeric": "372", "text": "2002-03"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 0.787564
       },
@@ -4413,6 +4458,12 @@
         "symbol": "₤",
         "entity": "Italy",
         "withdrawn_date": "1999-01-01",
+        "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "HOLY SEE (VATICAN CITY STATE)", "numeric": "380", "text": "2002-03"},
+          {"entity": "ITALY", "numeric": "380", "text": "2002-03"},
+          {"entity": "SAN MARINO", "numeric": "380", "text": "2002-03"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 1936.27
       },
@@ -4426,6 +4477,10 @@
         "symbol": "F",
         "entity": "Luxembourg",
         "withdrawn_date": "1999-01-01",
+        "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "LUXEMBOURG", "numeric": "442", "text": "2002-03"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 40.3399
       },
@@ -4439,6 +4494,10 @@
         "symbol": "ƒ",
         "entity": "Netherlands",
         "withdrawn_date": "1999-01-01",
+        "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "NETHERLANDS", "numeric": "528", "text": "2002-03"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 2.20371
       },
@@ -4452,6 +4511,10 @@
         "symbol": "$",
         "entity": "Portugal",
         "withdrawn_date": "1999-01-01",
+        "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "PORTUGAL", "numeric": "620", "text": "2002-03"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 200.482
       },
@@ -4465,6 +4528,10 @@
         "symbol": "Sk",
         "entity": "Slovakia",
         "withdrawn_date": "2009-01-01",
+        "iso_withdrawn": {"text": "2009-01", "from": "2009-01", "to": "2009-01", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "SLOVAKIA", "numeric": "703", "text": "2009-01"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 30.126
       },
@@ -4478,6 +4545,10 @@
         "symbol": "kr",
         "entity": "Estonia",
         "withdrawn_date": "2011-01-01",
+        "iso_withdrawn": {"text": "2011-01", "from": "2011-01", "to": "2011-01", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ESTONIA", "numeric": "233", "text": "2011-01"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 15.6466
       },
@@ -4491,6 +4562,10 @@
         "symbol": "Ls",
         "entity": "Latvia",
         "withdrawn_date": "2014-01-01",
+        "iso_withdrawn": {"text": "2014-01", "from": "2014-01", "to": "2014-01", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "LATVIA", "numeric": "428", "text": "2014-01"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 0.702804
       },
@@ -4504,6 +4579,10 @@
         "symbol": "Lt",
         "entity": "Lithuania",
         "withdrawn_date": "2015-01-01",
+        "iso_withdrawn": {"text": "2014-12", "from": "2014-12", "to": "2014-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "LITHUANIA", "numeric": "440", "text": "2014-12"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 3.4528
       },
@@ -4517,6 +4596,11 @@
         "symbol": "kn",
         "entity": "Croatia",
         "withdrawn_date": "2023-01-01",
+        "iso_withdrawn": {"text": "2023-01", "from": "2023-01", "to": "2023-01", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "CROATIA", "numeric": "191", "text": "2015-06"},
+          {"entity": "CROATIA", "numeric": "191", "text": "2023-01"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 7.5345
       },
@@ -4530,6 +4614,10 @@
         "symbol": "лв",
         "entity": "Bulgaria",
         "withdrawn_date": "2026-01-01",
+        "iso_withdrawn": {"text": "2026-01", "from": "2026-01", "to": "2026-01", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "BULGARIA", "numeric": "975", "text": "2026-01"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 1.95583
       },
@@ -4543,6 +4631,10 @@
         "symbol": "£",
         "entity": "Cyprus",
         "withdrawn_date": "2008-01-01",
+        "iso_withdrawn": {"text": "2008-01", "from": "2008-01", "to": "2008-01", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "CYPRUS", "numeric": "196", "text": "2008-01"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 0.585274
       },
@@ -4556,6 +4648,10 @@
         "symbol": "Lm",
         "entity": "Malta",
         "withdrawn_date": "2008-01-01",
+        "iso_withdrawn": {"text": "2008-01", "from": "2008-01", "to": "2008-01", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "MALTA", "numeric": "470", "text": "2008-01"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 0.4293
       },
@@ -4569,6 +4665,10 @@
         "symbol": "SIT",
         "entity": "Slovenia",
         "withdrawn_date": "2007-01-01",
+        "iso_withdrawn": {"text": "2007-01", "from": "2007-01", "to": "2007-01", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "SLOVENIA", "numeric": "705", "text": "2007-01"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 239.64
       },
@@ -4582,6 +4682,10 @@
         "symbol": "ROL",
         "entity": "Romania",
         "withdrawn_date": "2005-07-01",
+        "iso_withdrawn": {"text": "2005-06", "from": "2005-06", "to": "2005-06", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ROMANIA", "numeric": "642", "text": "2005-06"}
+        ],
         "replaced_by": "RON",
         "conversion_rate": 10000
       },
@@ -4595,6 +4699,10 @@
         "symbol": "TL",
         "entity": "Turkey",
         "withdrawn_date": "2005-01-01",
+        "iso_withdrawn": {"text": "2005-12", "from": "2005-12", "to": "2005-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "TURKEY", "numeric": "792", "text": "2005-12"}
+        ],
         "replaced_by": "TRY",
         "conversion_rate": 1000000
       },
@@ -4622,6 +4730,20 @@
         "symbol": "RUR",
         "entity": "Russia",
         "withdrawn_date": "1998-01-01",
+        "iso_withdrawn": {"text": "2004-01", "from": "2004-01", "to": "2004-01", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ARMENIA", "numeric": "810", "text": "1994-08"},
+          {"entity": "AZERBAIJAN", "numeric": "810", "text": "1994-08"},
+          {"entity": "BELARUS", "numeric": "810", "text": "1994-06"},
+          {"entity": "GEORGIA", "numeric": "810", "text": "1994-04"},
+          {"entity": "KAZAKHSTAN", "numeric": "810", "text": "1994-05"},
+          {"entity": "KYRGYZSTAN", "numeric": "810", "text": "1993-01"},
+          {"entity": "MOLDOVA, REPUBLIC OF", "numeric": "810", "text": "1993-12"},
+          {"entity": "RUSSIAN FEDERATION", "numeric": "810", "text": "2004-01"},
+          {"entity": "TAJIKISTAN", "numeric": "810", "text": "1995-05"},
+          {"entity": "TURKMENISTAN", "numeric": "810", "text": "1993-10"},
+          {"entity": "UZBEKISTAN", "numeric": "810", "text": "1994-07"}
+        ],
         "replaced_by": "RUB",
         "conversion_rate": 1000
       },
@@ -4635,6 +4757,10 @@
         "symbol": "Cr$",
         "entity": "Brazil",
         "withdrawn_date": "1986-02-28",
+        "iso_withdrawn": {"text": "1986-03", "from": "1986-03", "to": "1986-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "BRAZIL", "numeric": "076", "text": "1986-03"}
+        ],
         "replaced_by": "BRC",
         "conversion_rate": 1000.0,
         "note": "Revalued at 1000:1 into the Cruzado (BRC) on 1986-02-28. Part of the Brazilian currency chain: BRB → BRC → BRN → BRE → BRR → BRL."
@@ -4649,6 +4775,10 @@
         "symbol": "Cz$",
         "entity": "Brazil",
         "withdrawn_date": "1989-01-15",
+        "iso_withdrawn": {"text": "1989-02", "from": "1989-02", "to": "1989-02", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "BRAZIL", "numeric": "076", "text": "1989-02"}
+        ],
         "replaced_by": "BRN",
         "conversion_rate": 1000.0,
         "note": "Revalued at 1000:1 into the Cruzado Novo (BRN) on 1989-01-15."
@@ -4663,6 +4793,10 @@
         "symbol": "NCz$",
         "entity": "Brazil",
         "withdrawn_date": "1990-03-15",
+        "iso_withdrawn": {"text": "1990-03", "from": "1990-03", "to": "1990-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "BRAZIL", "numeric": "076", "text": "1990-03"}
+        ],
         "replaced_by": "BRE",
         "conversion_rate": 1.0,
         "note": "Revalued at 1:1 into the Cruzeiro (BRE) on 1990-03-15. The 1:1 rate reflects the name change without denomination."
@@ -4677,6 +4811,10 @@
         "symbol": "Cr$",
         "entity": "Brazil",
         "withdrawn_date": "1993-08-01",
+        "iso_withdrawn": {"text": "1993-03", "from": "1993-03", "to": "1993-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "BRAZIL", "numeric": "076", "text": "1993-03"}
+        ],
         "replaced_by": "BRR",
         "conversion_rate": 1000.0,
         "note": "Revalued at 1000:1 into the Cruzeiro Real (BRR) on 1993-08-01."
@@ -4691,6 +4829,10 @@
         "symbol": "CR$",
         "entity": "Brazil",
         "withdrawn_date": "1994-07-01",
+        "iso_withdrawn": {"text": "1994-07", "from": "1994-07", "to": "1994-07", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "BRAZIL", "numeric": "987", "text": "1994-07"}
+        ],
         "replaced_by": "BRL",
         "conversion_rate": 2750.0,
         "note": "Revalued at 2750:1 into the Real (BRL) on 1994-07-01. The Real remains Brazil's current currency."
@@ -4705,6 +4847,10 @@
         "symbol": "din.",
         "entity": "Yugoslavia",
         "withdrawn_date": "1989-12-31",
+        "iso_withdrawn": {"text": "1990-01", "from": "1990-01", "to": "1990-01", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "YUGOSLAVIA", "numeric": "890", "text": "1990-01"}
+        ],
         "replaced_by": "YUN",
         "conversion_rate": 10000.0,
         "note": "Revalued at 10000:1 into the Convertible Dinar (YUN) on 1990-01-01. Part of the Yugoslav currency chain: YUD → YUN → YUR → YUO → YUG → YUM → CSD → RSD."
@@ -4719,6 +4865,10 @@
         "symbol": "din.",
         "entity": "Yugoslavia",
         "withdrawn_date": "1992-06-30",
+        "iso_withdrawn": {"text": "1995-11", "from": "1995-11", "to": "1995-11", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "YUGOSLAVIA", "numeric": "890", "text": "1995-11"}
+        ],
         "replaced_by": "YUR",
         "conversion_rate": 10.0,
         "note": "Revalued at 10:1 into the Reformed Dinar (YUR) on 1992-07-01."
@@ -4775,6 +4925,10 @@
         "symbol": "din.",
         "entity": "Yugoslavia",
         "withdrawn_date": "2003-06-30",
+        "iso_withdrawn": {"text": "2003-07", "from": "2003-07", "to": "2003-07", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "YUGOSLAVIA", "numeric": "891", "text": "2003-07"}
+        ],
         "replaced_by": "CSD",
         "conversion_rate": 1.0,
         "note": "Revalued at 1:1 into the Serbian Dinar (CSD) on 2003-07-01. Yugoslavia became Serbia and Montenegro, and the currency was renamed."
@@ -4789,6 +4943,10 @@
         "symbol": "Kz",
         "entity": "Angola",
         "withdrawn_date": "1990-09-24",
+        "iso_withdrawn": {"text": "1991-03", "from": "1991-03", "to": "1991-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ANGOLA", "numeric": "024", "text": "1991-03"}
+        ],
         "replaced_by": "AON",
         "conversion_rate": 1.0,
         "note": "Revalued at 1:1 into the Novo Kwanza (AON) on 1990-09-25. The 1:1 rate reflects denomination without value change. Part of the Angolan currency chain: AOK → AON → AOR → AOA."
@@ -4803,6 +4961,10 @@
         "symbol": "Kz",
         "entity": "Angola",
         "withdrawn_date": "1995-06-30",
+        "iso_withdrawn": {"text": "2000-02", "from": "2000-02", "to": "2000-02", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ANGOLA", "numeric": "024", "text": "2000-02"}
+        ],
         "replaced_by": "AOR",
         "conversion_rate": 1000.0,
         "note": "Revalued at 1000:1 into the Kwanza Reajustado (AOR) on 1995-07-01."
@@ -4817,6 +4979,10 @@
         "symbol": "Kz",
         "entity": "Angola",
         "withdrawn_date": "1999-11-30",
+        "iso_withdrawn": {"text": "2000-02", "from": "2000-02", "to": "2000-02", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ANGOLA", "numeric": "982", "text": "2000-02"}
+        ],
         "replaced_by": "AOA",
         "conversion_rate": 1000000.0,
         "note": "Revalued at 1000000:1 into the Kwanza (AOA) on 1999-12-01. The Kwanza remains Angola's current currency."
@@ -4831,6 +4997,10 @@
         "symbol": "лв",
         "entity": "Bulgaria",
         "withdrawn_date": "1997-07-04",
+        "iso_withdrawn": {"text": "1989 to 1990", "from": "1989-01", "to": "1990-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "BULGARIA", "numeric": "100", "text": "1989 to 1990"}
+        ],
         "replaced_by": "BGK",
         "conversion_rate": 1000.0,
         "note": "Revalued at 1000:1 into the Lev (BGK) on 1997-07-05. Part of the Bulgarian currency chain: BGJ → BGK → BGL → BGN."
@@ -4845,6 +5015,10 @@
         "symbol": "лв",
         "entity": "Bulgaria",
         "withdrawn_date": "1999-07-04",
+        "iso_withdrawn": {"text": "1989 to 1990", "from": "1989-01", "to": "1990-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "BULGARIA", "numeric": "100", "text": "1989 to 1990"}
+        ],
         "replaced_by": "BGL",
         "conversion_rate": 1000.0,
         "note": "Revalued at 1000:1 into the Lev (BGL) on 1999-07-05."
@@ -4859,6 +5033,10 @@
         "symbol": "лв",
         "entity": "Bulgaria",
         "withdrawn_date": "1999-12-31",
+        "iso_withdrawn": {"text": "2003-11", "from": "2003-11", "to": "2003-11", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "BULGARIA", "numeric": "100", "text": "2003-11"}
+        ],
         "replaced_by": "BGN",
         "conversion_rate": 1000.0,
         "note": "Revalued at 1000:1 into the Lev (BGN) on 1999-07-05. BGN remains Bulgaria's current currency, pegged to EUR at 1.95583 BGN per 1 EUR."
@@ -4873,6 +5051,10 @@
         "symbol": "Kčs",
         "entity": "Czechoslovakia",
         "withdrawn_date": "1993-02-07",
+        "iso_withdrawn": {"text": "1993-03", "from": "1993-03", "to": "1993-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "CZECHOSLOVAKIA", "numeric": "200", "text": "1993-03"}
+        ],
         "replaced_by": "CZK",
         "conversion_rate": 1.0,
         "note": "Replaced at 1:1 by the Czech Koruna (CZK) and Slovak Koruna (SKK) on 1993-02-08 after the dissolution of Czechoslovakia. Part of the chain: CSK → CSJ → CZK/SKK."
@@ -4887,6 +5069,10 @@
         "symbol": "Kčs",
         "entity": "Czechoslovakia",
         "withdrawn_date": "1993-02-07",
+        "iso_withdrawn": {"text": "1989 to 1990", "from": "1989-01", "to": "1990-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "CZECHOSLOVAKIA", "numeric": "203", "text": "1989 to 1990"}
+        ],
         "replaced_by": "CZK",
         "conversion_rate": 1.0,
         "note": "Short-lived transitional code used during the dissolution of Czechoslovakia in early 1993. Replaced at 1:1 by CZK and SKK."
@@ -4915,6 +5101,10 @@
         "symbol": "$a",
         "entity": "Argentina",
         "withdrawn_date": "1985-06-14",
+        "iso_withdrawn": {"text": "1985-07", "from": "1985-07", "to": "1985-07", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ARGENTINA", "numeric": "032", "text": "1985-07"}
+        ],
         "replaced_by": "ARA",
         "conversion_rate": 1000.0,
         "note": "Revalued at 1000:1 into the Austral (ARA) on 1985-06-15."
@@ -4929,6 +5119,10 @@
         "symbol": "₳",
         "entity": "Argentina",
         "withdrawn_date": "1991-12-31",
+        "iso_withdrawn": {"text": "1992-01", "from": "1992-01", "to": "1992-01", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ARGENTINA", "numeric": "032", "text": "1992-01"}
+        ],
         "replaced_by": "ARS",
         "conversion_rate": 10000.0,
         "note": "Revalued at 10000:1 into the Peso (ARS) on 1992-01-01. ARS remains Argentina's current currency."
@@ -4943,6 +5137,10 @@
         "symbol": "$L",
         "entity": "Argentina",
         "withdrawn_date": "1983-05-31",
+        "iso_withdrawn": {"text": "1989 to 1990", "from": "1989-01", "to": "1990-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ARGENTINA", "numeric": "032", "text": "1989 to 1990"}
+        ],
         "replaced_by": "ARP",
         "conversion_rate": 10000.0,
         "note": "Alternative ISO 4217 code for the Peso Ley (ARL). Same currency, different numeric formatting in early ISO editions. Withdrawn alongside ARL."
@@ -4957,6 +5155,10 @@
         "symbol": "S",
         "entity": "Guinea",
         "withdrawn_date": "1985-12-31",
+        "iso_withdrawn": {"text": "1989-12", "from": "1989-12", "to": "1989-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "GUINEA", "numeric": "324", "text": "1989-12"}
+        ],
         "replaced_by": "GNF",
         "conversion_rate": 1.0,
         "note": "Revalued at 1:1 into the Guinean Franc (GNF) on 1986-01-01. The Syli was introduced in 1971 to replace the CFA Franc; Guinea later rejoined the Franc Zone in 1985."
@@ -4971,6 +5173,10 @@
         "symbol": "PG",
         "entity": "Guinea-Bissau",
         "withdrawn_date": "1997-05-01",
+        "iso_withdrawn": {"text": "1997-05", "from": "1997-05", "to": "1997-05", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "GUINEA-BISSAU", "numeric": "624", "text": "1997-05"}
+        ],
         "replaced_by": "XOF",
         "conversion_rate": 65.0,
         "note": "Replaced at 65:1 by the West African CFA Franc (XOF) on 1997-05-02 when Guinea-Bissau joined the West African Economic and Monetary Union (UEMOA)."
@@ -4985,6 +5191,10 @@
         "symbol": "GWE",
         "entity": "Guinea-Bissau",
         "withdrawn_date": "1975-01-01",
+        "iso_withdrawn": {"text": "1978 to 1981", "from": "1978-01", "to": "1981-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "GUINEA-BISSAU", "numeric": "624", "text": "1978 to 1981"}
+        ],
         "replaced_by": "GWP",
         "conversion_rate": 1.0,
         "note": "Replaced at 1:1 by the Guinea-Bissau Peso (GWP) on 1975-01-01 after independence from Portugal."
@@ -4999,6 +5209,10 @@
         "symbol": "S",
         "entity": "Guinea",
         "withdrawn_date": "1985-12-31",
+        "iso_withdrawn": {"text": "1986-02", "from": "1986-02", "to": "1986-02", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "GUINEA", "numeric": "324", "text": "1986-02"}
+        ],
         "replaced_by": "GNF",
         "conversion_rate": 1.0,
         "note": "Alternative ISO 4217 code for the Guinean Syli (GNE). Same currency, different code in earlier ISO editions. Withdrawn alongside GNE on 1985-12-31."
@@ -5013,6 +5227,10 @@
         "symbol": "Br",
         "entity": "Belarus",
         "withdrawn_date": "1999-12-31",
+        "iso_withdrawn": {"text": "2001-01", "from": "2001-01", "to": "2001-01", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "BELARUS", "numeric": "112", "text": "2001-01"}
+        ],
         "replaced_by": "BYR",
         "conversion_rate": 1000.0,
         "note": "Revalued at 1000:1 into the Belarusian Ruble (BYR) on 2000-01-01. Part of the Belarusian currency chain: BYB → BYR → BYN."
@@ -5027,6 +5245,10 @@
         "symbol": "Br",
         "entity": "Belarus",
         "withdrawn_date": "2016-06-30",
+        "iso_withdrawn": {"text": "2017-01", "from": "2017-01", "to": "2017-01", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "BELARUS", "numeric": "974", "text": "2017-01"}
+        ],
         "replaced_by": "BYN",
         "conversion_rate": 10000.0,
         "note": "Revalued at 10000:1 into the Belarusian Ruble (BYN) on 2016-07-01. BYN remains Belarus's current currency."
@@ -5041,6 +5263,10 @@
         "symbol": "FB",
         "entity": "Belgium",
         "withdrawn_date": "1999-01-01",
+        "iso_withdrawn": {"text": "1990-03", "from": "1990-03", "to": "1990-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "BELGIUM", "numeric": "993", "text": "1990-03"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 40.3399,
         "note": "Funds code used for international trade settlements. Pegged 1:1 to BEF. Withdrawn alongside BEF when Belgium adopted the Euro. Conversion rate mirrors the irrevocable BEF-EUR fixing rate."
@@ -5055,6 +5281,10 @@
         "symbol": "FB",
         "entity": "Belgium",
         "withdrawn_date": "1999-01-01",
+        "iso_withdrawn": {"text": "1990-03", "from": "1990-03", "to": "1990-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "BELGIUM", "numeric": "992", "text": "1990-03"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 40.3399,
         "note": "Funds code used for domestic financial transactions. Pegged 1:1 to BEF. Withdrawn alongside BEF when Belgium adopted the Euro. Conversion rate mirrors the irrevocable BEF-EUR fixing rate."
@@ -5069,6 +5299,10 @@
         "symbol": "S/.",
         "entity": "Ecuador",
         "withdrawn_date": "2000-03-12",
+        "iso_withdrawn": {"text": "2000-09", "from": "2000-09", "to": "2000-09", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ECUADOR", "numeric": "218", "text": "2000-09"}
+        ],
         "replaced_by": "USD",
         "conversion_rate": 25000.0,
         "note": "Replaced at 25000:1 by the US Dollar on 2000-03-13 when Ecuador dollarized. The Sucre had been Ecuador's currency since 1884. USD remains Ecuador's official currency."
@@ -5083,6 +5317,10 @@
         "symbol": "UVC",
         "entity": "Ecuador",
         "withdrawn_date": "2000-03-12",
+        "iso_withdrawn": {"text": "2000-09", "from": "2000-09", "to": "2000-09", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ECUADOR", "numeric": "983", "text": "2000-09"}
+        ],
         "replaced_by": "USD",
         "conversion_rate": 1.0,
         "note": "Indexation unit maintained by the Banco Central del Ecuador for financial contracts. Pegged to the Sucre and withdrawn alongside it during dollarization in 2000."
@@ -5097,6 +5335,10 @@
         "symbol": "S/.",
         "entity": "Peru",
         "withdrawn_date": "1985-01-31",
+        "iso_withdrawn": {"text": "1989 to 1990", "from": "1989-01", "to": "1990-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "PERU", "numeric": "604", "text": "1989 to 1990"}
+        ],
         "replaced_by": "PEI",
         "conversion_rate": 1000.0,
         "note": "Revalued at 1000:1 into the Inti (PEI) on 1985-02-01. Part of the Peruvian currency chain: PEH → PEI → PEN."
@@ -5111,6 +5353,10 @@
         "symbol": "I/.",
         "entity": "Peru",
         "withdrawn_date": "1991-06-30",
+        "iso_withdrawn": {"text": "1991-07", "from": "1991-07", "to": "1991-07", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "PERU", "numeric": "604", "text": "1991-07"}
+        ],
         "replaced_by": "PEN",
         "conversion_rate": 1000000.0,
         "note": "Revalued at 1000000:1 into the Nuevo Sol (PEN) on 1991-07-01. PEN remains Peru's current currency."
@@ -5125,6 +5371,10 @@
         "symbol": "S/.",
         "entity": "Peru",
         "withdrawn_date": "1985-01-31",
+        "iso_withdrawn": {"text": "1986-02", "from": "1986-02", "to": "1986-02", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "PERU", "numeric": "604", "text": "1986-02"}
+        ],
         "replaced_by": "PEI",
         "conversion_rate": 1000.0,
         "note": "Alternative ISO 4217 code for the Peruvian Sol de Oro (PEH). Same currency, different code in earlier ISO editions. Withdrawn alongside PEH."
@@ -5139,6 +5389,10 @@
         "symbol": "C$",
         "entity": "Nicaragua",
         "withdrawn_date": "1991-04-30",
+        "iso_withdrawn": {"text": "1990-10", "from": "1990-10", "to": "1990-10", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "NICARAGUA", "numeric": "558", "text": "1990-10"}
+        ],
         "replaced_by": "NIO",
         "conversion_rate": 5000000.0,
         "note": "Revalued at 5000000:1 into the Córdoba Oro (NIO) on 1991-05-01. NIO remains Nicaragua's current currency."
@@ -5153,6 +5407,10 @@
         "symbol": "$",
         "entity": "Mexico",
         "withdrawn_date": "1992-12-31",
+        "iso_withdrawn": {"text": "1993-01", "from": "1993-01", "to": "1993-01", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "MEXICO", "numeric": "484", "text": "1993-01"}
+        ],
         "replaced_by": "MXN",
         "conversion_rate": 1000.0,
         "note": "Revalued at 1000:1 into the Nuevo Peso (MXN) on 1993-01-01. MXN remains Mexico's current currency. The numeric code 484 was reused by MXN after the revaluation."
@@ -5167,6 +5425,11 @@
         "symbol": "Z$",
         "entity": "Zimbabwe",
         "withdrawn_date": "2006-07-31",
+        "iso_withdrawn": {"text": "2008-08", "from": "2008-08", "to": "2008-08", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ZIMBABWE", "numeric": "716", "text": "2006-08"},
+          {"entity": "ZIMBABWE", "numeric": "716", "text": "2008-08"}
+        ],
         "replaced_by": "ZWN",
         "conversion_rate": 1000.0,
         "note": "Revalued at 1000:1 into the Zimbabwean Dollar (ZWN) on 2006-08-01. Part of the Zimbabwe currency chain: ZWD → ZWN → ZWR → ZWL → multi-currency → ZWG."
@@ -5181,6 +5444,10 @@
         "symbol": "Z$",
         "entity": "Zimbabwe",
         "withdrawn_date": "2008-07-31",
+        "iso_withdrawn": {"text": "2006-09", "from": "2006-09", "to": "2006-09", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ZIMBABWE", "numeric": "942", "text": "2006-09"}
+        ],
         "replaced_by": "ZWR",
         "conversion_rate": 10000000000.0,
         "note": "Revalued at 10000000000:1 (10 billion to 1) into the Zimbabwean Dollar (ZWR) on 2008-08-01 due to hyperinflation."
@@ -5195,6 +5462,10 @@
         "symbol": "Z$",
         "entity": "Zimbabwe",
         "withdrawn_date": "2009-02-01",
+        "iso_withdrawn": {"text": "2009-06", "from": "2009-06", "to": "2009-06", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ZIMBABWE", "numeric": "935", "text": "2009-06"}
+        ],
         "replaced_by": "ZWL",
         "conversion_rate": 1000000000000.0,
         "note": "Revalued at 1000000000000:1 (1 trillion to 1) into the Zimbabwean Dollar (ZWL) on 2009-02-02 due to hyperinflation."
@@ -5209,6 +5480,10 @@
         "symbol": "Z$",
         "entity": "Zimbabwe",
         "withdrawn_date": "2009-04-11",
+        "iso_withdrawn": {"text": "2024-09", "from": "2024-09", "to": "2024-09", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ZIMBABWE", "numeric": "932", "text": "2024-09"}
+        ],
         "replaced_by": "USD",
         "conversion_rate": 1.0,
         "note": "Suspended on 2009-04-12 when Zimbabwe adopted a multi-currency system. No meaningful fixed conversion rate — rate=1.0 is a placeholder indicating the chaotic transition. USD was the primary currency adopted."
@@ -5223,6 +5498,10 @@
         "symbol": "R$",
         "entity": "Zimbabwe",
         "withdrawn_date": "1980-04-17",
+        "iso_withdrawn": {"text": "1989-12", "from": "1989-12", "to": "1989-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ZIMBABWE", "numeric": "716", "text": "1989-12"}
+        ],
         "replaced_by": "ZWD",
         "conversion_rate": 1.0,
         "note": "Replaced at 1:1 by the Zimbabwean Dollar (ZWD) on 1980-04-18 when Rhodesia became Zimbabwe. Also listed under code RHD in some ISO editions."
@@ -5237,6 +5516,10 @@
         "symbol": "Z",
         "entity": "Democratic Republic of the Congo",
         "withdrawn_date": "1993-10-31",
+        "iso_withdrawn": {"text": "1994-02", "from": "1994-02", "to": "1994-02", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ZAIRE", "numeric": "180", "text": "1994-02"}
+        ],
         "replaced_by": "ZRN",
         "conversion_rate": 3000000.0,
         "note": "Revalued at 3000000:1 into the New Zaire (ZRN) on 1993-11-01. Part of the Zairean currency chain: ZRZ → ZRN → CDF."
@@ -5251,6 +5534,10 @@
         "symbol": "NZ",
         "entity": "Democratic Republic of the Congo",
         "withdrawn_date": "1997-06-30",
+        "iso_withdrawn": {"text": "1999-06", "from": "1999-06", "to": "1999-06", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ZAIRE", "numeric": "180", "text": "1999-06"}
+        ],
         "replaced_by": "CDF",
         "conversion_rate": 100000.0,
         "note": "Replaced at 100000:1 by the Congolese Franc (CDF) on 1997-07-01 when Zaire became the Democratic Republic of the Congo. CDF remains the DRC's current currency."
@@ -5265,6 +5552,10 @@
         "symbol": "ZK",
         "entity": "Zambia",
         "withdrawn_date": "2012-12-31",
+        "iso_withdrawn": {"text": "2012-12", "from": "2012-12", "to": "2012-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ZAMBIA", "numeric": "894", "text": "2012-12"}
+        ],
         "replaced_by": "ZMW",
         "conversion_rate": 1000.0,
         "note": "Revalued at 1000:1 into the Zambian Kwacha (ZMW) on 2013-01-01. ZMW remains Zambia's current currency."
@@ -5279,6 +5570,10 @@
         "symbol": "K",
         "entity": "Myanmar (formerly Burma)",
         "withdrawn_date": "1989-06-17",
+        "iso_withdrawn": {"text": "1990-02", "from": "1990-02", "to": "1990-02", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "BURMA", "numeric": "104", "text": "1990-02"}
+        ],
         "replaced_by": "MMK",
         "conversion_rate": 1.0,
         "note": "Renamed at 1:1 to the Myanmar Kyat (MMK) on 1989-06-18 when Burma was renamed Myanmar. The numeric code 104 was reused by MMK."
@@ -5293,6 +5588,10 @@
         "symbol": "M",
         "entity": "German Democratic Republic",
         "withdrawn_date": "1990-06-30",
+        "iso_withdrawn": {"text": "1990-07 to 1990-09", "from": "1990-07", "to": "1990-09", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "GERMAN DEMOCRATIC REPUBLIC", "numeric": "278", "text": "1990-07 to 1990-09"}
+        ],
         "replaced_by": "DEM",
         "conversion_rate": 1.0,
         "note": "Replaced at 1:1 by the Deutsche Mark (DEM) on 1990-07-01 during German reunification. The DEM was later replaced by EUR in 1999."
@@ -5307,6 +5606,10 @@
         "symbol": "₭",
         "entity": "Laos",
         "withdrawn_date": "1979-12-31",
+        "iso_withdrawn": {"text": "1979-12", "from": "1979-12", "to": "1979-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "LAO", "numeric": "418", "text": "1979-12"}
+        ],
         "replaced_by": "LAK",
         "conversion_rate": 100.0,
         "note": "Revalued at 100:1 into the Lao Kip (LAK) on 1980-01-01. LAK remains Laos's current currency. The numeric code 418 was reused by LAK."
@@ -5321,6 +5624,10 @@
         "symbol": "TJR",
         "entity": "Tajikistan",
         "withdrawn_date": "2000-10-29",
+        "iso_withdrawn": {"text": "2001-04", "from": "2001-04", "to": "2001-04", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "TAJIKISTAN", "numeric": "762", "text": "2001-04"}
+        ],
         "replaced_by": "TJS",
         "conversion_rate": 1000.0,
         "note": "Replaced at 1000:1 by the Tajikistani Somoni (TJS) on 2000-10-30. The Ruble was Tajikistan's transitional currency after independence from the Soviet Union."
@@ -5335,6 +5642,10 @@
         "symbol": "m",
         "entity": "Turkmenistan",
         "withdrawn_date": "2008-12-31",
+        "iso_withdrawn": {"text": "2009-01", "from": "2009-01", "to": "2009-01", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "TURKMENISTAN", "numeric": "795", "text": "2009-01"}
+        ],
         "replaced_by": "TMT",
         "conversion_rate": 5000.0,
         "note": "Revalued at 5000:1 into the Turkmenistani Manat (TMT) on 2009-01-01. TMT remains Turkmenistan's current currency."
@@ -5349,6 +5660,10 @@
         "symbol": "$",
         "entity": "East Timor",
         "withdrawn_date": "2002-01-01",
+        "iso_withdrawn": {"text": "2002-11", "from": "2002-11", "to": "2002-11", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "TIMOR-LESTE", "numeric": "626", "text": "2002-11"}
+        ],
         "replaced_by": "USD",
         "conversion_rate": 1.0,
         "note": "Replaced by the US Dollar on 2002-01-01 after East Timor's independence. No fixed conversion rate — USD was adopted as the transitional currency."
@@ -5363,6 +5678,10 @@
         "symbol": "₫",
         "entity": "Vietnam",
         "withdrawn_date": "1978-05-02",
+        "iso_withdrawn": {"text": "1989-1990", "from": "1989-01", "to": "1990-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "VIETNAM", "numeric": "704", "text": "1989-1990"}
+        ],
         "replaced_by": "VND",
         "conversion_rate": 1.0,
         "note": "Replaced at 1:1 by the Vietnamese Dong (VND) on 1978-05-03 after the reunification of Vietnam. The numeric code 704 was reused by VND."
@@ -5377,6 +5696,10 @@
         "symbol": "YD",
         "entity": "Yemen (formerly South Yemen)",
         "withdrawn_date": "1990-05-21",
+        "iso_withdrawn": {"text": "1991-09", "from": "1991-09", "to": "1991-09", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "YEMEN, DEMOCRATIC", "numeric": "720", "text": "1991-09"}
+        ],
         "replaced_by": "YER",
         "conversion_rate": 26.0,
         "note": "Replaced at 26:1 by the Yemeni Rial (YER) on 1990-05-22 after the unification of North and South Yemen."
@@ -5391,6 +5714,10 @@
         "symbol": "BAD",
         "entity": "Bosnia and Herzegovina",
         "withdrawn_date": "1998-06-21",
+        "iso_withdrawn": {"text": "1998-07", "from": "1998-07", "to": "1998-07", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "BOSNIA AND HERZEGOVINA", "numeric": "070", "text": "1998-07"}
+        ],
         "replaced_by": "BAM",
         "conversion_rate": 100.0,
         "note": "Replaced at 100:1 by the Convertible Mark (BAM) on 1998-06-22 after the Dayton Agreement."
@@ -5405,6 +5732,10 @@
         "symbol": "b$",
         "entity": "Bolivia",
         "withdrawn_date": "1986-12-31",
+        "iso_withdrawn": {"text": "1987-02", "from": "1987-02", "to": "1987-02", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "BOLIVIA", "numeric": "068", "text": "1987-02"}
+        ],
         "replaced_by": "BOB",
         "conversion_rate": 1000000.0,
         "note": "Revalued at 1000000:1 into the Boliviano (BOB) on 1987-01-01."
@@ -5419,6 +5750,10 @@
         "symbol": "CHC",
         "entity": "Switzerland",
         "withdrawn_date": "2004-12-31",
+        "iso_withdrawn": {"text": "2004-11", "from": "2004-11", "to": "2004-11", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "SWITZERLAND", "numeric": "948", "text": "2004-11"}
+        ],
         "replaced_by": "CHW",
         "conversion_rate": 1.0,
         "note": "WIR Bank electronic currency code. Replaced at 1:1 by CHW in 2005. Pegged 1:1 to CHF."
@@ -5433,6 +5768,10 @@
         "symbol": "CSD",
         "entity": "Yugoslavia",
         "withdrawn_date": "2006-10-24",
+        "iso_withdrawn": {"text": "2006-10", "from": "2006-10", "to": "2006-10", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "SERBIA AND MONTENEGRO", "numeric": "891", "text": "2006-10"}
+        ],
         "replaced_by": "RSD",
         "conversion_rate": 1.0,
         "note": "Replaced at 1:1 by the Serbian Dinar (RSD) on 2006-10-25 when Serbia and Montenegro split. Successor to YUM. Issued while the country was still named Yugoslavia (Serbia and Montenegro)."
@@ -5447,6 +5786,10 @@
         "symbol": "GEK",
         "entity": "Georgia",
         "withdrawn_date": "1995-10-01",
+        "iso_withdrawn": {"text": "1995-10", "from": "1995-10", "to": "1995-10", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "GEORGIA", "numeric": "268", "text": "1995-10"}
+        ],
         "replaced_by": "GEL",
         "conversion_rate": 1000000.0,
         "note": "Replaced at 1000000:1 by the Lari (GEL) on 1995-10-02. The Kuponi was Georgia's transitional currency after independence."
@@ -5461,6 +5804,10 @@
         "symbol": "GH₵",
         "entity": "Ghana",
         "withdrawn_date": "2007-06-30",
+        "iso_withdrawn": {"text": "2008-01", "from": "2008-01", "to": "2008-01", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "GHANA", "numeric": "288", "text": "2008-01"}
+        ],
         "replaced_by": "GHS",
         "conversion_rate": 10000.0,
         "note": "Revalued at 10000:1 into the Ghanaian Cedi (GHS) on 2007-07-01."
@@ -5475,6 +5822,10 @@
         "symbol": "GH₵",
         "entity": "Ghana",
         "withdrawn_date": "2007-06-30",
+        "iso_withdrawn": {"text": "2007-06", "from": "2007-06", "to": "2007-06", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "GHANA", "numeric": "939", "text": "2007-06"}
+        ],
         "replaced_by": "GHS",
         "conversion_rate": 10000.0,
         "note": "Alternative code for the old Ghanaian Cedi during the 2007 transition period. Same revaluation as GHC."
@@ -5489,6 +5840,10 @@
         "symbol": "E",
         "entity": "Equatorial Guinea",
         "withdrawn_date": "1985-01-01",
+        "iso_withdrawn": {"text": "1986-06", "from": "1986-06", "to": "1986-06", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "EQUATORIAL GUINEA", "numeric": "226", "text": "1986-06"}
+        ],
         "replaced_by": "XAF",
         "conversion_rate": 4.0,
         "note": "Replaced at 4:1 by the Central African CFA Franc (XAF) on 1985-01-02 when Equatorial Guinea joined the CFA zone."
@@ -5503,6 +5858,10 @@
         "symbol": "HRD",
         "entity": "Croatia",
         "withdrawn_date": "1994-05-29",
+        "iso_withdrawn": {"text": "1995-01", "from": "1995-01", "to": "1995-01", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "CROATIA", "numeric": "191", "text": "1995-01"}
+        ],
         "replaced_by": "HRK",
         "conversion_rate": 1000.0,
         "note": "Replaced at 1000:1 by the Croatian Kuna (HRK) on 1994-05-30."
@@ -5517,6 +5876,10 @@
         "symbol": "LTT",
         "entity": "Lithuania",
         "withdrawn_date": "1993-06-24",
+        "iso_withdrawn": {"text": "1993-07", "from": "1993-07", "to": "1993-07", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "LITHUANIA", "numeric": "440", "text": "1993-07"}
+        ],
         "replaced_by": "LTL",
         "conversion_rate": 100.0,
         "note": "Replaced at 100:1 by the Lithuanian Litas (LTL) on 1993-06-25. The Talonas was Lithuania's transitional currency after independence."
@@ -5531,6 +5894,10 @@
         "symbol": "LUC",
         "entity": "Luxembourg",
         "withdrawn_date": "1999-01-01",
+        "iso_withdrawn": {"text": "1990-03", "from": "1990-03", "to": "1990-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "LUXEMBOURG", "numeric": "989", "text": "1990-03"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 40.3399,
         "note": "Funds code pegged 1:1 to LUF. Withdrawn alongside LUF when Luxembourg adopted the Euro."
@@ -5545,6 +5912,10 @@
         "symbol": "LUL",
         "entity": "Luxembourg",
         "withdrawn_date": "1999-01-01",
+        "iso_withdrawn": {"text": "1990-03", "from": "1990-03", "to": "1990-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "LUXEMBOURG", "numeric": "988", "text": "1990-03"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 40.3399,
         "note": "Funds code pegged 1:1 to LUF. Withdrawn alongside LUF when Luxembourg adopted the Euro."
@@ -5559,6 +5930,10 @@
         "symbol": "LVR",
         "entity": "Latvia",
         "withdrawn_date": "1993-03-04",
+        "iso_withdrawn": {"text": "1994-12", "from": "1994-12", "to": "1994-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "LATVIA", "numeric": "428", "text": "1994-12"}
+        ],
         "replaced_by": "LVL",
         "conversion_rate": 200.0,
         "note": "Replaced at 200:1 by the Latvian Lats (LVL) on 1993-03-05. The Rublis was Latvia's transitional currency after independence."
@@ -5573,6 +5948,10 @@
         "symbol": "FMG",
         "entity": "Madagascar",
         "withdrawn_date": "2004-12-31",
+        "iso_withdrawn": {"text": "2004-12", "from": "2004-12", "to": "2004-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "MADAGASCAR", "numeric": "450", "text": "2004-12"}
+        ],
         "replaced_by": "MGA",
         "conversion_rate": 5.0,
         "note": "Replaced at 5:1 by the Malagasy Ariary (MGA) on 2005-01-01."
@@ -5601,6 +5980,10 @@
         "symbol": "MLF",
         "entity": "Mali",
         "withdrawn_date": "1984-01-01",
+        "iso_withdrawn": {"text": "1984-11", "from": "1984-11", "to": "1984-11", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "MALI", "numeric": "466", "text": "1984-11"}
+        ],
         "replaced_by": "XOF",
         "conversion_rate": 2.0,
         "note": "Replaced at 2:1 by the West African CFA Franc (XOF) on 1984-01-02 when Mali rejoined the CFA zone."
@@ -5615,6 +5998,10 @@
         "symbol": "£M",
         "entity": "Malta",
         "withdrawn_date": "1972-05-30",
+        "iso_withdrawn": {"text": "1983-06", "from": "1983-06", "to": "1983-06", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "MALTA", "numeric": "470", "text": "1983-06"}
+        ],
         "replaced_by": "MTL",
         "conversion_rate": 1.0,
         "note": "Replaced at 1:1 by the Maltese Lira (MTL) on 1972-05-31. MTL was later replaced by EUR in 2008."
@@ -5629,6 +6016,10 @@
         "symbol": "MRF",
         "entity": "Maldives",
         "withdrawn_date": "1981-01-31",
+        "iso_withdrawn": {"text": "1989-12", "from": "1989-12", "to": "1989-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "MALDIVES", "numeric": "462", "text": "1989-12"}
+        ],
         "replaced_by": "MVR",
         "conversion_rate": 1.0,
         "note": "Replaced at 1:1 by the Maldivian Rufiyaa (MVR) on 1981-02-01."
@@ -5643,6 +6034,10 @@
         "symbol": "MZE",
         "entity": "Mozambique",
         "withdrawn_date": "1980-06-15",
+        "iso_withdrawn": {"text": "1978 to 1981", "from": "1978-01", "to": "1981-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "MOZAMBIQUE", "numeric": "508", "text": "1978 to 1981"}
+        ],
         "replaced_by": "MZM",
         "conversion_rate": 1.0,
         "note": "Replaced at 1:1 by the Mozambican Metical (MZM) on 1980-06-16 after independence from Portugal."
@@ -5657,6 +6052,10 @@
         "symbol": "MT",
         "entity": "Mozambique",
         "withdrawn_date": "2006-06-30",
+        "iso_withdrawn": {"text": "2006-06", "from": "2006-06", "to": "2006-06", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "MOZAMBIQUE", "numeric": "508", "text": "2006-06"}
+        ],
         "replaced_by": "MZN",
         "conversion_rate": 1000.0,
         "note": "Revalued at 1000:1 into the Mozambican Metical (MZN) on 2006-07-01. MZN remains Mozambique's current currency."
@@ -5671,6 +6070,10 @@
         "symbol": "UM",
         "entity": "Mauritania",
         "withdrawn_date": "2017-12-31",
+        "iso_withdrawn": {"text": "2017-12", "from": "2017-12", "to": "2017-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "MAURITANIA", "numeric": "478", "text": "2017-12"}
+        ],
         "replaced_by": "MRU",
         "conversion_rate": 10.0,
         "note": "Revalued at 10:1 into the Mauritanian Ouguiya (MRU) on 2018-01-01."
@@ -5685,6 +6088,10 @@
         "symbol": "PLZ",
         "entity": "Poland",
         "withdrawn_date": "1994-12-31",
+        "iso_withdrawn": {"text": "1997-01", "from": "1997-01", "to": "1997-01", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "POLAND", "numeric": "616", "text": "1997-01"}
+        ],
         "replaced_by": "PLN",
         "conversion_rate": 10000.0,
         "note": "Revalued at 10000:1 into the Polish Zloty (PLN) on 1995-01-01. PLN remains Poland's current currency."
@@ -5699,6 +6106,10 @@
         "symbol": "R$",
         "entity": "Zimbabwe",
         "withdrawn_date": "1980-04-17",
+        "iso_withdrawn": {"text": "1978 to 1981", "from": "1978-01", "to": "1981-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "SOUTHERN RHODESIA", "numeric": "716", "text": "1978 to 1981"}
+        ],
         "replaced_by": "ZWD",
         "conversion_rate": 1.0,
         "note": "Replaced at 1:1 by the Zimbabwean Dollar (ZWD) on 1980-04-18 when Rhodesia became Zimbabwe. Also listed under code ZWC in some ISO editions. Same entity as ZWD/ZWC — Rhodesia became Zimbabwe on 1980-04-18."
@@ -5713,6 +6124,10 @@
         "symbol": "SDD",
         "entity": "Sudan",
         "withdrawn_date": "2007-01-09",
+        "iso_withdrawn": {"text": "2007-07", "from": "2007-07", "to": "2007-07", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "SUDAN", "numeric": "736", "text": "2007-07"}
+        ],
         "replaced_by": "SDG",
         "conversion_rate": 100.0,
         "note": "Replaced at 100:1 by the Sudanese Pound (SDG) on 2007-01-10."
@@ -5727,6 +6142,10 @@
         "symbol": "SDP",
         "entity": "Sudan",
         "withdrawn_date": "1992-01-08",
+        "iso_withdrawn": {"text": "1998-06", "from": "1998-06", "to": "1998-06", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "SUDAN", "numeric": "736", "text": "1998-06"}
+        ],
         "replaced_by": "SDD",
         "conversion_rate": 10.0,
         "note": "Replaced at 10:1 by the Sudanese Dinar (SDD) on 1992-01-09. SDP was Sudan's currency before the Dinar."
@@ -5741,6 +6160,10 @@
         "symbol": "Le",
         "entity": "Sierra Leone",
         "withdrawn_date": "2021-12-31",
+        "iso_withdrawn": {"text": "2023-12", "from": "2023-12", "to": "2023-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "SIERRA LEONE", "numeric": "694", "text": "2023-12"}
+        ],
         "replaced_by": "SLE",
         "conversion_rate": 1000.0,
         "note": "Revalued at 1000:1 into the Sierra Leonean Leone (SLE) on 2022-01-01."
@@ -5755,6 +6178,10 @@
         "symbol": "SRG",
         "entity": "Suriname",
         "withdrawn_date": "2003-12-31",
+        "iso_withdrawn": {"text": "2003-12", "from": "2003-12", "to": "2003-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "SURINAME", "numeric": "740", "text": "2003-12"}
+        ],
         "replaced_by": "SRD",
         "conversion_rate": 1000.0,
         "note": "Replaced at 1000:1 by the Surinamese Dollar (SRD) on 2004-01-01. SRD remains Suriname's current currency."
@@ -5769,6 +6196,10 @@
         "symbol": "Db",
         "entity": "São Tomé and Príncipe",
         "withdrawn_date": "2017-12-31",
+        "iso_withdrawn": {"text": "2017-12", "from": "2017-12", "to": "2017-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "SAO TOME AND PRINCIPE", "numeric": "678", "text": "2017-12"}
+        ],
         "replaced_by": "STN",
         "conversion_rate": 1000.0,
         "note": "Revalued at 1000:1 into the Dobra (STN) on 2018-01-01. STN remains the current currency."
@@ -5783,6 +6214,10 @@
         "symbol": "SUR",
         "entity": "Russia",
         "withdrawn_date": "1991-12-25",
+        "iso_withdrawn": {"text": "1990-12", "from": "1990-12", "to": "1990-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "UNION OF SOVIET SOCIALIST REPUBLICS", "numeric": "810", "text": "1990-12"}
+        ],
         "replaced_by": "RUR",
         "conversion_rate": 1.0,
         "note": "Replaced at 1:1 by the Russian Ruble (RUR) on 1991-12-26 after the dissolution of the Soviet Union. Each former Soviet republic later issued its own transitional currency. Part of the Soviet/Russian ruble chain: SUR → RUR → RUB."
@@ -5797,6 +6232,10 @@
         "symbol": "UAK",
         "entity": "Ukraine",
         "withdrawn_date": "1996-09-01",
+        "iso_withdrawn": {"text": "1996-09", "from": "1996-09", "to": "1996-09", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "UKRAINE", "numeric": "804", "text": "1996-09"}
+        ],
         "replaced_by": "UAH",
         "conversion_rate": 100000.0,
         "note": "Replaced at 100000:1 by the Ukrainian Hryvnia (UAH) on 1996-09-02."
@@ -5811,6 +6250,10 @@
         "symbol": "UGS",
         "entity": "Uganda",
         "withdrawn_date": "1987-05-14",
+        "iso_withdrawn": {"text": "1987-05", "from": "1987-05", "to": "1987-05", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "UGANDA", "numeric": "800", "text": "1987-05"}
+        ],
         "replaced_by": "UGX",
         "conversion_rate": 100.0,
         "note": "Revalued at 100:1 into the Ugandan Shilling (UGX) on 1987-05-15."
@@ -5825,6 +6268,10 @@
         "symbol": "UGW",
         "entity": "Uganda",
         "withdrawn_date": "1987-05-14",
+        "iso_withdrawn": {"text": "1989 to 1990", "from": "1989-01", "to": "1990-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "UGANDA", "numeric": "800", "text": "1989 to 1990"}
+        ],
         "replaced_by": "UGX",
         "conversion_rate": 100.0,
         "note": "Alternative code for the old Ugandan Shilling (UGS). Same revaluation event."
@@ -5839,6 +6286,10 @@
         "symbol": "UYN",
         "entity": "Uruguay",
         "withdrawn_date": "1975-06-30",
+        "iso_withdrawn": {"text": "1989-12", "from": "1989-12", "to": "1989-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "URUGUAY", "numeric": "858", "text": "1989-12"}
+        ],
         "replaced_by": "UYP",
         "conversion_rate": 1000.0,
         "note": "Revalued at 1000:1 into the Uruguayan New Peso (UYP) on 1975-07-01."
@@ -5853,6 +6304,10 @@
         "symbol": "UYP",
         "entity": "Uruguay",
         "withdrawn_date": "1992-12-31",
+        "iso_withdrawn": {"text": "1993-03", "from": "1993-03", "to": "1993-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "URUGUAY", "numeric": "858", "text": "1993-03"}
+        ],
         "replaced_by": "UYU",
         "conversion_rate": 1000.0,
         "note": "Revalued at 1000:1 into the Uruguayan Peso (UYU) on 1993-01-01. UYU remains Uruguay's current currency."
@@ -5867,6 +6322,10 @@
         "symbol": "Bs",
         "entity": "Venezuela",
         "withdrawn_date": "2007-12-31",
+        "iso_withdrawn": {"text": "2008-01", "from": "2008-01", "to": "2008-01", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "VENEZUELA", "numeric": "862", "text": "2008-01"}
+        ],
         "replaced_by": "VEF",
         "conversion_rate": 1000.0,
         "note": "Revalued at 1000:1 into the Venezuelan Bolívar Fuerte (VEF) on 2008-01-01."
@@ -5881,6 +6340,12 @@
         "symbol": "Bs.F",
         "entity": "Venezuela",
         "withdrawn_date": "2018-08-19",
+        "iso_withdrawn": {"text": "2018-08", "from": "2018-08", "to": "2018-08", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "VENEZUELA", "numeric": "937", "text": "2011-12"},
+          {"entity": "VENEZUELA (BOLIVARIAN REPUBLIC OF)", "numeric": "937", "text": "2016-02"},
+          {"entity": "VENEZUELA (BOLIVARIAN REPUBLIC OF)", "numeric": "937", "text": "2018-08"}
+        ],
         "replaced_by": "VES",
         "conversion_rate": 100000.0,
         "note": "Revalued at 100000:1 into the Venezuelan Bolívar Soberano (VES) on 2018-08-20."
@@ -5895,6 +6360,11 @@
         "symbol": "ZAL",
         "entity": "South Africa",
         "withdrawn_date": "1995-03-12",
+        "iso_withdrawn": {"text": "1995-03", "from": "1995-03", "to": "1995-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "LESOTHO", "numeric": "991", "text": "1995-03"},
+          {"entity": "SOUTH AFRICA", "numeric": "991", "text": "1995-03"}
+        ],
         "replaced_by": "ZAR",
         "conversion_rate": 1.0,
         "note": "Funds code for the Financial Rand. Withdrawn on 1995-03-13 when South Africa unified its dual exchange rate system."
@@ -5923,6 +6393,10 @@
         "symbol": "Pts",
         "entity": "Andorra",
         "withdrawn_date": "1999-01-01",
+        "iso_withdrawn": {"text": "2003-07", "from": "2003-07", "to": "2003-07", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ANDORRA", "numeric": "020", "text": "2003-07"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 166.386,
         "note": "Irrevocably fixed conversion rate to EUR per ECB Council Regulation (EC) No 2866/98. Pegged 1:1 to ESP."
@@ -5937,6 +6411,10 @@
         "symbol": "؋",
         "entity": "Afghanistan",
         "withdrawn_date": "2003-01-01",
+        "iso_withdrawn": {"text": "2003-01", "from": "2003-01", "to": "2003-01", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "AFGHANISTAN", "numeric": "004", "text": "2003-01"}
+        ],
         "replaced_by": "AFN",
         "conversion_rate": 1000.0,
         "note": "Revalued at 1000:1 into the Afghan Afghani (AFN) on 2003-01-02."
@@ -5951,6 +6429,10 @@
         "symbol": "L",
         "entity": "Albania",
         "withdrawn_date": "1965-08-15",
+        "iso_withdrawn": {"text": "1989-12", "from": "1989-12", "to": "1989-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ALBANIA", "numeric": "008", "text": "1989-12"}
+        ],
         "replaced_by": "ALL",
         "conversion_rate": 1.0,
         "note": "Replaced at 1:1 by the Albanian Lek (ALL) on 1965-08-16. ALL remains Albania's current currency."
@@ -5965,6 +6447,10 @@
         "symbol": "₼",
         "entity": "Azerbaijan",
         "withdrawn_date": "2006-12-31",
+        "iso_withdrawn": {"text": "2005-12", "from": "2005-12", "to": "2005-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "AZERBAIJAN", "numeric": "031", "text": "2005-12"}
+        ],
         "replaced_by": "AZN",
         "conversion_rate": 5000.0,
         "note": "Revalued at 5000:1 into the Azerbaijani Manat (AZN) on 2007-01-01. AZN remains Azerbaijan's current currency."
@@ -5979,6 +6465,10 @@
         "symbol": "Pts",
         "entity": "Spain",
         "withdrawn_date": "1999-01-01",
+        "iso_withdrawn": {"text": "1978 to 1981", "from": "1978-01", "to": "1981-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "SPAIN", "numeric": "996", "text": "1978 to 1981"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 166.386,
         "note": "Funds code for Spanish Peseta Account A. Withdrawn alongside ESP when Spain adopted the Euro."
@@ -5993,6 +6483,10 @@
         "symbol": "Pts",
         "entity": "Spain",
         "withdrawn_date": "1999-01-01",
+        "iso_withdrawn": {"text": "1994-12", "from": "1994-12", "to": "1994-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "SPAIN", "numeric": "995", "text": "1994-12"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 166.386,
         "note": "Funds code for Spanish Peseta Account B. Withdrawn alongside ESP when Spain adopted the Euro."
@@ -6007,6 +6501,10 @@
         "symbol": "ILP",
         "entity": "Israel",
         "withdrawn_date": "1980-02-23",
+        "iso_withdrawn": {"text": "1978 to 1981", "from": "1978-01", "to": "1981-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ISRAEL", "numeric": "376", "text": "1978 to 1981"}
+        ],
         "replaced_by": "ILR",
         "conversion_rate": 10.0,
         "note": "Revalued at 10:1 into the Israeli Shekel (ILR) on 1980-02-24."
@@ -6021,6 +6519,10 @@
         "symbol": "IS",
         "entity": "Israel",
         "withdrawn_date": "1985-12-31",
+        "iso_withdrawn": {"text": "1989 to 1990", "from": "1989-01", "to": "1990-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ISRAEL", "numeric": "376", "text": "1989 to 1990"}
+        ],
         "replaced_by": "ILS",
         "conversion_rate": 1000.0,
         "note": "Revalued at 1000:1 into the Israeli New Shekel (ILS) on 1986-01-01. ILS remains Israel's current currency."
@@ -6035,6 +6537,10 @@
         "symbol": "kr",
         "entity": "Iceland",
         "withdrawn_date": "1980-12-31",
+        "iso_withdrawn": {"text": "1989 to 1990", "from": "1989-01", "to": "1990-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ICELAND", "numeric": "352", "text": "1989 to 1990"}
+        ],
         "replaced_by": "ISK",
         "conversion_rate": 1.0,
         "note": "Replaced at 1:1 by the Icelandic Króna (ISK) on 1981-01-01. ISK remains Iceland's current currency."
@@ -6049,6 +6555,10 @@
         "symbol": "L",
         "entity": "Lesotho",
         "withdrawn_date": "1985-01-01",
+        "iso_withdrawn": {"text": "1985-05", "from": "1985-05", "to": "1985-05", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "LESOTHO", "numeric": "426", "text": "1985-05"}
+        ],
         "replaced_by": "LSL",
         "conversion_rate": 1.0,
         "note": "Replaced at 1:1 by the Lesotho Loti (LSL) on 1985-01-02. LSL remains Lesotho's current currency, pegged 1:1 to ZAR."
@@ -6077,6 +6587,10 @@
         "symbol": "ROL",
         "entity": "Romania",
         "withdrawn_date": "1952-01-27",
+        "iso_withdrawn": {"text": "1989 to 1990", "from": "1989-01", "to": "1990-12", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ROMANIA", "numeric": "642", "text": "1989 to 1990"}
+        ],
         "replaced_by": "ROL",
         "conversion_rate": 100.0,
         "note": "Revalued at 100:1 into the Romanian Leu (ROL) on 1952-01-28. ROL was later revalued into RON in 2005."
@@ -6133,6 +6647,10 @@
         "symbol": "CUC$",
         "entity": "Cuba",
         "withdrawn_date": "2021-06-30",
+        "iso_withdrawn": {"text": "2021-06", "from": "2021-06", "to": "2021-06", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "CUBA", "numeric": "931", "text": "2021-06"}
+        ],
         "replaced_by": "CUP",
         "conversion_rate": 0.041666666666666664,
         "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2021-06. ISO 4217 amendment 178 (SIX, 4 February 2025) moved CUC to List Three: withdrawal from circulation began on 1 January 2021 under Resolución 177/2020 of the Banco Central de Cuba and was completed on 30 June 2021. Conversion rate from Resolución 177/2020 (Gaceta Oficial No. 73 Extraordinaria, 10 December 2020; source_url is a mirror of that issue), artículo TERCERO: banks and exchange houses exchanged CUC at \"veinticuatro (24) pesos cubanos por un (1) peso convertible\", hence 1/24 CUC per CUP. Artículo UNDÉCIMO converted the bank balances of state bodies and state enterprises at one CUP per CUC, and other balances at 24."
@@ -6147,6 +6665,10 @@
         "symbol": "USS",
         "entity": "United States",
         "withdrawn_date": "2014-03-28",
+        "iso_withdrawn": {"text": "2014-03", "from": "2014-03", "to": "2014-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "UNITED STATES", "numeric": "998", "text": "2014-03"}
+        ],
         "replaced_by": "USD",
         "conversion_rate": 1.0,
         "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2014-03. ISO 4217 amendment 158 (SIX, 28 March 2014), with immediate effect, removed USS 998 from Tables A.1 and A.2 and added it to Table A.3: \"The US Dollar (Same day) is no longer in use and therefore will be removed from the ISO 4217 lists.\" USS was a funds code for same-day settlement of the US dollar, not a separate currency: one USS was one USD, so conversion_rate is 1.0, as for the funds codes BEC, BEL, LUC, LUL, ESA and ESB, whose rate is their currency's."
@@ -6161,6 +6683,12 @@
         "symbol": "ƒ",
         "entity": "Curaçao and Sint Maarten",
         "withdrawn_date": "2025-06-30",
+        "iso_withdrawn": {"text": "2025-03", "from": "2025-03", "to": "2025-03", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "CURAÇAO", "numeric": "532", "text": "2025-03"},
+          {"entity": "NETHERLANDS ANTILLES", "numeric": "532", "text": "2010-10"},
+          {"entity": "SINT MAARTEN (DUTCH PART)", "numeric": "532", "text": "2025-03"}
+        ],
         "replaced_by": "XCG",
         "conversion_rate": 1.0,
         "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2025-03 for CURAÇAO and for SINT MAARTEN (DUTCH PART); an earlier entry for NETHERLANDS ANTILLES reads 2010-10. Replaced by the Caribbean Guilder (XCG), legal tender as of 31 March 2025. Centrale Bank van Curaçao en Sint Maarten: \"The two currencies will co-circulate for 3 months as of March 31, 2025.\" \"This means that you can make cash payments in NAf until June 30, 2025.\" \"The exchange rate between the Netherlands-Antillean guilder and the Caribbean guilder is 1:1.\" withdrawn_date is that last day of cash payment; List Three's month is the introduction of XCG. ANG can still be exchanged at the CBCS until 31 March 2055."
@@ -6175,6 +6703,10 @@
         "symbol": "ECU",
         "entity": "European Union",
         "withdrawn_date": "1998-12-31",
+        "iso_withdrawn": {"text": "1999-01", "from": "1999-01", "to": "1999-01", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "EUROPEAN MONETARY CO-OPERATION FUND (EMCF)", "numeric": "954", "text": "1999-01"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 1.0,
         "note": "Replaced at 1:1 by the Euro (EUR) on 1999-01-01. The ECU was a basket of European currencies used as a unit of account before the Euro's launch."
@@ -6189,6 +6721,10 @@
         "symbol": "XFO",
         "entity": "Bank for International Settlements",
         "withdrawn_date": "2003-12-31",
+        "iso_withdrawn": {"text": "2006-10", "from": "2006-10", "to": "2006-10", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ZZ01_Gold-Franc", "numeric": null, "text": "2006-10"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 1.0,
         "note": "Special settlement currency used by the BIS for international rail transport liabilities. Withdrawn from ISO 4217 in 2003. Withdrawn without a direct currency successor."
@@ -6203,6 +6739,10 @@
         "symbol": "XFU",
         "entity": "International Union of Railways",
         "withdrawn_date": "2013-12-31",
+        "iso_withdrawn": {"text": "2013-11", "from": "2013-11", "to": "2013-11", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ZZ05_UIC-Franc", "numeric": null, "text": "2013-11"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 1.0,
         "note": "Special settlement currency used by the International Union of Railways (UIC) for cross-border rail tariffs. Withdrawn from ISO 4217 in 2013."
@@ -6217,6 +6757,10 @@
         "symbol": "XRE",
         "entity": "RINET",
         "withdrawn_date": "1999-12-31",
+        "iso_withdrawn": {"text": "1999-11", "from": "1999-11", "to": "1999-11", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "ZZ02_RINET Funds Code", "numeric": null, "text": "1999-11"}
+        ],
         "replaced_by": "EUR",
         "conversion_rate": 1.0,
         "note": "Reinsurance and insurance network settlement currency. Withdrawn from ISO 4217."
