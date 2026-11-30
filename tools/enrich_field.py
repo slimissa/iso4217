@@ -288,6 +288,51 @@ def transform_code_lifetime(data: dict, text: str) -> str:
     return new_text
 
 
+# v1.10.0 (ADR 0018, the v1.9.7 numeric_reused gap): `--check` also re-derives values that are already set. A transform
+# only inserts a missing field, so before this a wrong value passed (an XCG numeric_reused of false passed in v1.9.7).
+
+def recheck_classification(data: dict) -> list[str]:
+    return [f"{e['code']}: classification is {e['classification']!r}, derives {derive_classification(e, data)!r}"
+            for e in data["currencies"]["active"]
+            if "classification" in e and e["classification"] != derive_classification(e, data)]
+
+
+def recheck_numeric_reused(data: dict) -> list[str]:
+    return [f"{e['code']}: numeric_reused is {e['numeric_reused']!r}, derives {derive_numeric_reused(e, data)!r}"
+            for e in data["currencies"]["active"]
+            if "numeric_reused" in e and e["numeric_reused"] != derive_numeric_reused(e, data)]
+
+
+def recheck_code_lifetime(data: dict) -> list[str]:
+    # `from` stays null until a primary source documents an assignment date (ADR 0006). `to` equals withdrawn_date where
+    # that is set; where ADR 0018 made withdrawn_date null, `to` keeps its v1.9.7 value until ADR 0006 is revised, so
+    # there is nothing to derive it from and it is not re-checked.
+    out = []
+    for e in data["currencies"]["withdrawn"]:
+        lt = e.get("code_lifetime")
+        if not isinstance(lt, dict):
+            continue
+        if lt.get("from") is not None:
+            out.append(f"{e['code']}: code_lifetime.from is {lt['from']!r}; no primary source table exists, so it derives null")
+        if e.get("withdrawn_date") is not None and lt.get("to") != e["withdrawn_date"]:
+            out.append(f"{e['code']}: code_lifetime.to is {lt.get('to')!r}, withdrawn_date is {e['withdrawn_date']!r}")
+    return out
+
+
+def recheck_source_url(data: dict) -> list[str]:
+    # Not re-derived: the derivation is a fallback for a missing URL, and a curated source (CUC's Gaceta, USS's amendment,
+    # ANG's CBCS page) rightly differs from it. check_provenance.py owns the rules a set URL must meet.
+    return []
+
+
+RECHECKS: dict[str, Callable[[dict], list[str]]] = {
+    "classification": recheck_classification,
+    "numeric_reused": recheck_numeric_reused,
+    "source_url": recheck_source_url,
+    "code_lifetime": recheck_code_lifetime,
+}
+
+
 # Registry of modes.
 FIELDS: dict[str, Callable[[dict, str], str]] = {
     "classification": transform_classification,
@@ -402,6 +447,11 @@ def main(argv: Optional[list[str]] = None) -> int:
     changed = new_text != original_text
 
     if args.check:
+        wrong = RECHECKS[args.field](data)
+        for line in wrong:
+            print(f"WRONG: {line}")
+        if wrong:
+            return EXIT_CHANGES_PENDING
         if changed:
             print(f"PENDING: {args.field} has changes to apply")
             return EXIT_CHANGES_PENDING

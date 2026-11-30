@@ -18,9 +18,12 @@ clearly-missed cycle without being noisy on a healthy schedule.
 The threshold is a suggestion, not a fact. Override it with
 --threshold when a stricter or looser policy is warranted.
 
+v1.10.0 (ADR 0018): it also reads every `recheck_date` (withdrawn and historical_non_iso records whose legal-tender day
+has no issuer source yet) and fails the day after one has passed, so a sourcing deadline cannot lapse silently.
+
 Exit codes:
-    0  meta.updated is within threshold
-    1  meta.updated is older than threshold
+    0  meta.updated is within threshold and no recheck_date has passed
+    1  meta.updated is older than threshold, or a recheck_date has passed
     2  fatal (missing file, invalid JSON, unparseable or future date)
 
 Usage:
@@ -242,9 +245,26 @@ def main(argv: Optional[list[str]] = None) -> int:
     else:
         print(report_text(updated, delta, args.threshold, stale, future))
 
-    if future or stale:
+    overdue = overdue_rechecks(args.root, today)
+    for code, when in overdue:
+        print(f"FAIL: {code}: recheck_date {when} has passed; source its legal-tender day or set a new recheck date "
+              f"(ADR 0018)", file=sys.stderr)
+
+    if future or stale or overdue:
         return EXIT_STALE
     return EXIT_OK
+
+
+def overdue_rechecks(root: Path, today: date) -> list[tuple[str, str]]:
+    """(code, recheck_date) for every record whose recheck_date is before `today` (v1.10.0, ADR 0018)."""
+    data = json.loads((root / "iso4217.json").read_text(encoding="utf-8"))
+    records = list(data.get("currencies", {}).get("withdrawn", [])) + list(data.get("historical_non_iso", []))
+    out = []
+    for rec in records:
+        when = rec.get("recheck_date")
+        if isinstance(when, str) and date.fromisoformat(when) < today:
+            out.append((rec.get("code", "?"), when))
+    return out
 
 
 if __name__ == "__main__":

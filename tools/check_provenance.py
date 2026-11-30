@@ -81,7 +81,27 @@ def data_fields(registry: dict) -> dict[str, set[str]]:
     for section in (registry.get("non_iso") or {}).values():
         for entry in section or []:
             add("non_iso", entry)
+    for entry in registry.get("historical_non_iso") or []:
+        add("historical_non_iso", entry)
     return found
+
+
+def adr_0018_findings(registry: dict) -> list[str]:
+    """ADR 0018's source rules (v1.10.0): a legal-tender day names its issuer source, never iso.org; a code ISO never
+    listed cites no iso.org page at all."""
+    out: list[str] = []
+    records = [("withdrawn", e) for e in (registry.get("currencies") or {}).get("withdrawn") or []]
+    records += [("historical_non_iso", e) for e in registry.get("historical_non_iso") or []]
+    for kind, rec in records:
+        code = rec.get("code", "?")
+        day, src = rec.get("legal_tender_end"), rec.get("legal_tender_end_source")
+        if day is not None and not src:
+            out.append(f"{kind} {code}: legal_tender_end {day} has no legal_tender_end_source (ADR 0018)")
+        if src and "iso.org" in src:
+            out.append(f"{kind} {code}: legal_tender_end_source points at iso.org, which is not the issuer (ADR 0018)")
+        if kind == "historical_non_iso" and "iso.org" in json.dumps(rec):
+            out.append(f"historical_non_iso {code}: cites iso.org, which does not list the code (ADR 0018)")
+    return out
 
 
 def parse_table(doc: str) -> list[dict[str, str]]:
@@ -120,7 +140,7 @@ def _name(cell: str) -> str:
 def findings(registry: dict, doc: str, root: Path) -> list[str]:
     fields = data_fields(registry)
     rows = parse_table(doc)
-    out: list[str] = []
+    out: list[str] = adr_0018_findings(registry)
     seen: dict[str, int] = {}
     for row in rows:
         name = _name(row["Field"])

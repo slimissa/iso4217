@@ -1,0 +1,110 @@
+"""ADR 0018's enforcement table, v1.10.0 (A2 patch 11). Each rule fails on its own defect.
+
+  No month-derived days          here: a day on the first or last of ISO's month needs an issuer source
+  Source required, not iso.org   tools/check_provenance.py
+  No ISO claim outside List 3    tools/check_provenance.py, tools/validate.py
+  No placeholder rates           tests/test_conversion_rates.py
+  Re-check existing values       tools/enrich_field.py --check (the v1.9.7 numeric_reused gap)
+  Recheck dates                  tools/check_registry_freshness.py fails the day after a recheck_date
+"""
+from __future__ import annotations
+
+import calendar
+import copy
+import json
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from tools import check_provenance as cp  # noqa: E402
+
+TEXT = (ROOT / "iso4217.json").read_text(encoding="utf-8")
+REGISTRY = json.loads(TEXT)
+WITHDRAWN = REGISTRY["currencies"]["withdrawn"]
+
+
+def _month_edges(month: str) -> set[str]:
+    y, m = map(int, month.split("-"))
+    return {f"{month}-01", f"{month}-{calendar.monthrange(y, m)[1]:02d}"}
+
+
+def month_derived(records: list[dict]) -> list[str]:
+    """Codes whose legal_tender_end is the first or last day of an iso_withdrawn month with no issuer source."""
+    out = []
+    for r in records:
+        day, iso = r.get("legal_tender_end"), r.get("iso_withdrawn")
+        if day is None or not iso:
+            continue
+        edges = _month_edges(iso["from"]) | _month_edges(iso["to"])
+        src = r.get("legal_tender_end_source") or ""
+        if day in edges and (not src or "iso.org" in src):
+            out.append(r["code"])
+    return out
+
+
+def test_no_day_is_derived_from_isos_month():
+    assert month_derived(WITHDRAWN) == []
+
+
+def test_a_month_derived_day_without_a_source_fails():
+    frf = copy.deepcopy(next(r for r in WITHDRAWN if r["code"] == "FRF"))
+    frf.update(legal_tender_end="2002-03-31", legal_tender_end_source=None)
+    assert month_derived([frf]) == ["FRF"]
+    frf.update(legal_tender_end_source="https://www.iso.org/obp/ui/")
+    assert month_derived([frf]) == ["FRF"]
+
+
+def test_cucs_day_is_on_the_month_edge_and_passes_because_its_issuer_states_it():
+    cuc = next(r for r in WITHDRAWN if r["code"] == "CUC")
+    assert cuc["legal_tender_end"] in _month_edges(cuc["iso_withdrawn"]["to"])
+    assert month_derived([cuc]) == []
+
+
+@pytest.mark.parametrize("change, expected", [
+    ({"legal_tender_end": "2002-02-17", "legal_tender_end_source": None}, "has no legal_tender_end_source"),
+    ({"legal_tender_end": "2002-02-17", "legal_tender_end_source": "https://www.iso.org/obp/ui/"}, "points at iso.org"),
+])
+def test_provenance_requires_an_issuer_source(change, expected):
+    doc = copy.deepcopy(REGISTRY)
+    doc["currencies"]["withdrawn"][0].update(change)
+    assert any(expected in f for f in cp.adr_0018_findings(doc))
+
+
+def test_provenance_refuses_iso_org_in_historical_non_iso():
+    doc = copy.deepcopy(REGISTRY)
+    doc["historical_non_iso"][0]["note"] += " See https://www.iso.org/obp/ui/."
+    assert any("cites iso.org" in f for f in cp.adr_0018_findings(doc))
+
+
+def test_the_real_registry_has_no_adr_0018_finding():
+    assert cp.adr_0018_findings(REGISTRY) == []
+
+
+def test_enrich_field_rechecks_a_value_already_set(tmp_path):
+    # The v1.9.7 gap: XCG's numeric_reused set to false passed --check, which only inserted missing fields.
+    old = '"code": "XCG",\n        "source_url": "https://www.caribbean-guilder.com/faq",\n        "numeric_reused": true,'
+    assert TEXT.count(old) == 1
+    reg = tmp_path / "iso4217.json"
+    reg.write_text(TEXT.replace(old, old.replace("true", "false")), encoding="utf-8")
+    r = subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "enrich_field.py"), "--field", "numeric_reused",
+                        "--check", "--registry", str(reg)], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 1 and "WRONG: XCG: numeric_reused is False, derives True" in r.stdout
+
+
+def _freshness(today: str) -> subprocess.CompletedProcess:
+    return subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "check_registry_freshness.py"), "--today", today,
+                           "--threshold", "100000"], capture_output=True, text=True, timeout=60)
+
+
+def test_recheck_dates_hold_until_the_deadline_and_fail_the_day_after():
+    deadlines = {r["recheck_date"] for r in WITHDRAWN + REGISTRY["historical_non_iso"] if r.get("recheck_date")}
+    assert deadlines == {"2027-06-30"}
+    assert _freshness("2027-06-30").returncode == 0
+    late = _freshness("2027-07-01")
+    assert late.returncode == 1 and "recheck_date 2027-06-30 has passed" in late.stderr
