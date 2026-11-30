@@ -6,7 +6,8 @@ publication date, derived from SIX's XML by `tools/six_facts.py --list three` (t
 `iso_withdrawn` and `iso_entries` from that fixture on its own, without tools/fill_iso_withdrawn.py, and requires:
 
   1. every withdrawn record whose code List Three lists carries exactly those two values;
-  2. every withdrawn record whose code List Three does not list is a named, dated exception, and carries neither field;
+  2. no withdrawn record's code is outside List Three: since v1.10.0 (A2) those codes are in the top-level
+     historical_non_iso list, which makes no ISO claim;
   3. every List Three code is withdrawn, active (List Three records an old denomination or entity of a current code), or a
      named, dated exception.
 
@@ -36,18 +37,8 @@ MOVES_IN_A2 = "moves in A2 per ADR 0018"
 
 # code -> (kind, reason, expiry)
 EXCEPTIONS = {
-    # In `withdrawn`, absent from List Three: v1.10.0 session A2 moves them to `historical_non_iso` (ADR 0018).
-    "ADF": ("not_in_list_three", MOVES_IN_A2, "2027-03-31"),
-    "MCF": ("not_in_list_three", MOVES_IN_A2, "2027-03-31"),
-    "SML": ("not_in_list_three", MOVES_IN_A2, "2027-03-31"),
-    "VAL": ("not_in_list_three", MOVES_IN_A2, "2027-03-31"),
-    "ARL": ("not_in_list_three", MOVES_IN_A2, "2027-03-31"),
-    "ARM": ("not_in_list_three", MOVES_IN_A2, "2027-03-31"),
-    "MKN": ("not_in_list_three", MOVES_IN_A2, "2027-03-31"),
-    "YUG": ("not_in_list_three", MOVES_IN_A2, "2027-03-31"),
-    "YUO": ("not_in_list_three", MOVES_IN_A2, "2027-03-31"),
-    "YUR": ("not_in_list_three", MOVES_IN_A2, "2027-03-31"),
-    "MXN_OLD": ("not_in_list_three", MOVES_IN_A2, "2027-03-31"),
+    # The 11 codes in `withdrawn` that List Three does not list (ADF, MCF, SML, VAL, ARL, ARM, MKN, YUG, YUO, YUR, MXN_OLD)
+    # moved to `historical_non_iso` in v1.10.0 (A2), as ADR 0018 says; their exceptions went with them.
     # In List Three (945, WthdrwlDt 2005-10), absent from the registry: A2 adds it to `withdrawn` (ADR 0018).
     "AYM": ("not_in_registry", MOVES_IN_A2, "2027-03-31"),
 }
@@ -93,10 +84,48 @@ class TestEveryWithdrawnRecord:
         unexplained = sorted(c for c in missing if EXCEPTIONS.get(c, ("",))[0] != "not_in_list_three")
         assert not unexplained, f"withdrawn but not in List Three, with no exception: {unexplained}"
 
-    @pytest.mark.parametrize("code", sorted(c for c, e in EXCEPTIONS.items() if e[0] == "not_in_list_three"))
-    def test_a_code_list_three_does_not_list_carries_no_iso_claim(self, code):
-        record = WITHDRAWN.get(code, {})
-        assert "iso_withdrawn" not in record and "iso_entries" not in record
+    def test_no_withdrawn_code_is_outside_list_three(self):
+        # Since v1.10.0 (A2) the exception list has no "not_in_list_three" entry: every such code moved out.
+        assert set(WITHDRAWN) <= set(ROWS)
+
+
+HISTORICAL = {h["code"]: h for h in REGISTRY.get("historical_non_iso", [])}
+
+
+class TestHistoricalNonIso:
+    """ADR 0018: the codes ISO never listed live in the top-level historical_non_iso list and make no ISO claim."""
+
+    def test_they_are_the_eleven_codes_list_three_does_not_list(self):
+        assert set(HISTORICAL) == {"ADF", "MCF", "SML", "VAL", "ARL", "ARM", "MKN", "YUG", "YUO", "YUR", "MXN_OLD"}
+
+    @pytest.mark.parametrize("code", sorted(HISTORICAL))
+    def test_each_is_absent_from_list_three_and_from_withdrawn(self, code):
+        assert code not in ROWS and code not in WITHDRAWN and code not in ACTIVE
+
+    def test_mxn_old_is_the_synthetic_one_and_names_mxp(self):
+        mxn = HISTORICAL["MXN_OLD"]
+        assert (mxn["synthetic"], mxn["iso_equivalent"]) == (True, "MXP")
+        assert mxn["origin"]["source"].endswith("/docs/decisions/withdrawn-codes.md")
+        assert "MXP" in ROWS  # what it stands for is in List Three
+
+    def test_the_other_ten_have_no_source_for_their_existence(self):
+        # The repository's history (CHANGELOG 1.3.0, tools/parse_source.py, the ADRs) names no source for these
+        # codes; ADR 0018 says such a code is removed, but removal is the owner's call (A2 brief, D2). Kept, origin null.
+        nulls = {c for c, h in HISTORICAL.items() if h["origin"] is None}
+        assert nulls == set(HISTORICAL) - {"MXN_OLD"}
+        assert all(HISTORICAL[c]["synthetic"] is False and HISTORICAL[c]["iso_equivalent"] is None for c in nulls)
+
+    @pytest.mark.parametrize("code", sorted(HISTORICAL))
+    def test_no_day_without_an_issuer_source(self, code):
+        rec = HISTORICAL[code]
+        assert (rec["legal_tender_end"], rec["legal_tender_end_source"], rec["withdrawn_date"], rec["recheck_date"]) == (
+            None, None, None, "2027-06-30")
+
+    @pytest.mark.parametrize("code", sorted(HISTORICAL))
+    def test_each_carries_no_iso_claim(self, code):
+        rec = HISTORICAL[code]
+        assert not {"iso_withdrawn", "iso_entries", "source_url"} & set(rec)
+        assert "iso.org" not in json.dumps(rec)
 
 
 class TestEveryListThreeCode:

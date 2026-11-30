@@ -217,8 +217,9 @@ MUTANTS = [
     M("Z11-ang-back-in-the-curated-set", "c03", "ACTIVE_ISO_CODES still lists ANG",
       [(PARSE, '"AED", "AFN", "ALL", "AMD", "AOA",', '"AED", "AFN", "ALL", "AMD", "ANG", "AOA",')],
       DATA_T, "TestTheCuratedActiveSet"),
-    M("Z12-readme-withdrawn-count-not-updated", "c03", "README still says 138 withdrawn after the ANG move",
-      [("README.md", "| **Withdrawn ISO 4217 currencies** | 139 —", "| **Withdrawn ISO 4217 currencies** | 138 —")],
+    # Z12 since v1.10.0 (A2): the count moved to 128 when 11 codes left for historical_non_iso.
+    M("Z12-readme-withdrawn-count-not-updated", "c03", "README still says 139 withdrawn after the historical_non_iso move",
+      [("README.md", "| **Withdrawn ISO 4217 currencies** | 128 —", "| **Withdrawn ISO 4217 currencies** | 139 —")],
       DATA_T, "TestReadmeCounts"),
     M("Z13-list-three-not-named", "c04", "verified_against names List One but drops List Three",
       [(REG, ',\n      "SIX ISO 4217 List Three (published 2026-01-01)"\n    ],', '\n    ],')],

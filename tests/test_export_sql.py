@@ -1066,8 +1066,10 @@ class TestRealProject:
         )
 
     def test_ansi_file_has_mxn_old(self):
+        # v1.10.0: MXN_OLD left `withdrawn` for the top-level historical_non_iso list (ADR 0018). Until the exports
+        # carry that list (A2 patch 09), the SQL holds ISO's two lists only.
         sql = (PROJECT_ROOT / "iso4217.sql").read_text(encoding="utf-8")
-        assert "'MXN_OLD'" in sql
+        assert "'MXN_OLD'" not in sql and "'MXP'" in sql
 
 # ---------------------------------------------------------------------------
 # v1.5.1 — JSON field name -> SQL column name mapping

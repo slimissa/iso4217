@@ -68,7 +68,7 @@ def test_a_code_in_another_section_fails(code):
 
 
 def test_a_withdrawn_record_may_be_replaced_by_a_historical_code():
-    doc = _with(RECORD)
+    doc = _with(RECORD, *REGISTRY.get("historical_non_iso", []))
     doc["currencies"]["withdrawn"][0]["replaced_by"] = "ZZQ"
     warn = {e.code for e in v.validate_cross_references(doc)}
     assert "REPLACEMENT_NOT_FOUND" not in warn
@@ -78,12 +78,10 @@ def test_a_withdrawn_record_may_be_replaced_by_a_historical_code():
 def test_enrich_field_leaves_the_section_alone(tmp_path, field):
     # Every enrichment is an ISO derivation (classification, numeric reuse, an iso.org source_url, code_lifetime):
     # none applies to a code ISO never listed. A registry with a historical record must check clean in every mode.
-    text = (ROOT / "iso4217.json").read_text(encoding="utf-8").rstrip("\n")
-    assert text.endswith("}")
-    tail = ',\n  "historical_non_iso": [\n    ' + json.dumps(RECORD, ensure_ascii=False) + "\n  ]\n}\n"
-    reg = tmp_path / "iso4217.json"
-    reg.write_text(text[:-1].rstrip() + tail, encoding="utf-8")
-    assert json.loads(reg.read_text(encoding="utf-8"))["historical_non_iso"][0]["code"] == "ZZQ"
+    # Since A2 patch 04 the real registry carries the section (11 records, none with a source_url or classification),
+    # so a mode that walked it would have something to insert and its --check would fail.
+    reg = ROOT / "iso4217.json"
+    assert len(json.loads(reg.read_text(encoding="utf-8"))["historical_non_iso"]) == 11
     assert ef.main(["--field", field, "--check", "--registry", str(reg), "--quiet"]) == 0
 
 

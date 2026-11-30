@@ -21,7 +21,9 @@ REGISTRY_TEXT = (ROOT / "iso4217.json").read_text(encoding="utf-8")
 REGISTRY = json.loads(REGISTRY_TEXT)
 FACTS = json.loads((ROOT / "tests" / "fixtures" / "six_list_three_facts.json").read_text(encoding="utf-8"))
 WITHDRAWN = {c["code"]: c for c in REGISTRY["currencies"]["withdrawn"]}
-NOT_IN_LIST_THREE = {"ADF", "MCF", "SML", "VAL", "ARL", "ARM", "MKN", "YUG", "YUO", "YUR", "MXN_OLD"}
+# The 11 codes List Three does not list moved to the top-level historical_non_iso list in v1.10.0 (A2, ADR 0018).
+NOT_IN_LIST_THREE: set[str] = set()
+HISTORICAL = {"ADF", "MCF", "SML", "VAL", "ARL", "ARM", "MKN", "YUG", "YUO", "YUR", "MXN_OLD"}
 
 
 def run(*args) -> subprocess.CompletedProcess:
@@ -83,6 +85,7 @@ class TestTheCommittedData:
         filled = {c for c, rec in WITHDRAWN.items() if "iso_withdrawn" in rec}
         assert filled == set(WITHDRAWN) & listed
         assert set(WITHDRAWN) - filled == NOT_IN_LIST_THREE
+        assert {h["code"] for h in REGISTRY["historical_non_iso"]} == HISTORICAL
         assert all(("iso_entries" in rec) == ("iso_withdrawn" in rec) for rec in WITHDRAWN.values())
 
     def test_frf_keeps_all_twelve_entries_in_list_three_order(self):
