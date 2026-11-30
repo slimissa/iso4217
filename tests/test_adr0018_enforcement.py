@@ -108,3 +108,13 @@ def test_recheck_dates_hold_until_the_deadline_and_fail_the_day_after():
     assert _freshness("2027-06-30").returncode == 0
     late = _freshness("2027-07-01")
     assert late.returncode == 1 and "recheck_date 2027-06-30 has passed" in late.stderr
+
+
+def test_adr_0018_states_the_corrected_facts():
+    # v1.10.0 (A2 patch 12): facts corrected in the ADR, nothing else changed.
+    adr = (ROOT / "docs" / "decisions" / "withdrawal-dates.md").read_text(encoding="utf-8")
+    assert "FRF under twelve entities" in adr and "FRF under ten entities" not in adr
+    assert "CUC 2021-06-30 (SIX amendment 178, which states the day;" in adr
+    frf = [r for r in json.loads((ROOT / "tests" / "fixtures" / "six_list_three_facts.json").read_text(encoding="utf-8"))["rows"]
+           if r["code"] == "FRF"]
+    assert len(frf) == 12

@@ -1,9 +1,11 @@
 """
-v1.10.0 mutation sweep, session A1 (the additive half of ADR 0018): each fix has at least one mutant, and every mutant is
-killed by the guard named for it.
+v1.10.0 mutation sweep, sessions A1 and A2 (the additive and replacing halves of ADR 0018): each fix has at least one
+mutant, and every mutant is killed by the guard named for it.
 
 Items: a01 the ISO 3166 schema 1.1.0 detector, a02 the v1.14.1 re-vendor, a03 the schema's new optional fields, a04 the List
-Three facts, a05 the iso_withdrawn fill, a06 the List Three parity test.
+Three facts, a05 the iso_withdrawn fill, a06 the List Three parity test. A2 items: b00 claims at the tag, b01 the nullable
+schema, b02 the historical_non_iso loaders, b03 legal_tender_end, b04 the historical move, b06 the placeholder rates, b08 the
+required fields, b11 the enforcement checks, b12 the docs. b05, b07, b09 and b10 made no change, so they have no mutant.
 
 Kinds: "pytest" (a test file, optionally -k) and "shell" (a command run from the copy's root). The machinery is the v1.9.6
 and v1.9.7 sweeps': the same project copy, edits in the copy only, an anchor that must match exactly once, and a control
@@ -56,6 +58,23 @@ FILL = "tools/fill_iso_withdrawn.py"
 FILL_T = "tests/test_fill_iso_withdrawn.py"
 PARITY3 = "tests/test_six_list_three_parity.py"
 REL = "scripts/release.sh"
+CLAIMS = "tools/check_release_claims.py"
+CLAIMS_T = "tests/test_check_release_claims.py"
+HYGIENE = ".github/workflows/version-and-hygiene.yml"
+VALIDATE = "tools/validate.py"
+LOADERS_T = "tests/test_historical_non_iso_loaders.py"
+LTE_T = "tests/test_legal_tender_end.py"
+RATES_T = "tests/test_conversion_rates.py"
+ENRICH = "tools/enrich_field.py"
+FRESH = "tools/check_registry_freshness.py"
+PROV = "tools/check_provenance.py"
+ENFORCE_T = "tests/test_adr0018_enforcement.py"
+ADR18 = "docs/decisions/withdrawal-dates.md"
+A178 = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl-currency-iso-amendment-178.pdf"
+FRF_LTE = '        "entity": "France",\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,\n        "recheck_date": "2027-06-30",\n        "withdrawn_date": null,\n        "iso_withdrawn": {"text": "2002-03"'
+ATS_LTE = '        "entity": "Austria",\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,\n        "recheck_date": "2027-06-30",\n        "withdrawn_date": null,'
+RATE_NULL = '        "conversion_rate": {\n          "oneOf": [\n            {"type": "null"},\n'
+MKD_REUSED = '"code": "MKD",\n        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:MKD",\n        "numeric_reused": false,'
 
 FRF_ISO = '"iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},\n        "iso_entries": [\n          {"entity": "ANDORRA", "numeric": "250"'
 # Since A2 patch 04, ADF is in the top-level historical_non_iso list (4-space indent).
@@ -154,6 +173,73 @@ MUTANTS = [
     M("A25-a-stale-exception-kept", "a06", "an exception for a code that is in List Three (FRF) is added",
       [(PARITY3, 'EXCEPTIONS = {\n', 'EXCEPTIONS = {\n    "FRF": ("not_in_list_three", MOVES_IN_A2, "2027-03-31"),\n')],
       PARITY3, ""),
+    # -- session A2 (the replacing half of ADR 0018): b00 to b12; b05, b07, b09 and b10 changed nothing ------------------
+    M("B01-released-version-checked-at-head", "b00", "check_release_claims.py ignores the tag and checks HEAD",
+      [(CLAIMS, "    commit = None if args.head else released_commit(args.version)\n", "    commit = None\n")],
+      CLAIMS_T, "later_tree or json_names"),
+    M("B02-tag-found-but-head-read", "b00", "the tag's worktree is made but the claims are read from HEAD",
+      [(CLAIMS, "            run(args.version, claims, root)\n", "            run(args.version, claims, None)\n")],
+      CLAIMS_T, "later_tree"),
+    M("B03-doc-facts-read-at-the-tag", "b00", "doc-facts are checked at the tag instead of the working tree",
+      [(CLAIMS, "            run(args.version, claims, root)\n",
+        "            run(args.version, claims, root)\n            run(DOC_FACTS_KEY, doc_facts, root)\n"),
+       (CLAIMS, "    run(DOC_FACTS_KEY, doc_facts, None)\n", "    if not commit:\n        run(DOC_FACTS_KEY, doc_facts, None)\n")],
+      CLAIMS_T, "doc_facts_are_checked_against_the_working_tree"),
+    M("B04-ci-checkout-without-tags", "b00", "the Windows claims job checks out shallow again",
+      [(HYGIENE, "        with:\n          fetch-depth: 0\n", "")],
+      CLAIMS_T, "ci_jobs"),
+    M("B05-null-rate-refused", "b01", "conversion_rate may not be null",
+      [(SCHEMA, RATE_NULL, RATE_NULL.replace('{"type": "null"},', '{"type": "number", "maximum": -1},'))],
+      SCHEMA_T, "take_a_value_or_null"),
+    M("B06-historical-overlap-unchecked", "b02", "validate.py lets a historical_non_iso code sit in another section too",
+      [(VALIDATE, "    for code in sorted(historical_codes & (set(active_codes) | set(withdrawn_codes) | set(non_iso_codes))):",
+        "    for code in sorted(historical_codes & set()):")],
+      LOADERS_T, "another_section"),
+    M("B07-historical-iso-claim-unchecked", "b02", "validate.py lets a historical_non_iso record carry an ISO claim",
+      [(VALIDATE, '        for claim in ("iso_withdrawn", "iso_entries", "source_url"):', "        for claim in ():")],
+      LOADERS_T, "each_rule"),
+    M("B08-day-derived-from-the-month", "b03", "FRF gets 2002-03-31, the last day of ISO's month, with no source",
+      [(REG, FRF_LTE, FRF_LTE.replace('"legal_tender_end": null,', '"legal_tender_end": "2002-03-31",')
+                             .replace('"withdrawn_date": null,', '"withdrawn_date": "2002-03-31",'))],
+      ENFORCE_T, "no_day_is_derived"),
+    M("B09-alias-out-of-step", "b03", "ATS keeps its old withdrawn_date while legal_tender_end is null",
+      [(REG, ATS_LTE, ATS_LTE.replace('"withdrawn_date": null,', '"withdrawn_date": "1999-01-01",'))],
+      LTE_T, "alias"),
+    M("B10-cuc-day-cites-the-gaceta", "b03", "CUC's day cites the Gaceta, which states no day",
+      [(REG, '"legal_tender_end_source": "' + A178 + '"', '"legal_tender_end_source": "https://www.gacetaoficial.gob.cu/"')],
+      LTE_T, "cucs_day"),
+    M("B11-historical-record-keeps-iso-org", "b04", "ADF keeps an iso.org source_url in historical_non_iso",
+      [(REG, '    "code": "ADF",\n', '    "code": "ADF",\n    "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:ADF",\n')],
+      PARITY3, "no_iso_claim"),
+    M("B12-mxn-old-not-synthetic", "b04", "MXN_OLD loses its synthetic flag",
+      [(REG, '    "synthetic": true,\n', '    "synthetic": false,\n')],
+      PARITY3, "mxn_old"),
+    M("B13-mkd-reuse-flag-stale", "b04", "MKD keeps numeric_reused true after MKN left withdrawn",
+      [(REG, MKD_REUSED, MKD_REUSED.replace('"numeric_reused": false,', '"numeric_reused": true,'))],
+      "python3 tools/enrich_field.py --field numeric_reused --check", kind="shell"),
+    M("B14-zwl-placeholder-back", "b06", "ZWL's 1.0 placeholder rate is back",
+      [(REG, '        "conversion_rate": null,\n        "note": "Suspended on 2009-04-12',
+        '        "conversion_rate": 1.0,\n        "note": "Suspended on 2009-04-12')],
+      RATES_T, ""),
+    M("B15-legal-tender-end-optional", "b08", "legal_tender_end is no longer a required key",
+      [(SCHEMA, '        "iso_entries",\n        "legal_tender_end",\n', '        "iso_entries",\n')],
+      SCHEMA_T, "TestTheNewFieldsAreRequired"),
+    M("B16-enrich-recheck-off", "b11", "enrich_field.py --check stops re-deriving numeric_reused",
+      [(ENRICH, '            if "numeric_reused" in e and e["numeric_reused"] != derive_numeric_reused(e, data)]',
+        "            if False]")],
+      ENFORCE_T, "rechecks"),
+    M("B17-recheck-dates-ignored", "b11", "the freshness check no longer reads recheck_date",
+      [(FRESH, "    overdue = overdue_rechecks(args.root, today)\n", "    overdue = []\n")],
+      ENFORCE_T, "recheck_dates"),
+    M("B18-iso-org-source-accepted", "b11", "check_provenance.py accepts an iso.org legal_tender_end_source",
+      [(PROV, '        if src and "iso.org" in src:', "        if False:")],
+      ENFORCE_T, "issuer_source"),
+    M("B19-docstring-count-stale", "b12", "export_aggregated.py's docstring says 44 single pegs again",
+      [(AGG, "(all 41\nsingle pegs have one", "(all 44\nsingle pegs have one")],
+      AGG_T, "docstring_states"),
+    M("B20-adr-says-ten-again", "b12", "ADR 0018 says FRF has ten entities again",
+      [(ADR18, "FRF under twelve entities", "FRF under ten entities")],
+      ENFORCE_T, "corrected_facts"),
 ]
 
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
@@ -217,7 +303,9 @@ def test_every_mutant_is_killed(m: Mutant, pristine, tree):  # noqa: F811
 def test_every_item_has_a_mutant_and_ids_are_unique():
     ids = [m.id for m in MUTANTS]
     assert len(ids) == len(set(ids))
-    assert {m.fix for m in MUTANTS} == {f"a{n:02d}" for n in range(1, 7)}, "items a01 to a06 each need a mutant"
+    a1 = {f"a{n:02d}" for n in range(1, 7)}
+    a2 = {"b00", "b01", "b02", "b03", "b04", "b06", "b08", "b11", "b12"}  # b05, b07, b09 and b10 changed nothing
+    assert {m.fix for m in MUTANTS} == a1 | a2, "every A1 and A2 item that changed something needs a mutant"
 
 
 def test_every_target_file_exists():
