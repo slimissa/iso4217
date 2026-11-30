@@ -88,8 +88,9 @@ MUTANTS = [
       [("currencies_by_region.parquet", "(binary: rewritten by _apply)", "XCD's Americas subregion set to null")],
       "python3 tools/export_aggregated.py --check", kind="shell"),
     # -- a03: the schema's new optional fields ---------------------------------------------------------------------------
-    M("A08-iso-withdrawn-made-required", "a03", "iso_withdrawn is required in A1, though 11 records cannot carry it yet",
-      [(SCHEMA, '        "withdrawn_date",\n        "replaced_by",', '        "withdrawn_date",\n        "iso_withdrawn",\n        "replaced_by",')],
+    # A08 since A2: iso_withdrawn is required (schema 1.6.0); the mutant makes it optional again.
+    M("A08-iso-withdrawn-optional-again", "a03", "iso_withdrawn is no longer required on withdrawn records",
+      [(SCHEMA, '        "code_lifetime",\n        "iso_withdrawn",\n', '        "code_lifetime",\n')],
       SCHEMA_T, ""),
     M("A09-a-day-passes-as-a-month", "a03", "iso_withdrawn.from accepts a trailing day (pattern unanchored at the end)",
       [(SCHEMA, MONTH, MONTH.replace("$", "", 1))],
@@ -103,8 +104,8 @@ MUTANTS = [
       [(SCHEMA, '                   "conversion_rate", "code_lifetime"],\n      "additionalProperties": false,',
         '                   "conversion_rate", "code_lifetime"],\n      "additionalProperties": true,')],
       SCHEMA_T, "HistoricalNonIso"),
-    M("A12-schema-bumped-but-meta-not", "a03", "schema.json says 1.5.0 while iso4217.json's meta.schema_version says 1.4.0",
-      [(REG, '    "schema_version": "1.5.0",', '    "schema_version": "1.4.0",')],
+    M("A12-schema-bumped-but-meta-not", "a03", "schema.json says 1.6.0 while iso4217.json's meta.schema_version says 1.5.0",
+      [(REG, '    "schema_version": "1.6.0",', '    "schema_version": "1.5.0",')],
       "python3 tools/check_version_consistency.py", kind="shell"),
     # -- a04: the List Three facts ----------------------------------------------------------------------------------------
     M("A13-trailing-whitespace-kept", "a04", "List Three text is not trimmed (BURMA keeps its no-break space)",

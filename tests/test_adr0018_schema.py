@@ -40,18 +40,26 @@ GOOD_ENTRIES = [{"entity": "ANDORRA", "numeric": "020", "text": "2003-07"}]
 
 class TestTheSchemaVersion:
     def test_the_bump_is_minor_and_every_site_follows(self):
-        assert SCHEMA["$id"].endswith("/v1.5.0/schema.json")
-        assert REGISTRY["meta"]["schema_version"] == "1.5.0"
+        # 1.5.0 in A1 (fields added as optional); 1.6.0 in A2 (nullable alias and rate, required fields).
+        assert SCHEMA["$id"].endswith("/v1.6.0/schema.json")
+        assert REGISTRY["meta"]["schema_version"] == "1.6.0"
 
     def test_the_registry_still_validates(self):
         assert _errors(REGISTRY) == []
 
 
-class TestTheNewFieldsAreOptional:
+class TestTheNewFieldsAreRequired:
+    # Optional in A1 (schema 1.5.0); required in A2 (schema 1.6.0), once every withdrawn record has them.
     @pytest.mark.parametrize("field", NEW_FIELDS)
-    def test_each_is_defined_and_not_required(self, field):
+    def test_each_is_defined_and_required(self, field):
         assert field in WITHDRAWN_PROPS
-        assert field not in SCHEMA["definitions"]["withdrawnCurrency"]["required"]
+        assert field in SCHEMA["definitions"]["withdrawnCurrency"]["required"]
+
+    @pytest.mark.parametrize("field", NEW_FIELDS)
+    def test_a_record_without_it_is_refused(self, field):
+        doc = copy.deepcopy(REGISTRY)
+        del doc["currencies"]["withdrawn"][0][field]
+        assert _errors(doc)
 
     @pytest.mark.parametrize("field", OLD_FIELDS)
     def test_the_old_fields_are_untouched_and_still_required(self, field):

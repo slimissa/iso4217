@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://raw.githubusercontent.com/slimissa/iso4217/v1.5.0/schema.json",
+  "$id": "https://raw.githubusercontent.com/slimissa/iso4217/v1.6.0/schema.json",
   "title": "ISO 4217 Currency Registry Schema",
   "description": "JSON Schema for the canonical ISO 4217 currency registry. Validates structure, types, patterns, and constraints for active ISO currencies, withdrawn currencies, and non-ISO financial instruments.",
   "type": "object",
@@ -462,7 +462,12 @@
         "replaced_by",
         "conversion_rate",
         "source_url",
-        "code_lifetime"
+        "code_lifetime",
+        "iso_withdrawn",
+        "iso_entries",
+        "legal_tender_end",
+        "legal_tender_end_source",
+        "recheck_date"
       ],
       "additionalProperties": false,
       "properties": {
@@ -569,7 +574,7 @@
               "description": "Pblshd date of the List Three the text was copied from."
             }
           },
-          "description": "ADR 0018: when ISO moved the code to List Three. Derived from List Three by tools/fill_iso_withdrawn.py, never edited by hand. Optional in schema 1.5.0; required once every withdrawn record has it."
+          "description": "ADR 0018: when ISO moved the code to List Three. Derived from List Three by tools/fill_iso_withdrawn.py, never edited by hand. Required since schema 1.6.0 (v1.10.0)."
         },
         "iso_entries": {
           "type": "array",
@@ -584,14 +589,14 @@
               "text": {"type": "string", "minLength": 1, "description": "List Three's WthdrwlDt, copied exactly."}
             }
           },
-          "description": "ADR 0018: every List Three entry for the code, in List Three order (FRF has ten). Optional in schema 1.5.0."
+          "description": "ADR 0018: every List Three entry for the code, in List Three order (FRF has twelve). Required since schema 1.6.0."
         },
         "legal_tender_end": {
           "oneOf": [
             {"type": "null"},
             {"type": "string", "format": "date", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"}
           ],
-          "description": "ADR 0018: the issuer's last legal-tender day, or null when no issuer document states it. Never derived from iso_withdrawn. Optional in schema 1.5.0."
+          "description": "ADR 0018: the issuer's last legal-tender day, or null when no issuer document states it. Never derived from iso_withdrawn. A required key since schema 1.6.0; the value may be null."
         },
         "legal_tender_end_source": {
           "oneOf": [
@@ -605,7 +610,7 @@
             {"type": "null"},
             {"type": "string", "format": "date", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"}
           ],
-          "description": "ADR 0018: when to look again for an issuer source while legal_tender_end is null. Optional in schema 1.5.0."
+          "description": "ADR 0018: when to look again for an issuer source while legal_tender_end is null. A required key since schema 1.6.0; the value may be null."
         }
       },
       "if": {
