@@ -658,6 +658,41 @@ def validate_withdrawn_currencies(withdrawn: List[Dict]) -> List[ValidationError
     return errors
 
 
+def validate_historical_non_iso(historical: List[Dict]) -> List[ValidationError]:
+    """v1.10.0 (ADR 0018): the top-level historical_non_iso list, codes ISO never listed in List Three.
+
+    The schema checks each record's shape. This checks what JSON Schema cannot: a unique code, no ISO claim (no
+    iso_withdrawn, no source_url, no iso.org URL anywhere in the record), and `synthetic` iff `iso_equivalent`.
+    """
+    errors: List[ValidationError] = []
+    seen: Dict[str, int] = {}
+    for i, rec in enumerate(historical):
+        code = rec.get("code", f"[index {i}]")
+        prefix = f"historical_non_iso[{i}] ({code})"
+        if code in seen:
+            errors.append(ValidationError(
+                severity="error", category="integrity", field=prefix, code="DUPLICATE_HISTORICAL_CODE",
+                message=f"Duplicate historical_non_iso code '{code}' at indices {seen[code]} and {i}."))
+        seen[code] = i
+        for claim in ("iso_withdrawn", "iso_entries", "source_url"):
+            if claim in rec:
+                errors.append(ValidationError(
+                    severity="error", category="integrity", field=f"{prefix}.{claim}", code="HISTORICAL_ISO_CLAIM",
+                    message=f"{code} is in historical_non_iso but carries '{claim}', an ISO claim (ADR 0018).",
+                    suggestion="A code List Three lists belongs in currencies.withdrawn."))
+        if "iso.org" in json.dumps(rec):
+            errors.append(ValidationError(
+                severity="error", category="integrity", field=prefix, code="HISTORICAL_ISO_URL",
+                message=f"{code} is in historical_non_iso but cites iso.org, which does not list it (ADR 0018)."))
+        if bool(rec.get("synthetic")) != (rec.get("iso_equivalent") is not None):
+            errors.append(ValidationError(
+                severity="error", category="integrity", field=f"{prefix}.iso_equivalent",
+                code="SYNTHETIC_WITHOUT_EQUIVALENT",
+                message=f"{code}: synthetic={rec.get('synthetic')!r} but iso_equivalent={rec.get('iso_equivalent')!r}; "
+                        "a synthetic identifier names the ISO code it stands for, and only it does (ADR 0001)."))
+    return errors
+
+
 # Phrases that count as a valid "this is not an ISO 4217 code" disclaimer.
 # Not an exhaustive NLP check — a literal substring match — so keep this list
 # in sync with whatever phrasing is actually used in iso4217.json. This exists
@@ -798,6 +833,7 @@ def validate_cross_references(registry: Dict) -> List[ValidationError]:
     active = registry.get("currencies", {}).get("active", [])
     withdrawn = registry.get("currencies", {}).get("withdrawn", [])
     non_iso = registry.get("non_iso", {})
+    historical = registry.get("historical_non_iso", [])
 
     # Build sets of all codes
     active_codes: Dict[str, int] = {}
@@ -970,11 +1006,23 @@ def validate_cross_references(registry: Dict) -> List[ValidationError]:
                     suggestion="Peg targets must be active ISO 4217 codes. Add the currency or fix the reference."
                 ))
 
-    # Validate replaced_by targets exist (in active or withdrawn)
-    for c in withdrawn:
+    # v1.10.0: a historical_non_iso code is in no other section (ADR 0018 moves it out of withdrawn).
+    historical_codes = {h.get("code", "") for h in historical}
+    for code in sorted(historical_codes & (set(active_codes) | set(withdrawn_codes) | set(non_iso_codes))):
+        errors.append(ValidationError(
+            severity="error",
+            category="cross_reference",
+            field="historical_non_iso",
+            code="HISTORICAL_OVERLAPS_SECTION",
+            message=f"historical_non_iso code '{code}' is also in another section.",
+            suggestion="A code is either in ISO's lists (currencies), in non_iso, or in historical_non_iso."
+        ))
+
+    # Validate replaced_by targets exist (in active, withdrawn or, since v1.10.0, historical_non_iso)
+    for c in list(withdrawn) + list(historical):
         replaced_by = c.get("replaced_by", "")
         if replaced_by:
-            if replaced_by not in active_codes and replaced_by not in withdrawn_codes:
+            if replaced_by not in active_codes and replaced_by not in withdrawn_codes and replaced_by not in historical_codes:
                 errors.append(ValidationError(
                     severity="warning",
                     category="cross_reference",
@@ -1273,6 +1321,7 @@ def validate_statistics(registry: Dict, allow_partial: bool = False) -> Tuple[Li
     # Count statistics
     stats["active_count"] = len(active)
     stats["withdrawn_count"] = len(withdrawn)
+    stats["historical_non_iso_count"] = len(registry.get("historical_non_iso", []))
     stats["crypto_count"] = len(non_iso.get("cryptocurrencies", []))
     stats["stablecoin_count"] = len(non_iso.get("stablecoins", []))
     stats["commodity_count"] = len(non_iso.get("commodities", []))
@@ -1540,6 +1589,9 @@ def validate(registry_path: Path, schema_path: Optional[Path] = None, allow_part
     non_iso = registry.get("non_iso", {})
     if non_iso:
         result.errors.extend(validate_non_iso(non_iso))
+
+    # 5b. v1.10.0 (ADR 0018): codes ISO never listed
+    result.errors.extend(validate_historical_non_iso(registry.get("historical_non_iso", [])))
 
     # 6. Cross-reference validation
     result.errors.extend(validate_cross_references(registry))

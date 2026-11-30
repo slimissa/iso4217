@@ -397,6 +397,11 @@ def build_code_index(registry: Dict) -> Dict[str, Dict]:
         for c in non_iso.get(category, []):
             index[c["code"]] = {"data": c, "category": f"non_iso.{category}"}
 
+    # v1.10.0 (ADR 0018): codes ISO never listed. Indexed so a source row with one of these codes is matched, not
+    # proposed as a new currency.
+    for c in registry.get("historical_non_iso", []):
+        index[c["code"]] = {"data": c, "category": "historical_non_iso"}
+
     return index
 
 
