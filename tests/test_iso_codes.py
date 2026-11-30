@@ -323,7 +323,10 @@ class TestWithdrawn:
         assert bgn is not None, "BGN not found in withdrawn"
         assert bgn["replaced_by"] == "EUR"
         assert bgn["conversion_rate"] == 1.95583
-        assert bgn["withdrawn_date"] == "2026-01-01"
+        # v1.10.0 (ADR 0018): 2026-01-01 is the changeover day; the lev's last legal-tender day needs the Bulgarian
+        # National Bank's document, so it is null until then. code_lifetime keeps its end (ADR 0006 is not revised yet).
+        assert (bgn["legal_tender_end"], bgn["withdrawn_date"], bgn["recheck_date"]) == (None, None, "2027-06-30")
+        assert bgn["iso_withdrawn"]["text"] == "2026-01"
         assert bgn["code_lifetime"] == {"from": None, "to": "2026-01-01"}
         # Same shape as HRK, the previous euro changeover.
         assert list(bgn) == list(_withdrawn(r, "HRK"))
@@ -368,12 +371,13 @@ class TestWithdrawn:
             assert rate is not None, f"{c['code']} has no conversion_rate"
             assert rate > 0, f"{c['code']} conversion_rate={rate}, must be positive"
 
-    def test_all_withdrawn_have_withdrawal_date(self):
-        """Every withdrawn currency must have a withdrawal date."""
+    def test_all_withdrawn_have_a_withdrawal_date_or_a_recheck_date(self):
+        """Every withdrawn currency gives the legal-tender day where an issuer document states it, otherwise a
+        recheck date (ADR 0018, v1.10.0). ISO's month is the List Three parity test's subject."""
         r = _registry()
         for c in r["currencies"]["withdrawn"]:
-            assert c.get("withdrawn_date"), (
-                f"{c['code']} has no withdrawn_date"
+            assert c.get("withdrawn_date") or c.get("recheck_date"), (
+                f"{c['code']} has neither a withdrawn_date nor a recheck_date"
             )
 
 

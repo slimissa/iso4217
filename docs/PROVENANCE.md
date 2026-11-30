@@ -207,7 +207,7 @@ How to read it:
 | `central_bank` | active | The central bank's own website, English "About" page (section 1) | Annual spot-check | `schema.json` (required), `tools/validate.py` |
 | `classification` | active | ADR 0003: which ISO 4217 list the code sits on (circulating, fund, settlement, indexation) | When an amendment adds or reclassifies a code | `tools/enrich_field.py` (`--field classification --check`, CI and gate), `schema.json` (enum), `tools/validate.py` |
 | `code` | active, withdrawn, non_iso, countries[] | ISO 4217 alphabetic code (Table A.1 and amendments) for currency entries; the instrument's ticker or convention for non-ISO entries; ISO 3166-1 alpha-2 for `countries[]` | Per amendment; per ISO 3166 release for `countries[]` | `schema.json` (patterns), `tools/validate.py`, `tools/check_country_codes.py` (`countries[].code` against the vendored ISO 3166 snapshot) |
-| `code_lifetime` | withdrawn | ADR 0006: `from` is ISO's assignment date when documented, else null; `to` equals `withdrawn_date` | Each withdrawal | `tools/enrich_field.py` (`--field code_lifetime --check`), `tools/validate.py`, `tests/test_iso_codes.py` |
+| `code_lifetime` | withdrawn | ADR 0006: `from` is ISO's assignment date when documented, else null; `to` equals `withdrawn_date` where that is set; where ADR 0018 made it null, `to` keeps its v1.9.7 value until ADR 0006 is revised (v1.10.0) | Each withdrawal | `tools/enrich_field.py` (`--field code_lifetime --check`), `tools/validate.py`, `tests/test_iso_codes.py` |
 | `commodity_source` | source | Names the commodity code convention the non-ISO commodities follow (LBMA, section 1) | When that convention changes | `schema.json` (type only) |
 | `conversion_rate` | withdrawn | Council Regulation (EC) No 2866/98 and successors for euro changeovers; the issuing authority's decree otherwise | Never (historical fact) | `schema.json` (number), `tools/validate.py`, `tests/test_iso_codes.py` |
 | `countries` | active | ISO 3166-1 and the UN Statistics Division membership lists (section 1) | Annual spot-check | `schema.json` (array), `tools/validate.py` (at least one country), `tools/check_country_codes.py` |
@@ -222,6 +222,8 @@ How to read it:
 | `last_amendment_applied` | source | The amendment number on the SIX Group amendment PDF | Each amendment | `tools/check_amendments.py` (weekly monitor compares it with the SIX page), `tools/validate.py`, `schema.json` |
 | `last_amendment_date` | source | The date printed on that amendment's PDF (see "Amendment dates") | Each amendment | `schema.json` (date), `tools/validate.py` |
 | `last_verified` | source | The UTC date the amendment PDF was last read (see "Amendment dates") | Each amendment or re-verification | `schema.json` (date), `tools/validate.py` |
+| `legal_tender_end` | withdrawn | ADR 0018: the issuer's last legal-tender day, set only where an issuer document (a central bank, an official gazette, or a SIX amendment) states that exact day; otherwise null with a `recheck_date`. Never derived from `iso_withdrawn` | Each sourcing batch | `schema.json`, `tools/check_provenance.py`, `tests/test_legal_tender_end.py` |
+| `legal_tender_end_source` | withdrawn | ADR 0018: the public URL of the issuer document that states `legal_tender_end`; null where that is null. Never iso.org | With `legal_tender_end` | `schema.json`, `tools/check_provenance.py`, `tests/test_legal_tender_end.py` |
 | `license` | meta | The maintainer's choice (Apache-2.0) | Never expected | `schema.json` (enum) |
 | `maintenance_agency` | source | ISO 4217 names SIX Group as its maintenance agency | Never expected | `schema.json` (enum) |
 | `maintenance_agency_url` | source | The agency's published address | If the agency moves | `schema.json` (https pattern) |
@@ -238,6 +240,7 @@ How to read it:
 | `pegged_since` | active | The central bank, for the date the peg was established | Annual spot-check | `schema.json` (date), `tools/validate.py` |
 | `pegged_to` | active, non_iso | Central bank and AREAER for currencies; the fiat currency the issuer tracks for stablecoins | Annual spot-check; weekly for stablecoins | `schema.json` (pattern for stablecoins), `tools/validate.py` (references resolve) |
 | `project` | meta | The repository address, set by the maintainer | Never expected | `schema.json` (https://github.com/ pattern) |
+| `recheck_date` | withdrawn | ADR 0018: when to look again for an issuer source while `legal_tender_end` is null (2027-06-30, the sourcing batches' deadline); null once the day is sourced | Each sourcing batch | `schema.json`, `tests/test_legal_tender_end.py` |
 | `relationship` | countries[] | UN Statistics Division and ISO 3166-1; the five values are defined in section 4, step 4 | Annual spot-check | `schema.json` (enum), `tools/validate.py` |
 | `replaced_by` | withdrawn | The ISO 4217 amendment or national decree that names the replacement | Each withdrawal | `schema.json` (pattern), `tools/validate.py`, `tests/test_iso_codes.py` |
 | `schema_version` | meta | `schema.json`'s `$id`: the format-contract axis, separate from the data version | When the schema changes | `tools/check_version_consistency.py`, `schema.json` |
@@ -249,7 +252,7 @@ How to read it:
 | `updated` | meta | The UTC date of the release that last changed the data, set by `scripts/release.sh` | Every release | `tools/check_registry_freshness.py` (180 days), `tools/validate.py`, `schema.json` |
 | `verified_against` | source | The maintainer's list of sources consulted in the last verification | Each verification | `schema.json` (array only) |
 | `version` | meta | The `VERSION` file, bumped by `scripts/release.sh` | Every release | `tools/check_version_consistency.py`, `schema.json` |
-| `withdrawn_date` | withdrawn | The date the currency ceased to be legal tender: the ISO 4217 amendment's effective date or the national legislation | Each withdrawal | `schema.json` (date), `tools/validate.py`, `tools/enrich_field.py` (`code_lifetime.to` must equal it), `tests/test_iso_codes.py` |
+| `withdrawn_date` | withdrawn | Deprecated alias of `legal_tender_end` (ADR 0018, v1.10.0): the same day, or null where that is null; removed in v2.0.0. Before v1.10.0 it held a mix of ISO effective dates and legislation dates | With `legal_tender_end` | `schema.json`, `tools/validate.py`, `tests/test_legal_tender_end.py` |
 
 ## Amendment dates
 

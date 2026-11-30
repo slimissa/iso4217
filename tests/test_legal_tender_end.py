@@ -1,0 +1,79 @@
+"""ADR 0018, v1.10.0 (A2 patch 03): legal_tender_end comes from an issuer document that states the day, or it is null.
+
+Three records keep a day, each from a document that states that exact day (an issuer: a central bank, an official gazette,
+or a SIX amendment, per ADR 0018's source table):
+
+  CUC 2021-06-30  SIX ISO 4217 amendment 178 (4 February 2025): "The withdrawal process was completed within 180 days,
+                  ending on June 30, 2021". Not the Gaceta (Resolución 177/2020), which gives a 180-day period from
+                  1 January 2021 and no day; it stays the source of the rate.
+  USS 2014-03-28  SIX ISO 4217 amendment 158, dated 28 March 2014: "With immediate effect, the following change is made".
+  ANG 2025-06-30  Centrale Bank van Curaçao en Sint Maarten: "you can make cash payments in NAf until June 30, 2025."
+
+Every other withdrawn record: legal_tender_end null, legal_tender_end_source null, recheck_date 2027-06-30 (the sourcing
+batches' deadline). withdrawn_date is the deprecated alias of legal_tender_end.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
+WITHDRAWN = {c["code"]: c for c in REGISTRY["currencies"]["withdrawn"]}
+
+A158 = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf"
+A178 = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl-currency-iso-amendment-178.pdf"
+CBCS = "https://www.caribbean-guilder.com/faq"
+SOURCED = {"CUC": ("2021-06-30", A178), "USS": ("2014-03-28", A158), "ANG": ("2025-06-30", CBCS)}
+RECHECK = "2027-06-30"
+
+
+@pytest.mark.parametrize("code", sorted(SOURCED))
+def test_a_sourced_day_is_kept_with_its_source(code):
+    rec = WITHDRAWN[code]
+    day, source = SOURCED[code]
+    assert (rec["legal_tender_end"], rec["legal_tender_end_source"], rec["recheck_date"]) == (day, source, None)
+    assert rec["withdrawn_date"] == day
+
+
+def test_cucs_day_cites_amendment_178_and_its_rate_the_gaceta():
+    cuc = WITHDRAWN["CUC"]
+    assert cuc["legal_tender_end_source"] == A178
+    assert cuc["source_url"].endswith("/goc-2020-ex73.pdf")  # the Gaceta: the rate, 1/24 (artículo TERCERO)
+
+
+def test_no_other_record_has_a_day():
+    sourced = {c for c, r in WITHDRAWN.items() if r.get("legal_tender_end") is not None}
+    assert sourced == set(SOURCED)
+
+
+@pytest.mark.parametrize("code", sorted(set(WITHDRAWN) - set(SOURCED)))
+def test_an_unsourced_day_is_null_with_a_recheck_date(code):
+    rec = WITHDRAWN[code]
+    assert (rec["legal_tender_end"], rec["legal_tender_end_source"], rec["recheck_date"]) == (None, None, RECHECK)
+    assert rec["withdrawn_date"] is None
+
+
+def test_withdrawn_date_is_the_alias_everywhere():
+    assert all(r["withdrawn_date"] == r["legal_tender_end"] for r in WITHDRAWN.values())
+
+
+def test_every_record_has_the_three_keys():
+    for code, rec in WITHDRAWN.items():
+        assert {"legal_tender_end", "legal_tender_end_source", "recheck_date"} <= set(rec), code
+
+
+def test_no_source_is_iso_org():
+    assert not [c for c, r in WITHDRAWN.items() if "iso.org" in (r.get("legal_tender_end_source") or "")]
+
+
+def test_code_lifetime_keeps_its_end_where_the_day_became_null():
+    # ADR 0006 defines `to` as withdrawn_date while `from` is ISO's assignment: ambiguous, so v1.10.0 changes no
+    # code_lifetime value (the owner decides). Where withdrawn_date is still set, they agree (validate.py).
+    for code, rec in WITHDRAWN.items():
+        assert isinstance(rec["code_lifetime"]["to"], str), code
+        if rec["withdrawn_date"] is not None:
+            assert rec["code_lifetime"]["to"] == rec["withdrawn_date"], code
+    assert WITHDRAWN["FRF"]["code_lifetime"]["to"] == "1999-01-01"

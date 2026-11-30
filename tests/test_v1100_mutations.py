@@ -58,7 +58,7 @@ PARITY3 = "tests/test_six_list_three_parity.py"
 REL = "scripts/release.sh"
 
 FRF_ISO = '"iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},\n        "iso_entries": [\n          {"entity": "ANDORRA", "numeric": "250"'
-ADF_DATE = '        "name": "Andorran Franc",\n        "minor_units": 2,\n        "symbol": "F",\n        "entity": "France",\n        "withdrawn_date": "1999-01-01",\n'
+ADF_DATE = '        "name": "Andorran Franc",\n        "minor_units": 2,\n        "symbol": "F",\n        "entity": "France",\n        "legal_tender_end": null,\n'
 MONTH = '"pattern": "^\\\\d{4}-(0[1-9]|1[0-2])$",\n              "description": "First month'
 
 MUTANTS = [
@@ -134,8 +134,8 @@ MUTANTS = [
       "python3 tools/check_audit_table.py", kind="shell"),
     # -- a06: the List Three parity test ----------------------------------------------------------------------------------
     M("A21-iso-claim-on-a-non-list-three-code", "a06", "ADF, which List Three does not list, carries an iso_withdrawn",
-      [(REG, ADF_DATE, ADF_DATE.replace('"withdrawn_date": "1999-01-01",\n',
-        '"withdrawn_date": "1999-01-01",\n        "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},\n'))],
+      [(REG, ADF_DATE, ADF_DATE.replace('"legal_tender_end": null,\n',
+        '"legal_tender_end": null,\n        "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},\n'))],
       PARITY3, ""),
     M("A22-aym-exception-dropped", "a06", "AYM is missing from the registry with no exception",
       [(PARITY3, '    "AYM": ("not_in_registry", MOVES_IN_A2, "2027-03-31"),\n', "")],

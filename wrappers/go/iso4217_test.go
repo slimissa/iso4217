@@ -238,8 +238,10 @@ func TestBGNWithdrawn(t *testing.T) {
 	if bgn.ConversionRate == nil || *bgn.ConversionRate != 1.95583 {
 		t.Errorf("BGN ConversionRate = %v, want 1.95583", bgn.ConversionRate)
 	}
-	if bgn.WithdrawnDate == nil || *bgn.WithdrawnDate != "2026-01-01" {
-		t.Errorf("BGN WithdrawnDate = %v, want '2026-01-01'", bgn.WithdrawnDate)
+	// v1.10.0 (ADR 0018): withdrawn_date is an alias of legal_tender_end, null until the Bulgarian National Bank's
+	// document gives the lev's last legal-tender day; 2026-01-01 was the changeover day.
+	if bgn.WithdrawnDate != nil {
+		t.Errorf("BGN WithdrawnDate = %q, want nil (no issuer source yet)", *bgn.WithdrawnDate)
 	}
 }
 

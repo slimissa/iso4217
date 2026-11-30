@@ -126,7 +126,7 @@ def fill(text: str, derived: dict[str, dict]) -> str:
         registry_codes.add(code)
         if code not in derived:
             return block
-        anchor = re.search(r'        "withdrawn_date": "[^"\n]*",\n', block)
+        anchor = re.search(r'        "withdrawn_date": (?:"[^"\n]*"|null),\n', block)
         if anchor is None:
             raise Fatal(f"{code}: no '\"withdrawn_date\": \"...\",' line to write after")
         return block[:anchor.end()] + render_fields(derived[code]) + block[anchor.end():]
