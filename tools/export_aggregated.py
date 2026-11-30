@@ -120,8 +120,8 @@ row in the same file or the tool exits with EXIT_FATAL naming the anchor
 and the first currency that references it.
 
 `median_rate`, `min_rate`, `max_rate` are nullable because the schema
-permits a `single` peg without a rate. No such row exists today (all 44
-have one), so the nulls are dormant; they are kept so that a future
+permits a `single` peg without a rate. No such row exists today (all 41
+single pegs have one, since v1.9.7), so the nulls are dormant; they are kept so that a future
 rate-less peg changes a value, not the schema. Caution when reading the
 statistics: `peg_rate` is a per-currency exchange rate, and members of
 one anchor can differ by orders of magnitude (EUR anchors both BAM at

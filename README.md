@@ -208,13 +208,14 @@ Regeneration order follows the layers: CURATED first, then AGGREGATED. `export_a
 
 ## The registry file
 
-[`iso4217.json`](./iso4217.json) has three top-level sections besides `meta` and `source`:
+[`iso4217.json`](./iso4217.json) has four top-level sections besides `meta` and `source`:
 
 ```text
 meta        version, updated, amendment, amendment_date, schema_version, license
 source      standard, maintenance agency, last verification date, sources used
 currencies  active[]    164 entries
             withdrawn[] 128 entries
+historical_non_iso[]    11 entries (codes ISO never listed; ADR 0018)
 non_iso     cryptocurrencies[], stablecoins[], commodities[], special_purpose[]
 ```
 
@@ -258,7 +259,12 @@ non_iso     cryptocurrencies[], stablecoins[], commodities[], special_purpose[]
   "minor_units": 2,
   "symbol": "S",
   "entity": "Austria",
-  "withdrawn_date": "1999-01-01",
+  "legal_tender_end": null,
+  "legal_tender_end_source": null,
+  "recheck_date": "2027-06-30",
+  "withdrawn_date": null,
+  "iso_withdrawn": { "text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01" },
+  "iso_entries": [{ "entity": "AUSTRIA", "numeric": "040", "text": "2002-03" }],
   "replaced_by": "EUR",
   "conversion_rate": 13.7603
 }
@@ -300,7 +306,10 @@ Non-ISO fields vary by type; [`schema.json`](./schema.json) is the authority.
 | `countries[]` | active | Countries that use the currency, each with a `relationship`. Exactly one is `issuing`. |
 | `note` | some | Free-text provenance or caveat. |
 | `code_lifetime` | withdrawn | `{from, to}`. See [Known limitations](#known-limitations). |
-| `withdrawn_date`, `replaced_by`, `conversion_rate` | withdrawn | When the code ended, what replaced it, and the conversion factor. |
+| `iso_withdrawn`, `iso_entries` | withdrawn | When ISO moved the code to List Three: its `WthdrwlDt`, copied exactly, with `from`/`to` months, and every List Three entry for the code. See [ADR 0018](./docs/decisions/withdrawal-dates.md). |
+| `legal_tender_end`, `legal_tender_end_source`, `recheck_date` | withdrawn, historical_non_iso | The issuer's last legal-tender day and the document that states it, or null with the date to look again. Never derived from ISO's month. |
+| `withdrawn_date` | withdrawn, historical_non_iso | Deprecated alias of `legal_tender_end` (null where that is null); removed in v2.0.0. |
+| `replaced_by`, `conversion_rate` | withdrawn, historical_non_iso | What replaced it, and units of this currency per unit of the replacement; the rate is null where no official rate exists. |
 
 ### Coverage
 

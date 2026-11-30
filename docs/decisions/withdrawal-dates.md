@@ -2,7 +2,7 @@
 
 **Status:** Accepted 2026-11-29 by the CTO. Target release: v1.10.0 (minor; changes the schema). Owner: LASS.
 
-**Relation to earlier ADRs:** amends ADR 0001 (Withdrawn currency codes and synthetic identifiers) on where synthetic identifiers live; amends ADR 0006 (`code_lifetime`) only if its end date is derived from `withdrawn_date`, to be checked when this ADR is implemented. Amended 2026-11-29 after approval: the `MXN_OLD` rule follows ADR 0001 instead of dropping the code.
+**Relation to earlier ADRs:** amends ADR 0001 (Withdrawn currency codes and synthetic identifiers) on where synthetic identifiers live; amends ADR 0006 (`code_lifetime`) only if its end date is derived from `withdrawn_date`, to be checked when this ADR is implemented. Amended 2026-11-29 after approval: the `MXN_OLD` rule follows ADR 0001 instead of dropping the code. Corrected 2026-11-30 (v1.10.0, facts only): FRF has twelve List Three entries, not ten; CUC's day is stated by SIX amendment 178, not by the Gaceta.
 
 ## Decision in three lines
 
@@ -40,10 +40,10 @@ Rules:
 
 1. `iso_withdrawn` is never edited by hand. A gate check derives it from List Three and fails on any difference.
 2. `legal_tender_end` is never derived from `iso_withdrawn`. A month is not a day; when the issuer's day is unknown the value is null, with a `recheck_date`.
-3. A code that List Three lists more than once (FRF under ten entities, VEF three times, HRK twice) gets the latest `WthdrwlDt` for the code; the per-entity entries go in an `iso_entries` list with entity, numeric and `WthdrwlDt`.
+3. A code that List Three lists more than once (FRF under twelve entities, VEF three times, HRK twice) gets the latest `WthdrwlDt` for the code; the per-entity entries go in an `iso_entries` list with entity, numeric and `WthdrwlDt`.
 4. `withdrawn_date` stays as a deprecated alias equal to `legal_tender_end` through the v1.10.x line, and is removed in v2.0.0.
 
-The three records moved in v1.9.7 already meet this rule: CUC 2021-06-30 (Gaceta Oficial No. 73 Extraordinaria, Resolución 177/2020), USS 2014-03-28 (SIX amendment 158), ANG 2025-06-30 (CBCS). BGN does not yet: it is dated 2026-01-01, the euro changeover day, while [Likely] the lev stayed legal tender during a dual-circulation month; its day needs the Bulgarian National Bank's source.
+The three records moved in v1.9.7 already meet this rule: CUC 2021-06-30 (SIX amendment 178, which states the day; the Gaceta Oficial No. 73 Extraordinaria, Resolución 177/2020, gives a 180-day period and no day, and is the source of the rate), USS 2014-03-28 (SIX amendment 158), ANG 2025-06-30 (CBCS). BGN does not yet: it is dated 2026-01-01, the euro changeover day, while [Likely] the lev stayed legal tender during a dual-circulation month; its day needs the Bulgarian National Bank's source.
 
 ## Codes ISO never listed, and optional conversion rates
 

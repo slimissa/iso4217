@@ -414,9 +414,11 @@ class TestTheVendoredSnapshot:
 
     SNAPSHOT_PATH = PROJECT_ROOT / "tools" / "iso3166_snapshot.json"
 
+    # A class-scoped fixture must not be an instance method (PytestRemovedIn10Warning): a classmethod, since v1.10.0.
     @pytest.fixture(scope="class")
-    def snap(self):
-        return agg.load_snapshot(self.SNAPSHOT_PATH)
+    @classmethod
+    def snap(cls):
+        return agg.load_snapshot(cls.SNAPSHOT_PATH)
 
     def test_five_live_codes_are_reused_by_withdrawn_entries(self, snap):
         assert set(snap["active"]) & set(snap["withdrawn"]) == {"AI", "SK", "GE", "BQ", "BY"}
@@ -509,6 +511,11 @@ class TestPegsSummaryRealData:
     @pytest.fixture
     def real(self, real_outputs):
         return real_outputs
+
+    def test_the_docstring_states_the_single_peg_count(self, real):
+        # v1.10.0: the pegs paragraph said "all 44 have one" since before v1.9.7; the count is now pinned here.
+        rows = pq.read_table(real / PEGS_FILE).to_pylist()
+        assert f"all {sum(r['currency_count'] for r in rows)}\nsingle pegs have one" in agg.__doc__
 
     def test_41_single_pegs_across_8_anchors(self, real):
         rows = pq.read_table(real / PEGS_FILE).to_pylist()
