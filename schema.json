@@ -152,14 +152,14 @@
           "items": {
             "$ref": "#/definitions/withdrawnCurrency"
           }
-        },
-        "historical_non_iso": {
-          "type": "array",
-          "description": "ADR 0018: codes ISO never listed in List Three (pre-ISO national codes, synthetic identifiers). Makes no ISO claim. Defined in schema 1.5.0; empty until v1.10.0 moves the records.",
-          "items": {
-            "$ref": "#/definitions/historicalNonIsoCurrency"
-          }
         }
+      }
+    },
+    "historical_non_iso": {
+      "type": "array",
+      "description": "ADR 0018: codes ISO never listed in List Three (pre-ISO national codes, synthetic identifiers), outside `currencies` because they make no ISO claim. Defined in schema 1.5.0; v1.10.0 moves the records here.",
+      "items": {
+        "$ref": "#/definitions/historicalNonIsoCurrency"
       }
     },
     "non_iso": {
@@ -495,9 +495,11 @@
           "minLength": 2
         },
         "withdrawn_date": {
-          "type": "string",
-          "format": "date",
-          "description": "Date the currency ceased to be legal tender."
+          "oneOf": [
+            {"type": "null"},
+            {"type": "string", "format": "date", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"}
+          ],
+          "description": "Deprecated alias of legal_tender_end (ADR 0018): the same day, or null where that is null. Removed in v2.0.0."
         },
         "replaced_by": {
           "type": "string",
@@ -505,9 +507,11 @@
           "description": "ISO 4217 code of the replacement currency."
         },
         "conversion_rate": {
-          "type": "number",
-          "exclusiveMinimum": 0,
-          "description": "Official conversion rate: units of this currency per 1 unit of replacement."
+          "oneOf": [
+            {"type": "null"},
+            {"type": "number", "exclusiveMinimum": 0}
+          ],
+          "description": "Official conversion rate: units of this currency per 1 unit of replacement, or null when no official rate exists (ADR 0018); a note says why. Never a placeholder."
         },
         "note": {
           "type": "string",
@@ -533,7 +537,7 @@
             "to": {
               "type": "string",
               "format": "date",
-              "description": "Withdrawal date. Must equal withdrawn_date."
+              "description": "Withdrawal date. Equals withdrawn_date where that is set (validate.py); where withdrawn_date is null (ADR 0018) it keeps its v1.9.7 value until ADR 0006 is revised."
             }
           },
           "description": "The code's full valid range. from may be null. Required."
@@ -616,7 +620,9 @@
     "historicalNonIsoCurrency": {
       "type": "object",
       "description": "ADR 0018: a code ISO never listed in List Three. Carries no iso_withdrawn and no iso.org source. Defined in schema 1.5.0; v1.10.0 moves the records here.",
-      "required": ["code", "name", "entity", "origin", "legal_tender_end", "legal_tender_end_source", "recheck_date"],
+      "required": ["code", "numeric", "name", "minor_units", "symbol", "entity", "synthetic", "iso_equivalent", "origin",
+                   "legal_tender_end", "legal_tender_end_source", "recheck_date", "withdrawn_date", "replaced_by",
+                   "conversion_rate", "code_lifetime"],
       "additionalProperties": false,
       "properties": {
         "code": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]{2,6}$", "description": "The code as used by its origin, or a synthetic identifier (ADR 0001, e.g. MXN_OLD)."},
@@ -626,15 +632,38 @@
         "symbol": {"type": "string"},
         "entity": {"type": "string", "minLength": 2},
         "synthetic": {"type": "boolean", "description": "True for an identifier this registry made up (ADR 0001)."},
-        "iso_code": {"oneOf": [{"type": "null"}, {"type": "string", "pattern": "^[A-Z]{3}$"}], "description": "The ISO code a synthetic identifier stands for (MXN_OLD: MXP), or null."},
+        "iso_equivalent": {"oneOf": [{"type": "null"}, {"type": "string", "pattern": "^[A-Z]{3}$"}], "description": "The ISO code a synthetic identifier stands for (MXN_OLD: MXP), or null."},
         "origin": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["text", "source"],
+              "additionalProperties": false,
+              "properties": {
+                "text": {"type": "string", "minLength": 1, "description": "One short line on where the code comes from."},
+                "source": {"type": "string", "format": "uri", "pattern": "^https?://", "minLength": 1, "description": "Public URL that shows the code's existence; never iso.org."}
+              }
+            }
+          ],
+          "description": "Where the code comes from, or null when the repository has no source for its existence (ADR 0018: the owner decides removal)."
+        },
+        "withdrawn_date": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "string", "format": "date", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"}
+          ],
+          "description": "Deprecated alias of legal_tender_end, as on withdrawn records."
+        },
+        "code_lifetime": {
           "type": "object",
-          "required": ["kind", "source"],
+          "required": ["from", "to"],
           "additionalProperties": false,
           "properties": {
-            "kind": {"type": "string", "minLength": 1, "description": "Where the code comes from, e.g. 'pre-ISO national code', 'library convention', 'synthetic'."},
-            "source": {"type": "string", "format": "uri", "minLength": 1, "description": "Public URL that shows the code's existence."}
-          }
+            "from": {"oneOf": [{"type": "null"}, {"type": "string", "format": "date"}]},
+            "to": {"oneOf": [{"type": "null"}, {"type": "string", "format": "date"}]}
+          },
+          "description": "As on withdrawn records (ADR 0006), kept from the record's time in `withdrawn`."
         },
         "legal_tender_end": {
           "oneOf": [

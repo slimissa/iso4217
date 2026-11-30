@@ -98,8 +98,9 @@ MUTANTS = [
         '      "then": {\n        "properties": {"legal_tender_end_source": {}}\n      }')],
       SCHEMA_T, "LegalTenderEnd"),
     M("A11-historical-record-may-claim-iso", "a03", "a historical_non_iso record accepts iso_withdrawn",
-      [(SCHEMA, '      "required": ["code", "name", "entity", "origin", "legal_tender_end", "legal_tender_end_source", "recheck_date"],\n      "additionalProperties": false,',
-        '      "required": ["code", "name", "entity", "origin", "legal_tender_end", "legal_tender_end_source", "recheck_date"],\n      "additionalProperties": true,')],
+      # Anchored on the required list's last line since A2 lengthened it.
+      [(SCHEMA, '                   "conversion_rate", "code_lifetime"],\n      "additionalProperties": false,',
+        '                   "conversion_rate", "code_lifetime"],\n      "additionalProperties": true,')],
       SCHEMA_T, "HistoricalNonIso"),
     M("A12-schema-bumped-but-meta-not", "a03", "schema.json says 1.5.0 while iso4217.json's meta.schema_version says 1.4.0",
       [(REG, '    "schema_version": "1.5.0",', '    "schema_version": "1.4.0",')],
