@@ -217,3 +217,113 @@ def test_the_real_1_7_4_entry_checks_without_a_traceback():
     claims = json.loads((PROJECT_ROOT / "tools" / "release_claims.json").read_text(encoding="utf-8"))["1.7.4"]
     for claim in claims:
         crc.check_claim(claim)
+
+
+# -- v1.10.0: a released version is checked at its tag -------------------------------------------
+
+import subprocess  # noqa: E402
+
+
+def _git(repo: Path, *args: str) -> str:
+    env_args = ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false"]
+    return subprocess.run(["git", "-C", str(repo), *env_args, *args], check=True, capture_output=True, text=True).stdout.strip()
+
+
+@pytest.fixture
+def repo(tmp_path, monkeypatch):
+    """A git repository with one released version: v1.0.0 claims 'alpha' in f.txt, and the tag's tree has it."""
+    root = tmp_path / "repo"
+    (root / "tools").mkdir(parents=True)
+    _git(root.parent, "init", "-q", str(root))
+    (root / "f.txt").write_text("alpha beta\n", encoding="utf-8")
+    (root / "VERSION").write_text("1.0.0\n", encoding="utf-8")
+    _manifest(root, {"1.0.0": [{"file": "f.txt", "contains": "alpha"}],
+                     "doc-facts": [{"file": "VERSION", "absent": "forbidden"}]})
+    _git(root, "add", "-A")
+    _git(root, "commit", "-q", "-m", "release")
+    _git(root, "tag", "v1.0.0")
+    monkeypatch.setattr(crc, "PROJECT_ROOT", root)
+    monkeypatch.setattr(crc, "MANIFEST", root / "tools" / "release_claims.json")
+    return root
+
+
+def _later_commit(repo: Path, text: str) -> None:
+    (repo / "f.txt").write_text(text, encoding="utf-8")
+    _git(repo, "commit", "-q", "-am", "later")
+
+
+def test_the_claims_pass_at_the_tag(repo, capsys):
+    assert crc.main(["1.0.0"]) == 0
+    assert "checked against the working tree" in capsys.readouterr().out  # HEAD is the tag's commit
+
+
+def test_a_later_tree_that_changes_a_claimed_file_still_passes(repo, capsys):
+    _later_commit(repo, "gamma\n")
+    assert crc.main(["1.0.0"]) == 0
+    out = capsys.readouterr().out
+    assert "checked against tag v1.0.0 (" in out and "all 2 claim(s) verified" in out
+    assert crc.main(["1.0.0", "--head"]) == 1  # the working tree itself no longer holds the claim
+
+
+def test_a_tag_whose_tree_breaks_a_claim_still_fails(repo, capsys):
+    _manifest(repo, {"1.0.0": [{"file": "f.txt", "contains": "delta"}], "doc-facts": []})
+    _later_commit(repo, "alpha beta delta\n")  # true at HEAD, never true at the tag
+    assert crc.main(["1.0.0"]) == 1
+    assert "does not contain 'delta'" in capsys.readouterr().out
+
+
+def test_without_a_tag_the_working_tree_is_checked(repo, capsys):
+    _git(repo, "tag", "-d", "v1.0.0")
+    _later_commit(repo, "gamma\n")
+    assert crc.main(["1.0.0"]) == 1
+    assert "checked against the working tree" in capsys.readouterr().out
+    _later_commit(repo, "alpha again\n")
+    assert crc.main(["1.0.0"]) == 0
+
+
+def test_doc_facts_are_checked_against_the_working_tree_even_for_a_released_version(repo, capsys):
+    _later_commit(repo, "gamma\n")
+    (repo / "VERSION").write_text("forbidden\n", encoding="utf-8")
+    assert crc.main(["1.0.0"]) == 1
+    assert "[doc-facts] VERSION contains 'forbidden'" in capsys.readouterr().out
+
+
+def test_an_unreleased_version_beside_a_released_one_is_checked_at_head(repo):
+    _manifest(repo, {"1.0.0": [{"file": "f.txt", "contains": "alpha"}], "1.1.0": [{"file": "f.txt", "contains": "gamma"}],
+                     "doc-facts": []})
+    _later_commit(repo, "gamma\n")
+    assert crc.main(["1.1.0"]) == 0
+
+
+def test_the_temporary_worktree_is_removed(repo):
+    _later_commit(repo, "gamma\n")
+    assert crc.main(["1.0.0"]) == 0
+    assert len(_git(repo, "worktree", "list").splitlines()) == 1
+
+
+def test_json_names_the_tree_checked(repo, capsys):
+    _later_commit(repo, "gamma\n")
+    crc.main(["1.0.0", "--json"])
+    assert json.loads(capsys.readouterr().out)["checked"].startswith("tag v1.0.0 (")
+
+
+def test_outside_a_git_repository_the_working_tree_is_checked(tree):
+    _manifest(tree, {"1.0.0": [{"file": "f.txt", "contains": "alpha"}]})
+    assert crc.released_commit("1.0.0") is None
+    assert crc.main(["1.0.0"]) == 0
+
+
+def test_the_released_1_9_7_claims_hold_at_their_tag():
+    # The CI failure this fixes (run 46320454899): checked at HEAD, six of v1.9.7's claims failed after A1.
+    if crc.released_commit("1.9.7") is None:
+        pytest.fail("tag v1.9.7 is not in this checkout, or HEAD is the v1.9.7 commit; fetch the tags (fetch-depth: 0)")
+    assert crc.main(["1.9.7"]) == 0
+
+
+def test_the_ci_jobs_that_need_the_tags_fetch_them():
+    hygiene = (PROJECT_ROOT / ".github" / "workflows" / "version-and-hygiene.yml").read_text(encoding="utf-8")
+    job = hygiene.split("check-windows-release-claims:")[1].split("\n  check-")[0]
+    assert "fetch-depth: 0" in job and "check_release_claims.py" in job
+    validate = (PROJECT_ROOT / ".github" / "workflows" / "validate.yml").read_text(encoding="utf-8")
+    pytest_job = validate.split("validate-json:")[1].split("\n  # ---")[0]
+    assert "fetch-depth: 0" in pytest_job and "pytest tests/" in pytest_job

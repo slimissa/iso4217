@@ -218,8 +218,11 @@ jobs:
     needs: [check-sql-export, check-csv-export, check-parquet-export, check-cli]
 
     steps:
+      # fetch-depth 0: tests/test_check_release_claims.py checks the released v1.9.7 claims at their tag (v1.10.0).
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0

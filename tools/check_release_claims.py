@@ -5,16 +5,15 @@ tools/check_release_claims.py
 Read tools/release_claims.json and verify every claim for a given
 version against the current repository state.
 
-This check runs in the release gate, not in CI. The manifest is
-version-scoped: between the CHANGELOG commit and the release commit,
-VERSION still reads the old value while the manifest has future-version
-claims that don't hold yet. Running it in CI would fail on every push
-in that window, and there's no clean scope that fixes it — a tag-scoped
-job runs after the release, a workflow input makes the check manual,
-and merging on red trains people to ignore red CI.
+It runs in the release gate, against the tree about to be tagged, and in CI (version-and-hygiene.yml, on Windows with
+core.autocrlf) for the version in VERSION.
 
-Gate-only is the design, not a workaround. The check is only meaningful
-at release time against the state that's about to be tagged.
+A released version's claims are a release-time snapshot (v1.10.0). Once tag v<VERSION> exists and HEAD is not that tag's
+commit, the version's claims are checked against the tagged tree, in a temporary `git worktree` of the tag, not against
+HEAD: later work may legitimately change a file a released claim pins (v1.10.0's A1 changed six of v1.9.7's), and that is
+not a failure of the release. With no such tag (an unreleased version: the release gate runs before the tag exists) or with
+HEAD at the tag, the working tree is checked, as before. `--head` forces the working tree. The "doc-facts" list is always
+checked against the working tree: it must hold for every tree. The output names the tree checked.
 
 Each claim is one of:
 
@@ -45,8 +44,12 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
+import shutil
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 
@@ -71,14 +74,50 @@ def load_manifest() -> dict:
         raise FatalError(f"{MANIFEST}: invalid JSON: {exc}") from exc
 
 
-def check_claim(claim: dict) -> tuple[bool, str]:
+def _git(*args: str) -> str | None:
+    """git's stdout in PROJECT_ROOT, or None if git is missing or the command fails."""
+    try:
+        r = subprocess.run(["git", "-C", str(PROJECT_ROOT), *args], capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+def released_commit(version: str) -> str | None:
+    """The commit of tag v<version> when it exists and HEAD is not that commit; else None (check the working tree)."""
+    tagged = _git("rev-parse", "--verify", "--quiet", f"refs/tags/v{version}^{{commit}}")
+    if not tagged:
+        return None
+    head = _git("rev-parse", "--verify", "--quiet", "HEAD^{commit}")
+    return None if tagged == head else tagged
+
+
+@contextlib.contextmanager
+def tagged_tree(commit: str):
+    """A temporary, detached worktree of `commit`, removed afterwards. A worktree, not `git show`, so the files are
+    checked out as the platform checks them out (core.autocrlf on the Windows CI job)."""
+    parent = Path(tempfile.mkdtemp(prefix="release-claims-"))
+    path = parent / "tree"
+    if _git("worktree", "add", "--detach", "--quiet", str(path), commit) is None:
+        shutil.rmtree(parent, ignore_errors=True)
+        raise FatalError(f"cannot check out {commit[:12]} into a temporary worktree")
+    try:
+        yield path
+    finally:
+        _git("worktree", "remove", "--force", str(path))
+        shutil.rmtree(parent, ignore_errors=True)
+        _git("worktree", "prune")
+
+
+def check_claim(claim: dict, root: Path | None = None) -> tuple[bool, str]:
+    root = PROJECT_ROOT if root is None else root
     if "file" not in claim:
         return False, "claim has no 'file' key"
     unknown = sorted(set(claim) - ALLOWED_KEYS)
     if unknown:
         return False, (f"{claim['file']}: unknown claim key(s) {unknown}; "
                        f"allowed: contains, absent")
-    path = PROJECT_ROOT / claim["file"]
+    path = root / claim["file"]
     if not path.exists():
         # A claim cannot be verified against a missing file. An absent-only claim on a
         # missing file must not pass: renaming the file would silence every absence claim on it.
@@ -172,6 +211,10 @@ def main(argv: list[str] | None = None) -> int:
         "--audit", action="store_true",
         help="Check every manifest entry against the current tree.",
     )
+    p.add_argument(
+        "--head", action="store_true",
+        help="Check the working tree even if tag v<version> exists (default: a released version is checked at its tag).",
+    )
     args = p.parse_args(argv)
 
     # --audit takes precedence; version is ignored.
@@ -195,18 +238,29 @@ def main(argv: list[str] | None = None) -> int:
     doc_facts = manifest.get(DOC_FACTS_KEY, [])
     if not isinstance(doc_facts, list):
         raise FatalError(f"{DOC_FACTS_KEY!r} is not a list")
-    labelled = [(args.version, c) for c in claims] + [(DOC_FACTS_KEY, c) for c in doc_facts]
-    for section, claim in labelled:
+    commit = None if args.head else released_commit(args.version)
+    checked = f"tag v{args.version} ({commit[:12]})" if commit else "the working tree"
+
+    def run(section: str, items: list, root: Path | None) -> None:
         prefix = "" if section == args.version else f"[{section}] "
-        if not isinstance(claim, dict):
-            results.append((False, f"{prefix}not an object: {claim!r}"))
-            continue
-        ok, detail = check_claim(claim)
-        results.append((ok, prefix + detail))
+        for claim in items:
+            if not isinstance(claim, dict):
+                results.append((False, f"{prefix}not an object: {claim!r}"))
+                continue
+            ok, detail = check_claim(claim, root)
+            results.append((ok, prefix + detail))
+
+    if commit:
+        with tagged_tree(commit) as root:
+            run(args.version, claims, root)
+    else:
+        run(args.version, claims, None)
+    run(DOC_FACTS_KEY, doc_facts, None)
 
     if args.json:
         print(json.dumps({
             "version": args.version,
+            "checked": checked,
             "total": len(results),
             "passed": sum(1 for ok, _ in results if ok),
             "failed": sum(1 for ok, _ in results if not ok),
@@ -219,6 +273,7 @@ def main(argv: list[str] | None = None) -> int:
         rule = "=" * 60
         print(rule)
         print(f"  release claims — v{args.version}")
+        print(f"  checked against {checked}; doc-facts against the working tree")
         print(rule)
         for ok, detail in results:
             marker = "OK  " if ok else "FAIL"

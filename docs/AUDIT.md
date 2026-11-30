@@ -94,7 +94,8 @@ Validators missing from CI or the gate:
 
 - `check_amendments.py`: not in the gate
 - `check_cross_language.sh`: not in CI (in CI since v1.9.7: the `cross-language` job of validate.yml)
-- `check_release_claims.py`: not in CI
+- `check_release_claims.py`: in CI (the Windows job of version-and-hygiene.yml); since v1.10.0 a released version's claims
+  are checked at its tag, so later trees do not turn that job red
 
 Tools outside the three categories missing from CI or the gate:
 
