@@ -364,12 +364,15 @@ class TestWithdrawn:
             )
 
     def test_all_withdrawn_have_conversion_rate(self):
-        """Every withdrawn currency must have a positive conversion rate."""
+        """Every withdrawn currency has the key; a set rate is positive, and a null one says why (ADR 0018)."""
         r = _registry()
         for c in r["currencies"]["withdrawn"]:
-            rate = c.get("conversion_rate")
-            assert rate is not None, f"{c['code']} has no conversion_rate"
-            assert rate > 0, f"{c['code']} conversion_rate={rate}, must be positive"
+            assert "conversion_rate" in c, f"{c['code']} has no conversion_rate key"
+            rate = c["conversion_rate"]
+            if rate is None:
+                assert "conversion_rate is null" in c["note"], f"{c['code']}: a null rate with no note saying why"
+            else:
+                assert rate > 0, f"{c['code']} conversion_rate={rate}, must be positive"
 
     def test_all_withdrawn_have_a_withdrawal_date_or_a_recheck_date(self):
         """Every withdrawn currency gives the legal-tender day where an issuer document states it, otherwise a

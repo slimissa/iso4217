@@ -201,6 +201,9 @@ def test_withdrawn_currencies_have_required_fields():
         assert "withdrawn_date" in c, f"Missing 'withdrawn_date' in {code}"
         assert "replaced_by" in c, f"Missing 'replaced_by' in {code}"
         assert "conversion_rate" in c, f"Missing 'conversion_rate' in {code}"
+        # ADR 0018 (v1.10.0): null when no official rate exists; otherwise a positive number.
+        if c["conversion_rate"] is None:
+            continue
         assert isinstance(c["conversion_rate"], (int, float)), (
             f"conversion_rate is {type(c['conversion_rate']).__name__} in {code}"
         )

@@ -4865,8 +4865,8 @@
           {"entity": "BRAZIL", "numeric": "076", "text": "1990-03"}
         ],
         "replaced_by": "BRE",
-        "conversion_rate": 1.0,
-        "note": "Revalued at 1:1 into the Cruzeiro (BRE) on 1990-03-15. The 1:1 rate reflects the name change without denomination."
+        "conversion_rate": null,
+        "note": "Revalued at 1:1 into the Cruzeiro (BRE) on 1990-03-15. The 1:1 rate reflects the name change without denomination. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "BRE",
@@ -4970,8 +4970,8 @@
           {"entity": "YUGOSLAVIA", "numeric": "891", "text": "2003-07"}
         ],
         "replaced_by": "CSD",
-        "conversion_rate": 1.0,
-        "note": "Revalued at 1:1 into the Serbian Dinar (CSD) on 2003-07-01. Yugoslavia became Serbia and Montenegro, and the currency was renamed."
+        "conversion_rate": null,
+        "note": "Revalued at 1:1 into the Serbian Dinar (CSD) on 2003-07-01. Yugoslavia became Serbia and Montenegro, and the currency was renamed. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "AOK",
@@ -4991,8 +4991,8 @@
           {"entity": "ANGOLA", "numeric": "024", "text": "1991-03"}
         ],
         "replaced_by": "AON",
-        "conversion_rate": 1.0,
-        "note": "Revalued at 1:1 into the Novo Kwanza (AON) on 1990-09-25. The 1:1 rate reflects denomination without value change. Part of the Angolan currency chain: AOK → AON → AOR → AOA."
+        "conversion_rate": null,
+        "note": "Revalued at 1:1 into the Novo Kwanza (AON) on 1990-09-25. The 1:1 rate reflects denomination without value change. Part of the Angolan currency chain: AOK → AON → AOR → AOA. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "AON",
@@ -5117,8 +5117,8 @@
           {"entity": "CZECHOSLOVAKIA", "numeric": "200", "text": "1993-03"}
         ],
         "replaced_by": "CZK",
-        "conversion_rate": 1.0,
-        "note": "Replaced at 1:1 by the Czech Koruna (CZK) and Slovak Koruna (SKK) on 1993-02-08 after the dissolution of Czechoslovakia. Part of the chain: CSK → CSJ → CZK/SKK."
+        "conversion_rate": null,
+        "note": "Replaced at 1:1 by the Czech Koruna (CZK) and Slovak Koruna (SKK) on 1993-02-08 after the dissolution of Czechoslovakia. Part of the chain: CSK → CSJ → CZK/SKK. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "CSJ",
@@ -5138,8 +5138,8 @@
           {"entity": "CZECHOSLOVAKIA", "numeric": "203", "text": "1989 to 1990"}
         ],
         "replaced_by": "CZK",
-        "conversion_rate": 1.0,
-        "note": "Short-lived transitional code used during the dissolution of Czechoslovakia in early 1993. Replaced at 1:1 by CZK and SKK."
+        "conversion_rate": null,
+        "note": "Short-lived transitional code used during the dissolution of Czechoslovakia in early 1993. Replaced at 1:1 by CZK and SKK. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "ARP",
@@ -5222,8 +5222,8 @@
           {"entity": "GUINEA", "numeric": "324", "text": "1989-12"}
         ],
         "replaced_by": "GNF",
-        "conversion_rate": 1.0,
-        "note": "Revalued at 1:1 into the Guinean Franc (GNF) on 1986-01-01. The Syli was introduced in 1971 to replace the CFA Franc; Guinea later rejoined the Franc Zone in 1985."
+        "conversion_rate": null,
+        "note": "Revalued at 1:1 into the Guinean Franc (GNF) on 1986-01-01. The Syli was introduced in 1971 to replace the CFA Franc; Guinea later rejoined the Franc Zone in 1985. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "GWP",
@@ -5264,8 +5264,8 @@
           {"entity": "GUINEA-BISSAU", "numeric": "624", "text": "1978 to 1981"}
         ],
         "replaced_by": "GWP",
-        "conversion_rate": 1.0,
-        "note": "Replaced at 1:1 by the Guinea-Bissau Peso (GWP) on 1975-01-01 after independence from Portugal."
+        "conversion_rate": null,
+        "note": "Replaced at 1:1 by the Guinea-Bissau Peso (GWP) on 1975-01-01 after independence from Portugal. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "GNS",
@@ -5285,8 +5285,8 @@
           {"entity": "GUINEA", "numeric": "324", "text": "1986-02"}
         ],
         "replaced_by": "GNF",
-        "conversion_rate": 1.0,
-        "note": "Alternative ISO 4217 code for the Guinean Syli (GNE). Same currency, different code in earlier ISO editions. Withdrawn alongside GNE on 1985-12-31."
+        "conversion_rate": null,
+        "note": "Alternative ISO 4217 code for the Guinean Syli (GNE). Same currency, different code in earlier ISO editions. Withdrawn alongside GNE on 1985-12-31. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "BYB",
@@ -5411,8 +5411,8 @@
           {"entity": "ECUADOR", "numeric": "983", "text": "2000-09"}
         ],
         "replaced_by": "USD",
-        "conversion_rate": 1.0,
-        "note": "Indexation unit maintained by the Banco Central del Ecuador for financial contracts. Pegged to the Sucre and withdrawn alongside it during dollarization in 2000."
+        "conversion_rate": null,
+        "note": "Indexation unit maintained by the Banco Central del Ecuador for financial contracts. Pegged to the Sucre and withdrawn alongside it during dollarization in 2000. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "PEH",
@@ -5601,8 +5601,8 @@
           {"entity": "ZIMBABWE", "numeric": "932", "text": "2024-09"}
         ],
         "replaced_by": "USD",
-        "conversion_rate": 1.0,
-        "note": "Suspended on 2009-04-12 when Zimbabwe adopted a multi-currency system. No meaningful fixed conversion rate — rate=1.0 is a placeholder indicating the chaotic transition. USD was the primary currency adopted."
+        "conversion_rate": null,
+        "note": "Suspended on 2009-04-12 when Zimbabwe adopted a multi-currency system. No official rate: no fixed conversion rate was set in the chaotic transition, so conversion_rate is null (ADR 0018; it was a 1.0 placeholder). USD was the primary currency adopted."
       },
       {
         "code": "ZWC",
@@ -5622,8 +5622,8 @@
           {"entity": "ZIMBABWE", "numeric": "716", "text": "1989-12"}
         ],
         "replaced_by": "ZWD",
-        "conversion_rate": 1.0,
-        "note": "Replaced at 1:1 by the Zimbabwean Dollar (ZWD) on 1980-04-18 when Rhodesia became Zimbabwe. Also listed under code RHD in some ISO editions."
+        "conversion_rate": null,
+        "note": "Replaced at 1:1 by the Zimbabwean Dollar (ZWD) on 1980-04-18 when Rhodesia became Zimbabwe. Also listed under code RHD in some ISO editions. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "ZRZ",
@@ -5706,8 +5706,8 @@
           {"entity": "BURMA", "numeric": "104", "text": "1990-02"}
         ],
         "replaced_by": "MMK",
-        "conversion_rate": 1.0,
-        "note": "Renamed at 1:1 to the Myanmar Kyat (MMK) on 1989-06-18 when Burma was renamed Myanmar. The numeric code 104 was reused by MMK."
+        "conversion_rate": null,
+        "note": "Renamed at 1:1 to the Myanmar Kyat (MMK) on 1989-06-18 when Burma was renamed Myanmar. The numeric code 104 was reused by MMK. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "DDM",
@@ -5727,8 +5727,8 @@
           {"entity": "GERMAN DEMOCRATIC REPUBLIC", "numeric": "278", "text": "1990-07 to 1990-09"}
         ],
         "replaced_by": "DEM",
-        "conversion_rate": 1.0,
-        "note": "Replaced at 1:1 by the Deutsche Mark (DEM) on 1990-07-01 during German reunification. The DEM was later replaced by EUR in 1999."
+        "conversion_rate": null,
+        "note": "Replaced at 1:1 by the Deutsche Mark (DEM) on 1990-07-01 during German reunification. The DEM was later replaced by EUR in 1999. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "LAJ",
@@ -5811,8 +5811,8 @@
           {"entity": "TIMOR-LESTE", "numeric": "626", "text": "2002-11"}
         ],
         "replaced_by": "USD",
-        "conversion_rate": 1.0,
-        "note": "Replaced by the US Dollar on 2002-01-01 after East Timor's independence. No fixed conversion rate — USD was adopted as the transitional currency."
+        "conversion_rate": null,
+        "note": "Replaced by the US Dollar on 2002-01-01 after East Timor's independence. No official rate: USD was adopted as the transitional currency with no fixed conversion rate, so conversion_rate is null (ADR 0018; it was a 1.0 placeholder)."
       },
       {
         "code": "VNC",
@@ -5832,8 +5832,8 @@
           {"entity": "VIETNAM", "numeric": "704", "text": "1989-1990"}
         ],
         "replaced_by": "VND",
-        "conversion_rate": 1.0,
-        "note": "Replaced at 1:1 by the Vietnamese Dong (VND) on 1978-05-03 after the reunification of Vietnam. The numeric code 704 was reused by VND."
+        "conversion_rate": null,
+        "note": "Replaced at 1:1 by the Vietnamese Dong (VND) on 1978-05-03 after the reunification of Vietnam. The numeric code 704 was reused by VND. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "YDD",
@@ -5937,8 +5937,8 @@
           {"entity": "SERBIA AND MONTENEGRO", "numeric": "891", "text": "2006-10"}
         ],
         "replaced_by": "RSD",
-        "conversion_rate": 1.0,
-        "note": "Replaced at 1:1 by the Serbian Dinar (RSD) on 2006-10-25 when Serbia and Montenegro split. Successor to YUM. Issued while the country was still named Yugoslavia (Serbia and Montenegro)."
+        "conversion_rate": null,
+        "note": "Replaced at 1:1 by the Serbian Dinar (RSD) on 2006-10-25 when Serbia and Montenegro split. Successor to YUM. Issued while the country was still named Yugoslavia (Serbia and Montenegro). No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "GEK",
@@ -6189,8 +6189,8 @@
           {"entity": "MALTA", "numeric": "470", "text": "1983-06"}
         ],
         "replaced_by": "MTL",
-        "conversion_rate": 1.0,
-        "note": "Replaced at 1:1 by the Maltese Lira (MTL) on 1972-05-31. MTL was later replaced by EUR in 2008."
+        "conversion_rate": null,
+        "note": "Replaced at 1:1 by the Maltese Lira (MTL) on 1972-05-31. MTL was later replaced by EUR in 2008. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "MVQ",
@@ -6210,8 +6210,8 @@
           {"entity": "MALDIVES", "numeric": "462", "text": "1989-12"}
         ],
         "replaced_by": "MVR",
-        "conversion_rate": 1.0,
-        "note": "Replaced at 1:1 by the Maldivian Rufiyaa (MVR) on 1981-02-01."
+        "conversion_rate": null,
+        "note": "Replaced at 1:1 by the Maldivian Rufiyaa (MVR) on 1981-02-01. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "MZE",
@@ -6231,8 +6231,8 @@
           {"entity": "MOZAMBIQUE", "numeric": "508", "text": "1978 to 1981"}
         ],
         "replaced_by": "MZM",
-        "conversion_rate": 1.0,
-        "note": "Replaced at 1:1 by the Mozambican Metical (MZM) on 1980-06-16 after independence from Portugal."
+        "conversion_rate": null,
+        "note": "Replaced at 1:1 by the Mozambican Metical (MZM) on 1980-06-16 after independence from Portugal. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "MZM",
@@ -6315,8 +6315,8 @@
           {"entity": "SOUTHERN RHODESIA", "numeric": "716", "text": "1978 to 1981"}
         ],
         "replaced_by": "ZWD",
-        "conversion_rate": 1.0,
-        "note": "Replaced at 1:1 by the Zimbabwean Dollar (ZWD) on 1980-04-18 when Rhodesia became Zimbabwe. Also listed under code ZWC in some ISO editions. Same entity as ZWD/ZWC — Rhodesia became Zimbabwe on 1980-04-18."
+        "conversion_rate": null,
+        "note": "Replaced at 1:1 by the Zimbabwean Dollar (ZWD) on 1980-04-18 when Rhodesia became Zimbabwe. Also listed under code ZWC in some ISO editions. Same entity as ZWD/ZWC — Rhodesia became Zimbabwe on 1980-04-18. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "SDD",
@@ -6441,8 +6441,8 @@
           {"entity": "UNION OF SOVIET SOCIALIST REPUBLICS", "numeric": "810", "text": "1990-12"}
         ],
         "replaced_by": "RUR",
-        "conversion_rate": 1.0,
-        "note": "Replaced at 1:1 by the Russian Ruble (RUR) on 1991-12-26 after the dissolution of the Soviet Union. Each former Soviet republic later issued its own transitional currency. Part of the Soviet/Russian ruble chain: SUR → RUR → RUB."
+        "conversion_rate": null,
+        "note": "Replaced at 1:1 by the Russian Ruble (RUR) on 1991-12-26 after the dissolution of the Soviet Union. Each former Soviet republic later issued its own transitional currency. Part of the Soviet/Russian ruble chain: SUR → RUR → RUB. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "UAK",
@@ -6612,8 +6612,8 @@
           {"entity": "SOUTH AFRICA", "numeric": "991", "text": "1995-03"}
         ],
         "replaced_by": "ZAR",
-        "conversion_rate": 1.0,
-        "note": "Funds code for the Financial Rand. Withdrawn on 1995-03-13 when South Africa unified its dual exchange rate system."
+        "conversion_rate": null,
+        "note": "Funds code for the Financial Rand. Withdrawn on 1995-03-13 when South Africa unified its dual exchange rate system. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "ADP",
@@ -6675,8 +6675,8 @@
           {"entity": "ALBANIA", "numeric": "008", "text": "1989-12"}
         ],
         "replaced_by": "ALL",
-        "conversion_rate": 1.0,
-        "note": "Replaced at 1:1 by the Albanian Lek (ALL) on 1965-08-16. ALL remains Albania's current currency."
+        "conversion_rate": null,
+        "note": "Replaced at 1:1 by the Albanian Lek (ALL) on 1965-08-16. ALL remains Albania's current currency. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "AZM",
@@ -6801,8 +6801,8 @@
           {"entity": "ICELAND", "numeric": "352", "text": "1989 to 1990"}
         ],
         "replaced_by": "ISK",
-        "conversion_rate": 1.0,
-        "note": "Replaced at 1:1 by the Icelandic Króna (ISK) on 1981-01-01. ISK remains Iceland's current currency."
+        "conversion_rate": null,
+        "note": "Replaced at 1:1 by the Icelandic Króna (ISK) on 1981-01-01. ISK remains Iceland's current currency. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "LSM",
@@ -6822,8 +6822,8 @@
           {"entity": "LESOTHO", "numeric": "426", "text": "1985-05"}
         ],
         "replaced_by": "LSL",
-        "conversion_rate": 1.0,
-        "note": "Replaced at 1:1 by the Lesotho Loti (LSL) on 1985-01-02. LSL remains Lesotho's current currency, pegged 1:1 to ZAR."
+        "conversion_rate": null,
+        "note": "Replaced at 1:1 by the Lesotho Loti (LSL) on 1985-01-02. LSL remains Lesotho's current currency, pegged 1:1 to ZAR. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "ROK",
@@ -6929,8 +6929,8 @@
           {"entity": "EUROPEAN MONETARY CO-OPERATION FUND (EMCF)", "numeric": "954", "text": "1999-01"}
         ],
         "replaced_by": "EUR",
-        "conversion_rate": 1.0,
-        "note": "Replaced at 1:1 by the Euro (EUR) on 1999-01-01. The ECU was a basket of European currencies used as a unit of account before the Euro's launch."
+        "conversion_rate": null,
+        "note": "Replaced at 1:1 by the Euro (EUR) on 1999-01-01. The ECU was a basket of European currencies used as a unit of account before the Euro's launch. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "XFO",
@@ -6950,8 +6950,8 @@
           {"entity": "ZZ01_Gold-Franc", "numeric": null, "text": "2006-10"}
         ],
         "replaced_by": "EUR",
-        "conversion_rate": 1.0,
-        "note": "Special settlement currency used by the BIS for international rail transport liabilities. Withdrawn from ISO 4217 in 2003. Withdrawn without a direct currency successor."
+        "conversion_rate": null,
+        "note": "Special settlement currency used by the BIS for international rail transport liabilities. Withdrawn from ISO 4217 in 2003. Withdrawn without a direct currency successor. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "XFU",
@@ -6971,8 +6971,8 @@
           {"entity": "ZZ05_UIC-Franc", "numeric": null, "text": "2013-11"}
         ],
         "replaced_by": "EUR",
-        "conversion_rate": 1.0,
-        "note": "Special settlement currency used by the International Union of Railways (UIC) for cross-border rail tariffs. Withdrawn from ISO 4217 in 2013."
+        "conversion_rate": null,
+        "note": "Special settlement currency used by the International Union of Railways (UIC) for cross-border rail tariffs. Withdrawn from ISO 4217 in 2013. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
         "code": "XRE",
@@ -6992,8 +6992,8 @@
           {"entity": "ZZ02_RINET Funds Code", "numeric": null, "text": "1999-11"}
         ],
         "replaced_by": "EUR",
-        "conversion_rate": 1.0,
-        "note": "Reinsurance and insurance network settlement currency. Withdrawn from ISO 4217."
+        "conversion_rate": null,
+        "note": "Reinsurance and insurance network settlement currency. Withdrawn from ISO 4217. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       }
     ]
   },
@@ -7147,8 +7147,8 @@
     "recheck_date": "2027-06-30",
     "withdrawn_date": null,
     "replaced_by": "YUM",
-    "conversion_rate": 1.0,
-    "note": "Revalued at 1:1 into the Novi Dinar (YUM) on 1994-01-24. The January Dinar was short-lived (23 days) due to hyperinflation."
+    "conversion_rate": null,
+    "note": "Revalued at 1:1 into the Novi Dinar (YUM) on 1994-01-24. The January Dinar was short-lived (23 days) due to hyperinflation. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
   },
   {
     "code": "YUO",
@@ -7166,8 +7166,8 @@
     "recheck_date": "2027-06-30",
     "withdrawn_date": null,
     "replaced_by": "YUG",
-    "conversion_rate": 1.0,
-    "note": "Revalued at 1:1 into the January Dinar (YUG) on 1994-01-01. The 1:1 rate reflects denomination without value change."
+    "conversion_rate": null,
+    "note": "Revalued at 1:1 into the January Dinar (YUG) on 1994-01-01. The 1:1 rate reflects denomination without value change. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
   },
   {
     "code": "YUR",
