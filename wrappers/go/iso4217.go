@@ -59,6 +59,8 @@ type rawRegistry struct {
 	Source     *rawSource     `json:"source"`
 	Currencies *rawCurrencies `json:"currencies"`
 	NonISO     *rawNonISO     `json:"non_iso"`
+	// v1.10.0 (ADR 0018): the codes ISO never listed, a top-level list beside non_iso.
+	HistoricalNonISO []rawCurrency `json:"historical_non_iso"`
 }
 
 type rawMeta struct {
@@ -112,11 +114,20 @@ type rawCurrency struct {
 	NumericReused  *bool            `json:"numeric_reused"`
 	SourceURL      *string          `json:"source_url"`
 	CodeLifetime   *RawCodeLifetime `json:"code_lifetime"`
+	// v1.10.0 fields (ADR 0018)
+	IsoWithdrawn         *IsoWithdrawn `json:"iso_withdrawn"`
+	IsoEntries           []IsoEntry    `json:"iso_entries"`
+	LegalTenderEnd       *string       `json:"legal_tender_end"`
+	LegalTenderEndSource *string       `json:"legal_tender_end_source"`
+	RecheckDate          *string       `json:"recheck_date"`
+	Synthetic            *bool         `json:"synthetic"`
+	IsoEquivalent        *string       `json:"iso_equivalent"`
+	Origin               *Origin       `json:"origin"`
 }
 
 type RawCodeLifetime struct {
 	From *string `json:"from"`
-	To   string  `json:"to"`
+	To   *string `json:"to"`
 }
 
 type rawCountry struct {
@@ -189,12 +200,30 @@ type Currency struct {
 	Note *string `json:"note"`
 	// Countries and territories where this currency is primary legal tender.
 	Countries []Country `json:"countries"`
-	// Withdrawal date (withdrawn currencies only).
+	// Deprecated alias of LegalTenderEnd (ADR 0018, v1.10.0): a sourced YYYY-MM-DD day, or nil where no issuer
+	// document states the day, and for active currencies.
 	WithdrawnDate *string `json:"withdrawn_date,omitempty"`
-	// Replacement currency code (withdrawn currencies only).
+	// Replacement currency code, or nil (active currencies; AYM, which List Three gives none).
 	ReplacedBy *string `json:"replaced_by,omitempty"`
-	// Official conversion rate (withdrawn currencies only).
+	// Official conversion rate, or nil where no source states one (ADR 0018: never a placeholder).
 	ConversionRate *float64 `json:"conversion_rate,omitempty"`
+	// IsoWithdrawn is what ISO's List Three says (ADR 0018, v1.10.0); nil for active, non-ISO and historical_non_iso
+	// entries. Not a legal-tender date.
+	IsoWithdrawn *IsoWithdrawn `json:"iso_withdrawn,omitempty"`
+	// IsoEntries is every List Three entry for the code, in List Three's order; nil where List Three does not list it.
+	IsoEntries []IsoEntry `json:"iso_entries,omitempty"`
+	// LegalTenderEnd is the last legal-tender day (YYYY-MM-DD) an issuer source states, or nil (v1.10.0).
+	LegalTenderEnd *string `json:"legal_tender_end,omitempty"`
+	// LegalTenderEndSource is the URL of the issuer document that states LegalTenderEnd, or nil (v1.10.0).
+	LegalTenderEndSource *string `json:"legal_tender_end_source,omitempty"`
+	// RecheckDate is the day a nil LegalTenderEnd is looked at again (YYYY-MM-DD), or nil (v1.10.0).
+	RecheckDate *string `json:"recheck_date,omitempty"`
+	// Synthetic is true for an identifier this registry made up (MXN_OLD, ADR 0001); historical_non_iso only.
+	Synthetic *bool `json:"synthetic,omitempty"`
+	// IsoEquivalent is the ISO code a synthetic identifier stands for (MXN_OLD: "MXP"); historical_non_iso only.
+	IsoEquivalent *string `json:"iso_equivalent,omitempty"`
+	// Origin is where a historical_non_iso code comes from; nil elsewhere.
+	Origin *Origin `json:"origin,omitempty"`
 	// Type for non-ISO currencies ("cryptocurrency", "stablecoin", etc.).
 	Type *string `json:"type,omitempty"`
 	// Market cap rank (crypto/stablecoins only).
@@ -217,8 +246,40 @@ type Currency struct {
 type CodeLifetime struct {
 	// From is the ISO assignment date, or nil when undocumented.
 	From *string `json:"from"`
-	// To is the withdrawal date. Equal to Currency.WithdrawnDate.
-	To string `json:"to"`
+	// To is the end of the code's lifetime (ADR 0006 Amendment 1, v1.10.0): ISO's month (YYYY-MM) for a withdrawn code;
+	// the source's end, or nil, for a historical_non_iso code.
+	To *string `json:"to"`
+}
+
+// IsoWithdrawn is what ISO's List Three says about a withdrawn code (ADR 0018, v1.10.0). Months are YYYY-MM.
+type IsoWithdrawn struct {
+	Text          string `json:"text"`
+	From          string `json:"from"`
+	To            string `json:"to"`
+	ListPublished string `json:"list_published"`
+}
+
+// IsoEntry is one List Three entry for a code (ADR 0018, v1.10.0). Numeric is nil where List Three gives none.
+type IsoEntry struct {
+	Entity  string  `json:"entity"`
+	Numeric *string `json:"numeric"`
+	Text    string  `json:"text"`
+}
+
+// Origin is where a historical_non_iso code comes from (ADR 0018, v1.10.0). Cldr is set for a code Unicode CLDR lists.
+type Origin struct {
+	Text   string      `json:"text"`
+	Source string      `json:"source"`
+	Cldr   *OriginCldr `json:"cldr,omitempty"`
+}
+
+// OriginCldr is what Unicode CLDR says of a code it lists, at a pinned release tag (v1.10.0).
+type OriginCldr struct {
+	Description string  `json:"description"`
+	Region      string  `json:"region"`
+	From        *string `json:"from"`
+	To          *string `json:"to"`
+	DatesSource string  `json:"dates_source"`
 }
 
 // IsPegged returns true if this currency is pegged to something.
@@ -495,13 +556,15 @@ type CurrencyRegistry struct {
 	active        map[string]*Currency
 	withdrawn     map[string]*Currency
 	nonISO        map[string]*Currency
+	historical    map[string]*Currency
 	all           map[string]*Currency
 	// File order beside each map (lookup stays O(1) in the map; collections walk the order). Each code is listed once, at
 	// the position of its first entry; the map holds the entry that wins (ADR 0015, D3), the same as Python's dict.
-	activeOrder    []string
-	withdrawnOrder []string
-	nonISOOrder    []string
-	allOrder       []string
+	activeOrder     []string
+	withdrawnOrder  []string
+	nonISOOrder     []string
+	historicalOrder []string
+	allOrder        []string
 }
 
 // insertInOrder stores c under code, recording the code in order the first time it is seen. A repeated code keeps its
@@ -533,11 +596,19 @@ var ErrMalformedRegistry = errors.New("malformed registry data")
 const maxMinorUnits = 36
 
 var (
-	stringFields  = []string{"numeric", "symbol", "entity", "central_bank", "pegged_to", "peg_type", "pegged_since", "note", "withdrawn_date", "replaced_by", "type", "peg_mechanism", "classification", "source_url"}
+	stringFields  = []string{"numeric", "symbol", "entity", "central_bank", "pegged_to", "peg_type", "pegged_since", "note", "withdrawn_date", "replaced_by", "type", "peg_mechanism", "classification", "source_url", "legal_tender_end", "legal_tender_end_source", "recheck_date", "iso_equivalent"}
 	numberFields  = []string{"peg_rate", "peg_band_pct", "conversion_rate"}
 	integerFields = []string{"market_cap_rank"}
-	booleanFields = []string{"is_independent", "numeric_reused"}
-	entryLists    = []struct {
+	booleanFields = []string{"is_independent", "numeric_reused", "synthetic"}
+	// v1.10.0 (ADR 0018): objects whose members are strings when present and not null (item 8 of docs/WRAPPER_VALIDATION.md).
+	objectFields = []struct {
+		key     string
+		members []string
+	}{
+		{"iso_withdrawn", []string{"text", "from", "to", "list_published"}},
+		{"origin", []string{"text", "source"}},
+	}
+	entryLists = []struct {
 		section string
 		keys    []string
 	}{
@@ -611,9 +682,10 @@ func checkOptionalAll(obj map[string]interface{}, keys []string, kind, path stri
 	return nil
 }
 
-// validateEntry checks one entry. minorUnitsNullable is true for currencies.withdrawn, where a null minor_units means
-// that no source gives the minor unit (v1.10.0, AYM).
-func validateEntry(v interface{}, path string, minorUnitsNullable bool) error {
+// validateEntry checks one entry. minorUnitsNullable is true for currencies.withdrawn and historical_non_iso, where a null
+// minor_units means that no source gives the minor unit (v1.10.0, AYM); lifetimeToNullable is true for historical_non_iso,
+// where code_lifetime.to is null when the record's source states no end.
+func validateEntry(v interface{}, path string, minorUnitsNullable, lifetimeToNullable bool) error {
 	if err := checkKind(v, "object", path); err != nil {
 		return err
 	}
@@ -666,6 +738,30 @@ func validateEntry(v interface{}, path string, minorUnitsNullable bool) error {
 			}
 		}
 	}
+	for _, of := range objectFields {
+		if err := checkOptional(entry, of.key, "object", path); err != nil {
+			return err
+		}
+		if obj, ok := entry[of.key].(map[string]interface{}); ok {
+			if err := checkOptionalAll(obj, of.members, "string", path+"."+of.key); err != nil {
+				return err
+			}
+		}
+	}
+	if err := checkOptional(entry, "iso_entries", "array", path); err != nil {
+		return err
+	}
+	if entries, ok := entry["iso_entries"].([]interface{}); ok {
+		for i, ev := range entries {
+			epath := fmt.Sprintf("%s.iso_entries[%d]", path, i)
+			if err := checkKind(ev, "object", epath); err != nil {
+				return err
+			}
+			if err := checkOptionalAll(ev.(map[string]interface{}), []string{"entity", "numeric", "text"}, "string", epath); err != nil {
+				return err
+			}
+		}
+	}
 	if err := checkOptional(entry, "code_lifetime", "object", path); err != nil {
 		return err
 	}
@@ -675,8 +771,10 @@ func validateEntry(v interface{}, path string, minorUnitsNullable bool) error {
 		if !present {
 			return malformed(lpath+".to", "required field is missing")
 		}
-		if err := checkKind(to, "string", lpath+".to"); err != nil {
-			return err
+		if !(lifetimeToNullable && to == nil) {
+			if err := checkKind(to, "string", lpath+".to"); err != nil {
+				return err
+			}
 		}
 		if err := checkOptional(life, "from", "string", lpath); err != nil {
 			return err
@@ -721,9 +819,20 @@ func validateRegistryData(v interface{}) error {
 				return err
 			}
 			for i, e := range val.([]interface{}) {
-				if err := validateEntry(e, fmt.Sprintf("%s[%d]", path, i), key == "withdrawn"); err != nil {
+				if err := validateEntry(e, fmt.Sprintf("%s[%d]", path, i), key == "withdrawn", false); err != nil {
 					return err
 				}
+			}
+		}
+	}
+	// v1.10.0 (ADR 0018): the codes ISO never listed, a top-level array.
+	if val, ok := root["historical_non_iso"]; ok {
+		if err := checkKind(val, "array", "$.historical_non_iso"); err != nil {
+			return err
+		}
+		for i, e := range val.([]interface{}) {
+			if err := validateEntry(e, fmt.Sprintf("$.historical_non_iso[%d]", i), true, true); err != nil {
+				return err
 			}
 		}
 	}
@@ -772,10 +881,11 @@ func loadRegistryFrom(data []byte) (*CurrencyRegistry, error) {
 	}
 
 	r := &CurrencyRegistry{
-		active:    make(map[string]*Currency),
-		withdrawn: make(map[string]*Currency),
-		nonISO:    make(map[string]*Currency),
-		all:       make(map[string]*Currency),
+		active:     make(map[string]*Currency),
+		withdrawn:  make(map[string]*Currency),
+		nonISO:     make(map[string]*Currency),
+		historical: make(map[string]*Currency),
+		all:        make(map[string]*Currency),
 	}
 
 	// Metadata
@@ -835,13 +945,20 @@ func loadRegistryFrom(data []byte) (*CurrencyRegistry, error) {
 		addNonISO(raw.NonISO.SpecialPurpose)
 	}
 
-	// Currency() resolves in the documented order, active then withdrawn then non-ISO, and the earliest section wins
-	// (ADR 0015, D1). Within a section the last entry for a code wins and the collection has one entry per code (D3).
-	// The sections are walked in file order, so AllCurrencies() lists them in that order too.
+	// Codes ISO never listed (ADR 0018, v1.10.0): a top-level list, beside non_iso.
+	for _, c := range raw.HistoricalNonISO {
+		currency := newCurrency(c)
+		insertInOrder(r.historical, &r.historicalOrder, strings.ToUpper(currency.Code), currency)
+	}
+
+	// Currency() resolves in the documented order, active then withdrawn then non-ISO then historical_non_iso, and the
+	// earliest section wins (ADR 0015, D1 and Amendment 2). Within a section the last entry for a code wins and the
+	// collection has one entry per code (D3). The sections are walked in file order, so AllCurrencies() lists them in that
+	// order too.
 	sections := []struct {
 		m     map[string]*Currency
 		order []string
-	}{{r.active, r.activeOrder}, {r.withdrawn, r.withdrawnOrder}, {r.nonISO, r.nonISOOrder}}
+	}{{r.active, r.activeOrder}, {r.withdrawn, r.withdrawnOrder}, {r.nonISO, r.nonISOOrder}, {r.historical, r.historicalOrder}}
 	for _, section := range sections {
 		for _, code := range section.order {
 			c := section.m[code]
@@ -862,31 +979,39 @@ func newCurrency(raw rawCurrency) *Currency {
 	}
 
 	return &Currency{
-		Code:           raw.Code,
-		Numeric:        raw.Numeric,
-		Name:           raw.Name,
-		MinorUnits:     raw.MinorUnits,
-		Symbol:         raw.Symbol,
-		Entity:         raw.Entity,
-		CentralBank:    raw.CentralBank,
-		PeggedTo:       raw.PeggedTo,
-		PegType:        raw.PegType,
-		PeggedSince:    raw.PeggedSince,
-		PegRate:        raw.PegRate,
-		PegBandPct:     raw.PegBandPct,
-		IsIndependent:  isIndependent,
-		Note:           raw.Note,
-		Countries:      convertCountries(raw.Countries),
-		WithdrawnDate:  raw.WithdrawnDate,
-		ReplacedBy:     raw.ReplacedBy,
-		ConversionRate: raw.ConversionRate,
-		Type:           raw.Type,
-		MarketCapRank:  raw.MarketCapRank,
-		PegMechanism:   raw.PegMechanism,
-		Classification: raw.Classification,
-		NumericReused:  raw.NumericReused,
-		SourceURL:      raw.SourceURL,
-		CodeLifetime:   convertCodeLifetime(raw.CodeLifetime),
+		Code:                 raw.Code,
+		Numeric:              raw.Numeric,
+		Name:                 raw.Name,
+		MinorUnits:           raw.MinorUnits,
+		Symbol:               raw.Symbol,
+		Entity:               raw.Entity,
+		CentralBank:          raw.CentralBank,
+		PeggedTo:             raw.PeggedTo,
+		PegType:              raw.PegType,
+		PeggedSince:          raw.PeggedSince,
+		PegRate:              raw.PegRate,
+		PegBandPct:           raw.PegBandPct,
+		IsIndependent:        isIndependent,
+		Note:                 raw.Note,
+		Countries:            convertCountries(raw.Countries),
+		WithdrawnDate:        raw.WithdrawnDate,
+		ReplacedBy:           raw.ReplacedBy,
+		ConversionRate:       raw.ConversionRate,
+		Type:                 raw.Type,
+		MarketCapRank:        raw.MarketCapRank,
+		PegMechanism:         raw.PegMechanism,
+		Classification:       raw.Classification,
+		NumericReused:        raw.NumericReused,
+		SourceURL:            raw.SourceURL,
+		CodeLifetime:         convertCodeLifetime(raw.CodeLifetime),
+		IsoWithdrawn:         raw.IsoWithdrawn,
+		IsoEntries:           raw.IsoEntries,
+		LegalTenderEnd:       raw.LegalTenderEnd,
+		LegalTenderEndSource: raw.LegalTenderEndSource,
+		RecheckDate:          raw.RecheckDate,
+		Synthetic:            raw.Synthetic,
+		IsoEquivalent:        raw.IsoEquivalent,
+		Origin:               raw.Origin,
 	}
 }
 
@@ -941,8 +1066,9 @@ func (r *CurrencyRegistry) AmendmentDate() string {
 // ---------------------------------------------------------------------------
 
 // Currency looks up any currency by code (case-insensitive).
-// Searches active, withdrawn, and non-ISO currencies. A code in more than one section resolves to the first of: active,
-// withdrawn, non-ISO. Within one section a repeated code keeps its last entry.
+// Searches active, withdrawn, non-ISO and historical_non_iso currencies. A code in more than one section resolves to the
+// first of: active, withdrawn, non-ISO, historical_non_iso. Within one section a repeated code keeps its last entry. A
+// code that left withdrawn for historical_non_iso in v1.10.0 (MXN_OLD, MCF, ...) is still found here (ADR 0018).
 func (r *CurrencyRegistry) Currency(code string) *Currency {
 	return r.all[strings.ToUpper(code)]
 }
@@ -960,6 +1086,12 @@ func (r *CurrencyRegistry) Withdrawn(code string) *Currency {
 // NonISO looks up a non-ISO currency by code (case-insensitive).
 func (r *CurrencyRegistry) NonISO(code string) *Currency {
 	return r.nonISO[strings.ToUpper(code)]
+}
+
+// HistoricalNonISO looks up a code ISO never listed (ADR 0018, v1.10.0), case-insensitive: MXN_OLD and the codes Unicode
+// CLDR lists. Currency() finds these codes too, after every other section.
+func (r *CurrencyRegistry) HistoricalNonISO(code string) *Currency {
+	return r.historical[strings.ToUpper(code)]
 }
 
 // ---------------------------------------------------------------------------
@@ -993,8 +1125,14 @@ func (r *CurrencyRegistry) AllNonISO() []*Currency {
 	return inOrder(r.nonISO, r.nonISOOrder)
 }
 
-// AllCurrencies returns all currencies across all categories: active, then withdrawn, then non-ISO, each in file order,
-// one entry per code (a code in more than one section appears once, where its earliest section lists it).
+// AllHistoricalNonISO returns the codes ISO never listed (ADR 0018, v1.10.0), in file order.
+func (r *CurrencyRegistry) AllHistoricalNonISO() []*Currency {
+	return inOrder(r.historical, r.historicalOrder)
+}
+
+// AllCurrencies returns all currencies across all categories: active, then withdrawn, then non-ISO, then
+// historical_non_iso, each in file order, one entry per code (a code in more than one section appears once, where its
+// earliest section lists it).
 func (r *CurrencyRegistry) AllCurrencies() []*Currency {
 	return inOrder(r.all, r.allOrder)
 }

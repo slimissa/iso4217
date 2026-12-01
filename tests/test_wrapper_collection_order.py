@@ -28,7 +28,8 @@ import iso4217  # noqa: E402
 
 FIXTURE = PROJECT_ROOT / "tests" / "cross_language_consistency.json"
 CO = json.loads(FIXTURE.read_text(encoding="utf-8")).get("collection_order", {})
-COLLECTIONS = ["all_active", "all_withdrawn", "all_non_iso", "all_currencies"]
+# v1.10.0: all_historical_non_iso (ADR 0018), last in all_currencies (ADR 0015 Amendment 2).
+COLLECTIONS = ["all_active", "all_withdrawn", "all_non_iso", "all_historical_non_iso", "all_currencies"]
 CATEGORIES = ["cryptocurrencies", "stablecoins", "commodities", "special_purpose"]
 # The audit's three anchors, at least (the v1.9.6 brief); more may be added, none removed.
 REQUIRED_ANCHORS = {"USD", "EUR", "XAF"}
@@ -60,10 +61,12 @@ def _expected_from_json(data: dict, anchors: list[str]) -> dict:
     active = _first_seen([c["code"] for c in cur.get("active", [])])
     withdrawn = _first_seen([c["code"] for c in cur.get("withdrawn", [])])
     non_iso = _first_seen([c["code"] for cat in CATEGORIES for c in ni.get(cat, [])])
+    historical = _first_seen([c["code"] for c in data.get("historical_non_iso", [])])
     last = {c["code"]: c for c in cur.get("active", [])}
     return {
         "collections": {"all_active": active, "all_withdrawn": withdrawn, "all_non_iso": non_iso,
-                        "all_currencies": _first_seen(active + withdrawn + non_iso)},
+                        "all_historical_non_iso": historical,
+                        "all_currencies": _first_seen(active + withdrawn + non_iso + historical)},
         "pegged_to": {a: [c for c in active if last[c].get("peg_type") == "single"
                           and (last[c].get("pegged_to") or "").upper() == a] for a in anchors},
     }
@@ -107,7 +110,8 @@ class TestTheFixture:
     def test_the_synthetic_case_exercises_repeats_overlaps_and_the_category_order(self):
         case = CO["synthetic"][0]
         cols = case["collections"]
-        assert len(cols["all_currencies"]) < sum(len(cols[c]) for c in COLLECTIONS[:3]), "no overlap across sections"
+        assert len(cols["all_currencies"]) < sum(len(cols[c]) for c in COLLECTIONS[:4]), "no overlap across sections"
+        assert cols["all_historical_non_iso"], "the synthetic case has no historical_non_iso entry"
         assert list(case["registry"]["non_iso"])[0] != CATEGORIES[0], "the object's key order must differ from the walk order"
 
 

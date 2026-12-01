@@ -172,7 +172,8 @@ dem = registry.withdrawn("DEM")
 
 dem.code             # "DEM"
 dem.name             # "German Mark"
-dem.withdrawn_date   # "1999-01-01"
+dem.withdrawn_date   # None: no issuer document states the day yet (ADR 0018)
+dem.iso_withdrawn["to"]  # "2002-03": what ISO's List Three says
 dem.replaced_by      # "EUR"
 dem.conversion_rate  # 1.95583
 
@@ -242,13 +243,15 @@ If you install via pip, the JSON is bundled with the package and found automatic
 | Method | Returns | Description |
 |--------|---------|-------------|
 | `CurrencyRegistry(path=None)` | `CurrencyRegistry` | Load registry from JSON file |
-| `.currency(code)` | `Currency \| None` | Look up any currency (active, withdrawn, non-ISO) |
+| `.currency(code)` | `Currency \| None` | Look up any currency (active, withdrawn, non-ISO, historical_non_iso) |
 | `.active(code)` | `Currency \| None` | Look up an active ISO 4217 currency |
 | `.withdrawn(code)` | `Currency \| None` | Look up a withdrawn ISO 4217 currency |
 | `.non_iso(code)` | `Currency \| None` | Look up a non-ISO currency |
+| `.historical_non_iso(code)` | `Currency \| None` | Look up a code ISO never listed (MXN_OLD, MCF, ...; v1.10.0) |
 | `.all_active()` | `List[Currency]` | All active ISO currencies |
 | `.all_withdrawn()` | `List[Currency]` | All withdrawn ISO currencies |
 | `.all_non_iso()` | `List[Currency]` | All non-ISO currencies |
+| `.all_historical_non_iso()` | `List[Currency]` | The codes ISO never listed, in file order (v1.10.0) |
 | `.all_currencies()` | `List[Currency]` | All currencies across all categories |
 | `.pegged_to(anchor)` | `List[Currency]` | Currencies pegged to a specific anchor |
 | `.independent()` | `List[Currency]` | Independently floating currencies |
@@ -268,7 +271,7 @@ If you install via pip, the JSON is bundled with the package and found automatic
 | `.code` | `str` | ISO 4217 alphabetic code |
 | `.numeric` | `str` | ISO 4217 numeric code (3 digits) |
 | `.name` | `str` | Official English name |
-| `.minor_units` | `int` | Decimal places (0, 2, 3, 8, 18) |
+| `.minor_units` | `int \| None` | Decimal places (0, 2, 3, 8, 18); `None` where no source gives it (AYM): converting then raises `ValueError` (v1.10.0) |
 | `.symbol` | `str` | Display symbol |
 | `.entity` | `str` | Issuing entity |
 | `.central_bank` | `str` | Central bank name |
@@ -280,7 +283,13 @@ If you install via pip, the JSON is bundled with the package and found automatic
 | `.is_pegged` | `bool` | Convenience: `pegged_to is not None` |
 | `.note` | `str \| None` | Special case note |
 | `.countries` | `List[Dict]` | Country references |
-| `.withdrawn_date` | `str \| None` | Withdrawal date (withdrawn only) |
+| `.withdrawn_date` | `str \| None` | Deprecated alias of `legal_tender_end` (v1.10.0) |
+| `.legal_tender_end` | `str \| None` | Last legal-tender day an issuer source states, or `None` |
+| `.legal_tender_end_source` | `str \| None` | URL of that issuer document |
+| `.recheck_date` | `str \| None` | When a `None` `legal_tender_end` is looked at again |
+| `.iso_withdrawn` | `dict \| None` | What ISO's List Three says: `text`, `from`, `to` (months), `list_published` |
+| `.iso_entries` | `list \| None` | Every List Three entry for the code |
+| `.synthetic`, `.iso_equivalent`, `.origin` | `bool`/`str`/`dict \| None` | historical_non_iso only (ADR 0018) |
 | `.replaced_by` | `str \| None` | Replacement code (withdrawn only) |
 | `.conversion_rate` | `float \| None` | Conversion rate (withdrawn only) |
 
@@ -329,4 +338,4 @@ Apache 2.0 — same as the [ISO 4217 registry](https://github.com/slimissa/iso42
 
 ## Lookup contract
 
-A code in more than one section resolves to the first of: active, withdrawn, non-ISO. Within one section a repeated code keeps its last entry, so a collection has one entry per code. `currency()`, `active()`, `withdrawn()`, `non_iso()` and `code in registry` raise `TypeError` for an argument that is not a string, `None` included (`code must be a string, got NoneType`); a string that is not a code returns `None` (`False` for `in`). Since v1.9.6 the lookups that take a country or anchor code, `issued_by()`, `used_in()` and `pegged_to()` (the method and the module function), raise the same `TypeError`; a string that matches nothing returns `[]`. Decided in [ADR 0015](../../docs/decisions/wrapper-lookup-contract.md); the shared vectors are the `lookup_contract` group of `tests/cross_language_consistency.json`, read by all four wrappers.
+A code in more than one section resolves to the first of: active, withdrawn, non-ISO, historical_non_iso. Within one section a repeated code keeps its last entry, so a collection has one entry per code. `currency()`, `active()`, `withdrawn()`, `non_iso()` and `code in registry` raise `TypeError` for an argument that is not a string, `None` included (`code must be a string, got NoneType`); a string that is not a code returns `None` (`False` for `in`). Since v1.9.6 the lookups that take a country or anchor code, `issued_by()`, `used_in()` and `pegged_to()` (the method and the module function), raise the same `TypeError`; a string that matches nothing returns `[]`. Decided in [ADR 0015](../../docs/decisions/wrapper-lookup-contract.md); the shared vectors are the `lookup_contract` group of `tests/cross_language_consistency.json`, read by all four wrappers.

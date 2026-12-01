@@ -900,7 +900,8 @@ func TestAllCurrencies(t *testing.T) {
 	r := testRegistry(t)
 	all := r.AllCurrencies()
 
-	expected := r.ActiveCount() + r.WithdrawnCount() + r.NonISOCount()
+	// v1.10.0: historical_non_iso comes last (ADR 0015 Amendment 2).
+	expected := r.ActiveCount() + r.WithdrawnCount() + r.NonISOCount() + len(r.AllHistoricalNonISO())
 	if len(all) != expected {
 		t.Errorf("AllCurrencies() len = %d, want %d", len(all), expected)
 	}

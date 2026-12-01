@@ -267,7 +267,10 @@ def _field_value(c: Currency, field: str, registry: CurrencyRegistry) -> Any:
     if field == "entity":
         return c.entity
     if field == "status":
-        return "withdrawn" if registry.withdrawn(c.code) else "active"
+        if registry.withdrawn(c.code):
+            return "withdrawn"
+        # v1.10.0: a code ISO never listed (ADR 0018), the exports' status value.
+        return "historical_non_iso" if registry.historical_non_iso(c.code) else "active"
     if field == "is_independent":
         return bool(c.is_independent)
     if field == "pegged_to":
@@ -284,7 +287,7 @@ def _field_value(c: Currency, field: str, registry: CurrencyRegistry) -> Any:
 
 def _adr0018_value(c: Currency, field: str, registry: CurrencyRegistry) -> Any:
     """One ADR 0018 field as the exports write it: None where null (and on every active currency), a rate as a float."""
-    if not registry.withdrawn(c.code):
+    if not registry.withdrawn(c.code) and not registry.historical_non_iso(c.code):
         return None
     d = c.to_dict()
     if field.startswith("iso_withdrawn_"):
@@ -560,17 +563,20 @@ def _cmd_lookup(args: argparse.Namespace, registry: CurrencyRegistry) -> int:
 
 
 def _cmd_list(args: argparse.Namespace, registry: CurrencyRegistry) -> int:
-    # Category selection. --all is equivalent to --active --withdrawn --non-iso;
+    # Category selection. --all is equivalent to --active --withdrawn --non-iso --historical;
     # otherwise the union of whichever category flags were set. With none set,
     # default to active (the most common query).
     if args.all:
-        pool = registry.all_active() + registry.all_withdrawn() + registry.all_non_iso()
+        pool = (registry.all_active() + registry.all_withdrawn() + registry.all_non_iso()
+                + registry.all_historical_non_iso())
     else:
         pool = []
         if args.withdrawn:
             pool += registry.all_withdrawn()
         if args.non_iso:
             pool += registry.all_non_iso()
+        if args.historical:
+            pool += registry.all_historical_non_iso()
         if args.active or not pool:
             pool += registry.all_active()
 
@@ -908,10 +914,11 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--active", action="store_true", help="only active (default)")
     p.add_argument("--withdrawn", action="store_true", help="only withdrawn")
     p.add_argument("--non-iso", action="store_true", help="include non-ISO instruments")
+    p.add_argument("--historical", action="store_true", help="include codes ISO never listed (historical_non_iso)")
     p.add_argument(
         "--all",
         action="store_true",
-        help="active + withdrawn + non-ISO (equivalent to all three category flags)",
+        help="active + withdrawn + non-ISO + historical_non_iso (equivalent to all four category flags)",
     )
     p.add_argument("--pegged-to", metavar="CODE", default=None, help="peg anchor (single pegs only)")
     p.add_argument("--minor-units", type=int, metavar="N", default=None, help="exactly N minor units")

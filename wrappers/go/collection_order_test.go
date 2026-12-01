@@ -65,6 +65,8 @@ func TestCollectionOrderFixture(t *testing.T) {
 				list = r.AllWithdrawn()
 			case "all_non_iso":
 				list = r.AllNonISO()
+			case "all_historical_non_iso":
+				list = r.AllHistoricalNonISO()
 			case "all_currencies":
 				list = r.AllCurrencies()
 			default:

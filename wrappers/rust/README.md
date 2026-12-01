@@ -208,7 +208,8 @@ println!("{} active currencies", all.len());
 let dem = registry.withdrawn("DEM").expect("DEM should exist");
 
 assert_eq!(dem.name, "German Mark");
-assert_eq!(dem.withdrawn_date.as_deref(), Some("1999-01-01"));
+assert_eq!(dem.withdrawn_date, None); // no issuer document states the day yet (ADR 0018)
+assert_eq!(dem.iso_withdrawn.as_ref().unwrap().to, "2002-03"); // what ISO's List Three says
 assert_eq!(dem.replaced_by.as_deref(), Some("EUR"));
 assert_eq!(dem.conversion_rate, Some(1.95583));
 
@@ -259,13 +260,15 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With `o
 | Method | Returns | Description |
 |--------|---------|-------------|
 | `CurrencyRegistry::load()` | `Result<Self, String>` | Load registry from embedded JSON |
-| `.currency(code)` | `Option<&Currency>` | Look up any currency (active, withdrawn, non-ISO) |
+| `.currency(code)` | `Option<&Currency>` | Look up any currency (active, withdrawn, non-ISO, historical_non_iso) |
 | `.active(code)` | `Option<&Currency>` | Look up an active ISO 4217 currency |
 | `.withdrawn(code)` | `Option<&Currency>` | Look up a withdrawn ISO 4217 currency |
 | `.non_iso(code)` | `Option<&Currency>` | Look up a non-ISO currency |
+| `.historical_non_iso(code)` | `Option<&Currency>` | Look up a code ISO never listed (MXN_OLD, MCF, ...; v1.10.0) |
 | `.all_active()` | `Vec<&Currency>` | All active ISO currencies |
 | `.all_withdrawn()` | `Vec<&Currency>` | All withdrawn ISO currencies |
 | `.all_non_iso()` | `Vec<&Currency>` | All non-ISO currencies |
+| `.all_historical_non_iso()` | `Vec<&Currency>` | The codes ISO never listed, in file order (v1.10.0) |
 | `.all_currencies()` | `Vec<&Currency>` | All currencies across all categories |
 | `.pegged_to(anchor)` | `Vec<&Currency>` | Currencies pegged to a specific anchor |
 | `.independent()` | `Vec<&Currency>` | Independently floating currencies |
@@ -285,7 +288,7 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With `o
 | `.code` | `String` | ISO 4217 alphabetic code |
 | `.numeric` | `String` | ISO 4217 numeric code (3 digits) |
 | `.name` | `String` | Official English name |
-| `.minor_units` | `u8` | Decimal places (0, 2, 3, 8, 18) |
+| `.minor_units` | `Option<u8>` | Decimal places (0, 2, 3, 8, 18); `None` where no source gives it (AYM): the `try_` conversions return `MinorError::UnknownMinorUnits` (v1.10.0) |
 | `.symbol` | `String` | Display symbol |
 | `.entity` | `String` | Issuing entity |
 | `.central_bank` | `String` | Central bank name |
@@ -296,7 +299,14 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With `o
 | `.is_independent` | `bool` | Floats independently |
 | `.note` | `Option<String>` | Special case note |
 | `.countries` | `Vec<Country>` | Country references |
-| `.withdrawn_date` | `Option<String>` | Withdrawal date (withdrawn only) |
+| `.withdrawn_date` | `Option<String>` | Deprecated alias of `legal_tender_end` (v1.10.0) |
+| `.legal_tender_end` | `Option<String>` | Last legal-tender day an issuer source states, or `None` |
+| `.legal_tender_end_source` | `Option<String>` | URL of that issuer document |
+| `.recheck_date` | `Option<String>` | When a `None` `legal_tender_end` is looked at again |
+| `.iso_withdrawn` | `Option<IsoWithdrawn>` | What ISO's List Three says: `text`, `from`, `to` (months), `list_published` |
+| `.iso_entries` | `Option<Vec<IsoEntry>>` | Every List Three entry for the code |
+| `.synthetic`, `.iso_equivalent`, `.origin` | `Option<bool>`/`Option<String>`/`Option<Origin>` | historical_non_iso only (ADR 0018) |
+| `.code_lifetime.to` | `Option<String>` | ISO's month for a withdrawn code; `None` possible in historical_non_iso (v1.10.0) |
 | `.replaced_by` | `Option<String>` | Replacement code (withdrawn only) |
 | `.conversion_rate` | `Option<f64>` | Conversion rate (withdrawn only) |
 | `.currency_type` | `Option<String>` | Type for non-ISO currencies |
@@ -389,4 +399,4 @@ Apache 2.0 — same as the [ISO 4217 registry](https://github.com/slimissa/iso42
 
 ## Lookup contract
 
-A code in more than one section resolves to the first of: active, withdrawn, non-ISO. Within one section a repeated code keeps its last entry, so a collection has one entry per code. A `&str` cannot be null or a non-string, so there is no invalid-input case here; an empty string is just a code that is not found (`None`). Decided in [ADR 0015](../../docs/decisions/wrapper-lookup-contract.md); the shared vectors are the `lookup_contract` group of `tests/cross_language_consistency.json`, read by all four wrappers.
+A code in more than one section resolves to the first of: active, withdrawn, non-ISO, historical_non_iso. Within one section a repeated code keeps its last entry, so a collection has one entry per code. A `&str` cannot be null or a non-string, so there is no invalid-input case here; an empty string is just a code that is not found (`None`). Decided in [ADR 0015](../../docs/decisions/wrapper-lookup-contract.md); the shared vectors are the `lookup_contract` group of `tests/cross_language_consistency.json`, read by all four wrappers.

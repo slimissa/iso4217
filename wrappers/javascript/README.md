@@ -193,7 +193,8 @@ const dem = registry.withdrawn('DEM');
 
 dem.code;              // "DEM"
 dem.name;              // "German Mark"
-dem.withdrawnDate;     // "1999-01-01"
+dem.withdrawnDate;     // null: no issuer document states the day yet (ADR 0018)
+dem.isoWithdrawn.to;   // "2002-03": what ISO's List Three says
 dem.replacedBy;        // "EUR"
 dem.conversionRate;    // 1.95583
 
@@ -238,13 +239,15 @@ If you install via npm, the JSON is bundled with the package and found automatic
 | Constructor / Method | Returns | Description |
 |----------------------|---------|-------------|
 | `new CurrencyRegistry(path?)` | `CurrencyRegistry` | Load registry from JSON file |
-| `.currency(code)` | `Currency \| null` | Look up any currency (active, withdrawn, non-ISO) |
+| `.currency(code)` | `Currency \| null` | Look up any currency (active, withdrawn, non-ISO, historical_non_iso) |
 | `.active(code)` | `Currency \| null` | Look up an active ISO 4217 currency |
 | `.withdrawn(code)` | `Currency \| null` | Look up a withdrawn ISO 4217 currency |
 | `.nonIso(code)` | `Currency \| null` | Look up a non-ISO currency |
+| `.historicalNonIso(code)` | `Currency \| null` | Look up a code ISO never listed (MXN_OLD, MCF, ...; v1.10.0) |
 | `.allActive()` | `Currency[]` | All active ISO currencies |
 | `.allWithdrawn()` | `Currency[]` | All withdrawn ISO currencies |
 | `.allNonIso()` | `Currency[]` | All non-ISO currencies |
+| `.allHistoricalNonIso()` | `Currency[]` | The codes ISO never listed, in file order (v1.10.0) |
 | `.allCurrencies()` | `Currency[]` | All currencies across all categories |
 | `.peggedTo(anchor)` | `Currency[]` | Currencies pegged to a specific anchor |
 | `.independent()` | `Currency[]` | Independently floating currencies |
@@ -265,7 +268,7 @@ If you install via npm, the JSON is bundled with the package and found automatic
 | `.code` | `string` | ISO 4217 alphabetic code |
 | `.numeric` | `string` | ISO 4217 numeric code (3 digits) |
 | `.name` | `string` | Official English name |
-| `.minorUnits` | `number` | Decimal places (0, 2, 3, 8, 18) |
+| `.minorUnits` | `number \| null` | Decimal places (0, 2, 3, 8, 18); `null` where no source gives it (AYM): converting then throws |
 | `.symbol` | `string` | Display symbol |
 | `.entity` | `string` | Issuing entity |
 | `.centralBank` | `string` | Central bank name |
@@ -277,7 +280,13 @@ If you install via npm, the JSON is bundled with the package and found automatic
 | `.isPegged` | `boolean` | Convenience: `peggedTo !== null` |
 | `.note` | `string \| null` | Special case note |
 | `.countries` | `Array` | Country references |
-| `.withdrawnDate` | `string \| null` | Withdrawal date (withdrawn only) |
+| `.withdrawnDate` | `string \| null` | Deprecated alias of `legalTenderEnd` (v1.10.0) |
+| `.legalTenderEnd` | `string \| null` | Last legal-tender day an issuer source states, or `null` |
+| `.legalTenderEndSource` | `string \| null` | URL of that issuer document |
+| `.recheckDate` | `string \| null` | When a `null` `legalTenderEnd` is looked at again |
+| `.isoWithdrawn` | `IsoWithdrawn \| null` | What ISO's List Three says: `text`, `from`, `to` (months), `list_published` |
+| `.isoEntries` | `IsoEntry[] \| null` | Every List Three entry for the code |
+| `.synthetic`, `.isoEquivalent`, `.origin` | `boolean`/`string`/`Origin \| null` | historical_non_iso only (ADR 0018) |
 | `.replacedBy` | `string \| null` | Replacement code (withdrawn only) |
 | `.conversionRate` | `number \| null` | Conversion rate (withdrawn only) |
 | `.type` | `string \| null` | Type for non-ISO currencies |
@@ -362,4 +371,4 @@ Apache 2.0 — same as the [ISO 4217 registry](https://github.com/slimissa/iso42
 
 ## Lookup contract
 
-A code in more than one section resolves to the first of: active, withdrawn, non-ISO. Within one section a repeated code keeps its last entry, so a collection has one entry per code. `currency()`, `active()`, `withdrawn()`, `nonIso()` and `has()` throw a `TypeError` for an argument that is not a string, `null` and `undefined` included (`code must be a string, got null`); a string that is not a code returns `null` (`false` for `has`). Since v1.9.6 the lookups that take a country or anchor code, `issuedBy()`, `usedIn()` and `peggedTo()`, throw the same `TypeError`; a string that matches nothing returns `[]`. Decided in [ADR 0015](../../docs/decisions/wrapper-lookup-contract.md); the shared vectors are the `lookup_contract` group of `tests/cross_language_consistency.json`, read by all four wrappers.
+A code in more than one section resolves to the first of: active, withdrawn, non-ISO, historical_non_iso. Within one section a repeated code keeps its last entry, so a collection has one entry per code. `currency()`, `active()`, `withdrawn()`, `nonIso()` and `has()` throw a `TypeError` for an argument that is not a string, `null` and `undefined` included (`code must be a string, got null`); a string that is not a code returns `null` (`false` for `has`). Since v1.9.6 the lookups that take a country or anchor code, `issuedBy()`, `usedIn()` and `peggedTo()`, throw the same `TypeError`; a string that matches nothing returns `[]`. Decided in [ADR 0015](../../docs/decisions/wrapper-lookup-contract.md); the shared vectors are the `lookup_contract` group of `tests/cross_language_consistency.json`, read by all four wrappers.

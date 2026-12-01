@@ -104,6 +104,54 @@ shipped registry and a synthetic registry with repeated and overlapping codes), 
 `wrappers/javascript/collection_order.test.js`, `wrappers/go/collection_order_test.go` and the `collection_order_fixture` module
 of `wrappers/rust/src/lib.rs`; mutants W01 to W12 of `tests/test_v196_mutations.py`.
 
+## Amendment 2 (v1.10.0): historical_non_iso, the last section
+
+**Status:** Proposed (owner decision D2 of the v1.10.0 A3 brief, 2026-11-30).
+
+**Context:** ADR 0018 moved the codes ISO never listed out of `currencies.withdrawn` into a top-level list,
+`historical_non_iso`, and promised that "a lookup by code still finds them". v1.10.0's third session removed the five that
+no source shows (ADF, SML, VAL, YUG, YUO). The six left are MXN_OLD and the five Unicode CLDR lists (MCF, ARL, ARM, MKN,
+YUR).
+
+**Decision:**
+- Every wrapper gains a fourth section, in all four languages:
+  - a lookup: Python `historical_non_iso(code)`, JavaScript `historicalNonIso(code)`, Go `HistoricalNonISO(code)`,
+    Rust `historical_non_iso(code)`;
+  - a collection in file order: `all_historical_non_iso()`, `allHistoricalNonIso()`, `AllHistoricalNonISO()`,
+    `all_historical_non_iso()`.
+- `currency(code)` resolves in the order active, withdrawn, non-ISO, **historical_non_iso**. D1 still applies: the
+  earliest section wins. So the section least backed by ISO comes last, and a code that left `withdrawn` is still found.
+- `all_currencies()` is active, then withdrawn, then non-ISO, then historical_non_iso, one entry per code. Amendment 1's
+  rules hold within the new section (file order, last entry wins).
+- `pegged_to` and the other filters keep the order of `all_active()` and are unchanged.
+- Each wrapper exposes ADR 0018's fields, typed and null-safe:
+  - `iso_withdrawn`, `iso_entries`, `legal_tender_end`, `legal_tender_end_source`, `recheck_date`;
+  - for historical_non_iso: `synthetic`, `iso_equivalent`, `origin`.
+- Three existing fields become nullable in the typed wrappers:
+  - `minor_units`: Rust `Option<u8>`, Go `*int`;
+  - `code_lifetime.to`: Rust `Option<String>`, Go `*string`;
+  - Python and JavaScript already return None/null.
+  These are source-incompatible changes for anyone building the Rust or Go wrapper from a clone. Neither wrapper is
+  published.
+- A conversion whose minor unit is unknown is an error in all four:
+  - Python: `ValueError`.
+  - JavaScript: `Error`.
+  - Go: `ErrUnknownMinorUnits` from `ToMinorChecked`, `FromMinorChecked`, `FormatChecked`; the plain forms panic.
+  - Rust: `MinorError::UnknownMinorUnits` from `try_to_minor`, `try_from_minor`, `try_format`; the plain forms panic.
+- Item 8 of `docs/WRAPPER_VALIDATION.md` states the shape the loaders accept.
+
+**How it is held:**
+- `collection_order` gains `all_historical_non_iso`. Its synthetic case adds historical entries that repeat a code, overlap
+  a non-ISO code, and have a null `minor_units` and a null `code_lifetime.to`.
+- A new group, `adr0018_fields`, is read by `tests/test_wrapper_adr0018_fields.py`, `adr0018_fields.test.js`,
+  `adr0018_fields_test.go` and the `adr0018_fields_fixture` module of `src/lib.rs`, so the four outputs are identical. It
+  covers:
+  - CUC: a sourced day.
+  - AYM: null `minor_units`, `replaced_by` and rate, and its conversion errors.
+  - ZWL: a null rate.
+  - MXN_OLD: synthetic.
+  - MCF: a CLDR origin.
+
 ## Verification owed
 
 - Run `tools/check_cross_language.sh` on the maintainer's machine (Go 1.27.3, Rust 1.99.1, Node 22 were used here).

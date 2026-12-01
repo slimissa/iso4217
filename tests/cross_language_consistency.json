@@ -473,7 +473,8 @@
       {"id": "optional_fields_null", "registry": {"currencies": {"active": [{"code": "AAA", "name": "A", "minor_units": 2, "pegged_to": null, "peg_rate": null, "peg_band_pct": null, "countries": null, "code_lifetime": null, "is_independent": null, "market_cap_rank": null}]}}},
       {"id": "optional_fields_typed", "registry": {"currencies": {"active": [{"code": "AAA", "name": "A", "minor_units": 2, "pegged_to": "USD", "peg_rate": 1, "symbol": "$", "is_independent": false, "countries": [{"code": "US"}], "code_lifetime": {"from": null, "to": "2099-01"}}]}}},
       {"id": "unknown_fields_ignored", "registry": {"extra": 1, "currencies": {"active": [{"code": "AAA", "name": "A", "minor_units": 2, "introduced": "1999", "iso_status": "x"}]}}},
-      {"id": "withdrawn_minor_units_null", "registry": {"currencies": {"withdrawn": [{"code": "AAA", "name": "A", "minor_units": null}]}}}
+      {"id": "withdrawn_minor_units_null", "registry": {"currencies": {"withdrawn": [{"code": "AAA", "name": "A", "minor_units": null}]}}},
+      {"id": "historical_non_iso_nulls", "registry": {"historical_non_iso": [{"code": "AAA_OLD", "name": "A", "minor_units": null, "code_lifetime": {"from": null, "to": null}, "origin": null, "synthetic": false, "iso_equivalent": null}]}}
     ],
     "malformed": [
       {"id": "root_array", "registry": [], "path": "$"},
@@ -499,6 +500,12 @@
       {"id": "minor_units_negative", "registry": {"currencies": {"active": [{"code": "AAA", "name": "A", "minor_units": -1}]}}, "path": "$.currencies.active[0].minor_units"},
       {"id": "minor_units_above_max", "registry": {"currencies": {"active": [{"code": "AAA", "name": "A", "minor_units": 37}]}}, "path": "$.currencies.active[0].minor_units"},
       {"id": "withdrawn_second_entry", "registry": {"currencies": {"withdrawn": [{"code": "AAA", "name": "A", "minor_units": 2}, {"code": "BBB", "name": "A", "minor_units": "x"}]}}, "path": "$.currencies.withdrawn[1].minor_units"},
+      {"id": "historical_non_iso_not_array", "registry": {"historical_non_iso": {}}, "path": "$.historical_non_iso"},
+      {"id": "withdrawn_lifetime_to_null", "registry": {"currencies": {"withdrawn": [{"code": "AAA", "name": "A", "minor_units": 2, "code_lifetime": {"from": null, "to": null}}]}}, "path": "$.currencies.withdrawn[0].code_lifetime.to"},
+      {"id": "iso_withdrawn_not_object", "registry": {"currencies": {"withdrawn": [{"code": "AAA", "name": "A", "minor_units": 2, "iso_withdrawn": "2002-03"}]}}, "path": "$.currencies.withdrawn[0].iso_withdrawn"},
+      {"id": "iso_entries_entry_not_object", "registry": {"currencies": {"withdrawn": [{"code": "AAA", "name": "A", "minor_units": 2, "iso_entries": ["2002-03"]}]}}, "path": "$.currencies.withdrawn[0].iso_entries[0]"},
+      {"id": "historical_synthetic_not_boolean", "registry": {"historical_non_iso": [{"code": "AAA", "name": "A", "minor_units": 2, "synthetic": "yes"}]}, "path": "$.historical_non_iso[0].synthetic"},
+      {"id": "historical_origin_source_not_string", "registry": {"historical_non_iso": [{"code": "AAA", "name": "A", "minor_units": 2, "origin": {"text": "t", "source": 1}}]}, "path": "$.historical_non_iso[0].origin.source"},
       {"id": "active_minor_units_null", "registry": {"currencies": {"active": [{"code": "AAA", "name": "A", "minor_units": null}]}}, "path": "$.currencies.active[0].minor_units"},
       {"id": "withdrawn_minor_units_missing", "registry": {"currencies": {"withdrawn": [{"code": "AAA", "name": "A"}]}}, "path": "$.currencies.withdrawn[0].minor_units"},
       {"id": "non_iso_entry_null_minor_units", "registry": {"non_iso": {"cryptocurrencies": [{"code": "BTC", "name": "A", "minor_units": null}]}}, "path": "$.non_iso.cryptocurrencies[0].minor_units"},
@@ -874,7 +881,7 @@
   },
   "collection_order": {
     "description": "Collection order (v1.9.6): every collection is in file order, the order of the entries in iso4217.json, section by section, one entry per code. all_non_iso walks the categories cryptocurrencies, stablecoins, commodities, special_purpose in that order, whatever the key order of the object. all_currencies is active, then withdrawn, then non-ISO. A code listed more than once keeps the position of its first entry; the entry that wins is the one ADR 0015 names (the last within a section, the earliest section across sections). pegged_to keeps the order of all_active. 'shipped' is each wrapper's own copy of iso4217.json and is regenerated when that file changes (tests/test_wrapper_collection_order.py prints the expected lists); each 'synthetic' registry is built through each wrapper's own loader. Every wrapper compares its full code lists with these, so the four outputs are identical.",
-    "vector_count": 14,
+    "vector_count": 16,
     "shipped": {
       "registry": "shipped",
       "collections": {
@@ -1199,6 +1206,14 @@
           "XAD",
           "CNH"
         ],
+        "all_historical_non_iso": [
+          "MCF",
+          "ARL",
+          "ARM",
+          "MKN",
+          "YUR",
+          "MXN_OLD"
+        ],
         "all_currencies": [
           "USD",
           "EUR",
@@ -1514,7 +1529,13 @@
           "XUA",
           "XSU",
           "XAD",
-          "CNH"
+          "CNH",
+          "MCF",
+          "ARL",
+          "ARM",
+          "MKN",
+          "YUR",
+          "MXN_OLD"
         ]
       },
       "pegged_to": {
@@ -1649,7 +1670,33 @@
                 "minor_units": 8
               }
             ]
-          }
+          },
+          "historical_non_iso": [
+            {
+              "code": "HHH",
+              "name": "h-first",
+              "minor_units": null,
+              "code_lifetime": {
+                "from": null,
+                "to": null
+              }
+            },
+            {
+              "code": "SSS",
+              "name": "s-historical",
+              "minor_units": 2
+            },
+            {
+              "code": "GGG",
+              "name": "g",
+              "minor_units": 2
+            },
+            {
+              "code": "HHH",
+              "name": "h-second",
+              "minor_units": 2
+            }
+          ]
         },
         "collections": {
           "all_active": [
@@ -1668,6 +1715,11 @@
             "SSS",
             "PPP"
           ],
+          "all_historical_non_iso": [
+            "HHH",
+            "SSS",
+            "GGG"
+          ],
           "all_currencies": [
             "MMM",
             "KKK",
@@ -1676,7 +1728,9 @@
             "AAB",
             "CCC",
             "SSS",
-            "PPP"
+            "PPP",
+            "HHH",
+            "GGG"
           ]
         },
         "pegged_to": {
@@ -1687,5 +1741,142 @@
         }
       }
     ]
+  },
+  "adr0018_fields": {
+    "description": "ADR 0018 fields and the historical_non_iso section (v1.10.0, ADR 0015 Amendment 2). For each record: currency(code) finds it; of active(), withdrawn(), non_iso() and historical_non_iso(), only the one named by `section` finds it; every field reads the value given, null as None/null/nil/None. `unknown_minor_units`: each conversion of an amount in that code is an error whose message is `message` (Python ValueError, JavaScript Error, Go ErrUnknownMinorUnits from the Checked forms, Rust MinorError::UnknownMinorUnits from the try_ forms, whose text is the part after the code). Every wrapper reads this group by name and fails if it is missing.",
+    "fields": [
+      "minor_units",
+      "replaced_by",
+      "conversion_rate",
+      "withdrawn_date",
+      "legal_tender_end",
+      "legal_tender_end_source",
+      "recheck_date",
+      "iso_withdrawn_text",
+      "iso_withdrawn_to",
+      "code_lifetime_to",
+      "synthetic",
+      "iso_equivalent",
+      "origin_text",
+      "origin_source"
+    ],
+    "records": [
+      {
+        "code": "CUC",
+        "section": "withdrawn",
+        "why": "a sourced day (SIX amendment 178) and a rate of 1/24",
+        "fields": {
+          "minor_units": 2,
+          "replaced_by": "CUP",
+          "conversion_rate": 0.041666666666666664,
+          "withdrawn_date": "2021-06-30",
+          "legal_tender_end": "2021-06-30",
+          "legal_tender_end_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl-currency-iso-amendment-178.pdf",
+          "recheck_date": null,
+          "iso_withdrawn_text": "2021-06",
+          "iso_withdrawn_to": "2021-06",
+          "code_lifetime_to": "2021-06",
+          "synthetic": null,
+          "iso_equivalent": null,
+          "origin_text": null,
+          "origin_source": null
+        }
+      },
+      {
+        "code": "AYM",
+        "section": "withdrawn",
+        "why": "List Three's facts only: null minor_units, replaced_by, conversion_rate and legal_tender_end",
+        "fields": {
+          "minor_units": null,
+          "replaced_by": null,
+          "conversion_rate": null,
+          "withdrawn_date": null,
+          "legal_tender_end": null,
+          "legal_tender_end_source": null,
+          "recheck_date": "2027-06-30",
+          "iso_withdrawn_text": "2005-10",
+          "iso_withdrawn_to": "2005-10",
+          "code_lifetime_to": "2005-10",
+          "synthetic": null,
+          "iso_equivalent": null,
+          "origin_text": null,
+          "origin_source": null
+        }
+      },
+      {
+        "code": "ZWL",
+        "section": "withdrawn",
+        "why": "a null conversion_rate (no official rate) and a null legal_tender_end with a recheck_date",
+        "fields": {
+          "minor_units": 2,
+          "replaced_by": "USD",
+          "conversion_rate": null,
+          "withdrawn_date": null,
+          "legal_tender_end": null,
+          "legal_tender_end_source": null,
+          "recheck_date": "2027-06-30",
+          "iso_withdrawn_text": "2024-09",
+          "iso_withdrawn_to": "2024-09",
+          "code_lifetime_to": "2024-09",
+          "synthetic": null,
+          "iso_equivalent": null,
+          "origin_text": null,
+          "origin_source": null
+        }
+      },
+      {
+        "code": "MXN_OLD",
+        "section": "historical_non_iso",
+        "why": "synthetic (ADR 0001), iso_equivalent MXP, code_lifetime.to null; found by currency() though it left withdrawn",
+        "fields": {
+          "minor_units": 2,
+          "replaced_by": "MXN",
+          "conversion_rate": 1000.0,
+          "withdrawn_date": null,
+          "legal_tender_end": null,
+          "legal_tender_end_source": null,
+          "recheck_date": "2027-06-30",
+          "iso_withdrawn_text": null,
+          "iso_withdrawn_to": null,
+          "code_lifetime_to": null,
+          "synthetic": true,
+          "iso_equivalent": "MXP",
+          "origin_text": "A synthetic identifier this registry made up for the pre-1993 Mexican peso, which ISO lists as MXP (ADR 0001)",
+          "origin_source": "https://github.com/slimissa/iso4217/blob/main/docs/decisions/withdrawn-codes.md"
+        }
+      },
+      {
+        "code": "MCF",
+        "section": "historical_non_iso",
+        "why": "a Unicode CLDR origin; code_lifetime.to is CLDR's end",
+        "fields": {
+          "minor_units": 2,
+          "replaced_by": "EUR",
+          "conversion_rate": 6.55957,
+          "withdrawn_date": null,
+          "legal_tender_end": null,
+          "legal_tender_end_source": null,
+          "recheck_date": "2027-06-30",
+          "iso_withdrawn_text": null,
+          "iso_withdrawn_to": null,
+          "code_lifetime_to": "2002-02-17",
+          "synthetic": false,
+          "iso_equivalent": null,
+          "origin_text": "Unicode CLDR currency code, not ISO 4217",
+          "origin_source": "https://github.com/unicode-org/cldr/blob/release-49/common/bcp47/currency.xml#L176"
+        }
+      }
+    ],
+    "unknown_minor_units": {
+      "code": "AYM",
+      "calls": [
+        "to_minor",
+        "from_minor",
+        "format"
+      ],
+      "amount": 1,
+      "message": "AYM has no known minor unit"
+    },
+    "vector_count": 98
   }
 }

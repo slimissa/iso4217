@@ -97,10 +97,16 @@ class RegistryDataError extends Error {
 }
 
 const STRING_FIELDS = ['numeric', 'symbol', 'entity', 'central_bank', 'pegged_to', 'peg_type', 'pegged_since', 'note',
-  'withdrawn_date', 'replaced_by', 'type', 'peg_mechanism', 'classification', 'source_url'];
+  'withdrawn_date', 'replaced_by', 'type', 'peg_mechanism', 'classification', 'source_url',
+  'legal_tender_end', 'legal_tender_end_source', 'recheck_date', 'iso_equivalent'];
 const NUMBER_FIELDS = ['peg_rate', 'peg_band_pct', 'conversion_rate'];
 const INTEGER_FIELDS = ['market_cap_rank'];
-const BOOLEAN_FIELDS = ['is_independent', 'numeric_reused'];
+const BOOLEAN_FIELDS = ['is_independent', 'numeric_reused', 'synthetic'];
+// v1.10.0 (ADR 0018): objects whose members are strings when present and not null (item 8 of docs/WRAPPER_VALIDATION.md).
+const OBJECT_FIELDS = [
+  ['iso_withdrawn', ['text', 'from', 'to', 'list_published']],
+  ['origin', ['text', 'source']],
+];
 const ENTRY_LISTS = [
   ['currencies', ['active', 'withdrawn']],
   ['non_iso', ['cryptocurrencies', 'stablecoins', 'commodities', 'special_purpose']],
@@ -141,7 +147,7 @@ function checkOptional(obj, key, kind, path) {
   if (has(obj, key) && obj[key] !== null) checkKind(obj[key], kind, `${path}.${key}`);
 }
 
-function validateEntry(entry, path, minorUnitsNullable = false) {
+function validateEntry(entry, path, minorUnitsNullable = false, lifetimeToNullable = false) {
   checkKind(entry, 'object', path);
   for (const [key, kind] of [['code', 'string'], ['name', 'string'], ['minor_units', 'integer']]) {
     if (!has(entry, key)) malformed(`${path}.${key}`, 'required field is missing');
@@ -166,11 +172,24 @@ function validateEntry(entry, path, minorUnitsNullable = false) {
     checkOptional(country, 'name', 'string', cpath);
     checkOptional(country, 'relationship', 'string', cpath);
   });
+  for (const [key, members] of OBJECT_FIELDS) {
+    checkOptional(entry, key, 'object', path);
+    if (entry[key] != null) members.forEach((m) => checkOptional(entry[key], m, 'string', `${path}.${key}`));
+  }
+  checkOptional(entry, 'iso_entries', 'array', path);
+  (entry.iso_entries || []).forEach((e, i) => {
+    const epath = `${path}.iso_entries[${i}]`;
+    checkKind(e, 'object', epath);
+    ['entity', 'numeric', 'text'].forEach((m) => checkOptional(e, m, 'string', epath));
+  });
   checkOptional(entry, 'code_lifetime', 'object', path);
   if (entry.code_lifetime) {
     const lpath = `${path}.code_lifetime`;
     if (!has(entry.code_lifetime, 'to')) malformed(`${lpath}.to`, 'required field is missing');
-    checkKind(entry.code_lifetime.to, 'string', `${lpath}.to`);
+    // null in historical_non_iso: a code ISO never listed has no ISO list to end (v1.10.0).
+    if (!(lifetimeToNullable && entry.code_lifetime.to === null)) {
+      checkKind(entry.code_lifetime.to, 'string', `${lpath}.to`);
+    }
     checkOptional(entry.code_lifetime, 'from', 'string', lpath);
   }
 }
@@ -197,6 +216,11 @@ function validateRegistryData(data) {
       checkKind(group[key], 'array', `$.${section}.${key}`);
       group[key].forEach((entry, i) => validateEntry(entry, `$.${section}.${key}[${i}]`, key === 'withdrawn'));
     }
+  }
+  // v1.10.0 (ADR 0018): the codes ISO never listed, a top-level array; minor_units and code_lifetime.to may be null.
+  if (has(data, 'historical_non_iso')) {
+    checkKind(data.historical_non_iso, 'array', '$.historical_non_iso');
+    data.historical_non_iso.forEach((entry, i) => validateEntry(entry, `$.historical_non_iso[${i}]`, true, true));
   }
 }
 
@@ -435,19 +459,72 @@ class Currency {
 
   // -- Withdrawn properties -----------------------------------------------
 
-  /** @returns {string|null} Withdrawal date (withdrawn currencies only) */
+  /**
+   * Deprecated alias of legalTenderEnd (ADR 0018, v1.10.0): a sourced YYYY-MM-DD day, or null where no issuer document
+   * states the day, and for active currencies.
+   * @returns {string|null}
+   */
   get withdrawnDate() {
     return this._data.withdrawn_date || null;
   }
 
-  /** @returns {string|null} Replacement currency code (withdrawn currencies only) */
+  /** @returns {string|null} Replacement currency code, or null (active currencies; AYM, which List Three gives none) */
   get replacedBy() {
     return this._data.replaced_by || null;
   }
 
-  /** @returns {number|null} Official conversion rate (withdrawn currencies only) */
+  /** @returns {number|null} Official conversion rate, or null where no source states one (ADR 0018: no placeholder) */
   get conversionRate() {
     return this._data.conversion_rate != null ? this._data.conversion_rate : null;
+  }
+
+  // -- ADR 0018 properties (v1.10.0) ---------------------------------------
+
+  /**
+   * What ISO's List Three says: `{ text, from, to, list_published }` (months as YYYY-MM). `null` for active, non-ISO and
+   * historical_non_iso entries. Not a legal-tender date.
+   * @returns {{text: string, from: string, to: string, list_published: string}|null}
+   */
+  get isoWithdrawn() {
+    return this._data.iso_withdrawn || null;
+  }
+
+  /** @returns {Array<{entity: string, numeric: string|null, text: string}>|null} Every List Three entry for the code */
+  get isoEntries() {
+    return this._data.iso_entries || null;
+  }
+
+  /** @returns {string|null} The last legal-tender day (YYYY-MM-DD) an issuer source states, or null */
+  get legalTenderEnd() {
+    return this._data.legal_tender_end || null;
+  }
+
+  /** @returns {string|null} URL of the issuer document that states legalTenderEnd, or null */
+  get legalTenderEndSource() {
+    return this._data.legal_tender_end_source || null;
+  }
+
+  /** @returns {string|null} The day a null legalTenderEnd is looked at again (YYYY-MM-DD), or null */
+  get recheckDate() {
+    return this._data.recheck_date || null;
+  }
+
+  /** @returns {boolean|null} historical_non_iso only: true for an identifier this registry made up (MXN_OLD) */
+  get synthetic() {
+    return typeof this._data.synthetic === 'boolean' ? this._data.synthetic : null;
+  }
+
+  /** @returns {string|null} historical_non_iso only: the ISO code a synthetic identifier stands for (MXN_OLD: MXP) */
+  get isoEquivalent() {
+    return this._data.iso_equivalent || null;
+  }
+
+  /**
+   * historical_non_iso only: where the code comes from, `{ text, source }` (plus `cldr` for a code Unicode CLDR lists).
+   * @returns {{text: string, source: string, cldr?: object}|null}
+   */
+  get origin() {
+    return this._data.origin || null;
   }
 
   // -- Non-ISO properties -------------------------------------------------
@@ -500,8 +577,9 @@ class Currency {
   }
 
   /**
-   * Withdrawn code's full valid range: `{ from: string|null, to: string }`.
-   * `null` for active and non-ISO entries.
+   * Withdrawn code's full valid range: `{ from: string|null, to: string|null }`. `null` for active and non-ISO entries.
+   * Since v1.10.0 (ADR 0006 Amendment 1) `to` is ISO's month (YYYY-MM) for a withdrawn code, and the source's end or
+   * null for a historical_non_iso code.
    * @returns {object|null}
    */
   get codeLifetime() {
@@ -688,6 +766,9 @@ class CurrencyRegistry {
     this._nonIso = new Map();
 
     /** @type {Map<string, Currency>} */
+    this._historicalNonIso = new Map();
+
+    /** @type {Map<string, Currency>} */
     this._all = new Map();
 
     this._buildIndexes();
@@ -721,9 +802,15 @@ class CurrencyRegistry {
       }
     }
 
-    // currency() resolves in the documented order, active then withdrawn then non-ISO, and the earliest section wins
-    // (ADR 0015, D1). Within a section the last entry for a code wins and the collection has one entry per code (D3).
-    for (const section of [this._active, this._withdrawn, this._nonIso]) {
+    // Codes ISO never listed (ADR 0018, v1.10.0): a top-level list, beside non_iso.
+    for (const c of (this._data.historical_non_iso || [])) {
+      this._historicalNonIso.set(c.code, new Currency(c));
+    }
+
+    // currency() resolves in the documented order, active then withdrawn then non-ISO then historical_non_iso, and the
+    // earliest section wins (ADR 0015, D1 and Amendment 2). Within a section the last entry for a code wins and the
+    // collection has one entry per code (D3).
+    for (const section of [this._active, this._withdrawn, this._nonIso, this._historicalNonIso]) {
       for (const [code, entry] of section) {
         if (!this._all.has(code)) this._all.set(code, entry);
       }
@@ -756,8 +843,9 @@ class CurrencyRegistry {
 
   /**
    * Look up any currency by code (case-insensitive).
-   * Searches active, withdrawn, and non-ISO currencies. A code in more than one section resolves to the first of:
-   * active, withdrawn, non-ISO. Within one section a repeated code keeps its last entry.
+   * Searches active, withdrawn, non-ISO and historical_non_iso currencies. A code in more than one section resolves to the
+   * first of: active, withdrawn, non-ISO, historical_non_iso. Within one section a repeated code keeps its last entry. A
+   * code that left `withdrawn` for historical_non_iso in v1.10.0 (MXN_OLD, MCF, ...) is still found here (ADR 0018).
    *
    * @throws {TypeError} if `code` is not a string (null and undefined included)
    *
@@ -798,6 +886,16 @@ class CurrencyRegistry {
     return this._nonIso.get(requireCode(code)) || null;
   }
 
+  /**
+   * Look up a code ISO never listed (ADR 0018, v1.10.0), case-insensitive: MXN_OLD and the codes Unicode CLDR lists.
+   *
+   * @param {string} code - Currency code (e.g., "MXN_OLD", "mcf")
+   * @returns {Currency|null}
+   */
+  historicalNonIso(code) {
+    return this._historicalNonIso.get(requireCode(code)) || null;
+  }
+
   // -- Collection accessors -----------------------------------------------
 
   /**
@@ -825,7 +923,15 @@ class CurrencyRegistry {
   }
 
   /**
-   * Return all currencies across all categories.
+   * Return the codes ISO never listed (ADR 0018, v1.10.0), in file order.
+   * @returns {Currency[]}
+   */
+  allHistoricalNonIso() {
+    return Array.from(this._historicalNonIso.values());
+  }
+
+  /**
+   * Return all currencies across all categories: active, withdrawn, non-ISO, then historical_non_iso.
    * @returns {Currency[]}
    */
   allCurrencies() {

@@ -274,18 +274,27 @@ class TestListCategories:
         assert codes == {c.code for c in registry.all_non_iso()}
 
     def test_all_is_union(self, run_cli, registry):
+        # v1.10.0: --all includes the codes ISO never listed (historical_non_iso, ADR 0018).
         _, out, _ = run_cli(["list", "--all", "--raw", "code"])
         codes = set(out.strip().splitlines())
         expected = (
             {c.code for c in registry.all_active()}
             | {c.code for c in registry.all_withdrawn()}
             | {c.code for c in registry.all_non_iso()}
+            | {c.code for c in registry.all_historical_non_iso()}
         )
         assert codes == expected
 
+    def test_historical_lists_only_the_codes_iso_never_listed(self, run_cli, registry):
+        _, out, _ = run_cli(["list", "--historical", "--raw", "code"])
+        assert set(out.split()) == {c.code for c in registry.all_historical_non_iso()}
+        _, out, _ = run_cli(["lookup", "MXN_OLD", "--json"])
+        d = json.loads(out)
+        assert (d["status"], d["replaced_by"], d["code_lifetime_to"]) == ("historical_non_iso", "MXN", None)
+
     def test_active_withdrawn_non_iso_flags_equal_all(self, run_cli):
         _, out_flags, _ = run_cli(
-            ["list", "--active", "--withdrawn", "--non-iso", "--raw", "code"]
+            ["list", "--active", "--withdrawn", "--non-iso", "--historical", "--raw", "code"]
         )
         _, out_all, _ = run_cli(["list", "--all", "--raw", "code"])
         assert set(out_flags.strip().splitlines()) == set(out_all.strip().splitlines())
@@ -1062,14 +1071,12 @@ class TestCrossCheckWithExports:
         rows like ADA and BTC into the ISO comparison."""
         _, out, _ = run_cli(["list", "--all", "--tsv"])
         _, export_rows = self._parse_tsv(self.TSV_PATH)
-        # v1.10.0: the exports also carry historical_non_iso rows, which the CLI does not list (yet).
-        export_rows = [r for r in export_rows if r[6] in ("active", "withdrawn")]
         export_codes = {r[0] for r in export_rows}
         actual = list(csv.reader(io.StringIO(out), delimiter="\t"))[1:]
         actual_iso = [r for r in actual if r[0] in export_codes]
 
-        def key(r):
-            return (0 if r[6] == "active" else 1, r[0])
+        def key(r):  # v1.10.0: the historical_non_iso rows come last, as in the exports
+            return ({"active": 0, "withdrawn": 1, "historical_non_iso": 2}[r[6]], r[0])
 
         assert sorted(actual_iso, key=key) == sorted(export_rows, key=key)
 

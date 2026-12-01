@@ -25,6 +25,7 @@ const METHODS = {
   all_active: 'allActive',
   all_withdrawn: 'allWithdrawn',
   all_non_iso: 'allNonIso',
+  all_historical_non_iso: 'allHistoricalNonIso',
   all_currencies: 'allCurrencies',
 };
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'iso4217-order-'));

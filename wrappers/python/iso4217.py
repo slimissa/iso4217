@@ -51,10 +51,16 @@ from typing import (
 MAX_MINOR_UNITS = 36
 
 _STRING_FIELDS = ("numeric", "symbol", "entity", "central_bank", "pegged_to", "peg_type", "pegged_since", "note",
-                  "withdrawn_date", "replaced_by", "type", "peg_mechanism", "classification", "source_url")
+                  "withdrawn_date", "replaced_by", "type", "peg_mechanism", "classification", "source_url",
+                  "legal_tender_end", "legal_tender_end_source", "recheck_date", "iso_equivalent")
 _NUMBER_FIELDS = ("peg_rate", "peg_band_pct", "conversion_rate")
 _INTEGER_FIELDS = ("market_cap_rank",)
-_BOOLEAN_FIELDS = ("is_independent", "numeric_reused")
+_BOOLEAN_FIELDS = ("is_independent", "numeric_reused", "synthetic")
+# v1.10.0 (ADR 0018): objects whose members are strings when present and not null (item 8 of docs/WRAPPER_VALIDATION.md).
+_OBJECT_FIELDS = (
+    ("iso_withdrawn", ("text", "from", "to", "list_published")),
+    ("origin", ("text", "source")),
+)
 _ENTRY_LISTS = (
     ("currencies", ("active", "withdrawn")),
     ("non_iso", ("cryptocurrencies", "stablecoins", "commodities", "special_purpose")),
@@ -107,7 +113,7 @@ def _check_optional(obj: Dict[str, Any], key: str, kind: str, path: str) -> None
         _check_kind(obj[key], kind, f"{path}.{key}")
 
 
-def _validate_entry(entry: Any, path: str, minor_units_nullable: bool = False) -> None:
+def _validate_entry(entry: Any, path: str, minor_units_nullable: bool = False, lifetime_to_nullable: bool = False) -> None:
     _check_kind(entry, "object", path)
     for key, kind in (("code", "string"), ("name", "string"), ("minor_units", "integer")):
         if key not in entry:
@@ -136,13 +142,25 @@ def _validate_entry(entry: Any, path: str, minor_units_nullable: bool = False) -
         _check_kind(country["code"], "string", f"{cpath}.code")
         _check_optional(country, "name", "string", cpath)
         _check_optional(country, "relationship", "string", cpath)
+    for key, members in _OBJECT_FIELDS:
+        _check_optional(entry, key, "object", path)
+        for member in members:
+            if entry.get(key) is not None:
+                _check_optional(entry[key], member, "string", f"{path}.{key}")
+    _check_optional(entry, "iso_entries", "array", path)
+    for i, e in enumerate(entry.get("iso_entries") or []):
+        epath = f"{path}.iso_entries[{i}]"
+        _check_kind(e, "object", epath)
+        for member in ("entity", "numeric", "text"):
+            _check_optional(e, member, "string", epath)
     _check_optional(entry, "code_lifetime", "object", path)
     life = entry.get("code_lifetime")
     if life is not None:
         lpath = f"{path}.code_lifetime"
         if "to" not in life:
             _fail(f"{lpath}.to", "required field is missing")
-        _check_kind(life["to"], "string", f"{lpath}.to")
+        if not (lifetime_to_nullable and life["to"] is None):  # null in historical_non_iso: no ISO list (v1.10.0)
+            _check_kind(life["to"], "string", f"{lpath}.to")
         _check_optional(life, "from", "string", lpath)
 
 
@@ -165,6 +183,11 @@ def _validate_registry_data(data: Any) -> None:
             _check_kind(group[key], "array", f"$.{section}.{key}")
             for i, entry in enumerate(group[key]):
                 _validate_entry(entry, f"$.{section}.{key}[{i}]", minor_units_nullable=(key == "withdrawn"))
+    # v1.10.0 (ADR 0018): the codes ISO never listed, a top-level array; minor_units may be null as in withdrawn.
+    if "historical_non_iso" in data:
+        _check_kind(data["historical_non_iso"], "array", "$.historical_non_iso")
+        for i, entry in enumerate(data["historical_non_iso"]):
+            _validate_entry(entry, f"$.historical_non_iso[{i}]", minor_units_nullable=True, lifetime_to_nullable=True)
 
 
 def _reject_constant(name: str) -> None:
@@ -434,18 +457,72 @@ class Currency:
 
     @property
     def withdrawn_date(self) -> Optional[str]:
-        """Withdrawal date in ISO 8601 format, or None for active currencies."""
+        """
+        Deprecated alias of legal_tender_end (ADR 0018, v1.10.0): a sourced YYYY-MM-DD day, or None where no issuer
+        document states the day, and for active currencies.
+        """
         return self._data.get("withdrawn_date")
 
     @property
     def replaced_by(self) -> Optional[str]:
-        """ISO 4217 code of the replacement currency, or None."""
+        """Code of the replacement currency, or None (active currencies; AYM, which List Three gives none)."""
         return self._data.get("replaced_by")
 
     @property
     def conversion_rate(self) -> Optional[float]:
-        """Official conversion rate (units of this currency per 1 unit of replacement)."""
+        """
+        Official conversion rate (units of this currency per 1 unit of replacement), or None where no source states one
+        (ADR 0018: never a placeholder).
+        """
         return self._data.get("conversion_rate")
+
+    # -- ADR 0018 properties (v1.10.0) ---------------------------------------
+
+    @property
+    def iso_withdrawn(self) -> Optional[Dict[str, str]]:
+        """
+        What ISO's List Three says: ``{"text", "from", "to", "list_published"}`` (WthdrwlDt exactly; months as
+        YYYY-MM). None for active, non-ISO and historical_non_iso entries. Not a legal-tender date.
+        """
+        return self._data.get("iso_withdrawn")
+
+    @property
+    def iso_entries(self) -> Optional[List[Dict[str, Optional[str]]]]:
+        """Every List Three entry for the code (entity, numeric, text), in List Three's order; None where not listed."""
+        return self._data.get("iso_entries")
+
+    @property
+    def legal_tender_end(self) -> Optional[str]:
+        """The last legal-tender day (YYYY-MM-DD) an issuer source states, or None (unknown until recheck_date)."""
+        return self._data.get("legal_tender_end")
+
+    @property
+    def legal_tender_end_source(self) -> Optional[str]:
+        """URL of the issuer document that states legal_tender_end, or None."""
+        return self._data.get("legal_tender_end_source")
+
+    @property
+    def recheck_date(self) -> Optional[str]:
+        """The day a null legal_tender_end is looked at again (YYYY-MM-DD), or None."""
+        return self._data.get("recheck_date")
+
+    @property
+    def synthetic(self) -> Optional[bool]:
+        """historical_non_iso only: True for an identifier this registry made up (MXN_OLD, ADR 0001); None elsewhere."""
+        return self._data.get("synthetic")
+
+    @property
+    def iso_equivalent(self) -> Optional[str]:
+        """historical_non_iso only: the ISO code a synthetic identifier stands for (MXN_OLD: "MXP"); None elsewhere."""
+        return self._data.get("iso_equivalent")
+
+    @property
+    def origin(self) -> Optional[Dict[str, Any]]:
+        """
+        historical_non_iso only: where the code comes from, ``{"text", "source"}`` (plus ``"cldr"`` for a code Unicode
+        CLDR lists). None elsewhere.
+        """
+        return self._data.get("origin")
 
     # -- Non-ISO properties -------------------------------------------------
 
@@ -492,8 +569,10 @@ class Currency:
     def code_lifetime(self) -> Optional[Dict[str, Any]]:
         """
         The withdrawn code's full valid range: ``{"from": str | None,
-        "to": str}``. None for active and non-ISO entries, and for
-        v1.5.x registries.
+        "to": str | None}``. None for active and non-ISO entries, and for
+        v1.5.x registries. Since v1.10.0 (ADR 0006 Amendment 1) ``to`` is
+        ISO's month (YYYY-MM) for a withdrawn code, and the source's end or
+        None for a historical_non_iso code.
 
         ``from`` is None when the ISO assignment date is undocumented —
         which is the case for every withdrawn entry in v1.6.0.
@@ -705,6 +784,7 @@ class CurrencyRegistry:
         self._active: Dict[str, Currency] = {}
         self._withdrawn: Dict[str, Currency] = {}
         self._non_iso: Dict[str, Currency] = {}
+        self._historical_non_iso: Dict[str, Currency] = {}
         self._all_codes: Dict[str, Currency] = {}
         self._build_indexes()
 
@@ -778,9 +858,14 @@ class CurrencyRegistry:
                 currency = Currency(c)
                 self._non_iso[c["code"]] = currency
 
-        # currency() resolves in the documented order, active then withdrawn then non-ISO, and the earliest section wins
-        # (ADR 0015, D1). Within a section the last entry for a code wins and the collection has one entry per code (D3).
-        for section in (self._active, self._withdrawn, self._non_iso):
+        # Codes ISO never listed (ADR 0018, v1.10.0): a top-level list, beside non_iso.
+        for c in self._data.get("historical_non_iso", []):
+            self._historical_non_iso[c["code"]] = Currency(c)
+
+        # currency() resolves in the documented order, active then withdrawn then non-ISO then historical_non_iso, and the
+        # earliest section wins (ADR 0015, D1 and Amendment 2). Within a section the last entry for a code wins and the
+        # collection has one entry per code (D3).
+        for section in (self._active, self._withdrawn, self._non_iso, self._historical_non_iso):
             for code, entry in section.items():
                 self._all_codes.setdefault(code, entry)
 
@@ -812,8 +897,10 @@ class CurrencyRegistry:
         """
         Look up any currency by code (case-insensitive).
 
-        Searches active, withdrawn, and non-ISO currencies in that order. A code in more than one section resolves to the
-        first of: active, withdrawn, non-ISO. Within one section a repeated code keeps its last entry.
+        Searches active, withdrawn, non-ISO and historical_non_iso currencies in that order. A code in more than one
+        section resolves to the first of: active, withdrawn, non-ISO, historical_non_iso. Within one section a repeated
+        code keeps its last entry. A code that left `withdrawn` for historical_non_iso in v1.10.0 (MXN_OLD, MCF, ...)
+        is still found here (ADR 0018).
 
         Args:
             code: Currency code (e.g., "USD", "usd", "Btc").
@@ -862,6 +949,18 @@ class CurrencyRegistry:
         """
         return self._non_iso.get(_require_code(code))
 
+    def historical_non_iso(self, code: str) -> Optional[Currency]:
+        """
+        Look up a code ISO never listed (ADR 0018, v1.10.0), case-insensitive: MXN_OLD and the codes Unicode CLDR lists.
+
+        Args:
+            code: Currency code (e.g., "MXN_OLD", "mcf").
+
+        Returns:
+            Currency object or None if not in historical_non_iso.
+        """
+        return self._historical_non_iso.get(_require_code(code))
+
     # -- Collection accessors -----------------------------------------------
 
     def all_active(self) -> List[Currency]:
@@ -876,8 +975,12 @@ class CurrencyRegistry:
         """Return all non-ISO currencies (crypto, stablecoins, commodities)."""
         return list(self._non_iso.values())
 
+    def all_historical_non_iso(self) -> List[Currency]:
+        """Return the codes ISO never listed (ADR 0018, v1.10.0), in file order."""
+        return list(self._historical_non_iso.values())
+
     def all_currencies(self) -> List[Currency]:
-        """Return all currencies across all categories."""
+        """Return all currencies across all categories: active, withdrawn, non-ISO, then historical_non_iso."""
         return list(self._all_codes.values())
 
     # -- Filtering ----------------------------------------------------------

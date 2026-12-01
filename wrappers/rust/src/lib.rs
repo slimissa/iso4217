@@ -57,6 +57,8 @@ struct RawRegistry {
     source: Option<RawSource>,
     currencies: Option<RawCurrencies>,
     non_iso: Option<RawNonIso>,
+    /// v1.10.0 (ADR 0018): the codes ISO never listed, a top-level list beside `non_iso`.
+    historical_non_iso: Option<Vec<RawCurrency>>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -115,12 +117,21 @@ struct RawCurrency {
     numeric_reused: Option<bool>,
     source_url: Option<String>,
     code_lifetime: Option<RawCodeLifetime>,
+    // v1.10.0 fields (ADR 0018)
+    iso_withdrawn: Option<IsoWithdrawn>,
+    iso_entries: Option<Vec<IsoEntry>>,
+    legal_tender_end: Option<String>,
+    legal_tender_end_source: Option<String>,
+    recheck_date: Option<String>,
+    synthetic: Option<bool>,
+    iso_equivalent: Option<String>,
+    origin: Option<Origin>,
 }
 
 #[derive(Debug, Deserialize, Clone)]
 struct RawCodeLifetime {
     from: Option<String>,
-    to: String,
+    to: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -232,11 +243,12 @@ pub struct Currency {
     pub note: Option<String>,
     /// Countries and territories where this currency is primary legal tender.
     pub countries: Vec<Country>,
-    /// Withdrawal date (withdrawn currencies only).
+    /// Deprecated alias of `legal_tender_end` (ADR 0018, v1.10.0): a sourced YYYY-MM-DD day, or `None` where no
+    /// issuer document states the day, and for active currencies.
     pub withdrawn_date: Option<String>,
-    /// Replacement currency code (withdrawn currencies only).
+    /// Replacement currency code, or `None` (active currencies; AYM, which List Three gives none).
     pub replaced_by: Option<String>,
-    /// Official conversion rate (withdrawn currencies only).
+    /// Official conversion rate, or `None` where no source states one (ADR 0018: never a placeholder).
     pub conversion_rate: Option<f64>,
     /// Type for non-ISO currencies ("cryptocurrency", "stablecoin", etc.).
     pub currency_type: Option<String>,
@@ -254,6 +266,73 @@ pub struct Currency {
     pub source_url: Option<String>,
     /// The withdrawn code's full valid range.
     pub code_lifetime: Option<CodeLifetime>,
+    /// What ISO's List Three says (ADR 0018, v1.10.0); `None` for active, non-ISO and historical_non_iso entries. Not a
+    /// legal-tender date.
+    pub iso_withdrawn: Option<IsoWithdrawn>,
+    /// Every List Three entry for the code, in List Three's order; `None` where List Three does not list it.
+    pub iso_entries: Option<Vec<IsoEntry>>,
+    /// The last legal-tender day (YYYY-MM-DD) an issuer source states, or `None` (v1.10.0).
+    pub legal_tender_end: Option<String>,
+    /// URL of the issuer document that states `legal_tender_end`, or `None` (v1.10.0).
+    pub legal_tender_end_source: Option<String>,
+    /// The day a `None` `legal_tender_end` is looked at again (YYYY-MM-DD), or `None` (v1.10.0).
+    pub recheck_date: Option<String>,
+    /// historical_non_iso only: `true` for an identifier this registry made up (MXN_OLD, ADR 0001).
+    pub synthetic: Option<bool>,
+    /// historical_non_iso only: the ISO code a synthetic identifier stands for (MXN_OLD: `"MXP"`).
+    pub iso_equivalent: Option<String>,
+    /// historical_non_iso only: where the code comes from.
+    pub origin: Option<Origin>,
+}
+
+/// What ISO's List Three says about a withdrawn code (ADR 0018, v1.10.0). Months are YYYY-MM.
+#[derive(Debug, Clone, Deserialize, PartialEq, Eq)]
+pub struct IsoWithdrawn {
+    /// WthdrwlDt as List Three writes it.
+    pub text: String,
+    /// First month it covers.
+    pub from: String,
+    /// Last month it covers.
+    pub to: String,
+    /// List Three's publication date.
+    pub list_published: String,
+}
+
+/// One List Three entry for a code (ADR 0018, v1.10.0). `numeric` is `None` where List Three gives none.
+#[derive(Debug, Clone, Deserialize, PartialEq, Eq)]
+pub struct IsoEntry {
+    /// The entity, as List Three writes it.
+    pub entity: String,
+    /// The numeric code, or `None`.
+    pub numeric: Option<String>,
+    /// WthdrwlDt for this entry.
+    pub text: String,
+}
+
+/// Where a historical_non_iso code comes from (ADR 0018, v1.10.0). `cldr` is set for a code Unicode CLDR lists.
+#[derive(Debug, Clone, Deserialize, PartialEq, Eq)]
+pub struct Origin {
+    /// One short line on where the code comes from.
+    pub text: String,
+    /// A public URL that shows the code's existence; never iso.org.
+    pub source: String,
+    /// What Unicode CLDR says of the code, at a pinned release tag.
+    pub cldr: Option<OriginCldr>,
+}
+
+/// What Unicode CLDR says of a code it lists (v1.10.0).
+#[derive(Debug, Clone, Deserialize, PartialEq, Eq)]
+pub struct OriginCldr {
+    /// The type element's description in CLDR's common/bcp47/currency.xml.
+    pub description: String,
+    /// The region of the currency element in CLDR's supplementalData.xml.
+    pub region: String,
+    /// The currency element's `from`, as CLDR gives it.
+    pub from: Option<String>,
+    /// The currency element's `to`, as CLDR gives it.
+    pub to: Option<String>,
+    /// URL of that element at the pinned CLDR release tag.
+    pub dates_source: String,
 }
 
 /// The valid range of a withdrawn code.
@@ -261,8 +340,9 @@ pub struct Currency {
 pub struct CodeLifetime {
     /// ISO assignment date, or None when undocumented.
     pub from: Option<String>,
-    /// Withdrawal date. Equal to `Currency::withdrawn_date`.
-    pub to: String,
+    /// End of the code's lifetime (ADR 0006 Amendment 1, v1.10.0): ISO's month (YYYY-MM) for a withdrawn code; the
+    /// source's end, or `None`, for a historical_non_iso code.
+    pub to: Option<String>,
 }
 
 /// Why [`Currency::try_to_minor`] could not return a number (ADR 0013,
@@ -559,6 +639,14 @@ impl From<RawCurrency> for Currency {
                 from: l.from,
                 to: l.to,
             }),
+            iso_withdrawn: raw.iso_withdrawn,
+            iso_entries: raw.iso_entries,
+            legal_tender_end: raw.legal_tender_end,
+            legal_tender_end_source: raw.legal_tender_end_source,
+            recheck_date: raw.recheck_date,
+            synthetic: raw.synthetic,
+            iso_equivalent: raw.iso_equivalent,
+            origin: raw.origin,
         }
     }
 }
@@ -604,7 +692,7 @@ pub struct RegistrySummary {
 
 const MAX_MINOR_UNITS: i64 = 36;
 
-const STRING_FIELDS: [&str; 14] = [
+const STRING_FIELDS: [&str; 18] = [
     "numeric",
     "symbol",
     "entity",
@@ -619,10 +707,19 @@ const STRING_FIELDS: [&str; 14] = [
     "peg_mechanism",
     "classification",
     "source_url",
+    "legal_tender_end",
+    "legal_tender_end_source",
+    "recheck_date",
+    "iso_equivalent",
 ];
 const NUMBER_FIELDS: [&str; 3] = ["peg_rate", "peg_band_pct", "conversion_rate"];
 const INTEGER_FIELDS: [&str; 1] = ["market_cap_rank"];
-const BOOLEAN_FIELDS: [&str; 2] = ["is_independent", "numeric_reused"];
+const BOOLEAN_FIELDS: [&str; 3] = ["is_independent", "numeric_reused", "synthetic"];
+/// v1.10.0 (ADR 0018): objects whose members are strings when present and not null (item 8 of docs/WRAPPER_VALIDATION.md).
+const OBJECT_FIELDS: [(&str, &[&str]); 2] = [
+    ("iso_withdrawn", &["text", "from", "to", "list_published"]),
+    ("origin", &["text", "source"]),
+];
 
 type JsonMap = serde_json::Map<String, serde_json::Value>;
 
@@ -681,12 +778,14 @@ fn require<'a>(
     Ok(v)
 }
 
-/// `minor_units_nullable` is true for `currencies.withdrawn`, where a null `minor_units` means that no source gives the
-/// minor unit (v1.10.0, AYM).
+/// `minor_units_nullable` is true for `currencies.withdrawn` and `historical_non_iso`, where a null `minor_units` means
+/// that no source gives the minor unit (v1.10.0, AYM); `lifetime_to_nullable` is true for `historical_non_iso`, where
+/// `code_lifetime.to` is null when the record's source states no end.
 fn validate_entry(
     entry: &serde_json::Value,
     path: &str,
     minor_units_nullable: bool,
+    lifetime_to_nullable: bool,
 ) -> Result<(), String> {
     check_kind(entry, "object", path)?;
     let obj = entry.as_object().expect("checked above");
@@ -735,10 +834,34 @@ fn validate_entry(
             check_optional(cobj, "relationship", "string", &cpath)?;
         }
     }
+    for (key, members) in OBJECT_FIELDS {
+        check_optional(obj, key, "object", path)?;
+        if let Some(inner) = obj.get(key).and_then(|v| v.as_object()) {
+            for member in members.iter() {
+                check_optional(inner, member, "string", &format!("{}.{}", path, key))?;
+            }
+        }
+    }
+    check_optional(obj, "iso_entries", "array", path)?;
+    if let Some(entries) = obj.get("iso_entries").and_then(|v| v.as_array()) {
+        for (i, e) in entries.iter().enumerate() {
+            let epath = format!("{}.iso_entries[{}]", path, i);
+            check_kind(e, "object", &epath)?;
+            let eobj = e.as_object().expect("checked above");
+            for member in ["entity", "numeric", "text"] {
+                check_optional(eobj, member, "string", &epath)?;
+            }
+        }
+    }
     check_optional(obj, "code_lifetime", "object", path)?;
     if let Some(life) = obj.get("code_lifetime").and_then(|v| v.as_object()) {
         let lpath = format!("{}.code_lifetime", path);
-        require(life, "to", "string", &lpath)?;
+        match life.get("to") {
+            Some(v) if v.is_null() && lifetime_to_nullable => {}
+            _ => {
+                require(life, "to", "string", &lpath)?;
+            }
+        }
         check_optional(life, "from", "string", &lpath)?;
     }
     Ok(())
@@ -760,6 +883,16 @@ fn drop_null_fields(root: &mut serde_json::Value) {
             ],
         ),
     ];
+    if let Some(list) = root
+        .get_mut("historical_non_iso")
+        .and_then(|v| v.as_array_mut())
+    {
+        for entry in list {
+            if let Some(obj) = entry.as_object_mut() {
+                obj.retain(|_, v| !v.is_null());
+            }
+        }
+    }
     for (section, keys) in lists {
         if let Some(group) = root.get_mut(section).and_then(|v| v.as_object_mut()) {
             for key in keys {
@@ -819,9 +952,21 @@ fn validate_registry_data(root: &serde_json::Value) -> Result<(), String> {
                 let lpath = format!("$.{}.{}", section, key);
                 check_kind(list, "array", &lpath)?;
                 for (i, entry) in list.as_array().expect("checked above").iter().enumerate() {
-                    validate_entry(entry, &format!("{}[{}]", lpath, i), *key == "withdrawn")?;
+                    validate_entry(
+                        entry,
+                        &format!("{}[{}]", lpath, i),
+                        *key == "withdrawn",
+                        false,
+                    )?;
                 }
             }
+        }
+    }
+    // v1.10.0 (ADR 0018): the codes ISO never listed, a top-level array.
+    if let Some(list) = obj.get("historical_non_iso") {
+        check_kind(list, "array", "$.historical_non_iso")?;
+        for (i, entry) in list.as_array().expect("checked above").iter().enumerate() {
+            validate_entry(entry, &format!("$.historical_non_iso[{}]", i), true, true)?;
         }
     }
     Ok(())
@@ -851,12 +996,14 @@ pub struct CurrencyRegistry {
     active: HashMap<String, Currency>,
     withdrawn: HashMap<String, Currency>,
     non_iso: HashMap<String, Currency>,
+    historical_non_iso: HashMap<String, Currency>,
     all: HashMap<String, Currency>,
     // File order beside each map (lookup stays O(1) in the map; collections walk the order). Each code is listed once, at
     // the position of its first entry; the map holds the entry that wins (ADR 0015, D3), the same as Python's dict.
     active_order: Vec<String>,
     withdrawn_order: Vec<String>,
     non_iso_order: Vec<String>,
+    historical_non_iso_order: Vec<String>,
     all_order: Vec<String>,
 }
 
@@ -906,6 +1053,8 @@ impl CurrencyRegistry {
         let mut active_order = Vec::new();
         let mut withdrawn_order = Vec::new();
         let mut non_iso_order = Vec::new();
+        let mut historical_non_iso = HashMap::new();
+        let mut historical_non_iso_order = Vec::new();
         let mut all_order = Vec::new();
 
         // Active currencies
@@ -948,13 +1097,29 @@ impl CurrencyRegistry {
             }
         }
 
-        // currency() resolves in the documented order, active then withdrawn then non-ISO, and the earliest section wins
-        // (ADR 0015, D1). Within a section the last entry for a code wins and the collection has one entry per code (D3).
-        // The sections are walked in file order, so all_currencies() lists them in that order too.
+        // Codes ISO never listed (ADR 0018, v1.10.0): a top-level list, beside non_iso.
+        if let Some(ref list) = raw.historical_non_iso {
+            for c in list {
+                let code = c.code.clone();
+                let currency = Currency::from(c.clone());
+                insert_in_order(
+                    &mut historical_non_iso,
+                    &mut historical_non_iso_order,
+                    code,
+                    currency,
+                );
+            }
+        }
+
+        // currency() resolves in the documented order, active then withdrawn then non-ISO then historical_non_iso, and the
+        // earliest section wins (ADR 0015, D1 and Amendment 2). Within a section the last entry for a code wins and the
+        // collection has one entry per code (D3). The sections are walked in file order, so all_currencies() lists them
+        // in that order too.
         for (section, order) in [
             (&active, &active_order),
             (&withdrawn, &withdrawn_order),
             (&non_iso, &non_iso_order),
+            (&historical_non_iso, &historical_non_iso_order),
         ] {
             for code in order.iter() {
                 let currency = &section[code];
@@ -997,10 +1162,12 @@ impl CurrencyRegistry {
             active,
             withdrawn,
             non_iso,
+            historical_non_iso,
             all,
             active_order,
             withdrawn_order,
             non_iso_order,
+            historical_non_iso_order,
             all_order,
         })
     }
@@ -1031,8 +1198,10 @@ impl CurrencyRegistry {
 
     /// Look up any currency by code (case-insensitive).
     ///
-    /// Searches active, withdrawn, and non-ISO currencies in that order. A code in more than one section resolves to the
-    /// first of: active, withdrawn, non-ISO. Within one section a repeated code keeps its last entry.
+    /// Searches active, withdrawn, non-ISO and historical_non_iso currencies in that order. A code in more than one section
+    /// resolves to the first of: active, withdrawn, non-ISO, historical_non_iso. Within one section a repeated code keeps
+    /// its last entry. A code that left `withdrawn` for historical_non_iso in v1.10.0 (MXN_OLD, MCF, ...) is still
+    /// found here (ADR 0018).
     pub fn currency(&self, code: &str) -> Option<&Currency> {
         self.all.get(&code.to_uppercase())
     }
@@ -1050,6 +1219,11 @@ impl CurrencyRegistry {
     /// Look up a non-ISO currency by code (case-insensitive).
     pub fn non_iso(&self, code: &str) -> Option<&Currency> {
         self.non_iso.get(&code.to_uppercase())
+    }
+
+    /// Look up a code ISO never listed (ADR 0018, v1.10.0), case-insensitive: MXN_OLD and the codes Unicode CLDR lists.
+    pub fn historical_non_iso(&self, code: &str) -> Option<&Currency> {
+        self.historical_non_iso.get(&code.to_uppercase())
     }
 
     // -- Collection accessors -----------------------------------------------
@@ -1083,8 +1257,16 @@ impl CurrencyRegistry {
             .collect()
     }
 
-    /// Return all currencies across all categories: active, then withdrawn, then non-ISO, each in file order, one entry per
-    /// code (a code in more than one section appears once, where its earliest section lists it).
+    /// Return the codes ISO never listed (ADR 0018, v1.10.0), in file order.
+    pub fn all_historical_non_iso(&self) -> Vec<&Currency> {
+        self.historical_non_iso_order
+            .iter()
+            .map(|code| &self.historical_non_iso[code])
+            .collect()
+    }
+
+    /// Return all currencies across all categories: active, then withdrawn, then non-ISO, then historical_non_iso, each in
+    /// file order, one entry per code (a code in more than one section appears once, where its earliest section lists it).
     pub fn all_currencies(&self) -> Vec<&Currency> {
         self.all_order.iter().map(|code| &self.all[code]).collect()
     }
@@ -2266,10 +2448,16 @@ mod collection_order {
         first_seen(all)
     }
 
+    fn expected_historical_non_iso() -> Vec<String> {
+        first_seen(codes(&json()["historical_non_iso"]))
+    }
+
+    /// v1.10.0: historical_non_iso comes last (ADR 0015 Amendment 2).
     fn expected_all() -> Vec<String> {
         let mut all = expected_active();
         all.extend(expected_withdrawn());
         all.extend(expected_non_iso());
+        all.extend(expected_historical_non_iso());
         first_seen(all)
     }
 
@@ -2329,7 +2517,16 @@ mod collection_order {
     }
 
     #[test]
-    fn all_currencies_is_active_then_withdrawn_then_non_iso_in_file_order() {
+    fn all_historical_non_iso_is_in_file_order() {
+        assert_first_last_and_all(
+            "all_historical_non_iso",
+            got(CurrencyRegistry::load().unwrap().all_historical_non_iso()),
+            expected_historical_non_iso(),
+        );
+    }
+
+    #[test]
+    fn all_currencies_is_active_then_withdrawn_then_non_iso_then_historical_in_file_order() {
         assert_first_last_and_all(
             "all_currencies",
             got(CurrencyRegistry::load().unwrap().all_currencies()),
@@ -2403,6 +2600,150 @@ mod collection_order {
     }
 }
 
+// The `adr0018_fields` group of tests/cross_language_consistency.json (v1.10.0; ADR 0018, ADR 0015 Amendment 2): every
+// record is found where the fixture says, every field reads the value given (null as None), and converting an amount whose
+// minor unit is unknown returns MinorError::UnknownMinorUnits. The same file is read by the Python, JavaScript and Go
+// suites.
+#[cfg(test)]
+mod adr0018_fields_fixture {
+    use super::*;
+    use serde_json::{json, Value};
+
+    fn s(v: &Option<String>) -> Value {
+        v.as_ref().map_or(Value::Null, |x| json!(x))
+    }
+
+    fn rust_fields(c: &Currency) -> serde_json::Map<String, Value> {
+        let iso = c.iso_withdrawn.as_ref();
+        let origin = c.origin.as_ref();
+        let mut m = serde_json::Map::new();
+        m.insert(
+            "minor_units".into(),
+            c.minor_units.map_or(Value::Null, |n| json!(n)),
+        );
+        m.insert("replaced_by".into(), s(&c.replaced_by));
+        m.insert(
+            "conversion_rate".into(),
+            c.conversion_rate.map_or(Value::Null, |r| json!(r)),
+        );
+        m.insert("withdrawn_date".into(), s(&c.withdrawn_date));
+        m.insert("legal_tender_end".into(), s(&c.legal_tender_end));
+        m.insert(
+            "legal_tender_end_source".into(),
+            s(&c.legal_tender_end_source),
+        );
+        m.insert("recheck_date".into(), s(&c.recheck_date));
+        m.insert(
+            "iso_withdrawn_text".into(),
+            iso.map_or(Value::Null, |i| json!(i.text)),
+        );
+        m.insert(
+            "iso_withdrawn_to".into(),
+            iso.map_or(Value::Null, |i| json!(i.to)),
+        );
+        m.insert(
+            "code_lifetime_to".into(),
+            c.code_lifetime.as_ref().map_or(Value::Null, |l| s(&l.to)),
+        );
+        m.insert(
+            "synthetic".into(),
+            c.synthetic.map_or(Value::Null, |b| json!(b)),
+        );
+        m.insert("iso_equivalent".into(), s(&c.iso_equivalent));
+        m.insert(
+            "origin_text".into(),
+            origin.map_or(Value::Null, |o| json!(o.text)),
+        );
+        m.insert(
+            "origin_source".into(),
+            origin.map_or(Value::Null, |o| json!(o.source)),
+        );
+        m
+    }
+
+    /// JSON numbers compare by value: 2 and 2.0 are the same minor unit or rate.
+    fn same(a: &Value, b: &Value) -> bool {
+        match (a.as_f64(), b.as_f64()) {
+            (Some(x), Some(y)) => x == y,
+            _ => a == b,
+        }
+    }
+
+    #[test]
+    fn adr0018_fields() {
+        let path = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../tests/cross_language_consistency.json"
+        );
+        let fixture: Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+        let g = fixture
+            .get("adr0018_fields")
+            .expect("tests/cross_language_consistency.json has no adr0018_fields group");
+        let r = CurrencyRegistry::load().unwrap();
+        let mut vectors: u64 = 0;
+        for rec in g["records"].as_array().unwrap() {
+            let code = rec["code"].as_str().unwrap();
+            let section = rec["section"].as_str().unwrap();
+            vectors += 1;
+            let c = r
+                .currency(code)
+                .unwrap_or_else(|| panic!("{}: currency() did not find it", code));
+            for (name, found) in [
+                ("active", r.active(code).is_some()),
+                ("withdrawn", r.withdrawn(code).is_some()),
+                ("non_iso", r.non_iso(code).is_some()),
+                ("historical_non_iso", r.historical_non_iso(code).is_some()),
+            ] {
+                vectors += 1;
+                assert_eq!(found, name == section, "{}: {} found={}", code, name, found);
+            }
+            let got = rust_fields(c);
+            for name in g["fields"].as_array().unwrap() {
+                let name = name.as_str().unwrap();
+                vectors += 1;
+                assert!(
+                    same(&got[name], &rec["fields"][name]),
+                    "{}.{} = {}, expected {}",
+                    code,
+                    name,
+                    got[name],
+                    rec["fields"][name]
+                );
+            }
+        }
+        let u = &g["unknown_minor_units"];
+        let code = u["code"].as_str().unwrap();
+        let amount = u["amount"].as_f64().unwrap();
+        let c = r.currency(code).unwrap();
+        for call in u["calls"].as_array().unwrap() {
+            vectors += 1;
+            let err = match call.as_str().unwrap() {
+                "to_minor" => c.try_to_minor(amount).err(),
+                "from_minor" => c.try_from_minor(amount as i64).err(),
+                "format" => c.try_format(amount).err(),
+                other => panic!("unknown call {}", other),
+            };
+            assert_eq!(
+                err,
+                Some(MinorError::UnknownMinorUnits),
+                "{}.{}",
+                code,
+                call
+            );
+            assert_eq!(
+                format!("{} has {}", code, err.unwrap()),
+                u["message"].as_str().unwrap()
+            );
+        }
+        assert_eq!(
+            vectors,
+            g["vector_count"].as_u64().unwrap(),
+            "the fixture's vector_count"
+        );
+        println!("ADR0018_FIELDS rust vectors={}", vectors);
+    }
+}
+
 // Collection order across the four wrappers (v1.9.6, ADR 0015): every list in the `collection_order` group of
 // tests/cross_language_consistency.json must be returned by this wrapper in exactly that order. The same group is read by the
 // Python, JavaScript and Go suites, so the four outputs are identical.
@@ -2452,6 +2793,7 @@ mod collection_order_fixture {
                     "all_active" => codes(registry.all_active()),
                     "all_withdrawn" => codes(registry.all_withdrawn()),
                     "all_non_iso" => codes(registry.all_non_iso()),
+                    "all_historical_non_iso" => codes(registry.all_historical_non_iso()),
                     "all_currencies" => codes(registry.all_currencies()),
                     other => panic!("{}: unknown collection {}", id, other),
                 };

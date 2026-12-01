@@ -30,12 +30,19 @@ error: Python and JavaScript keep `FileNotFoundError` and `Error`; Go and Rust e
    amount in that currency is an error in all four wrappers.
 5. When present and not null, these entry fields have these types. Strings: `numeric`, `symbol`, `entity`,
    `central_bank`, `pegged_to`, `peg_type`, `pegged_since`, `note`, `withdrawn_date`, `replaced_by`, `type`,
-   `peg_mechanism`, `classification`, `source_url`. Numbers: `peg_rate`, `peg_band_pct`, `conversion_rate`. Integer:
-   `market_cap_rank`. Booleans: `is_independent`, `numeric_reused`.
+   `peg_mechanism`, `classification`, `source_url`, and since v1.10.0 `legal_tender_end`, `legal_tender_end_source`,
+   `recheck_date`, `iso_equivalent`. Numbers: `peg_rate`, `peg_band_pct`, `conversion_rate`. Integer:
+   `market_cap_rank`. Booleans: `is_independent`, `numeric_reused`, and since v1.10.0 `synthetic`.
 6. `countries`, when present, is an array of objects, each with a string `code`; `name` and `relationship` are strings
-   when present. `code_lifetime`, when present, is an object with a string `to`; `from` is a string or null.
+   when present. `code_lifetime`, when present, is an object with a string `to`; `from` is a string or null. Since
+   v1.10.0, `to` may also be null in `historical_non_iso` (a code ISO never listed has no ISO list to end).
 7. `meta.version`, `meta.updated` and `source.last_amendment_date` are strings, and `source.last_amendment_applied` is an
    integer, when present and not null.
+8. Since v1.10.0 (ADR 0018): `historical_non_iso`, when present, is a top-level array whose entries follow items 4 to 6 above,
+   with `minor_units` nullable as in `currencies.withdrawn`. In any entry, `iso_withdrawn` and `origin`, when present and
+   not null, are objects whose `text`, `from`, `to`, `list_published` (`iso_withdrawn`) and `text`, `source` (`origin`)
+   are strings when present and not null. `iso_entries`, when present, is an array of objects whose `entity`, `numeric`
+   and `text` are strings when present and not null.
 
 Files that are not valid JSON, not valid UTF-8, or that contain `NaN` or `Infinity` (Python and JavaScript only: Go and
 Rust reject them in the parser) are malformed too.

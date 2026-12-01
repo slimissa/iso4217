@@ -23,6 +23,8 @@ type orderJSON struct {
 		Withdrawn []orderEntry `json:"withdrawn"`
 	} `json:"currencies"`
 	NonISO map[string][]orderEntry `json:"non_iso"`
+	// v1.10.0 (ADR 0018): top-level, after non_iso in all_currencies().
+	HistoricalNonISO []orderEntry `json:"historical_non_iso"`
 }
 
 func readOrderJSON(t *testing.T) orderJSON {
@@ -93,13 +95,15 @@ func TestCollectionsAreInFileOrder(t *testing.T) {
 		nonISOAll = append(nonISOAll, entryCodes(j.NonISO[cat])...)
 	}
 	nonISO := firstSeen(nonISOAll)
-	all := firstSeen(append(append(append([]string{}, active...), withdrawn...), nonISO...))
+	historical := firstSeen(entryCodes(j.HistoricalNonISO))
+	all := firstSeen(append(append(append(append([]string{}, active...), withdrawn...), nonISO...), historical...))
 
 	// Twice: a map-ordered accessor can pass once by luck, not every time.
 	for i := 0; i < 2; i++ {
 		assertFirstLastAndAll(t, "AllActive", gotCodes(r.AllActive()), active)
 		assertFirstLastAndAll(t, "AllWithdrawn", gotCodes(r.AllWithdrawn()), withdrawn)
 		assertFirstLastAndAll(t, "AllNonISO", gotCodes(r.AllNonISO()), nonISO)
+		assertFirstLastAndAll(t, "AllHistoricalNonISO", gotCodes(r.AllHistoricalNonISO()), historical)
 		assertFirstLastAndAll(t, "AllCurrencies", gotCodes(r.AllCurrencies()), all)
 		for _, anchor := range []string{"USD", "EUR", "XAF"} {
 			want := []string{}

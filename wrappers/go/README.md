@@ -193,7 +193,8 @@ for units, count := range summary.MinorUnitsDistribution {
 dem := registry.Withdrawn("DEM")
 
 fmt.Println(dem.Name)                  // "German Mark"
-fmt.Println(*dem.WithdrawnDate)        // "1999-01-01"
+fmt.Println(dem.WithdrawnDate == nil)  // true: no issuer document states the day yet (ADR 0018)
+fmt.Println(dem.IsoWithdrawn.To)       // "2002-03": what ISO's List Three says
 fmt.Println(*dem.ReplacedBy)           // "EUR"
 fmt.Println(*dem.ConversionRate)       // 1.95583
 
@@ -275,13 +276,15 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With Go
 |--------|---------|-------------|
 | `Load()` | `(*CurrencyRegistry, error)` | Load registry from embedded JSON (singleton) |
 | `MustLoad()` | `*CurrencyRegistry` | Load or panic — for package-level init |
-| `.Currency(code)` | `*Currency` | Look up any currency (active, withdrawn, non-ISO) |
+| `.Currency(code)` | `*Currency` | Look up any currency (active, withdrawn, non-ISO, historical_non_iso) |
 | `.Active(code)` | `*Currency` | Look up an active ISO 4217 currency |
 | `.Withdrawn(code)` | `*Currency` | Look up a withdrawn ISO 4217 currency |
 | `.NonISO(code)` | `*Currency` | Look up a non-ISO currency |
+| `.HistoricalNonISO(code)` | `*Currency` | Look up a code ISO never listed (MXN_OLD, MCF, ...; v1.10.0) |
 | `.AllActive()` | `[]*Currency` | All active ISO currencies |
 | `.AllWithdrawn()` | `[]*Currency` | All withdrawn ISO currencies |
 | `.AllNonISO()` | `[]*Currency` | All non-ISO currencies |
+| `.AllHistoricalNonISO()` | `[]*Currency` | The codes ISO never listed, in file order (v1.10.0) |
 | `.AllCurrencies()` | `[]*Currency` | All currencies across all categories |
 | `.PeggedTo(anchor)` | `[]*Currency` | Currencies pegged to a specific anchor |
 | `.Independent()` | `[]*Currency` | Independently floating currencies |
@@ -300,7 +303,7 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With Go
 | `.Code` | `string` | ISO 4217 alphabetic code |
 | `.Numeric` | `string` | ISO 4217 numeric code (3 digits) |
 | `.Name` | `string` | Official English name |
-| `.MinorUnits` | `int` | Decimal places (0, 2, 3, 8, 18) |
+| `.MinorUnits` | `*int` | Decimal places (0, 2, 3, 8, 18); nil where no source gives it (AYM): the Checked conversions return `ErrUnknownMinorUnits` (v1.10.0) |
 | `.Symbol` | `string` | Display symbol |
 | `.Entity` | `string` | Issuing entity |
 | `.CentralBank` | `string` | Central bank name |
@@ -311,7 +314,14 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With Go
 | `.IsIndependent` | `bool` | Floats independently |
 | `.Note` | `*string` | Special case note, or nil |
 | `.Countries` | `[]Country` | Country references |
-| `.WithdrawnDate` | `*string` | Withdrawal date (withdrawn only) |
+| `.WithdrawnDate` | `*string` | Deprecated alias of `LegalTenderEnd` (v1.10.0) |
+| `.LegalTenderEnd` | `*string` | Last legal-tender day an issuer source states, or nil |
+| `.LegalTenderEndSource` | `*string` | URL of that issuer document |
+| `.RecheckDate` | `*string` | When a nil `LegalTenderEnd` is looked at again |
+| `.IsoWithdrawn` | `*IsoWithdrawn` | What ISO's List Three says: `Text`, `From`, `To` (months), `ListPublished` |
+| `.IsoEntries` | `[]IsoEntry` | Every List Three entry for the code |
+| `.Synthetic`, `.IsoEquivalent`, `.Origin` | `*bool`/`*string`/`*Origin` | historical_non_iso only (ADR 0018) |
+| `.CodeLifetime.To` | `*string` | ISO's month for a withdrawn code; nil possible in historical_non_iso (v1.10.0) |
 | `.ReplacedBy` | `*string` | Replacement code (withdrawn only) |
 | `.ConversionRate` | `*float64` | Conversion rate (withdrawn only) |
 | `.Type` | `*string` | Type for non-ISO currencies |
@@ -431,4 +441,4 @@ Apache 2.0 — same as the [ISO 4217 registry](https://github.com/slimissa/iso42
 
 ## Lookup contract
 
-A code in more than one section resolves to the first of: active, withdrawn, non-ISO. Within one section a repeated code keeps its last entry, so a collection has one entry per code. A Go `string` cannot be nil or a non-string, so there is no invalid-input case here; the empty string is just a code that is not found (`nil`). Decided in [ADR 0015](../../docs/decisions/wrapper-lookup-contract.md); the shared vectors are the `lookup_contract` group of `tests/cross_language_consistency.json`, read by all four wrappers.
+A code in more than one section resolves to the first of: active, withdrawn, non-ISO, historical_non_iso. Within one section a repeated code keeps its last entry, so a collection has one entry per code. A Go `string` cannot be nil or a non-string, so there is no invalid-input case here; the empty string is just a code that is not found (`nil`). Decided in [ADR 0015](../../docs/decisions/wrapper-lookup-contract.md); the shared vectors are the `lookup_contract` group of `tests/cross_language_consistency.json`, read by all four wrappers.
