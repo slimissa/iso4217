@@ -97,6 +97,17 @@ def test_enrich_field_rechecks_a_value_already_set(tmp_path):
     assert r.returncode == 1 and "WRONG: XCG: numeric_reused is False, derives True" in r.stdout
 
 
+
+def test_enrich_field_rechecks_code_lifetime_to(tmp_path):
+    # v1.10.0 A3 (ADR 0006 Amendment 1): a hand edit of code_lifetime.to fails --check, not only a missing value.
+    old = '        "code": "FRF",\n        "code_lifetime": {"from": null, "to": "2002-03"},'
+    assert TEXT.count(old) == 1
+    reg = tmp_path / "iso4217.json"
+    reg.write_text(TEXT.replace(old, old.replace('"2002-03"', '"2002-04"')), encoding="utf-8")
+    r = subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "enrich_field.py"), "--field", "code_lifetime",
+                        "--check", "--registry", str(reg)], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 1 and "WRONG: FRF: code_lifetime.to is '2002-04', iso_withdrawn.to is '2002-03'" in r.stdout
+
 def _freshness(today: str) -> subprocess.CompletedProcess:
     return subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "check_registry_freshness.py"), "--today", today,
                            "--threshold", "100000"], capture_output=True, text=True, timeout=60)
@@ -118,3 +129,42 @@ def test_adr_0018_states_the_corrected_facts():
     frf = [r for r in json.loads((ROOT / "tests" / "fixtures" / "six_list_three_facts.json").read_text(encoding="utf-8"))["rows"]
            if r["code"] == "FRF"]
     assert len(frf) == 12
+
+
+# --- v1.10.0 A3 (brief D3) -----------------------------------------------------------------------------------------
+
+def test_code_lifetime_to_is_iso_withdrawn_to_for_every_withdrawn_record():
+    # ADR 0006 Amendment 1 (owner decision O2): a code's lifetime is a fact of ISO's lists.
+    wrong = [r["code"] for r in WITHDRAWN if r["code_lifetime"]["to"] != r["iso_withdrawn"]["to"]]
+    assert wrong == []
+    assert len(WITHDRAWN) == 129
+
+
+HISTORICAL = {r["code"]: r for r in REGISTRY["historical_non_iso"]}
+
+
+@pytest.mark.parametrize("code, change, expected", [
+    ("MCF", {"origin": None}, "no origin text and source"),
+    ("MCF", {"origin": {"text": "Unicode CLDR currency code, not ISO 4217", "source": ""}}, "no origin text and source"),
+    ("MCF", {"origin": {"text": "t", "source": "https://en.wikipedia.org/wiki/Mon%C3%A9gasque_franc"}},
+     "is not Unicode CLDR at a release tag"),
+    ("MCF", {"origin": {"text": "t", "source": "https://github.com/unicode-org/cldr/blob/main/common/bcp47/currency.xml"}},
+     "is not Unicode CLDR at a release tag"),
+    ("MCF", {"origin": {"text": "t", "source": "https://github.com/unicode-org/cldr/blob/release-49/common/bcp47/currency.xml",
+                        "cldr": {"dates_source": "https://github.com/unicode-org/cldr/blob/main/common/x.xml"}}},
+     "dates_source is not Unicode CLDR at a release tag"),
+    ("MXN_OLD", {"iso_equivalent": "MXN"}, "is not a withdrawn ISO code"),
+])
+def test_provenance_requires_an_origin_for_every_historical_code(code, change, expected):
+    doc = copy.deepcopy(REGISTRY)
+    rec = next(r for r in doc["historical_non_iso"] if r["code"] == code)
+    rec.update(change)
+    findings = cp.adr_0018_findings(doc)
+    assert any(expected in f and code in f for f in findings), findings
+
+
+def test_mxn_old_is_the_exception_it_is_synthetic_and_links_mxp():
+    m = HISTORICAL["MXN_OLD"]
+    assert (m["synthetic"], m["iso_equivalent"]) == (True, "MXP")
+    assert not cp.CLDR_SOURCE.match(m["origin"]["source"])  # ADR 0001, not CLDR, and still clean
+    assert cp._origin_findings(m, REGISTRY) == []

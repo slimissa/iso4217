@@ -101,6 +101,35 @@ def adr_0018_findings(registry: dict) -> list[str]:
             out.append(f"{kind} {code}: legal_tender_end_source points at iso.org, which is not the issuer (ADR 0018)")
         if kind == "historical_non_iso" and "iso.org" in json.dumps(rec):
             out.append(f"historical_non_iso {code}: cites iso.org, which does not list the code (ADR 0018)")
+        if kind == "historical_non_iso":
+            out.extend(_origin_findings(rec, registry))
+    return out
+
+
+# v1.10.0 (A3, owner decision O3; brief D3): a code ISO never listed stays only with a source for its existence.
+CLDR_SOURCE = re.compile(r"https://github\.com/unicode-org/cldr/blob/release-[0-9][0-9.-]*/common/")
+
+
+def _origin_findings(rec: dict, registry: dict) -> list[str]:
+    """A historical_non_iso record names where it comes from: origin.text and origin.source. A synthetic record (MXN_OLD,
+    ADR 0001) names the ISO code it stands for, which must be a withdrawn code; any other record cites Unicode CLDR at a
+    release tag, never a branch."""
+    code = rec.get("code", "?")
+    origin = rec.get("origin") or {}
+    out = []
+    if not origin.get("text") or not origin.get("source"):
+        out.append(f"historical_non_iso {code}: no origin text and source; a code with no source for its existence is "
+                   f"removed (ADR 0018, owner decision O3)")
+        return out
+    if rec.get("synthetic") is True:
+        withdrawn = {e.get("code") for e in (registry.get("currencies") or {}).get("withdrawn") or []}
+        if rec.get("iso_equivalent") not in withdrawn:
+            out.append(f"historical_non_iso {code}: synthetic, but iso_equivalent {rec.get('iso_equivalent')!r} is not a "
+                       f"withdrawn ISO code (ADR 0001)")
+    elif not CLDR_SOURCE.match(origin["source"]):
+        out.append(f"historical_non_iso {code}: origin.source {origin['source']!r} is not Unicode CLDR at a release tag")
+    elif not CLDR_SOURCE.match((origin.get("cldr") or {}).get("dates_source") or ""):
+        out.append(f"historical_non_iso {code}: origin.cldr.dates_source is not Unicode CLDR at a release tag")
     return out
 
 
