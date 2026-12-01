@@ -2,7 +2,7 @@
 
 **Status:** Accepted 2026-11-29 by the CTO. Target release: v1.10.0 (minor; changes the schema). Owner: LASS.
 
-**Relation to earlier ADRs:** amends ADR 0001 (Withdrawn currency codes and synthetic identifiers) on where synthetic identifiers live; amends ADR 0006 (`code_lifetime`) only if its end date is derived from `withdrawn_date`, to be checked when this ADR is implemented. Amended 2026-11-29 after approval: the `MXN_OLD` rule follows ADR 0001 instead of dropping the code. Corrected 2026-11-30 (v1.10.0, facts only): FRF has twelve List Three entries, not ten; CUC's day is stated by SIX amendment 178, not by the Gaceta.
+**Relation to earlier ADRs:** amends ADR 0001 (Withdrawn currency codes and synthetic identifiers) on where synthetic identifiers live; amends ADR 0006 (`code_lifetime`) only if its end date is derived from `withdrawn_date`, to be checked when this ADR is implemented. Amended 2026-11-29 after approval: the `MXN_OLD` rule follows ADR 0001 instead of dropping the code. Corrected 2026-11-30 (v1.10.0, facts only): FRF has twelve List Three entries, not ten; CUC's day is stated by SIX amendment 178, not by the Gaceta. Implemented in v1.10.0's third session (owner decisions O1 to O4, 2026-11-30): AYM added with null minor_units and replaced_by; ADR 0006 amended (`code_lifetime.to` is ISO's month); the codes ISO never listed checked against Unicode CLDR, five kept and five removed; the exports' shape recorded below ("Exports").
 
 ## Decision in three lines
 
@@ -52,6 +52,14 @@ The three records moved in v1.9.7 already meet this rule: CUC 2021-06-30 (SIX am
 - `MXN_OLD` stays, as ADR 0001 (Accepted 2026-09-15) allows: a synthetic identifier for the pre-1993 peso, which ISO lists as `MXP`. It moves to `historical_non_iso`, marked synthetic, linked to `MXP` instead of an iso.org URL. This ADR supersedes ADR 0001 only where ADR 0001 places synthetic identifiers in `withdrawn`.
 - Each code's origin is recorded (for example, a pre-ISO national code or a library convention), with a source. A code with no source for its existence is removed and listed in the CHANGELOG.
 - AYM is added to `withdrawn` with `iso_withdrawn` 2005-10 and `legal_tender_end` null, because it never circulated.
+- **Outcome (v1.10.0, owner decision O3):**
+  - Unicode CLDR (release-49) lists MCF, ARL, ARM, MKN and YUR. They cite CLDR's `common/bcp47/currency.xml` and `supplementalData.xml` at that tag.
+  - CLDR does not list ADF, SML, VAL, YUG or YUO; four of them appear only inside XML comments. They are removed, with no source for their existence.
+  - YUR's successor was YUO, so YUR's `replaced_by` and `conversion_rate` are null.
+  - `historical_non_iso` holds 6 records.
+- **AYM (owner decision O1):**
+  - List Three gives no minor unit and no replacement, so `minor_units` and `replaced_by` are null (schema 1.7.0) and `conversion_rate` is null.
+  - In the typed wrappers, converting an amount in AYM is an error.
 
 **`conversion_rate` becomes optional.** Its meaning is unchanged: units of this currency per one unit of the replacement. When no official rate exists, the value is null and a note says why. Placeholder 1.0 values (ZWL, TPE, and any others the sweep finds) are replaced by null or by a sourced rate. A rate of 1.0 stays where a source states it (ANG to XCG, CBCS: "1:1") or where the code is a funds code of the same currency (USS to USD).
 
@@ -63,7 +71,7 @@ v1.10.0 adds fields and keeps the old ones, so existing consumers keep working; 
 | --- | --- | --- |
 | `iso_withdrawn`, `legal_tender_end`, `legal_tender_end_source` | Added to every `withdrawn` record | Kept |
 | `withdrawn_date` | Kept, equal to `legal_tender_end`; null where that is null | Removed |
-| `historical_non_iso` section | Added; the 11 codes move there | Kept |
+| `historical_non_iso` section | Added; 11 codes moved there and 5 were then removed (6 remain) | Kept |
 | Codes leaving `withdrawn` | A lookup by code still finds them through `all_currencies()` and the per-section lookups | Same |
 | `conversion_rate` | May be null | Same |
 
@@ -71,7 +79,7 @@ What a consumer sees change:
 
 - **Values change**: `withdrawn_date` values move to the issuer's day or to null. Anyone joining on that date gets different rows. The CHANGELOG lists every changed record.
 - **Null where there used to be a number**: `withdrawn_date` and `conversion_rate` can be null. All four wrappers, SQL (nullable columns), CSV (empty field) and Parquet (nullable type) must handle it; the cross-language fixture gains null cases.
-- **Counts change**: `withdrawn` loses 11 codes and gains AYM (a lead to recompute); `historical_non_iso` holds 11.
+- **Counts change**: `withdrawn` loses 11 codes and gains AYM (139 → 129); `historical_non_iso` holds 6 after five removals (owner decision O3).
 
 Semver [Likely]: values that were wrong are corrected and fields are added, so v1.10.0 is a minor release. The null values are the edge case: a strict consumer that assumed a number may break. That is why the CHANGELOG names it under "Changed" with the list of affected records, and why the field removal waits for v2.0.0.
 

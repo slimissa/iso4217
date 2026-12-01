@@ -168,3 +168,17 @@ def test_mxn_old_is_the_exception_it_is_synthetic_and_links_mxp():
     assert (m["synthetic"], m["iso_equivalent"]) == (True, "MXP")
     assert not cp.CLDR_SOURCE.match(m["origin"]["source"])  # ADR 0001, not CLDR, and still clean
     assert cp._origin_findings(m, REGISTRY) == []
+
+
+def test_the_docs_state_the_a3_counts():
+    # v1.10.0 A3: the README and ADR 0018 say 6 historical_non_iso codes and name the five removed; ADR 0006 is amended.
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    adr = (ROOT / "docs" / "decisions" / "withdrawal-dates.md").read_text(encoding="utf-8")
+    adr6 = (ROOT / "docs" / "decisions" / "code-lifetime.md").read_text(encoding="utf-8")
+    n = len(REGISTRY["historical_non_iso"])
+    assert n == 6
+    assert f"historical_non_iso[]    {n} entries" in readme
+    assert f"({n} codes it never listed, MXN_OLD and five Unicode CLDR lists, are in `historical_non_iso`)" in readme
+    assert "CLDR does not list ADF, SML, VAL, YUG or YUO" in adr
+    assert f"`historical_non_iso` holds {n} after five removals" in adr
+    assert "## Amendment 1 (v1.10.0): `to` is a fact of ISO's lists" in adr6

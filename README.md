@@ -45,7 +45,7 @@ One JSON file is the source of truth. Everything else — SQL, CSV, Parquet, fou
 | | |
 |---|---|
 | **Active ISO 4217 currencies** | 164 — every currently assigned alphabetic code |
-| **Withdrawn ISO 4217 currencies** | 129 — the codes ISO's List Three lists, with replacement code, conversion rate and ISO's withdrawal month (11 codes it never listed are in `historical_non_iso`) |
+| **Withdrawn ISO 4217 currencies** | 129 — the codes ISO's List Three lists, with replacement code, conversion rate and ISO's withdrawal month (6 codes it never listed, MXN_OLD and five Unicode CLDR lists, are in `historical_non_iso`) |
 | **Non-ISO instruments** | 22 — 7 cryptocurrencies, 6 stablecoins, 4 commodities, 5 special-purpose |
 | **ISO amendment applied** | 180 (dated 2025-09-22) |
 | **Source of truth** | [`iso4217.json`](./iso4217.json), validated against [`schema.json`](./schema.json) |
@@ -215,7 +215,7 @@ meta        version, updated, amendment, amendment_date, schema_version, license
 source      standard, maintenance agency, last verification date, sources used
 currencies  active[]    164 entries
             withdrawn[] 129 entries
-historical_non_iso[]    11 entries (codes ISO never listed; ADR 0018)
+historical_non_iso[]    6 entries (codes ISO never listed; ADR 0018)
 non_iso     cryptocurrencies[], stablecoins[], commodities[], special_purpose[]
 ```
 
@@ -296,7 +296,7 @@ Non-ISO fields vary by type; [`schema.json`](./schema.json) is the authority.
 | `code` | all | Three-letter alphabetic code. Primary key within its array. |
 | `numeric` | ISO entries | Three-digit numeric code, as a string (leading zeros preserved). |
 | `name`, `symbol`, `entity` | all | Display name, symbol (may be an empty string), and issuing entity. |
-| `minor_units` | all | Decimal places: ISO currencies use 0, 2, 3, or 4; non-ISO instruments may use more (BTC uses 8). The schema allows 0–18. |
+| `minor_units` | all | Decimal places: ISO currencies use 0, 2, 3, or 4; non-ISO instruments may use more (BTC uses 8). The schema allows 0–18. Null on a withdrawn record whose minor unit no source gives (AYM, since v1.10.0); converting an amount in it is then an error in every wrapper. |
 | `source_url` | ISO entries | Link to the entry in the ISO 4217 online browsing platform. |
 | `classification` | active | What kind of unit it is. See [Enums](#enums). |
 | `numeric_reused` | active | `true` if the entry's numeric code also appears on a withdrawn entry. Required on every active entry. See [ADR 0008](./docs/decisions/numeric-code-reuse.md). |
@@ -309,7 +309,8 @@ Non-ISO fields vary by type; [`schema.json`](./schema.json) is the authority.
 | `iso_withdrawn`, `iso_entries` | withdrawn | When ISO moved the code to List Three: its `WthdrwlDt`, copied exactly, with `from`/`to` months, and every List Three entry for the code. See [ADR 0018](./docs/decisions/withdrawal-dates.md). |
 | `legal_tender_end`, `legal_tender_end_source`, `recheck_date` | withdrawn, historical_non_iso | The issuer's last legal-tender day and the document that states it, or null with the date to look again. Never derived from ISO's month. |
 | `withdrawn_date` | withdrawn, historical_non_iso | Deprecated alias of `legal_tender_end` (null where that is null); removed in v2.0.0. |
-| `replaced_by`, `conversion_rate` | withdrawn, historical_non_iso | What replaced it, and units of this currency per unit of the replacement; the rate is null where no official rate exists. |
+| `replaced_by`, `conversion_rate` | withdrawn, historical_non_iso | What replaced it, and units of this currency per unit of the replacement; either is null where no source gives it (AYM has neither). |
+| `synthetic`, `iso_equivalent`, `origin` | historical_non_iso | Whether the registry made the identifier up (MXN_OLD, for ISO's MXP), and where the code comes from: Unicode CLDR at a pinned release tag, or ADR 0001. |
 
 ### Coverage
 
@@ -597,6 +598,9 @@ Each wrapper has its own README with the full API. The Python, Go, and Rust dire
 | Peg type | `.peg_type` | `.pegType` | `.peg_type` | `.PegType` |
 | Classification | `.classification` | `.classification` | `.classification` | `.Classification` |
 | Filter by classification | `.by_classification(...)` | `.byClassification(...)` | `.by_classification(...)` | `.ByClassification(...)` |
+| Look up a code ISO never listed (v1.10.0) | `.historical_non_iso("MXN_OLD")` | `.historicalNonIso("MXN_OLD")` | `.historical_non_iso("MXN_OLD")` | `.HistoricalNonISO("MXN_OLD")` |
+| Last legal-tender day (v1.10.0) | `.legal_tender_end` | `.legalTenderEnd` | `.legal_tender_end` | `.LegalTenderEnd` |
+| Convert, unknown minor unit (AYM) | raises `ValueError` | throws `Error` | `try_to_minor` → `Err(UnknownMinorUnits)` | `ToMinorChecked` → `ErrUnknownMinorUnits` |
 
 Peg-type discrimination exists because `pegged_to("USD")` once returned MAD: "USD" is a substring of MAD's basket description, "EUR+USD basket". All four wrappers now match exactly and only when `peg_type` is `single`.
 
