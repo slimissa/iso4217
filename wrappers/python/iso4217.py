@@ -107,15 +107,17 @@ def _check_optional(obj: Dict[str, Any], key: str, kind: str, path: str) -> None
         _check_kind(obj[key], kind, f"{path}.{key}")
 
 
-def _validate_entry(entry: Any, path: str) -> None:
+def _validate_entry(entry: Any, path: str, minor_units_nullable: bool = False) -> None:
     _check_kind(entry, "object", path)
     for key, kind in (("code", "string"), ("name", "string"), ("minor_units", "integer")):
         if key not in entry:
             _fail(f"{path}.{key}", "required field is missing")
+        if key == "minor_units" and minor_units_nullable and entry[key] is None:
+            continue  # a withdrawn record whose minor unit no source gives (v1.10.0, AYM)
         _check_kind(entry[key], kind, f"{path}.{key}")
     if entry["code"] == "":
         _fail(f"{path}.code", "must not be empty")
-    if not 0 <= entry["minor_units"] <= MAX_MINOR_UNITS:
+    if entry["minor_units"] is not None and not 0 <= entry["minor_units"] <= MAX_MINOR_UNITS:
         _fail(f"{path}.minor_units", f"expected an integer from 0 to {MAX_MINOR_UNITS}, got {entry['minor_units']}")
     for key in _STRING_FIELDS:
         _check_optional(entry, key, "string", path)
@@ -162,7 +164,7 @@ def _validate_registry_data(data: Any) -> None:
                 continue
             _check_kind(group[key], "array", f"$.{section}.{key}")
             for i, entry in enumerate(group[key]):
-                _validate_entry(entry, f"$.{section}.{key}[{i}]")
+                _validate_entry(entry, f"$.{section}.{key}[{i}]", minor_units_nullable=(key == "withdrawn"))
 
 
 def _reject_constant(name: str) -> None:
@@ -241,7 +243,8 @@ class Currency:
         code: ISO 4217 alphabetic code (e.g., "USD").
         numeric: ISO 4217 numeric code as string (e.g., "840").
         name: Official English name (e.g., "US Dollar").
-        minor_units: Number of decimal places for the minor unit.
+        minor_units: Number of decimal places for the minor unit, or None for a withdrawn code whose minor unit no
+            source gives (AYM).
         symbol: Display symbol (e.g., "$").
         entity: Issuing entity or monetary authority.
         central_bank: Official name of the central bank.
@@ -283,7 +286,7 @@ class Currency:
         return self._data["name"]
 
     @property
-    def minor_units(self) -> int:
+    def minor_units(self) -> Optional[int]:
         """
         Number of decimal places for the minor currency unit.
 
@@ -292,8 +295,16 @@ class Currency:
         3 = dinar subdivisions (KWD, BHD, OMR, JOD, TND, LYD, IQD).
         8 = Bitcoin.
         18 = Ethereum.
+        None = unknown: a withdrawn code whose minor unit no source gives (since v1.10.0, AYM). to_minor, from_minor
+        and format raise ValueError for it.
         """
         return self._data["minor_units"]
+
+    def _known_minor_units(self) -> int:
+        n = self._data["minor_units"]
+        if n is None:
+            raise ValueError(f"{self.code} has no known minor unit")
+        return n
 
     @property
     def symbol(self) -> str:
@@ -497,7 +508,7 @@ class Currency:
         ``x`` is finite. A Decimal and an int are exact; a float is one double multiplication followed by an exact
         round. Returns None when the float product overflows a double (the amount is beyond any int64).
         """
-        n = self.minor_units
+        n = self._known_minor_units()
         if isinstance(x, Decimal):
             with localcontext() as ctx:
                 ctx.prec = len(x.as_tuple().digits) + 10
@@ -531,6 +542,8 @@ class Currency:
                 or the same errors; Python and JavaScript used to return the larger value, which Go and Rust could
                 not. A Decimal is exempt: it is exact and unbounded (v1.9.0), and no other wrapper takes one.
             TypeError: If major_amount is a str or bytes.
+            ValueError: If the currency's minor unit is unknown (minor_units is None); the message says "has no known
+                minor unit".
 
         Examples:
             >>> usd.to_minor(100.50)
@@ -542,6 +555,7 @@ class Currency:
             >>> btc.to_minor(0.00000001)
             1
         """
+        self._known_minor_units()
         major_amount = _as_amount(major_amount)
         kind = _non_finite(major_amount)
         if kind == "nan":
@@ -565,13 +579,16 @@ class Currency:
         Returns:
             Float amount in major units (e.g., 100.5 for $100.50).
 
+        Raises:
+            ValueError: If the currency's minor unit is unknown (minor_units is None).
+
         Examples:
             >>> usd.from_minor(10050)
             100.5
             >>> jpy.from_minor(500)
             500.0
         """
-        factor = 10 ** self.minor_units
+        factor = 10 ** self._known_minor_units()
         return minor_amount / factor
 
     # -- Display ------------------------------------------------------------
@@ -592,6 +609,9 @@ class Currency:
         Returns:
             Formatted string like "$100.50" or "¥500".
 
+        Raises:
+            ValueError: If the currency's minor unit is unknown (minor_units is None), for any amount.
+
         Examples:
             >>> usd.format(100.50)
             '$100.50'
@@ -600,6 +620,7 @@ class Currency:
             >>> usd.format(float("nan"))
             '$nan'
         """
+        self._known_minor_units()
         major_amount = _as_amount(major_amount)
         kind = _non_finite(major_amount)
         if kind is not None:

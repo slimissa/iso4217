@@ -560,3 +560,21 @@ def test_decimal_format_is_exact():
 if __name__ == "__main__":
     import pytest
     sys.exit(pytest.main([__file__, "-v"]))
+
+# v1.10.0: a withdrawn record may have minor_units null (no source gives it, AYM). The value reads None, and
+# to_minor, from_minor and format raise ValueError instead of guessing a scale.
+def test_a_withdrawn_null_minor_unit_reads_none_and_every_conversion_raises(tmp_path):
+    reg = CurrencyRegistry(_write_registry(tmp_path, {"currencies": {"withdrawn": [
+        {"code": "ZZZ", "name": "Z", "minor_units": None}]}}))
+    z = reg.withdrawn("ZZZ")
+    assert z.minor_units is None
+    for call in (lambda: z.to_minor(1), lambda: z.from_minor(1), lambda: z.format(1), lambda: z.format(float("nan"))):
+        with pytest.raises(ValueError, match="ZZZ has no known minor unit"):
+            call()
+    assert "minor_units=None" in repr(z)
+
+
+def test_an_active_null_minor_unit_is_still_malformed(tmp_path):
+    with pytest.raises(RegistryDataError, match=r"\$\.currencies\.active\[0\]\.minor_units"):
+        CurrencyRegistry(_write_registry(tmp_path, {"currencies": {"active": [
+            {"code": "ZZZ", "name": "Z", "minor_units": None}]}}))

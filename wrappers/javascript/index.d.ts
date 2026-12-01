@@ -77,8 +77,10 @@ export declare class Currency {
    * 3 = dinar subdivisions (KWD, BHD, OMR, JOD, TND, LYD, IQD).
    * 8 = Bitcoin.
    * 18 = Ethereum.
+   * null = unknown: a withdrawn code whose minor unit no source gives (since v1.10.0, AYM);
+   * toMinor, fromMinor and format throw for it.
    */
-  readonly minorUnits: number;
+  readonly minorUnits: number | null;
 
   /** Primary display symbol. May be empty string if none exists. */
   readonly symbol: string;
@@ -180,6 +182,7 @@ export declare class Currency {
    *
    * @param majorAmount - Amount in major units (e.g., 100.50 for $100.50)
    * @returns Integer amount in minor units (e.g., 10050 for cents)
+   * @throws {Error} If the minor unit is unknown (minorUnits is null); the message says "has no known minor unit"
    * @throws {Error} If majorAmount is NaN or infinite
    * @throws {RangeError} If the rounded result does not fit in an int64 (|result| >= 2^63); the message says
    *   "amount too large"
@@ -197,6 +200,7 @@ export declare class Currency {
    *
    * @param minorAmount - Integer amount in minor units (e.g., 10050 for cents)
    * @returns Float amount in major units (e.g., 100.5 for $100.50)
+   * @throws {Error} If the minor unit is unknown (minorUnits is null); the message says "has no known minor unit"
    * @throws {Error} If minorAmount is NaN or infinite
    *
    * @example
@@ -214,6 +218,7 @@ export declare class Currency {
    *
    * @param majorAmount - Amount in major units
    * @returns Formatted string like "$100.50" or "¥500"
+   * @throws {Error} If the minor unit is unknown (minorUnits is null); the message says "has no known minor unit"
    * @throws {TypeError} If majorAmount is not a number
    *
    * @example

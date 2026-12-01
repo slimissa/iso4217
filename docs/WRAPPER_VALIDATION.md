@@ -24,7 +24,10 @@ error: Python and JavaScript keep `FileNotFoundError` and `Error`; Go and Rust e
 2. `meta`, `source`, `currencies` and `non_iso` are each absent or an object.
 3. `currencies.active`, `currencies.withdrawn` and `non_iso.cryptocurrencies`, `.stablecoins`, `.commodities`,
    `.special_purpose` are each absent or an array, and every element is an object.
-4. Every entry has `code` (a non-empty string), `name` (a string) and `minor_units` (an integer from 0 to 36).
+4. Every entry has `code` (a non-empty string), `name` (a string) and `minor_units` (an integer from 0 to 36). Since
+   v1.10.0, `minor_units` may be `null` in `currencies.withdrawn` (the key is still required): no source gives that
+   code's minor unit (AYM). The typed value is `None` / `null` / `nil` / `None`, and converting or formatting an
+   amount in that currency is an error in all four wrappers.
 5. When present and not null, these entry fields have these types. Strings: `numeric`, `symbol`, `entity`,
    `central_bank`, `pegged_to`, `peg_type`, `pegged_since`, `note`, `withdrawn_date`, `replaced_by`, `type`,
    `peg_mechanism`, `classification`, `source_url`. Numbers: `peg_rate`, `peg_band_pct`, `conversion_rate`. Integer:

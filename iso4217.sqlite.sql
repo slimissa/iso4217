@@ -21,7 +21,7 @@ CREATE TABLE currencies (
   code          TEXT     NOT NULL,  -- active: 3 chars; withdrawn: up to 7
   numeric_code  TEXT     NOT NULL,
   name          TEXT     NOT NULL,
-  minor_units   INTEGER  NOT NULL,
+  minor_units   INTEGER,
   symbol        TEXT     NULL,
   entity        TEXT     NULL,
   status        TEXT     NOT NULL,

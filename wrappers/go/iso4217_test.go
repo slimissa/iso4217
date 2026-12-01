@@ -99,8 +99,8 @@ func TestActiveUSD(t *testing.T) {
 	if usd.Name != "US Dollar" {
 		t.Errorf("Expected Name='US Dollar', got '%s'", usd.Name)
 	}
-	if usd.MinorUnits != 2 {
-		t.Errorf("Expected MinorUnits=2, got %d", usd.MinorUnits)
+	if mu(usd) != 2 {
+		t.Errorf("Expected MinorUnits=2, got %d", mu(usd))
 	}
 }
 
@@ -191,8 +191,8 @@ func TestJPYProperties(t *testing.T) {
 		t.Fatal("JPY not found")
 	}
 
-	if jpy.MinorUnits != 0 {
-		t.Errorf("JPY MinorUnits = %d, want 0", jpy.MinorUnits)
+	if mu(jpy) != 0 {
+		t.Errorf("JPY MinorUnits = %d, want 0", mu(jpy))
 	}
 	if jpy.Symbol != "¥" {
 		t.Errorf("JPY Symbol = %q, want '¥'", jpy.Symbol)
@@ -206,8 +206,8 @@ func TestKWDProperties(t *testing.T) {
 		t.Fatal("KWD not found")
 	}
 
-	if kwd.MinorUnits != 3 {
-		t.Errorf("KWD MinorUnits = %d, want 3", kwd.MinorUnits)
+	if mu(kwd) != 3 {
+		t.Errorf("KWD MinorUnits = %d, want 3", mu(kwd))
 	}
 }
 
@@ -691,8 +691,8 @@ func TestWithdrawnITL(t *testing.T) {
 		t.Fatal("ITL not found in withdrawn")
 	}
 
-	if itl.MinorUnits != 0 {
-		t.Errorf("ITL MinorUnits = %d, want 0 (no subdivision)", itl.MinorUnits)
+	if mu(itl) != 0 {
+		t.Errorf("ITL MinorUnits = %d, want 0 (no subdivision)", mu(itl))
 	}
 }
 
@@ -707,8 +707,8 @@ func TestNonISOBTC(t *testing.T) {
 		t.Fatal("BTC not found in non-ISO")
 	}
 
-	if btc.MinorUnits != 8 {
-		t.Errorf("BTC MinorUnits = %d, want 8", btc.MinorUnits)
+	if mu(btc) != 8 {
+		t.Errorf("BTC MinorUnits = %d, want 8", mu(btc))
 	}
 	if btc.ToMinor(0.000_000_01) != 1 {
 		t.Error("BTC.ToMinor(0.000_000_01) != 1")
@@ -722,8 +722,8 @@ func TestNonISOETH(t *testing.T) {
 		t.Fatal("ETH not found in non-ISO")
 	}
 
-	if eth.MinorUnits != 18 {
-		t.Errorf("ETH MinorUnits = %d, want 18", eth.MinorUnits)
+	if mu(eth) != 18 {
+		t.Errorf("ETH MinorUnits = %d, want 18", mu(eth))
 	}
 }
 
@@ -1261,8 +1261,8 @@ func TestCrossLanguageConsistency(t *testing.T) {
 			if c == nil {
 				t.Fatalf("%s not found", v.Code)
 			}
-			if c.MinorUnits != v.MinorUnits {
-				t.Errorf("%s.MinorUnits = %d, expected %d", v.Code, c.MinorUnits, v.MinorUnits)
+			if mu(c) != v.MinorUnits {
+				t.Errorf("%s.MinorUnits = %d, expected %d", v.Code, mu(c), v.MinorUnits)
 			}
 		}
 	})
@@ -1573,4 +1573,12 @@ func TestTheEmbeddedRegistryPassesTheStrictPass(t *testing.T) {
 	if _, err := loadRegistry(); err != nil {
 		t.Fatalf("embedded registry rejected: %v", err)
 	}
+}
+
+// mu reads a known minor unit; a nil MinorUnits (v1.10.0: AYM) reads as -1, which no expected value equals.
+func mu(c *Currency) int {
+	if c.MinorUnits == nil {
+		return -1
+	}
+	return *c.MinorUnits
 }

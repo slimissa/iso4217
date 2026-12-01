@@ -141,14 +141,16 @@ function checkOptional(obj, key, kind, path) {
   if (has(obj, key) && obj[key] !== null) checkKind(obj[key], kind, `${path}.${key}`);
 }
 
-function validateEntry(entry, path) {
+function validateEntry(entry, path, minorUnitsNullable = false) {
   checkKind(entry, 'object', path);
   for (const [key, kind] of [['code', 'string'], ['name', 'string'], ['minor_units', 'integer']]) {
     if (!has(entry, key)) malformed(`${path}.${key}`, 'required field is missing');
+    // A withdrawn record whose minor unit no source gives (v1.10.0, AYM) has minor_units null.
+    if (key === 'minor_units' && minorUnitsNullable && entry[key] === null) continue;
     checkKind(entry[key], kind, `${path}.${key}`);
   }
   if (entry.code === '') malformed(`${path}.code`, 'must not be empty');
-  if (entry.minor_units < 0 || entry.minor_units > MAX_MINOR_UNITS) {
+  if (entry.minor_units !== null && (entry.minor_units < 0 || entry.minor_units > MAX_MINOR_UNITS)) {
     malformed(`${path}.minor_units`, `expected an integer from 0 to ${MAX_MINOR_UNITS}, got ${entry.minor_units}`);
   }
   STRING_FIELDS.forEach((k) => checkOptional(entry, k, 'string', path));
@@ -193,7 +195,7 @@ function validateRegistryData(data) {
     for (const key of keys) {
       if (!has(group, key)) continue;
       checkKind(group[key], 'array', `$.${section}.${key}`);
-      group[key].forEach((entry, i) => validateEntry(entry, `$.${section}.${key}[${i}]`));
+      group[key].forEach((entry, i) => validateEntry(entry, `$.${section}.${key}[${i}]`, key === 'withdrawn'));
     }
   }
 }
@@ -294,11 +296,26 @@ class Currency {
    * 3 = dinar subdivisions (KWD, BHD, OMR, JOD, TND, LYD, IQD).
    * 8 = Bitcoin.
    * 18 = Ethereum.
+   * null = unknown: a withdrawn code whose minor unit no source gives (since v1.10.0, AYM). toMinor, fromMinor and
+   * format throw for it.
    *
-   * @returns {number}
+   * @returns {number|null}
    */
   get minorUnits() {
     return this._data.minor_units;
+  }
+
+  /**
+   * minor_units, or a thrown Error when it is unknown.
+   * @returns {number}
+   * @private
+   */
+  _knownMinorUnits() {
+    const n = this._data.minor_units;
+    if (n === null || n === undefined) {
+      throw new Error(`${this.code} has no known minor unit`);
+    }
+    return n;
   }
 
   /** @returns {string} Primary display symbol (may be empty) */
@@ -498,6 +515,7 @@ class Currency {
    *
    * @param {number} majorAmount - Amount in major units (e.g., 100.50 for $100.50)
    * @returns {number} Integer amount in minor units (e.g., 10050 for cents)
+   * @throws {Error} If the minor unit is unknown (minorUnits is null); the message says "has no known minor unit"
    * @throws {Error} If majorAmount is NaN or infinite
    * @throws {RangeError} If the rounded result does not fit in an int64 (|result| >= 2^63); the message says
    *   "amount too large" (ADR 0013, D3)
@@ -509,11 +527,12 @@ class Currency {
    * btc.toMinor(0.00000001); // 1
    */
   toMinor(majorAmount) {
+    const n = this._knownMinorUnits();
     if (!Number.isFinite(majorAmount)) {
       throw new Error(`Cannot convert ${majorAmount} to minor units`);
     }
 
-    const p = majorAmount * POW10_EXACT[this.minorUnits];
+    const p = majorAmount * POW10_EXACT[n];
     if (!Number.isFinite(p)) {
       throw new RangeError(`Cannot convert ${majorAmount} to minor units: amount too large for int64 minor units`);
     }
@@ -529,17 +548,19 @@ class Currency {
    *
    * @param {number} minorAmount - Integer amount in minor units
    * @returns {number} Float amount in major units
+   * @throws {Error} If the minor unit is unknown (minorUnits is null)
    *
    * @example
    * usd.fromMinor(10050);  // 100.5
    * jpy.fromMinor(500);    // 500
    */
   fromMinor(minorAmount) {
+    const n = this._knownMinorUnits();
     if (!Number.isFinite(minorAmount)) {
       throw new Error(`Cannot convert ${minorAmount} from minor units`);
     }
 
-    const factor = Math.pow(10, this.minorUnits);
+    const factor = Math.pow(10, n);
     return minorAmount / factor;
   }
 
@@ -557,6 +578,7 @@ class Currency {
    * @param {number} majorAmount - Amount in major units
    * @returns {string} Formatted string like "$100.50" or "¥500"
    * @throws {TypeError} If majorAmount is not a number
+   * @throws {Error} If the minor unit is unknown (minorUnits is null), for any amount
    *
    * @example
    * usd.format(100.50);   // "$100.50"
@@ -564,6 +586,7 @@ class Currency {
    * usd.format(NaN);      // "$nan"
    */
   format(majorAmount) {
+    const n = this._knownMinorUnits();
     if (typeof majorAmount !== 'number') {
       throw new TypeError(`Cannot format ${majorAmount}: expected a number`);
     }
@@ -572,11 +595,10 @@ class Currency {
       return `${symbol}nan`;
     }
     const signBit = majorAmount < 0 || Object.is(majorAmount, -0);
-    const p = majorAmount * POW10_EXACT[this.minorUnits];
+    const p = majorAmount * POW10_EXACT[n];
     if (!Number.isFinite(p)) {
       return `${symbol}${signBit ? '-' : ''}inf`; // infinity, or a finite amount whose scaled value overflowed
     }
-    const n = this.minorUnits;
     const r = roundHalfAwayFromZero(p);
     // Sign comes from the sign bit of the amount when there are decimals, and from the rounded value when there are
     // none: a negative amount that rounds to zero prints "$-0.00" but "\u00a50" (today's behavior in all four wrappers).

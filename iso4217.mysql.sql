@@ -21,7 +21,7 @@ CREATE TABLE currencies (
   code          VARCHAR(7)       NOT NULL,
   numeric_code  CHAR(3)          NOT NULL,
   name          VARCHAR(100)     NOT NULL,
-  minor_units   TINYINT UNSIGNED NOT NULL,
+  minor_units   TINYINT UNSIGNED,
   symbol        VARCHAR(20)      NULL,
   entity        VARCHAR(100)     NULL,
   status        VARCHAR(10)      NOT NULL,

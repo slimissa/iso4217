@@ -472,7 +472,8 @@
       {"id": "minor_units_bounds", "registry": {"currencies": {"active": [{"code": "AAA", "name": "A", "minor_units": 0}, {"code": "BBB", "name": "A", "minor_units": 36}]}}},
       {"id": "optional_fields_null", "registry": {"currencies": {"active": [{"code": "AAA", "name": "A", "minor_units": 2, "pegged_to": null, "peg_rate": null, "peg_band_pct": null, "countries": null, "code_lifetime": null, "is_independent": null, "market_cap_rank": null}]}}},
       {"id": "optional_fields_typed", "registry": {"currencies": {"active": [{"code": "AAA", "name": "A", "minor_units": 2, "pegged_to": "USD", "peg_rate": 1, "symbol": "$", "is_independent": false, "countries": [{"code": "US"}], "code_lifetime": {"from": null, "to": "2099-01"}}]}}},
-      {"id": "unknown_fields_ignored", "registry": {"extra": 1, "currencies": {"active": [{"code": "AAA", "name": "A", "minor_units": 2, "introduced": "1999", "iso_status": "x"}]}}}
+      {"id": "unknown_fields_ignored", "registry": {"extra": 1, "currencies": {"active": [{"code": "AAA", "name": "A", "minor_units": 2, "introduced": "1999", "iso_status": "x"}]}}},
+      {"id": "withdrawn_minor_units_null", "registry": {"currencies": {"withdrawn": [{"code": "AAA", "name": "A", "minor_units": null}]}}}
     ],
     "malformed": [
       {"id": "root_array", "registry": [], "path": "$"},
@@ -498,6 +499,8 @@
       {"id": "minor_units_negative", "registry": {"currencies": {"active": [{"code": "AAA", "name": "A", "minor_units": -1}]}}, "path": "$.currencies.active[0].minor_units"},
       {"id": "minor_units_above_max", "registry": {"currencies": {"active": [{"code": "AAA", "name": "A", "minor_units": 37}]}}, "path": "$.currencies.active[0].minor_units"},
       {"id": "withdrawn_second_entry", "registry": {"currencies": {"withdrawn": [{"code": "AAA", "name": "A", "minor_units": 2}, {"code": "BBB", "name": "A", "minor_units": "x"}]}}, "path": "$.currencies.withdrawn[1].minor_units"},
+      {"id": "active_minor_units_null", "registry": {"currencies": {"active": [{"code": "AAA", "name": "A", "minor_units": null}]}}, "path": "$.currencies.active[0].minor_units"},
+      {"id": "withdrawn_minor_units_missing", "registry": {"currencies": {"withdrawn": [{"code": "AAA", "name": "A"}]}}, "path": "$.currencies.withdrawn[0].minor_units"},
       {"id": "non_iso_entry_null_minor_units", "registry": {"non_iso": {"cryptocurrencies": [{"code": "BTC", "name": "A", "minor_units": null}]}}, "path": "$.non_iso.cryptocurrencies[0].minor_units"},
       {"id": "peg_rate_string", "registry": {"currencies": {"active": [{"code": "AAA", "name": "A", "minor_units": 2, "peg_rate": "1.0"}]}}, "path": "$.currencies.active[0].peg_rate"},
       {"id": "is_independent_string", "registry": {"currencies": {"active": [{"code": "AAA", "name": "A", "minor_units": 2, "is_independent": "yes"}]}}, "path": "$.currencies.active[0].is_independent"},

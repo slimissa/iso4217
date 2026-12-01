@@ -277,10 +277,12 @@ class TestParquetSchema:
         assert f.type == pa.string()
         assert f.nullable is False
 
-    def test_minor_units_is_non_nullable_int8(self):
+    def test_minor_units_is_a_nullable_int8(self):
+        # v1.10.0 (schema 1.7.0): null only on a withdrawn row whose minor unit no source gives (AYM); an active row
+        # with a null is still fatal (tests/test_null_minor_units_exports.py).
         f = PARQUET_SCHEMA.field("minor_units")
         assert f.type == pa.int8()
-        assert f.nullable is False
+        assert f.nullable is True
 
     def test_symbol_is_nullable_string(self):
         f = PARQUET_SCHEMA.field("symbol")

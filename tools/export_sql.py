@@ -130,7 +130,7 @@ class CurrencyRow:
     code: str
     numeric_code: str
     name: str
-    minor_units: int
+    minor_units: Optional[int]
     symbol: str
     entity: str
     status: str
@@ -262,7 +262,10 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
         _fatal(f"Invalid or missing 'name' for {code}")
 
     minor_units = entry.get("minor_units")
-    if not isinstance(minor_units, int) or minor_units < 0 or minor_units > 18:
+    # v1.10.0: a withdrawn record may have minor_units null (no source gives it, AYM); it exports as a null.
+    if minor_units is None and status == "withdrawn" and "minor_units" in entry:
+        pass
+    elif not isinstance(minor_units, int) or minor_units < 0 or minor_units > 18:
         _fatal(f"Invalid or missing 'minor_units' for {code}: {minor_units!r}")
 
     symbol = entry.get("symbol") or ""
@@ -329,7 +332,7 @@ def _row_to_insert(row: CurrencyRow, dialect: str = "standard") -> str:
         f"'{esc(row.code)}', "
         f"'{esc(row.numeric_code)}', "
         f"'{esc(row.name)}', "
-        f"{row.minor_units}, "
+        f"{'NULL' if row.minor_units is None else row.minor_units}, "
         f"'{esc(row.symbol)}', "
         f"'{esc(row.entity)}', "
         f"'{esc(row.status)}'"
@@ -408,7 +411,7 @@ def render_ansi(registry: Registry) -> str:
         "  code          VARCHAR(7)    NOT NULL,",
         "  numeric_code  CHAR(3)       NOT NULL,",
         "  name          VARCHAR(100)  NOT NULL,",
-        "  minor_units   SMALLINT      NOT NULL,",
+        "  minor_units   SMALLINT,",
         "  symbol        VARCHAR(20)   NULL,",
         "  entity        VARCHAR(100)  NULL,",
         "  status        VARCHAR(10)   NOT NULL,",
@@ -442,7 +445,7 @@ def render_postgresql(registry: Registry) -> str:
         "  code          VARCHAR(7)    NOT NULL,",
         "  numeric_code  CHAR(3)       NOT NULL,",
         "  name          VARCHAR(100)  NOT NULL,",
-        "  minor_units   SMALLINT      NOT NULL,",
+        "  minor_units   SMALLINT,",
         "  symbol        VARCHAR(20)   NULL,",
         "  entity        VARCHAR(100)  NULL,",
         "  status        VARCHAR(10)   NOT NULL,",
@@ -480,7 +483,7 @@ def render_mysql(registry: Registry) -> str:
         "  code          VARCHAR(7)       NOT NULL,",
         "  numeric_code  CHAR(3)          NOT NULL,",
         "  name          VARCHAR(100)     NOT NULL,",
-        "  minor_units   TINYINT UNSIGNED NOT NULL,",
+        "  minor_units   TINYINT UNSIGNED,",
         "  symbol        VARCHAR(20)      NULL,",
         "  entity        VARCHAR(100)     NULL,",
         "  status        VARCHAR(10)      NOT NULL,",
@@ -515,7 +518,7 @@ def render_sqlite(registry: Registry) -> str:
         "  code          TEXT     NOT NULL,  -- active: 3 chars; withdrawn: up to 7",
         "  numeric_code  TEXT     NOT NULL,",
         "  name          TEXT     NOT NULL,",
-        "  minor_units   INTEGER  NOT NULL,",
+        "  minor_units   INTEGER,",
         "  symbol        TEXT     NULL,",
         "  entity        TEXT     NULL,",
         "  status        TEXT     NOT NULL,",

@@ -17,7 +17,7 @@
 //! let usd = registry.active("USD").expect("USD not found");
 //!
 //! assert_eq!(usd.code, "USD");
-//! assert_eq!(usd.minor_units, 2);
+//! assert_eq!(usd.minor_units, Some(2));
 //! assert_eq!(usd.to_minor(100.50), 10050);
 //! assert_eq!(usd.format(100.50), "$100.50");
 //!
@@ -82,7 +82,7 @@ struct RawCurrency {
     #[serde(default)]
     numeric: String,
     name: String,
-    minor_units: u8,
+    minor_units: Option<u8>,
     #[serde(default)]
     symbol: String,
     #[serde(default)]
@@ -195,7 +195,11 @@ pub struct Currency {
     /// 2 = standard cents/pence (USD, EUR).
     /// 3 = dinar subdivisions (KWD, BHD, OMR, JOD, TND, LYD, IQD).
     /// 8 = Bitcoin. 18 = Ethereum.
-    pub minor_units: u8,
+    ///
+    /// `None` = unknown: a withdrawn code whose minor unit no source gives (since v1.10.0, AYM).
+    /// [`Currency::try_to_minor`], [`Currency::try_from_minor`] and [`Currency::try_format`] return
+    /// [`MinorError::UnknownMinorUnits`] for it; `to_minor`, `from_minor` and `format` panic.
+    pub minor_units: Option<u8>,
     /// Primary display symbol. May be empty string if none exists.
     pub symbol: String,
     /// Issuing entity or monetary authority.
@@ -270,6 +274,9 @@ pub enum MinorError {
     /// The amount, scaled to minor units and rounded, does not fit in an `i64` (`|result| >= 2^63`), or scaling it
     /// overflowed `f64`. The message says "amount too large".
     Overflow,
+    /// The currency's minor unit is unknown (`minor_units` is `None`, since v1.10.0). The message says "no known
+    /// minor unit".
+    UnknownMinorUnits,
 }
 
 impl fmt::Display for MinorError {
@@ -277,6 +284,7 @@ impl fmt::Display for MinorError {
         match self {
             MinorError::NonFinite => write!(f, "amount is not a finite number"),
             MinorError::Overflow => write!(f, "amount too large for i64 minor units"),
+            MinorError::UnknownMinorUnits => write!(f, "no known minor unit"),
         }
     }
 }
@@ -320,12 +328,11 @@ impl Currency {
     /// The product is one IEEE-double multiplication; the round is exact (`p - trunc(p)` is exact for doubles), so
     /// there is no `floor(x + 0.5)` and no `as i64` cast of an out-of-range float. The int64 bound is not applied here.
     fn round_scaled(&self, x: f64) -> Result<f64, MinorError> {
+        let n = self.known_minor_units()?;
         if !x.is_finite() {
             return Err(MinorError::NonFinite);
         }
-        let scale = POW10_EXACT
-            .get(self.minor_units as usize)
-            .ok_or(MinorError::Overflow)?;
+        let scale = POW10_EXACT.get(n as usize).ok_or(MinorError::Overflow)?;
         let p = x * scale;
         if !p.is_finite() {
             return Err(MinorError::Overflow);
@@ -337,9 +344,14 @@ impl Currency {
         Ok(r)
     }
 
+    /// The minor unit, or [`MinorError::UnknownMinorUnits`] when it is unknown.
+    fn known_minor_units(&self) -> Result<u8, MinorError> {
+        self.minor_units.ok_or(MinorError::UnknownMinorUnits)
+    }
+
     /// Convert a major currency amount to minor units, rounding half away from zero, and return an error instead of
-    /// a wrong number: [`MinorError::NonFinite`] for NaN and infinity, [`MinorError::Overflow`] when the result does
-    /// not fit in an `i64`.
+    /// a wrong number: [`MinorError::UnknownMinorUnits`] when `minor_units` is `None`, [`MinorError::NonFinite`] for
+    /// NaN and infinity, [`MinorError::Overflow`] when the result does not fit in an `i64`.
     ///
     /// # Examples
     ///
@@ -379,10 +391,12 @@ impl Currency {
     /// # Panics
     ///
     /// Panics if `major_amount` is NaN, infinite, or too large for an `i64` amount of minor units (the message says
-    /// "amount too large"). Use [`Currency::try_to_minor`] to receive an error instead.
+    /// "amount too large"), and if the minor unit is unknown. Use [`Currency::try_to_minor`] to receive an error
+    /// instead.
     pub fn to_minor(&self, major_amount: f64) -> i64 {
         match self.try_to_minor(major_amount) {
             Ok(minor) => minor,
+            Err(MinorError::UnknownMinorUnits) => panic!("{} has no known minor unit", self.code),
             Err(MinorError::NonFinite) => panic!("Cannot convert NaN or infinity to minor units"),
             Err(e) => panic!("Cannot convert {} to minor units: {}", major_amount, e),
         }
@@ -400,9 +414,23 @@ impl Currency {
     /// assert_eq!(usd.from_minor(10050), 100.5);
     /// assert_eq!(jpy.from_minor(500), 500.0);
     /// ```
+    ///
+    /// # Panics
+    ///
+    /// Panics if the minor unit is unknown (`minor_units` is `None`). Use [`Currency::try_from_minor`] to receive an
+    /// error instead.
     pub fn from_minor(&self, minor_amount: i64) -> f64 {
-        let factor = 10_f64.powi(self.minor_units as i32);
-        minor_amount as f64 / factor
+        match self.try_from_minor(minor_amount) {
+            Ok(v) => v,
+            Err(_) => panic!("{} has no known minor unit", self.code),
+        }
+    }
+
+    /// Convert minor units to a major currency amount, or return [`MinorError::UnknownMinorUnits`] when the minor
+    /// unit is unknown (since v1.10.0).
+    pub fn try_from_minor(&self, minor_amount: i64) -> Result<f64, MinorError> {
+        let factor = 10_f64.powi(self.known_minor_units()? as i32);
+        Ok(minor_amount as f64 / factor)
     }
 
     /// Format a major currency amount with the currency symbol.
@@ -424,21 +452,35 @@ impl Currency {
     /// assert_eq!(jpy.format(500.0), "¥500");
     /// assert_eq!(usd.format(f64::NAN), "$nan");
     /// ```
+    ///
+    /// # Panics
+    ///
+    /// Panics if the minor unit is unknown (`minor_units` is `None`), for any amount. Use [`Currency::try_format`] to
+    /// receive an error instead.
     pub fn format(&self, major_amount: f64) -> String {
+        match self.try_format(major_amount) {
+            Ok(s) => s,
+            Err(_) => panic!("{} has no known minor unit", self.code),
+        }
+    }
+
+    /// [`Currency::format`], but returns [`MinorError::UnknownMinorUnits`] when the minor unit is unknown (since
+    /// v1.10.0) instead of panicking. For a known minor unit it returns `Ok` of exactly what `format` returns.
+    pub fn try_format(&self, major_amount: f64) -> Result<String, MinorError> {
+        let n = self.known_minor_units()? as usize;
         let infinity =
             |negative: bool| format!("{}{}inf", self.symbol, if negative { "-" } else { "" });
         if major_amount.is_nan() {
-            return format!("{}nan", self.symbol);
+            return Ok(format!("{}nan", self.symbol));
         }
         if major_amount.is_infinite() {
-            return infinity(major_amount < 0.0);
+            return Ok(infinity(major_amount < 0.0));
         }
         let r = match self.round_scaled(major_amount) {
             Ok(r) => r,
             // a finite amount whose scaled value overflows f64
-            Err(_) => return infinity(major_amount < 0.0),
+            Err(_) => return Ok(infinity(major_amount < 0.0)),
         };
-        let n = self.minor_units as usize;
         // Sign comes from the sign bit of the amount when there are decimals, and from the rounded value when there
         // are none: a negative amount that rounds to zero prints "$-0.00" but "¥0" (today's behavior in all four).
         let negative =
@@ -451,12 +493,12 @@ impl Currency {
             let split = digits.len() - n;
             digits = format!("{}.{}", group_thousands(&digits[..split]), &digits[split..]);
         }
-        format!(
+        Ok(format!(
             "{}{}{}",
             self.symbol,
             if negative { "-" } else { "" },
             digits
-        )
+        ))
     }
 }
 
@@ -478,7 +520,10 @@ impl fmt::Display for Currency {
         write!(
             f,
             "{} — {} (minor_units={})",
-            self.code, self.name, self.minor_units
+            self.code,
+            self.name,
+            self.minor_units
+                .map_or_else(|| "null".to_string(), |n| n.to_string())
         )
     }
 }
@@ -636,16 +681,26 @@ fn require<'a>(
     Ok(v)
 }
 
-fn validate_entry(entry: &serde_json::Value, path: &str) -> Result<(), String> {
+/// `minor_units_nullable` is true for `currencies.withdrawn`, where a null `minor_units` means that no source gives the
+/// minor unit (v1.10.0, AYM).
+fn validate_entry(
+    entry: &serde_json::Value,
+    path: &str,
+    minor_units_nullable: bool,
+) -> Result<(), String> {
     check_kind(entry, "object", path)?;
     let obj = entry.as_object().expect("checked above");
     let code = require(obj, "code", "string", path)?;
     require(obj, "name", "string", path)?;
-    let minor_units = require(obj, "minor_units", "integer", path)?;
+    let minor_units = match obj.get("minor_units") {
+        Some(v) if v.is_null() && minor_units_nullable => v,
+        _ => require(obj, "minor_units", "integer", path)?,
+    };
     if code.as_str() == Some("") {
         return Err(malformed(&format!("{}.code", path), "must not be empty"));
     }
     match minor_units.as_i64() {
+        _ if minor_units.is_null() => {}
         Some(n) if (0..=MAX_MINOR_UNITS).contains(&n) => {}
         _ => {
             return Err(malformed(
@@ -764,7 +819,7 @@ fn validate_registry_data(root: &serde_json::Value) -> Result<(), String> {
                 let lpath = format!("$.{}.{}", section, key);
                 check_kind(list, "array", &lpath)?;
                 for (i, entry) in list.as_array().expect("checked above").iter().enumerate() {
-                    validate_entry(entry, &format!("{}[{}]", lpath, i))?;
+                    validate_entry(entry, &format!("{}[{}]", lpath, i), *key == "withdrawn")?;
                 }
             }
         }
@@ -1083,7 +1138,7 @@ impl CurrencyRegistry {
     /// ```
     pub fn with_minor_units(&self, n: u8) -> Vec<&Currency> {
         self.active_in_order()
-            .filter(|c| c.minor_units == n)
+            .filter(|c| c.minor_units == Some(n))
             .collect()
     }
 
@@ -1155,7 +1210,9 @@ impl CurrencyRegistry {
     pub fn summary(&self) -> RegistrySummary {
         let mut minor_units_distribution = HashMap::new();
         for c in self.active.values() {
-            *minor_units_distribution.entry(c.minor_units).or_insert(0) += 1;
+            if let Some(n) = c.minor_units {
+                *minor_units_distribution.entry(n).or_insert(0) += 1;
+            }
         }
 
         RegistrySummary {
@@ -1266,6 +1323,72 @@ mod tests {
         }
     }
 
+    // v1.10.0: a withdrawn record may have minor_units null (no source gives it, AYM). The value is None, the try_
+    // conversions return MinorError::UnknownMinorUnits, and the plain ones panic instead of guessing a scale.
+    fn unknown_minor_units_registry() -> CurrencyRegistry {
+        CurrencyRegistry::load_from_str(
+            r#"{"currencies": {"withdrawn": [{"code": "ZZZ", "name": "Z", "minor_units": null}]}}"#,
+        )
+        .expect("a withdrawn null minor_units must load")
+    }
+
+    #[test]
+    fn a_withdrawn_null_minor_unit_is_none_and_try_conversions_fail() {
+        let reg = unknown_minor_units_registry();
+        let z = reg.withdrawn("ZZZ").expect("ZZZ");
+        assert_eq!(z.minor_units, None);
+        assert_eq!(z.try_to_minor(1.0), Err(MinorError::UnknownMinorUnits));
+        assert_eq!(z.try_to_minor(f64::NAN), Err(MinorError::UnknownMinorUnits));
+        assert_eq!(z.try_from_minor(1), Err(MinorError::UnknownMinorUnits));
+        assert_eq!(z.try_format(1.0), Err(MinorError::UnknownMinorUnits));
+        assert_eq!(z.try_format(f64::NAN), Err(MinorError::UnknownMinorUnits));
+        assert_eq!(
+            MinorError::UnknownMinorUnits.to_string(),
+            "no known minor unit"
+        );
+        assert!(z.to_string().contains("minor_units=null"));
+    }
+
+    #[test]
+    #[should_panic(expected = "ZZZ has no known minor unit")]
+    fn to_minor_panics_on_an_unknown_minor_unit() {
+        unknown_minor_units_registry()
+            .withdrawn("ZZZ")
+            .unwrap()
+            .to_minor(1.0);
+    }
+
+    #[test]
+    #[should_panic(expected = "ZZZ has no known minor unit")]
+    fn from_minor_panics_on_an_unknown_minor_unit() {
+        unknown_minor_units_registry()
+            .withdrawn("ZZZ")
+            .unwrap()
+            .from_minor(1);
+    }
+
+    #[test]
+    #[should_panic(expected = "ZZZ has no known minor unit")]
+    fn format_panics_on_an_unknown_minor_unit() {
+        unknown_minor_units_registry()
+            .withdrawn("ZZZ")
+            .unwrap()
+            .format(1.0);
+    }
+
+    #[test]
+    fn an_active_null_minor_unit_is_still_malformed() {
+        let err = CurrencyRegistry::load_from_str(
+            r#"{"currencies": {"active": [{"code": "ZZZ", "name": "Z", "minor_units": null}]}}"#,
+        )
+        .unwrap_err();
+        assert!(
+            err.contains("$.currencies.active[0].minor_units"),
+            "{}",
+            err
+        );
+    }
+
     #[test]
     fn invalid_json_is_a_malformed_registry_error() {
         let err = CurrencyRegistry::load_from_str("{").unwrap_err();
@@ -1290,7 +1413,7 @@ mod tests {
         let usd = reg.active("USD").expect("USD should exist");
         assert_eq!(usd.code, "USD");
         assert_eq!(usd.numeric, "840");
-        assert_eq!(usd.minor_units, 2);
+        assert_eq!(usd.minor_units, Some(2));
         assert_eq!(usd.name, "US Dollar");
         assert!(usd.is_independent);
         assert!(!usd.is_pegged());
@@ -1308,7 +1431,7 @@ mod tests {
     fn test_lookup_jpy() {
         let reg = registry();
         let jpy = reg.active("JPY").expect("JPY should exist");
-        assert_eq!(jpy.minor_units, 0);
+        assert_eq!(jpy.minor_units, Some(0));
         assert_eq!(jpy.to_minor(500.0), 500);
         assert_eq!(jpy.from_minor(500), 500.0);
     }
@@ -1317,7 +1440,7 @@ mod tests {
     fn test_lookup_kwd() {
         let reg = registry();
         let kwd = reg.active("KWD").expect("KWD should exist");
-        assert_eq!(kwd.minor_units, 3);
+        assert_eq!(kwd.minor_units, Some(3));
         assert_eq!(kwd.to_minor(1.500), 1500);
         assert_eq!(kwd.from_minor(1500), 1.5);
     }
@@ -1413,7 +1536,7 @@ mod tests {
     fn test_non_iso_btc() {
         let reg = registry();
         let btc = reg.non_iso("BTC").expect("BTC should exist");
-        assert_eq!(btc.minor_units, 8);
+        assert_eq!(btc.minor_units, Some(8));
         assert_eq!(btc.to_minor(0.000_000_01), 1);
     }
 
@@ -1739,9 +1862,12 @@ mod tests {
                 .currency(&v.code)
                 .unwrap_or_else(|| panic!("{} not found", v.code));
             assert_eq!(
-                c.minor_units, v.minor_units,
-                "{}.minor_units = {}, expected {}",
-                v.code, c.minor_units, v.minor_units
+                c.minor_units,
+                Some(v.minor_units),
+                "{}.minor_units = {:?}, expected {}",
+                v.code,
+                c.minor_units,
+                v.minor_units
             );
         }
     }

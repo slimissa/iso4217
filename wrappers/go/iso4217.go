@@ -87,7 +87,7 @@ type rawCurrency struct {
 	Code          string       `json:"code"`
 	Numeric       string       `json:"numeric"`
 	Name          string       `json:"name"`
-	MinorUnits    int          `json:"minor_units"`
+	MinorUnits    *int         `json:"minor_units"`
 	Symbol        string       `json:"symbol"`
 	Entity        string       `json:"entity"`
 	CentralBank   string       `json:"central_bank"`
@@ -157,7 +157,10 @@ type Currency struct {
 	// 2 = standard cents/pence (USD, EUR).
 	// 3 = dinar subdivisions (KWD, BHD, OMR, JOD, TND, LYD, IQD).
 	// 8 = Bitcoin. 18 = Ethereum.
-	MinorUnits int `json:"minor_units"`
+	//
+	// nil = unknown: a withdrawn code whose minor unit no source gives (since v1.10.0, AYM). ToMinorChecked,
+	// FromMinorChecked and FormatChecked return ErrUnknownMinorUnits for it; ToMinor, FromMinor and Format panic.
+	MinorUnits *int `json:"minor_units"`
 	// Primary display symbol. May be empty if none exists.
 	Symbol string `json:"symbol"`
 	// Issuing entity or monetary authority.
@@ -254,7 +257,18 @@ var (
 	// ErrOverflow is returned when the amount, scaled to minor units and rounded, does not fit in an int64
 	// (|result| >= 2^63), or when scaling it overflows float64. The message says "amount too large".
 	ErrOverflow = errors.New("amount too large for int64 minor units")
+	// ErrUnknownMinorUnits is returned when the currency's minor unit is unknown (MinorUnits is nil, since v1.10.0).
+	// The message says "<CODE> has no known minor unit".
+	ErrUnknownMinorUnits = errors.New("no known minor unit")
 )
+
+// knownMinorUnits returns the minor unit, or an error wrapping ErrUnknownMinorUnits when it is unknown.
+func (c *Currency) knownMinorUnits() (int, error) {
+	if c.MinorUnits == nil {
+		return 0, fmt.Errorf("%s has %w", c.Code, ErrUnknownMinorUnits)
+	}
+	return *c.MinorUnits, nil
+}
 
 // pow10Exact[n] is 10^n, exact as a float64 for n <= 22. Every wrapper takes 10^n from the same exact table, so the
 // one floating-point multiplication in the conversion is the same in all four languages.
@@ -272,13 +286,17 @@ const int64Limit = 9223372036854775808.0
 // floor(x+0.5) and no int64 conversion of an out-of-range float. It returns ErrNonFinite for NaN and infinite x and
 // ErrOverflow when the product itself overflows float64. It does not apply the int64 bound.
 func (c *Currency) roundScaled(x float64) (float64, error) {
+	n, err := c.knownMinorUnits()
+	if err != nil {
+		return 0, err
+	}
 	if math.IsNaN(x) || math.IsInf(x, 0) {
 		return 0, ErrNonFinite
 	}
-	if c.MinorUnits < 0 || c.MinorUnits >= len(pow10Exact) {
-		return 0, fmt.Errorf("minor units %d is outside 0..%d", c.MinorUnits, len(pow10Exact)-1)
+	if n < 0 || n >= len(pow10Exact) {
+		return 0, fmt.Errorf("minor units %d is outside 0..%d", n, len(pow10Exact)-1)
 	}
-	p := x * pow10Exact[c.MinorUnits]
+	p := x * pow10Exact[n]
 	if math.IsInf(p, 0) {
 		return 0, ErrOverflow
 	}
@@ -290,9 +308,12 @@ func (c *Currency) roundScaled(x float64) (float64, error) {
 }
 
 // ToMinorChecked converts a major currency amount to minor units, rounding half away from zero, and returns an error
-// instead of a wrong number: ErrNonFinite for NaN and infinity, ErrOverflow when the result does not fit in an int64.
-// Test with errors.Is.
+// instead of a wrong number: ErrUnknownMinorUnits when MinorUnits is nil, ErrNonFinite for NaN and infinity,
+// ErrOverflow when the result does not fit in an int64. Test with errors.Is.
 func (c *Currency) ToMinorChecked(majorAmount float64) (int64, error) {
+	if _, err := c.knownMinorUnits(); err != nil {
+		return 0, err
+	}
 	r, err := c.roundScaled(majorAmount)
 	if err != nil {
 		return 0, fmt.Errorf("cannot convert %v to minor units: %w", majorAmount, err)
@@ -313,7 +334,7 @@ func (c *Currency) ToMinorChecked(majorAmount float64) (int64, error) {
 //	btc.ToMinor(0.000_000_01) // 1
 //
 // Panics if majorAmount is NaN, infinite, or too large for an int64 amount of minor units (the panic value is a string
-// containing "amount too large"). Use ToMinorChecked to receive an error instead.
+// containing "amount too large"), and if the minor unit is unknown. Use ToMinorChecked to receive an error instead.
 func (c *Currency) ToMinor(majorAmount float64) int64 {
 	m, err := c.ToMinorChecked(majorAmount)
 	if err != nil {
@@ -328,9 +349,25 @@ func (c *Currency) ToMinor(majorAmount float64) int64 {
 //
 //	usd.FromMinor(10050)  // 100.5
 //	jpy.FromMinor(500)    // 500.0
+//
+// Panics if the minor unit is unknown (MinorUnits is nil). Use FromMinorChecked to receive an error instead.
 func (c *Currency) FromMinor(minorAmount int64) float64 {
-	factor := math.Pow(10, float64(c.MinorUnits))
-	return float64(minorAmount) / factor
+	v, err := c.FromMinorChecked(minorAmount)
+	if err != nil {
+		panic(err.Error())
+	}
+	return v
+}
+
+// FromMinorChecked converts minor units to a major currency amount, or returns an error wrapping
+// ErrUnknownMinorUnits when the minor unit is unknown (since v1.10.0).
+func (c *Currency) FromMinorChecked(minorAmount int64) (float64, error) {
+	n, err := c.knownMinorUnits()
+	if err != nil {
+		return 0, err
+	}
+	factor := math.Pow(10, float64(n))
+	return float64(minorAmount) / factor, nil
 }
 
 // Format returns a major currency amount formatted with the currency symbol.
@@ -346,23 +383,39 @@ func (c *Currency) FromMinor(minorAmount int64) float64 {
 //	usd.Format(1000.00)  // "$1,000.00"
 //	jpy.Format(500.0)    // "¥500"
 //	usd.Format(math.NaN()) // "$nan"
+//
+// Panics if the minor unit is unknown (MinorUnits is nil), for any amount. Use FormatChecked to receive an error
+// instead.
 func (c *Currency) Format(majorAmount float64) string {
+	s, err := c.FormatChecked(majorAmount)
+	if err != nil {
+		panic(err.Error())
+	}
+	return s
+}
+
+// FormatChecked is Format, but returns an error wrapping ErrUnknownMinorUnits when the minor unit is unknown (since
+// v1.10.0) instead of panicking. For a known minor unit it returns exactly what Format returns and a nil error.
+func (c *Currency) FormatChecked(majorAmount float64) (string, error) {
+	n, err := c.knownMinorUnits()
+	if err != nil {
+		return "", err
+	}
 	switch {
 	case math.IsNaN(majorAmount):
-		return c.Symbol + "nan"
+		return c.Symbol + "nan", nil
 	case math.IsInf(majorAmount, 1):
-		return c.Symbol + "inf"
+		return c.Symbol + "inf", nil
 	case math.IsInf(majorAmount, -1):
-		return c.Symbol + "-inf"
+		return c.Symbol + "-inf", nil
 	}
 	r, err := c.roundScaled(majorAmount)
 	if err != nil { // a finite amount whose scaled value overflows float64
 		if majorAmount < 0 {
-			return c.Symbol + "-inf"
+			return c.Symbol + "-inf", nil
 		}
-		return c.Symbol + "inf"
+		return c.Symbol + "inf", nil
 	}
-	n := c.MinorUnits
 	// Sign comes from the sign bit of the amount when there are decimals, and from the rounded value when there are
 	// none: a negative amount that rounds to zero prints "$-0.00" but "¥0" (today's behavior in all four wrappers).
 	negative := (math.Signbit(majorAmount) && (n > 0 || r != 0)) || (n == 0 && r < 0)
@@ -374,9 +427,9 @@ func (c *Currency) Format(majorAmount float64) string {
 		digits = groupThousands(digits[:len(digits)-n]) + "." + digits[len(digits)-n:]
 	}
 	if negative {
-		return c.Symbol + "-" + digits
+		return c.Symbol + "-" + digits, nil
 	}
-	return c.Symbol + digits
+	return c.Symbol + digits, nil
 }
 
 // groupThousands inserts a comma every three digits, counting from the right. Go's fmt has no grouping verb.
@@ -393,7 +446,10 @@ func groupThousands(digits string) string {
 
 // String returns a human-readable string representation.
 func (c *Currency) String() string {
-	return fmt.Sprintf("%s — %s (minor_units=%d)", c.Code, c.Name, c.MinorUnits)
+	if c.MinorUnits == nil {
+		return fmt.Sprintf("%s — %s (minor_units=null)", c.Code, c.Name)
+	}
+	return fmt.Sprintf("%s — %s (minor_units=%d)", c.Code, c.Name, *c.MinorUnits)
 }
 
 // ---------------------------------------------------------------------------
@@ -555,7 +611,9 @@ func checkOptionalAll(obj map[string]interface{}, keys []string, kind, path stri
 	return nil
 }
 
-func validateEntry(v interface{}, path string) error {
+// validateEntry checks one entry. minorUnitsNullable is true for currencies.withdrawn, where a null minor_units means
+// that no source gives the minor unit (v1.10.0, AYM).
+func validateEntry(v interface{}, path string, minorUnitsNullable bool) error {
 	if err := checkKind(v, "object", path); err != nil {
 		return err
 	}
@@ -565,6 +623,9 @@ func validateEntry(v interface{}, path string) error {
 		if !ok {
 			return malformed(path+"."+req[0], "required field is missing")
 		}
+		if req[0] == "minor_units" && minorUnitsNullable && val == nil {
+			continue
+		}
 		if err := checkKind(val, req[1], path+"."+req[0]); err != nil {
 			return err
 		}
@@ -572,7 +633,7 @@ func validateEntry(v interface{}, path string) error {
 	if entry["code"].(string) == "" {
 		return malformed(path+".code", "must not be empty")
 	}
-	if mu := entry["minor_units"].(float64); mu < 0 || mu > maxMinorUnits {
+	if mu, ok := entry["minor_units"].(float64); ok && (mu < 0 || mu > maxMinorUnits) {
 		return malformed(path+".minor_units", fmt.Sprintf("expected an integer from 0 to %d, got %v", maxMinorUnits, mu))
 	}
 	for _, group := range []struct {
@@ -660,7 +721,7 @@ func validateRegistryData(v interface{}) error {
 				return err
 			}
 			for i, e := range val.([]interface{}) {
-				if err := validateEntry(e, fmt.Sprintf("%s[%d]", path, i)); err != nil {
+				if err := validateEntry(e, fmt.Sprintf("%s[%d]", path, i), key == "withdrawn"); err != nil {
 					return err
 				}
 			}
@@ -977,7 +1038,7 @@ func (r *CurrencyRegistry) Independent() []*Currency {
 func (r *CurrencyRegistry) WithMinorUnits(n int) []*Currency {
 	var result []*Currency
 	for _, c := range r.AllActive() {
-		if c.MinorUnits == n {
+		if c.MinorUnits != nil && *c.MinorUnits == n {
 			result = append(result, c)
 		}
 	}
@@ -1081,7 +1142,9 @@ func (r *CurrencyRegistry) Contains(code string) bool {
 func (r *CurrencyRegistry) Summary() RegistrySummary {
 	dist := make(map[int]int)
 	for _, c := range r.active {
-		dist[c.MinorUnits]++
+		if c.MinorUnits != nil {
+			dist[*c.MinorUnits]++
+		}
 	}
 
 	return RegistrySummary{

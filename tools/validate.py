@@ -1051,6 +1051,14 @@ def validate_cross_references(registry: Dict) -> List[ValidationError]:
 # v1.6.0 field validation
 # ---------------------------------------------------------------------------
 
+_MONTH = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
+
+
+def _is_month(value: str) -> bool:
+    """True for a YYYY-MM month (code_lifetime.to since v1.10.0, ADR 0006 as amended)."""
+    return bool(_MONTH.match(value))
+
+
 def validate_v160_fields(registry: Dict) -> List[ValidationError]:
     """
     Validate the fields introduced in v1.6.0:
@@ -1234,7 +1242,8 @@ def validate_v160_fields(registry: Dict) -> List[ValidationError]:
                             )
                         ))
 
-            # 'to' must be a valid ISO date and equal withdrawn_date
+            # 'to' must be a valid ISO date, or (since v1.10.0, ADR 0006 amended) a YYYY-MM month as List Three gives
+            # it; a date must equal withdrawn_date where that is set
             to = lifetime.get("to")
             if not isinstance(to, str):
                 errors.append(ValidationError(
@@ -1244,6 +1253,8 @@ def validate_v160_fields(registry: Dict) -> List[ValidationError]:
                     code="INVALID_CODE_LIFETIME_TO",
                     message=f"{code} code_lifetime.to must be a date string."
                 ))
+            elif _is_month(to):
+                pass
             else:
                 try:
                     date.fromisoformat(to)
@@ -1275,7 +1286,8 @@ def validate_v160_fields(registry: Dict) -> List[ValidationError]:
             # from <= to when both are present
             if isinstance(frm, str) and isinstance(to, str):
                 try:
-                    if date.fromisoformat(frm) > date.fromisoformat(to):
+                    inverted = (frm[:7] > to) if _is_month(to) else (date.fromisoformat(frm) > date.fromisoformat(to))
+                    if inverted:
                         errors.append(ValidationError(
                             severity="error",
                             category="integrity",

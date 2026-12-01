@@ -496,6 +496,23 @@ for (const c of MALFORMED_FIXTURE.valid) {
   });
 }
 
+// v1.10.0: a withdrawn record may have minor_units null (no source gives it, AYM). The value reads null, and
+// toMinor, fromMinor and format throw instead of guessing a scale.
+test('a withdrawn null minor unit reads null and every conversion throws', () => {
+  const reg = new CurrencyRegistry(registryFileFor({ currencies: { withdrawn: [{ code: 'ZZZ', name: 'Z', minor_units: null }] } }));
+  const z = reg.withdrawn('ZZZ');
+  assert(z.minorUnits === null, `minorUnits = ${z.minorUnits}`);
+  for (const call of [() => z.toMinor(1), () => z.fromMinor(1), () => z.format(1), () => z.format(NaN)]) {
+    let error = null;
+    try {
+      call();
+    } catch (e) {
+      error = e;
+    }
+    assert(error !== null && error.message === 'ZZZ has no known minor unit', `got ${error && error.message}`);
+  }
+});
+
 test('malformed registry: invalid JSON is a RegistryDataError too', () => {
   const p = path.join(MALFORMED_DIR, 'broken.json');
   fs.writeFileSync(p, '{');
