@@ -6994,6 +6994,27 @@
         "replaced_by": "EUR",
         "conversion_rate": null,
         "note": "Reinsurance and insurance network settlement currency. Withdrawn from ISO 4217. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
+      },
+      {
+        "code": "AYM",
+        "code_lifetime": {"from": null, "to": "2005-10"},
+        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:AYM",
+        "numeric": "945",
+        "name": "Azerbaijan Manat",
+        "minor_units": null,
+        "symbol": "",
+        "entity": "Azerbaijan",
+        "legal_tender_end": null,
+        "legal_tender_end_source": null,
+        "recheck_date": "2027-06-30",
+        "withdrawn_date": null,
+        "iso_withdrawn": {"text": "2005-10", "from": "2005-10", "to": "2005-10", "list_published": "2026-01-01"},
+        "iso_entries": [
+          {"entity": "AZERBAIJAN", "numeric": "945", "text": "2005-10"}
+        ],
+        "replaced_by": null,
+        "conversion_rate": null,
+        "note": "List Three lists AYM (945, Azerbaijan Manat) for Azerbaijan, withdrawn 2005-10, and gives no minor unit and no replacement, so minor_units and replaced_by are null. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       }
     ]
   },

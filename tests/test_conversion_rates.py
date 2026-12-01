@@ -22,6 +22,8 @@ ONE_FOR_ONE = {
 }
 NULLED = {"BRN", "YUM", "AOK", "CSK", "CSJ", "GNE", "GWE", "GNS", "ECV", "ZWL", "ZWC", "BUK", "DDM", "TPE", "VNC", "CSD",
           "MTP", "MVQ", "MZE", "RHD", "SUR", "ZAL", "ALK", "ISJ", "LSM", "XEU", "XFO", "XFU", "XRE", "YUG", "YUO"}
+# Null from the start, not a former placeholder: v1.10.0 (A3) adds AYM with List Three's facts only (owner decision O1).
+NULL_FROM_THE_START = {"AYM"}
 
 
 def test_only_the_justified_rates_of_one_remain():
@@ -29,10 +31,10 @@ def test_only_the_justified_rates_of_one_remain():
 
 
 def test_the_nulls_are_exactly_the_former_placeholders():
-    assert {c for c, r in RECORDS.items() if r["conversion_rate"] is None} == NULLED
+    assert {c for c, r in RECORDS.items() if r["conversion_rate"] is None} == NULLED | NULL_FROM_THE_START
 
 
-@pytest.mark.parametrize("code", sorted(NULLED))
+@pytest.mark.parametrize("code", sorted(NULLED | NULL_FROM_THE_START))
 def test_each_null_says_why(code):
     assert "conversion_rate is null" in RECORDS[code]["note"]
 

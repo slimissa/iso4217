@@ -5,7 +5,7 @@
 -- Repository:  https://github.com/slimissa/iso4217
 -- License:     Apache 2.0
 --
--- Contents:    164 active + 128 withdrawn = 292 rows
+-- Contents:    164 active + 129 withdrawn = 293 rows
 --
 -- Note:        Active codes are 3 chars (e.g., USD). Withdrawn codes
 --              may be up to 7 chars (e.g., MXN_OLD) for revaluation cases.
@@ -210,6 +210,7 @@ INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, s
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('ARP', '032', 'Argentine Peso Argentino', 2, '$a', 'Argentina', 'withdrawn');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('ARY', '032', 'Argentine Peso Ley (alternative code)', 0, '$L', 'Argentina', 'withdrawn');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('ATS', '040', 'Austrian Schilling', 2, 'S', 'Austria', 'withdrawn');
+INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('AYM', '945', 'Azerbaijan Manat', NULL, '', 'Azerbaijan', 'withdrawn');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('AZM', '031', 'Azerbaijani Manat (old)', 2, '₼', 'Azerbaijan', 'withdrawn');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('BAD', '070', 'Bosnia and Herzegovina Dinar', 2, 'BAD', 'Bosnia and Herzegovina', 'withdrawn');
 INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, status) VALUES ('BEC', '993', 'Belgian Convertible Franc', 0, 'FB', 'Belgium', 'withdrawn');
@@ -330,5 +331,5 @@ INSERT INTO currencies (code, numeric_code, name, minor_units, symbol, entity, s
 
 -- End of export
 -- Active rows:    164
--- Withdrawn rows: 128
--- Total rows:     292
+-- Withdrawn rows: 129
+-- Total rows:     293

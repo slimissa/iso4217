@@ -39,8 +39,7 @@ MOVES_IN_A2 = "moves in A2 per ADR 0018"
 EXCEPTIONS = {
     # The 11 codes in `withdrawn` that List Three does not list (ADF, MCF, SML, VAL, ARL, ARM, MKN, YUG, YUO, YUR, MXN_OLD)
     # moved to `historical_non_iso` in v1.10.0 (A2), as ADR 0018 says; their exceptions went with them.
-    # In List Three (945, WthdrwlDt 2005-10), absent from the registry: A2 adds it to `withdrawn` (ADR 0018).
-    "AYM": ("not_in_registry", MOVES_IN_A2, "2027-03-31"),
+    # AYM (945, WthdrwlDt 2005-10) joined `withdrawn` in v1.10.0 (A3, owner decision O1); its exception is gone.
 }
 
 # List Three codes that are active in the registry: List Three records an old denomination or an old entity of a code that
@@ -143,19 +142,39 @@ class TestEveryListThreeCode:
 
 
 class TestTheExceptions:
-    @pytest.mark.parametrize("code", sorted(EXCEPTIONS))
-    def test_each_has_a_kind_a_reason_and_an_expiry_not_passed(self, code):
-        kind, reason, expiry = EXCEPTIONS[code]
-        assert kind in ("not_in_list_three", "not_in_registry") and reason
-        assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", expiry) and TODAY <= expiry, f"{code}: the exception expired {expiry}"
+    # Since A3 the list is empty. The checks loop instead of parametrizing, so an empty list is a pass, not a skip, and
+    # any exception added later is still held to them.
+    def test_each_has_a_kind_a_reason_and_an_expiry_not_passed(self):
+        for code, (kind, reason, expiry) in EXCEPTIONS.items():
+            assert kind in ("not_in_list_three", "not_in_registry") and reason, code
+            assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", expiry) and TODAY <= expiry, f"{code}: the exception expired {expiry}"
 
-    @pytest.mark.parametrize("code", sorted(EXCEPTIONS))
-    def test_each_is_still_needed(self, code):
-        kind = EXCEPTIONS[code][0]
-        if kind == "not_in_list_three":
-            assert code in WITHDRAWN and code not in ROWS, f"{code}: no longer a withdrawn code outside List Three"
-        else:
-            assert code in ROWS and code not in WITHDRAWN and code not in ACTIVE, f"{code}: no longer missing"
+    def test_each_is_still_needed(self):
+        for code, (kind, _, _) in EXCEPTIONS.items():
+            if kind == "not_in_list_three":
+                assert code in WITHDRAWN and code not in ROWS, f"{code}: no longer a withdrawn code outside List Three"
+            else:
+                assert code in ROWS and code not in WITHDRAWN and code not in ACTIVE, f"{code}: no longer missing"
+
+    def test_there_are_none_left(self):
+        assert EXCEPTIONS == {}, "every List Three code is withdrawn or active since v1.10.0 (A3)"
+
+
+class TestAYM:
+    """Owner decision O1: AYM carries List Three's facts only, and null where List Three gives nothing."""
+
+    def test_it_has_list_threes_facts(self):
+        aym = WITHDRAWN["AYM"]
+        assert (aym["numeric"], aym["name"], aym["iso_withdrawn"]["text"]) == ("945", "Azerbaijan Manat", "2005-10")
+        assert aym["iso_entries"] == [{"entity": "AZERBAIJAN", "numeric": "945", "text": "2005-10"}]
+
+    def test_what_list_three_does_not_give_is_null(self):
+        aym = WITHDRAWN["AYM"]
+        for field in ("minor_units", "replaced_by", "conversion_rate", "legal_tender_end", "legal_tender_end_source",
+                      "withdrawn_date"):
+            assert aym[field] is None, field
+        assert aym["recheck_date"] == "2027-06-30"
+        assert "no minor unit and no replacement" in aym["note"]
 
 
 class TestTheFixture:

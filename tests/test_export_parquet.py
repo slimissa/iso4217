@@ -1134,11 +1134,12 @@ class TestRealProject:
         assert set(dist.keys()) == {0, 2, 3, 4}
 
     def test_real_null_count_for_pegged_to(self):
-        """121 independent + 128 withdrawn = 249 nulls expected (v1.10.0: the 11 codes ISO never listed left `withdrawn`)."""
+        """121 independent + 129 withdrawn = 250 nulls expected (v1.10.0: the 11 codes ISO never listed left `withdrawn`;
+        AYM joined it)."""
         t = pq.read_table(PROJECT_ROOT / "iso4217.parquet")
         values = t.column("pegged_to").to_pylist()
         nulls = sum(1 for v in values if v is None)
-        assert nulls == 249, f"expected 249 nulls, got {nulls}"
+        assert nulls == 250, f"expected 250 nulls, got {nulls}"
 
 
 # ===========================================================================
@@ -1181,7 +1182,7 @@ class TestCrossCheckWithCSV:
             assert pq_row["code"] == csv_row["code"], code
             assert pq_row["numeric_code"] == csv_row["numeric_code"], code
             assert pq_row["name"] == csv_row["name"], code
-            assert pq_row["minor_units"] == int(csv_row["minor_units"]), code
+            assert pq_row["minor_units"] == (None if csv_row["minor_units"] == "" else int(csv_row["minor_units"])), code
             assert pq_row["symbol"] == csv_row["symbol"], code
             assert pq_row["entity"] == csv_row["entity"], code
             assert pq_row["status"] == csv_row["status"], code
@@ -1341,7 +1342,7 @@ class TestPandasRead:
         if not path.exists():
             pytest.skip("iso4217.parquet not present")
         df = pd.read_parquet(path)
-        assert df.shape == (292, 11), df.shape  # 164 active + 128 withdrawn (v1.10.0, ADR 0018)
+        assert df.shape == (293, 11), df.shape  # 164 active + 129 withdrawn (v1.10.0, ADR 0018; AYM added)
 
     def test_column_names_match(self):
         pd = pytest.importorskip("pandas")
@@ -1364,10 +1365,13 @@ class TestPandasRead:
         path = PROJECT_ROOT / "iso4217.parquet"
         if not path.exists():
             pytest.skip("iso4217.parquet not present")
-        df = pd.read_parquet(path)
-        # int8 from Parquet; some pandas versions upcast to int64.
-        # Either is acceptable — the underlying Arrow type is int8.
-        assert "int" in str(df["minor_units"].dtype)
+        # int8 from Parquet; some pandas versions upcast to int64. Since v1.10.0 the column holds one null (AYM), so
+        # pandas' default NumPy backend reads it as float64; the nullable backend keeps an integer dtype, and the Arrow
+        # type is int8 either way.
+        assert pq.read_schema(path).field("minor_units").type == pa.int8()
+        df = pd.read_parquet(path, dtype_backend="numpy_nullable")
+        assert "int" in str(df["minor_units"].dtype).lower()
+        assert df["minor_units"].isna().sum() == 1
 
     def test_null_counts_match_registry(self):
         pd = pytest.importorskip("pandas")
@@ -1377,12 +1381,12 @@ class TestPandasRead:
         df = pd.read_parquet(path)
         # pegged_to and peg_type are null for the 260 currencies with no
         # peg at all: 121 independent + 128 withdrawn (v1.10.0: 11 codes left for historical_non_iso).
-        assert df["pegged_to"].isna().sum() == 249
-        assert df["peg_type"].isna().sum() == 249
+        assert df["pegged_to"].isna().sum() == 250  # 129 withdrawn since AYM (v1.10.0)
+        assert df["peg_type"].isna().sum() == 250
         # peg_rate is additionally null for the 2 currencies that have a
         # pegged_to and a peg_type but no numeric rate: MAD (basket) and
         # KWD (undisclosed). Total: 260 + 2 = 262.
-        assert df["peg_rate"].isna().sum() == 251
+        assert df["peg_rate"].isna().sum() == 252
 
     def test_independent_three_decimal_currencies(self):
         # Locks in the corrected value for docs/v1.5.2-verification.md

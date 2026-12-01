@@ -158,8 +158,9 @@ MUTANTS = [
       [(REG, ADF_DATE, ADF_DATE.replace('"synthetic": false,\n',
         '"synthetic": false,\n    "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},\n'))],
       PARITY3, ""),
-    M("A22-aym-exception-dropped", "a06", "AYM is missing from the registry with no exception",
-      [(PARITY3, '    "AYM": ("not_in_registry", MOVES_IN_A2, "2027-03-31"),\n', "")],
+    # A22 since A3: AYM is in `withdrawn` and its exception is gone; the mutant takes the record out again.
+    M("A22-aym-missing-again", "a06", "AYM is missing from the registry with no exception",
+      [(REG, '      },\n      {\n        "code": "AYM",', '      },\n      {\n        "code": "AYQ",')],
       PARITY3, ""),
     M("A23-exception-expired", "a06", "an exception's expiry has passed",
       # Since A2 the exception list shrinks to nothing; the mutant adds an expired one.

@@ -1449,7 +1449,7 @@ class TestCrossCheckWithSQL:
                     r["code"],
                     r["numeric_code"],
                     r["name"],
-                    int(r["minor_units"]),
+                    None if r["minor_units"] == "" else int(r["minor_units"]),  # v1.10.0: AYM's null
                     r["symbol"],
                     r["entity"],
                     r["status"],
@@ -1660,9 +1660,16 @@ class TestRealProjectDataIntegrity:
             assert r["is_independent"] in ("true", "false"), r["code"]
 
     def test_all_minor_units_are_in_range(self):
+        # v1.10.0: empty (a null) only on a withdrawn row whose minor unit no source gives.
         for r in self._all_rows():
+            if r["minor_units"] == "":
+                assert r["status"] == "withdrawn", r["code"]
+                continue
             mu = int(r["minor_units"])
             assert 0 <= mu <= 18, (r["code"], mu)
+
+    def test_the_only_empty_minor_units_is_aym(self):
+        assert [r["code"] for r in self._all_rows() if r["minor_units"] == ""] == ["AYM"]
 
     def test_all_peg_types_are_known_or_empty(self):
         for r in self._all_rows():
@@ -1727,7 +1734,7 @@ class TestRealProjectFullComparison:
 
             assert r["numeric_code"] == src["numeric"], code
             assert r["name"] == src["name"], code
-            assert r["minor_units"] == str(src["minor_units"]), code
+            assert r["minor_units"] == ("" if src["minor_units"] is None else str(src["minor_units"])), code
             assert r["symbol"] == src.get("symbol", ""), code
             assert r["entity"] == src.get("entity", ""), code
             assert r["status"] == expected_status, code

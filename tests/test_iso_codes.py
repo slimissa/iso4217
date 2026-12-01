@@ -353,9 +353,14 @@ class TestWithdrawn:
             )
 
     def test_all_withdrawn_have_replacement(self):
-        """Every withdrawn currency must have a replaced_by field."""
+        """Every withdrawn currency has a replaced_by field: a 3-letter code, or null where no source names one."""
         r = _registry()
         for c in r["currencies"]["withdrawn"]:
+            assert "replaced_by" in c, f"{c['code']} has no replaced_by key"
+            if c["replaced_by"] is None:
+                # v1.10.0 (schema 1.7.0, owner decision O1): only AYM, which List Three lists without a replacement.
+                assert c["code"] == "AYM", f"{c['code']} has replaced_by null"
+                continue
             assert c.get("replaced_by"), (
                 f"{c['code']} has no replaced_by field"
             )
