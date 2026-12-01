@@ -18,6 +18,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -26,6 +27,7 @@ import pytest
 from test_gate_mutations import pristine, tree  # noqa: F401  (fixtures)
 
 PY = [sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider"]
+_CARGO_TARGET = Path(tempfile.gettempdir()) / "iso4217-v1100-mutation-cargo-target"
 
 
 @dataclass(frozen=True)
@@ -75,6 +77,28 @@ FRF_LTE = '        "entity": "France",\n        "legal_tender_end": null,\n     
 ATS_LTE = '        "entity": "Austria",\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,\n        "recheck_date": "2027-06-30",\n        "withdrawn_date": null,'
 RATE_NULL = '        "conversion_rate": {\n          "oneOf": [\n            {"type": "null"},\n'
 MKD_REUSED = '"code": "MKD",\n        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:MKD",\n        "numeric_reused": false,'
+
+# A3 (c01 to c08)
+PYW = "wrappers/python/iso4217.py"
+JSW = "wrappers/javascript/index.js"
+GOW = "wrappers/go/iso4217.go"
+RSW = "wrappers/rust/src/lib.rs"
+CLI = "wrappers/python/iso4217_cli.py"
+ESQL = "tools/export_sql.py"
+ECSV = "tools/export_csv.py"
+EPQ = "tools/export_parquet.py"
+DIALECTS = "tools/check_sql_dialects.py"
+XFMT_T = "tests/test_exports_cross_format.py"
+NULLMU_T = "tests/test_null_minor_units_exports.py"
+FIELDS_T = "tests/test_wrapper_adr0018_fields.py"
+ORDER_T = "tests/test_wrapper_collection_order.py"
+CLI_T = "wrappers/python/tests/test_cli.py"
+ADR6 = "docs/decisions/code-lifetime.md"
+MU_NULL = '"minor_units": {\n          "oneOf": [\n            {"type": "null"},\n            {"type": "integer", "minimum": 0, "maximum": 18}\n          ],'
+AYM_MU = '        "name": "Azerbaijan Manat",\n        "minor_units": null,'
+MCF_HEAD = '  {\n    "code": "MCF",\n    "code_lifetime": {"from": null, "to": "2002-02-17"},\n'
+MCF_SRC = "https://github.com/unicode-org/cldr/blob/release-49/common/bcp47/currency.xml#L176"
+FRF_LIFE = '        "code": "FRF",\n        "code_lifetime": {"from": null, "to": "2002-03"},'
 
 FRF_ISO = '"iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},\n        "iso_entries": [\n          {"entity": "ANDORRA", "numeric": "250"'
 # Since A2 patch 04 the codes ISO never listed are in the top-level historical_non_iso list (4-space indent). A3 removed
@@ -242,6 +266,116 @@ MUTANTS = [
     M("B20-adr-says-ten-again", "b12", "ADR 0018 says FRF has ten entities again",
       [(ADR18, "FRF under twelve entities", "FRF under ten entities")],
       ENFORCE_T, "corrected_facts"),
+    # -- session A3: c01 to c08 ----------------------------------------------------------------------------------------------
+    # c01: minor_units may be null on a withdrawn record (AYM), and every conversion refuses to guess a scale.
+    M("C01-null-minor-units-refused", "c01", "schema.json no longer allows a null minor_units on a withdrawn record",
+      [(SCHEMA, MU_NULL, '"minor_units": {\n          "oneOf": [\n            {"type": "integer", "minimum": 0, "maximum": 18}\n          ],')],
+      "python3 tools/validate.py", kind="shell"),
+    M("C02-python-guesses-zero", "c01", "the Python wrapper converts AYM with 0 decimals instead of raising",
+      [(PYW, '        if n is None:\n            raise ValueError(f"{self.code} has no known minor unit")\n        return n\n',
+        '        return 0 if n is None else n\n')],
+      FIELDS_T, "unknown_minor_units"),
+    M("C03-javascript-guesses-zero", "c01", "the JavaScript wrapper converts AYM with 0 decimals instead of throwing",
+      [(JSW, "    if (n === null || n === undefined) {\n      throw new Error(`${this.code} has no known minor unit`);\n    }\n",
+        "    if (n === null || n === undefined) {\n      return 0;\n    }\n")],
+      FIELDS_T, "javascript"),
+    M("C04-go-guesses-zero", "c01", "the Go wrapper's checked conversions return 0 decimals for a nil MinorUnits",
+      [(GOW, '\tif c.MinorUnits == nil {\n\t\treturn 0, fmt.Errorf("%s has %w", c.Code, ErrUnknownMinorUnits)\n\t}\n',
+        '\tif c.MinorUnits == nil {\n\t\treturn 0, nil\n\t}\n')],
+      "TestCheckedConversionsReturnErrUnknownMinorUnits|TestPlainConversionsPanicOnUnknownMinorUnits|TestADR0018FieldsFixture",
+      kind="go"),
+    M("C05-rust-guesses-zero", "c01", "the Rust wrapper's try_ conversions use 0 decimals for a None minor_units",
+      [(RSW, "        self.minor_units.ok_or(MinorError::UnknownMinorUnits)\n", "        Ok(self.minor_units.unwrap_or(0))\n")],
+      "unknown_minor_unit", kind="cargo"),
+    M("C06-sql-null-minor-units-fatal", "c01", "export_sql.py refuses a withdrawn record's null minor_units",
+      [(ESQL, '    if minor_units is None and status != "active" and "minor_units" in entry:\n        pass\n    elif',
+        '    if')],
+      NULLMU_T, "sql"),
+    # c02: AYM, from ISO's List Three, with nulls where List Three gives nothing.
+    M("C07-aym-minor-units-invented", "c02", "AYM gets minor_units 2, which List Three does not give",
+      [(REG, AYM_MU, AYM_MU.replace("null", "2"))],
+      PARITY3, "AYM"),
+    M("C08-aym-iso-withdrawn-by-hand", "c02", "AYM's iso_withdrawn is edited by hand",
+      [(REG, '"iso_withdrawn": {"text": "2005-10", "from": "2005-10", "to": "2005-10"',
+        '"iso_withdrawn": {"text": "2005-11", "from": "2005-10", "to": "2005-10"')],
+      "python3 tools/fill_iso_withdrawn.py --check", kind="shell"),
+    # c03: historical_non_iso keeps only the codes Unicode CLDR lists (owner decision O3), each citing a release tag.
+    M("C09-adf-kept-without-a-source", "c03", "ADF, which CLDR does not list, is back in historical_non_iso",
+      [(REG, MCF_HEAD, '  {\n    "code": "ADF",\n    "name": "Andorran Franc"\n  },\n' + MCF_HEAD)],
+      PARITY3, "list_three_does_not_list"),
+    M("C10-cldr-cited-at-a-branch", "c03", "MCF cites CLDR's main branch instead of the release-49 tag",
+      [(REG, MCF_SRC, MCF_SRC.replace("release-49", "main"))],
+      PARITY3, "cite_unicode_cldr"),
+    # c04: code_lifetime.to is iso_withdrawn.to (ADR 0006 Amendment 1); historical records take their own source's end.
+    M("C11-frf-lifetime-kept-as-a-day", "c04", "FRF's code_lifetime.to keeps the day 2002-02-17 instead of ISO's 2002-03",
+      [(REG, FRF_LIFE, FRF_LIFE.replace('"to": "2002-03"', '"to": "2002-02-17"'))],
+      "python3 tools/fill_iso_withdrawn.py --check", kind="shell"),
+    M("C12-fill-writes-from-not-to", "c04", "fill_iso_withdrawn.py writes iso_withdrawn.from into code_lifetime.to",
+      [(FILL, '_set_lifetime_to(block, code, derived[code]["iso_withdrawn"]["to"], "        ")',
+        '_set_lifetime_to(block, code, derived[code]["iso_withdrawn"]["from"], "        ")')],
+      FILL_T, ""),
+    M("C13-historical-end-dropped", "c04", "a historical record's lifetime ignores CLDR's end (MCF would read null)",
+      [(FILL, '        to = (origin.get("cldr") or {}).get("to")\n', "        to = None\n")],
+      "python3 tools/fill_iso_withdrawn.py --check", kind="shell"),
+    M("C14-enrich-recheck-off", "c04", "enrich_field.py --check no longer compares code_lifetime.to with iso_withdrawn.to",
+      [(ENRICH, "        if iso_to is not None and lt.get(\"to\") != iso_to:", "        if False:")],
+      ENFORCE_T, "rechecks_code_lifetime_to"),
+    # c05: the exports carry the ADR 0018 columns, nulls and the historical rows.
+    M("C15-sql-drops-historical-rows", "c05", "export_sql.py leaves the historical_non_iso rows out",
+      [(ESQL, '    ("withdrawn", "withdrawn"),\n    ("historical_non_iso", "historical_non_iso"),\n)',
+        '    ("withdrawn", "withdrawn"),\n)')],
+      "python3 tools/export_sql.py --check", kind="shell"),
+    M("C16-postgres-without-a-transaction", "c05", "the PostgreSQL file is no longer wrapped in BEGIN/COMMIT",
+      [(ESQL, '    "postgresql": ("BEGIN;", "COMMIT;"),', '    "postgresql": ("", ""),')],
+      "tests/test_export_sql.py", ""),
+    M("C17-csv-null-written-as-text", "c05", "export_csv.py writes a null as the text NULL",
+      [(ECSV, '    if value is None:\n        return ""', '    if value is None:\n        return "NULL"')],
+      "python3 tools/export_csv.py --check", kind="shell"),
+    M("C18-parquet-day-as-string", "c05", "export_parquet.py types legal_tender_end as a string, not date32",
+      [(EPQ, 'pa.field("legal_tender_end", pa.date32(), nullable=True)', 'pa.field("legal_tender_end", pa.string(), nullable=True)')],
+      "tests/test_export_parquet.py", ""),
+    M("C19-require-ignored", "c05", "check_sql_dialects.py --require passes when a database was not given",
+      [(DIALECTS, "    missing = [n for n in sorted(required) if not getattr(args, n)]", "    missing = []")],
+      XFMT_T, "require"),
+    M("C20-csv-not-regenerated", "c05", "iso4217.csv's MCF row is edited by hand",
+      [("iso4217.csv", "MCF,250,Monégasque Franc,2,F,France,historical_non_iso,", "MCF,250,Monégasque Franc,2,F,France,withdrawn,")],
+      "python3 tools/export_csv.py --check", kind="shell"),
+    # c06: the wrappers expose the ADR 0018 fields and historical_non_iso, last in every collection.
+    M("C21-python-historical-first", "c06", "the Python wrapper resolves and lists historical_non_iso first",
+      [(PYW, "        for section in (self._active, self._withdrawn, self._non_iso, self._historical_non_iso):",
+        "        for section in (self._historical_non_iso, self._active, self._withdrawn, self._non_iso):")],
+      ORDER_T, "Python"),
+    M("C22-javascript-loses-iso-equivalent", "c06", "the JavaScript wrapper's isoEquivalent is always null",
+      [(JSW, "    return this._data.iso_equivalent || null;", "    return null;")],
+      FIELDS_T, "javascript"),
+    M("C23-go-currency-skips-historical", "c06", "Go's Currency() and AllCurrencies() leave historical_non_iso out",
+      [(GOW, ", {r.nonISO, r.nonISOOrder}, {r.historical, r.historicalOrder}}", ", {r.nonISO, r.nonISOOrder}}")],
+      "TestADR0018FieldsFixture", kind="go"),
+    M("C24-rust-currency-skips-historical", "c06", "Rust's currency() and all_currencies() leave historical_non_iso out",
+      [(RSW, "            (&non_iso, &non_iso_order),\n            (&historical_non_iso, &historical_non_iso_order),\n",
+        "            (&non_iso, &non_iso_order),\n")],
+      "adr0018_fields", kind="cargo"),
+    M("C25-cli-all-without-historical", "c06", "the CLI's --all no longer includes historical_non_iso",
+      [(CLI, "                + registry.all_historical_non_iso())", ")")],
+      CLI_T, "all_is_union or historical"),
+    # c07: check_provenance.py requires an origin for every historical record, CLDR at a release tag, MXN_OLD's equivalent.
+    M("C26-origin-not-required", "c07", "check_provenance.py no longer looks at historical_non_iso origins",
+      [(PROV, "            out.extend(_origin_findings(rec, registry))\n", "            pass\n")],
+      ENFORCE_T, "origin"),
+    M("C27-branch-accepted", "c07", "check_provenance.py accepts CLDR at any ref, a branch included",
+      [(PROV, 'CLDR_SOURCE = re.compile(r"https://github\\.com/unicode-org/cldr/blob/release-[0-9][0-9.-]*/common/")',
+        'CLDR_SOURCE = re.compile(r"https://github\\.com/unicode-org/cldr/blob/")')],
+      ENFORCE_T, "origin"),
+    M("C28-synthetic-equivalent-unchecked", "c07", "a synthetic record's iso_equivalent need not be a withdrawn code",
+      [(PROV, "        if rec.get(\"iso_equivalent\") not in withdrawn:", "        if False:")],
+      ENFORCE_T, "origin"),
+    # c08: the docs state the A3 counts and the amendments.
+    M("C29-readme-count-stale", "c08", "the README says 7 historical_non_iso entries",
+      [("README.md", "historical_non_iso[]    6 entries", "historical_non_iso[]    7 entries")],
+      ENFORCE_T, "a3_counts"),
+    M("C30-adr-0006-not-amended", "c08", "ADR 0006's Amendment 1 heading is gone",
+      [(ADR6, "## Amendment 1 (v1.10.0): `to` is a fact of ISO's lists", "## Notes")],
+      ENFORCE_T, "a3_counts"),
 ]
 
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
@@ -274,15 +408,29 @@ def _put_back_the_v180_region_export(tree_root: Path) -> None:
     pq.write_table(pa.Table.from_pylist(rows, schema=table.schema), path)
 
 
-def _run(m: Mutant, root: Path) -> subprocess.CompletedProcess:
+def _command(m: Mutant, root: Path) -> tuple[list[str], Path, dict]:
     env = {k: v for k, v in os.environ.items() if k not in ("RH_RELEASE_SH", "RH_BUMP_PY")}
     if m.kind == "pytest":
-        cmd = PY + [m.target] + (["-k", m.expr] if m.expr else [])
-    else:
-        cmd = m.target.split()
-    if shutil.which(cmd[0]) is None and not Path(cmd[0]).exists():
+        return PY + [m.target] + (["-k", m.expr] if m.expr else []), root, env
+    if m.kind == "shell":
+        return m.target.split(), root, env
+    if m.kind == "go":
+        env.update(GOFLAGS="-mod=mod")
+        return ["go", "test", "-run", m.target, "-count=1", "."], root / "wrappers" / "go", env
+    assert m.kind == "cargo", m.kind
+    env.update(CARGO_TARGET_DIR=str(_CARGO_TARGET))
+    # A shared target directory plus mtimes preserved by the copy let cargo reuse a binary built from another copy. Touch the
+    # crate's sources so it is always rebuilt; the dependencies stay cached (the v1.9.6 sweep's rule).
+    for src in (root / "wrappers" / "rust").rglob("*.rs"):
+        os.utime(src, None)
+    return ["cargo", "test", "--lib", m.target, "--quiet"], root / "wrappers" / "rust", env
+
+
+def _run(m: Mutant, root: Path) -> subprocess.CompletedProcess:
+    cmd, cwd, env = _command(m, root)
+    if shutil.which(cmd[0]) is None and not (cwd / cmd[0]).exists():
         pytest.fail(f"{m.id}: {cmd[0]} is not installed (hygiene rule 7)")
-    return subprocess.run(cmd, cwd=root, capture_output=True, text=True, env=env, timeout=900)
+    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, env=env, timeout=1500)
 
 
 _controls: dict[tuple, int] = {}
@@ -307,7 +455,8 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     assert len(ids) == len(set(ids))
     a1 = {f"a{n:02d}" for n in range(1, 7)}
     a2 = {"b00", "b01", "b02", "b03", "b04", "b06", "b08", "b11", "b12"}  # b05, b07, b09 and b10 changed nothing
-    assert {m.fix for m in MUTANTS} == a1 | a2, "every A1 and A2 item that changed something needs a mutant"
+    a3 = {f"c{n:02d}" for n in range(1, 9)}  # patches 01 to 08 of session A3
+    assert {m.fix for m in MUTANTS} == a1 | a2 | a3, "every A1, A2 and A3 item that changed something needs a mutant"
 
 
 def test_every_target_file_exists():
