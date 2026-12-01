@@ -3,7 +3,8 @@
 tools/fill_iso_withdrawn.py
 
 Fill every withdrawn record's `iso_withdrawn` and `iso_entries` from SIX's ISO 4217 List Three, as ADR 0018 (Accepted
-2026-11-29) specifies, and prove they were not edited by hand.
+2026-11-29) specifies, set every `code_lifetime.to` as ADR 0006 (amended in v1.10.0) specifies, and prove none of them was
+edited by hand.
 
 The source is tests/fixtures/six_list_three_facts.json, written by `tools/six_facts.py --list three` from SIX's XML (the XML
 is not committed). For each record in `currencies.withdrawn` whose code List Three lists:
@@ -19,15 +20,22 @@ is not committed). For each record in `currencies.withdrawn` whose code List Thr
                  Any other form is refused: a new form needs a rule here first. If two rows share the greatest `to` with
                  different texts, the latest row is ambiguous and the tool refuses.
 
-A record whose code List Three does not list (the ADR's 11: ADF, MCF, SML, VAL, ARL, ARM, MKN, YUG, YUO, YUR, MXN_OLD) gets
-neither field; v1.10.0 moves those records to `historical_non_iso`. Codes List Three lists that are active in the registry
-(old denominations or entities of a current code: EUR, IDR, ...) and codes the registry lacks (AYM) are not touched here;
-tests/test_six_list_three_parity.py names them.
+A record whose code List Three does not list gets neither field; since v1.10.0 such records live in the top-level
+`historical_non_iso` list. Codes List Three lists that are active in the registry (old denominations or entities of a
+current code: EUR, IDR, ...) are not touched; tests/test_six_list_three_parity.py names them.
+
+`code_lifetime.to` (ADR 0006 as amended in v1.10.0: a code's lifetime is a fact of ISO's lists):
+  currencies.withdrawn   the record's iso_withdrawn.to, a month (YYYY-MM).
+  historical_non_iso     null (no ISO list), unless the record's own source states an end: a code Unicode CLDR lists takes
+                         CLDR's `to` (origin.cldr.to) as CLDR writes it. MXN_OLD's source (ADR 0001) states none.
+`code_lifetime.from` is never touched.
 
 Nothing else changes. The file is not re-serialised: the two fields are written as text right after each record's
 `withdrawn_date` line, in the file's own style (`iso_withdrawn` on one line, like `code_lifetime`; one line per entry), and
 any earlier copy of them is replaced. `--check` builds the same text and compares it byte for byte, so a hand edit of either
 field, or of the fixture without a re-fill, fails.
+
+The `code_lifetime` line is rewritten in place, in the file's style (one line).
 
 Usage:
   python3 tools/fill_iso_withdrawn.py            # write iso4217.json
@@ -129,13 +137,55 @@ def fill(text: str, derived: dict[str, dict]) -> str:
         anchor = re.search(r'        "withdrawn_date": (?:"[^"\n]*"|null),\n', block)
         if anchor is None:
             raise Fatal(f"{code}: no '\"withdrawn_date\": \"...\",' line to write after")
-        return block[:anchor.end()] + render_fields(derived[code]) + block[anchor.end():]
+        block = block[:anchor.end()] + render_fields(derived[code]) + block[anchor.end():]
+        return _set_lifetime_to(block, code, derived[code]["iso_withdrawn"]["to"], "        ")
 
     new_section = _RECORD.sub(one, section)
     expected = {c["code"] for c in json.loads(text)["currencies"]["withdrawn"]}
     if registry_codes != expected:
         raise Fatal(f"the withdrawn section is laid out unexpectedly: {sorted(expected ^ registry_codes)}")
-    return text[:start] + new_section + text[end:]
+    return fill_historical(text[:start] + new_section + text[end:])
+
+
+_LIFETIME = re.compile(r'(?P<indent> +)"code_lifetime": (?P<value>\{[^\n]*\}),\n')
+
+
+def _set_lifetime_to(block: str, code: str, to: str | None, indent: str) -> str:
+    """The record's text with code_lifetime.to set to `to`; `from` kept."""
+    m = _LIFETIME.search(block)
+    if m is None or m.group("indent") != indent:
+        raise Fatal(f"{code}: no one-line '\"code_lifetime\": {{...}},' to rewrite")
+    old = json.loads(m.group("value"))
+    if set(old) != {"from", "to"}:
+        raise Fatal(f"{code}: code_lifetime has keys {sorted(old)}")
+    line = f'{indent}"code_lifetime": {_dump({"from": old["from"], "to": to})},\n'
+    return block[:m.start()] + line + block[m.end():]
+
+
+_HISTORICAL_RECORD = re.compile(r'  \{\n    "code": "([A-Z][A-Z0-9_]{2,6})",\n.*?\n  \}', re.S)
+
+
+def fill_historical(text: str) -> str:
+    """code_lifetime.to of every historical_non_iso record: its own source's end (CLDR's `to`), else null."""
+    data = json.loads(text)
+    if "historical_non_iso" not in data:
+        return text
+    records = {r["code"]: r for r in data["historical_non_iso"]}
+    start = text.index('\n  "historical_non_iso": [')
+    end = text.index('\n  ]', start)
+    seen = set()
+
+    def one(m: re.Match) -> str:
+        code = m.group(1)
+        seen.add(code)
+        origin = records[code].get("origin") or {}
+        to = (origin.get("cldr") or {}).get("to")
+        return _set_lifetime_to(m.group(0), code, to, "    ")
+
+    section = _HISTORICAL_RECORD.sub(one, text[start:end])
+    if seen != set(records):
+        raise Fatal(f"the historical_non_iso section is laid out unexpectedly: {sorted(seen ^ set(records))}")
+    return text[:start] + section + text[end:]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -156,10 +206,11 @@ def main(argv: list[str] | None = None) -> int:
     filled = sum(1 for c in json.loads(new)["currencies"]["withdrawn"] if "iso_withdrawn" in c)
     if args.check:
         if new != text:
-            print(f"FAIL: {registry.name}'s iso_withdrawn/iso_entries are not what {facts_path.name} gives "
-                  f"(edited by hand, or the fixture changed); run tools/fill_iso_withdrawn.py")
+            print(f"FAIL: {registry.name}'s iso_withdrawn/iso_entries/code_lifetime.to are not what {facts_path.name} "
+                  f"and ADR 0006 give (edited by hand, or the fixture changed); run tools/fill_iso_withdrawn.py")
             return EXIT_DIFF
-        print(f"OK: {filled} withdrawn records carry List Three's values (published {facts['published']})")
+        print(f"OK: {filled} withdrawn records carry List Three's values and code_lifetime.to "
+              f"(published {facts['published']})")
         return EXIT_OK
     registry.write_text(new, encoding="utf-8")
     print(f"wrote {registry.name}: {filled} withdrawn records filled from List Three (published {facts['published']})")

@@ -69,11 +69,11 @@ def test_no_source_is_iso_org():
     assert not [c for c, r in WITHDRAWN.items() if "iso.org" in (r.get("legal_tender_end_source") or "")]
 
 
-def test_code_lifetime_keeps_its_end_where_the_day_became_null():
-    # ADR 0006 defines `to` as withdrawn_date while `from` is ISO's assignment: ambiguous, so v1.10.0 changes no
-    # code_lifetime value (the owner decides). Where withdrawn_date is still set, they agree (validate.py).
+def test_code_lifetime_is_isos_and_independent_of_the_legal_tender_day():
+    # ADR 0006 as amended in v1.10.0 (owner decision O2): `to` is ISO's month, iso_withdrawn.to, whatever the issuer's
+    # day; it no longer mirrors withdrawn_date. ANG shows the two facts differ: ISO delisted it in 2025-03, and cash
+    # payments in NAf were accepted until 2025-06-30.
     for code, rec in WITHDRAWN.items():
-        assert isinstance(rec["code_lifetime"]["to"], str), code
-        if rec["withdrawn_date"] is not None:
-            assert rec["code_lifetime"]["to"] == rec["withdrawn_date"], code
-    assert WITHDRAWN["FRF"]["code_lifetime"]["to"] == "1999-01-01"
+        assert rec["code_lifetime"]["to"] == rec["iso_withdrawn"]["to"], code
+    assert WITHDRAWN["FRF"]["code_lifetime"]["to"] == "2002-03"
+    assert (WITHDRAWN["ANG"]["code_lifetime"]["to"], WITHDRAWN["ANG"]["legal_tender_end"]) == ("2025-03", "2025-06-30")

@@ -106,10 +106,11 @@ class TestTheCommittedData:
 
     def test_the_fill_never_sets_a_day(self):
         # The fill writes ISO's month beside the other fields and never a day: A1 changed none of them, and since A2
-        # (ADR 0018) FRF's withdrawn_date is null, as no issuer source states the day; code_lifetime keeps its end.
+        # (ADR 0018) FRF's withdrawn_date is null, as no issuer source states the day. Since A3 (ADR 0006 amended) the
+        # fill also writes code_lifetime.to, and it is ISO's month too.
         frf = WITHDRAWN["FRF"]
         assert (frf["withdrawn_date"], frf["legal_tender_end"], frf["code_lifetime"]["to"], frf["conversion_rate"]) == (
-            None, None, "1999-01-01", 6.55957)
+            None, None, "2002-03", 6.55957)
 
     def test_the_fields_sit_right_after_withdrawn_date_in_the_files_style(self):
         # A null withdrawn_date (ADR 0018) is an anchor too.
@@ -143,3 +144,52 @@ class TestCheckFails:
         assert run("--registry", reg, "--facts", fx).returncode == 0
         assert reg.read_text(encoding="utf-8") == REGISTRY_TEXT
         assert set(stripped.splitlines()) <= set(REGISTRY_TEXT.splitlines())
+
+
+HISTORICAL_RECORDS = {r["code"]: r for r in REGISTRY["historical_non_iso"]}
+# Every List Three text that is not a single month, and the month its range ends on (ADR 0018's parsing rules).
+RANGE_TEXT_ENDS = {
+    "1989 to 1990": "1990-12", "1978 to 1981": "1981-12", "1990-07 to 1990-09": "1990-09", "1989-1990": "1990-12"}
+
+
+class TestCodeLifetime:
+    """ADR 0006 as amended in v1.10.0 (owner decision O2): the fill writes code_lifetime.to; `from` is never touched."""
+
+    def test_withdrawn_to_is_iso_withdrawn_to(self):
+        for code, rec in WITHDRAWN.items():
+            assert rec["code_lifetime"] == {"from": None, "to": rec["iso_withdrawn"]["to"]}, code
+
+    def test_every_range_text_ends_on_its_last_month(self):
+        ranges = {c: r for c, r in WITHDRAWN.items() if len(r["iso_withdrawn"]["text"]) != 7}
+        assert len(ranges) == 16
+        for code, rec in ranges.items():
+            assert rec["code_lifetime"]["to"] == RANGE_TEXT_ENDS[rec["iso_withdrawn"]["text"]], code
+
+    def test_historical_to_is_cldrs_or_null(self):
+        for code, rec in HISTORICAL_RECORDS.items():
+            cldr = (rec["origin"] or {}).get("cldr")
+            assert rec["code_lifetime"]["to"] == (cldr["to"] if cldr else None), code
+        assert HISTORICAL_RECORDS["MXN_OLD"]["code_lifetime"] == {"from": None, "to": None}
+        assert HISTORICAL_RECORDS["MCF"]["code_lifetime"] == {"from": None, "to": "2002-02-17"}
+
+    def test_check_fails_on_a_hand_edit_of_to(self, tmp_path):
+        bad = REGISTRY_TEXT.replace('        "code": "FRF",\n        "code_lifetime": {"from": null, "to": "2002-03"},',
+                                    '        "code": "FRF",\n        "code_lifetime": {"from": null, "to": "2002-04"},', 1)
+        assert bad != REGISTRY_TEXT
+        reg, fx = TestCheckFails()._copy(tmp_path, text=bad)
+        assert run("--check", "--registry", reg, "--facts", fx).returncode == 1
+
+    def test_check_fails_on_a_hand_edit_of_a_historical_to(self, tmp_path):
+        bad = REGISTRY_TEXT.replace('    "code": "MCF",\n    "code_lifetime": {"from": null, "to": "2002-02-17"},',
+                                    '    "code": "MCF",\n    "code_lifetime": {"from": null, "to": "1999-01-01"},', 1)
+        assert bad != REGISTRY_TEXT
+        reg, fx = TestCheckFails()._copy(tmp_path, text=bad)
+        assert run("--check", "--registry", reg, "--facts", fx).returncode == 1
+
+    def test_from_is_never_touched(self, tmp_path):
+        text = REGISTRY_TEXT.replace('        "code": "FRF",\n        "code_lifetime": {"from": null,',
+                                     '        "code": "FRF",\n        "code_lifetime": {"from": "1960-01-01",', 1)
+        reg, fx = TestCheckFails()._copy(tmp_path, text=text)
+        assert run("--registry", reg, "--facts", fx).returncode == 0
+        assert '"code": "FRF",\n        "code_lifetime": {"from": "1960-01-01", "to": "2002-03"},' in reg.read_text(
+            encoding="utf-8")

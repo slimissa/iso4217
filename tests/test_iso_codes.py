@@ -324,10 +324,10 @@ class TestWithdrawn:
         assert bgn["replaced_by"] == "EUR"
         assert bgn["conversion_rate"] == 1.95583
         # v1.10.0 (ADR 0018): 2026-01-01 is the changeover day; the lev's last legal-tender day needs the Bulgarian
-        # National Bank's document, so it is null until then. code_lifetime keeps its end (ADR 0006 is not revised yet).
+        # National Bank's document, so it is null until then. code_lifetime.to is ISO's month (ADR 0006 amended, v1.10.0).
         assert (bgn["legal_tender_end"], bgn["withdrawn_date"], bgn["recheck_date"]) == (None, None, "2027-06-30")
         assert bgn["iso_withdrawn"]["text"] == "2026-01"
-        assert bgn["code_lifetime"] == {"from": None, "to": "2026-01-01"}
+        assert bgn["code_lifetime"] == {"from": None, "to": "2026-01"}
         # Same shape as HRK, the previous euro changeover.
         assert list(bgn) == list(_withdrawn(r, "HRK"))
 

@@ -252,7 +252,7 @@ non_iso     cryptocurrencies[], stablecoins[], commodities[], special_purpose[]
 ```json
 {
   "code": "ATS",
-  "code_lifetime": { "from": null, "to": "1999-01-01" },
+  "code_lifetime": { "from": null, "to": "2002-03" },
   "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:ATS",
   "numeric": "040",
   "name": "Austrian Schilling",
@@ -305,7 +305,7 @@ Non-ISO fields vary by type; [`schema.json`](./schema.json) is the authority.
 | `pegged_to`, `peg_type`, `pegged_since`, `peg_rate`, `peg_band_pct` | active | Peg description. Meaningful only when `pegged_to` is set. |
 | `countries[]` | active | Countries that use the currency, each with a `relationship`. Exactly one is `issuing`. |
 | `note` | some | Free-text provenance or caveat. |
-| `code_lifetime` | withdrawn | `{from, to}`. See [Known limitations](#known-limitations). |
+| `code_lifetime` | withdrawn, historical_non_iso | `{from, to}`. `to` is ISO's month, `iso_withdrawn.to` (ADR 0006 amended in v1.10.0); in `historical_non_iso` it is the record's own source's end (Unicode CLDR's `to`) or null. See [Known limitations](#known-limitations). |
 | `iso_withdrawn`, `iso_entries` | withdrawn | When ISO moved the code to List Three: its `WthdrwlDt`, copied exactly, with `from`/`to` months, and every List Three entry for the code. See [ADR 0018](./docs/decisions/withdrawal-dates.md). |
 | `legal_tender_end`, `legal_tender_end_source`, `recheck_date` | withdrawn, historical_non_iso | The issuer's last legal-tender day and the document that states it, or null with the date to look again. Never derived from ISO's month. |
 | `withdrawn_date` | withdrawn, historical_non_iso | Deprecated alias of `legal_tender_end` (null where that is null); removed in v2.0.0. |

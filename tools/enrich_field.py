@@ -111,13 +111,14 @@ def derive_source_url(entry: dict, data: dict) -> str:
 
 def derive_code_lifetime(entry: dict, data: dict) -> dict:
     """
-    { from, to }. `to` mirrors withdrawn_date. `from` is null unless a
-    primary source documents the assignment date — the registry does not
-    have that table, so every value is null for now.
+    { from, to }. `to` is the end of ISO's listing, iso_withdrawn.to (a YYYY-MM month; ADR 0006 as amended in v1.10.0),
+    or null where the record has no iso_withdrawn. tools/fill_iso_withdrawn.py writes it; this is the same rule.
+    `from` is null unless a primary source documents the assignment date — the registry does not have that table, so
+    every value is null for now.
     """
     return {
         "from": None,
-        "to": entry.get("withdrawn_date"),
+        "to": (entry.get("iso_withdrawn") or {}).get("to"),
     }
 
 
@@ -304,9 +305,9 @@ def recheck_numeric_reused(data: dict) -> list[str]:
 
 
 def recheck_code_lifetime(data: dict) -> list[str]:
-    # `from` stays null until a primary source documents an assignment date (ADR 0006). `to` equals withdrawn_date where
-    # that is set; where ADR 0018 made withdrawn_date null, `to` keeps its v1.9.7 value until ADR 0006 is revised, so
-    # there is nothing to derive it from and it is not re-checked.
+    # `from` stays null until a primary source documents an assignment date (ADR 0006). `to` equals iso_withdrawn.to, a
+    # month (ADR 0006 as amended in v1.10.0); tools/fill_iso_withdrawn.py writes it, and this re-check catches a hand edit
+    # in the --check run of this tool too.
     out = []
     for e in data["currencies"]["withdrawn"]:
         lt = e.get("code_lifetime")
@@ -314,8 +315,9 @@ def recheck_code_lifetime(data: dict) -> list[str]:
             continue
         if lt.get("from") is not None:
             out.append(f"{e['code']}: code_lifetime.from is {lt['from']!r}; no primary source table exists, so it derives null")
-        if e.get("withdrawn_date") is not None and lt.get("to") != e["withdrawn_date"]:
-            out.append(f"{e['code']}: code_lifetime.to is {lt.get('to')!r}, withdrawn_date is {e['withdrawn_date']!r}")
+        iso_to = (e.get("iso_withdrawn") or {}).get("to")
+        if iso_to is not None and lt.get("to") != iso_to:
+            out.append(f"{e['code']}: code_lifetime.to is {lt.get('to')!r}, iso_withdrawn.to is {iso_to!r}")
     return out
 
 

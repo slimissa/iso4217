@@ -64,3 +64,26 @@ currency within a single amendment. There is no reliable mapping.
 - `iso4217.json` — the 135 withdrawn entries
 - `docs/PROVENANCE.md` — where assignment dates come from when known
 - ADR 0001 — withdrawn code conventions
+## Amendment 1 (v1.10.0): `to` is a fact of ISO's lists
+
+**Status:** Proposed (owner decision O2, 2026-11-30)
+
+ADR 0018 split `withdrawn_date` into what ISO says (`iso_withdrawn`, from List Three) and what the issuer says
+(`legal_tender_end`, sourced or null), and made `withdrawn_date` an alias of the second. That left this ADR ambiguous:
+`from` describes the code (its assignment in ISO 4217) while `to` was "identical to `withdrawn_date`", now a legal-tender
+day. A code's lifetime is a fact of ISO's lists, so both ends now describe the code.
+
+- **`currencies.withdrawn`:** `code_lifetime.to` equals `iso_withdrawn.to`, a month (`YYYY-MM`), the end of ISO's listing
+  as List Three gives it. A range text ("1989 to 1990", "1990-07 to 1990-09") ends at its last month (ADR 0018's parsing
+  rules). The schema accepts a month for `to` since 1.7.0; a full date is still valid where a source gives one.
+- **`historical_non_iso`:** no ISO list, so `to` is null unless the record's own source states an end. A code Unicode CLDR
+  lists takes CLDR's `to` (`origin.cldr.to`), as CLDR writes it. MXN_OLD's source, ADR 0001, states none: null.
+- **`from` is unchanged:** null everywhere, for the reasons above.
+- **Written by a tool:** `tools/fill_iso_withdrawn.py` writes `to` with `iso_withdrawn` and `iso_entries`. Its `--check`
+  runs in CI and in the release gate, and `enrich_field.py --field code_lifetime --check` re-derives the same rule. No
+  value is edited by hand.
+- **No longer true:** "`to` is identical to `withdrawn_date`". `withdrawn_date` is ADR 0018's deprecated alias of
+  `legal_tender_end`; it is a different fact and may differ from `to` or be null.
+
+In v1.10.0 this changed `code_lifetime.to` on 134 records: the 128 withdrawn records already there (from a day to a month)
+and the six `historical_non_iso` records (five to CLDR's `to`, MXN_OLD to null). The CHANGELOG lists every value.

@@ -41,7 +41,7 @@ class TestCUC:
     def test_the_day_is_the_one_amendment_178_states(self):
         cuc = WITHDRAWN["CUC"]
         assert cuc["withdrawn_date"] == "2021-06-30"
-        assert cuc["code_lifetime"] == {"from": None, "to": "2021-06-30"}
+        assert cuc["code_lifetime"] == {"from": None, "to": "2021-06"}  # ISO's month (ADR 0006 amended, v1.10.0)
 
     def test_replaced_by_cup_at_the_rate_of_resolucion_177(self):
         cuc = WITHDRAWN["CUC"]
@@ -72,7 +72,7 @@ class TestUSS:
     def test_the_day_is_the_date_of_amendment_158_with_immediate_effect(self):
         uss = WITHDRAWN["USS"]
         assert uss["withdrawn_date"] == "2014-03-28"
-        assert uss["code_lifetime"] == {"from": None, "to": "2014-03-28"}
+        assert uss["code_lifetime"] == {"from": None, "to": "2014-03"}  # ISO's month (ADR 0006 amended, v1.10.0)
 
     def test_replaced_by_usd_one_for_one_as_a_funds_code(self):
         uss = WITHDRAWN["USS"]
@@ -109,7 +109,7 @@ class TestANG:
     def test_the_day_is_the_last_day_of_cash_payment_in_naf(self):
         ang = WITHDRAWN["ANG"]
         assert ang["withdrawn_date"] == "2025-06-30"
-        assert ang["code_lifetime"] == {"from": None, "to": "2025-06-30"}
+        assert ang["code_lifetime"] == {"from": None, "to": "2025-03"}  # ISO's month (ADR 0006 amended, v1.10.0)
 
     def test_replaced_by_xcg_one_for_one(self):
         ang = WITHDRAWN["ANG"]
