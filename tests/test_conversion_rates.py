@@ -21,9 +21,12 @@ ONE_FOR_ONE = {
     "CHC": "WIR Franc (for electronic) to WIR Franc (CHW, a List One funds code): a funds code of the same currency",
 }
 NULLED = {"BRN", "YUM", "AOK", "CSK", "CSJ", "GNE", "GWE", "GNS", "ECV", "ZWL", "ZWC", "BUK", "DDM", "TPE", "VNC", "CSD",
-          "MTP", "MVQ", "MZE", "RHD", "SUR", "ZAL", "ALK", "ISJ", "LSM", "XEU", "XFO", "XFU", "XRE", "YUG", "YUO"}
+          "MTP", "MVQ", "MZE", "RHD", "SUR", "ZAL", "ALK", "ISJ", "LSM", "XEU", "XFO", "XFU", "XRE"}
+# A2 also nulled YUG and YUO; A3 removed both records (owner decision O3, no source for their existence).
 # Null from the start, not a former placeholder: v1.10.0 (A3) adds AYM with List Three's facts only (owner decision O1).
 NULL_FROM_THE_START = {"AYM"}
+# Null because the record it pointed to was removed in A3: YUR's successor, YUO.
+NULL_TARGET_REMOVED = {"YUR"}
 
 
 def test_only_the_justified_rates_of_one_remain():
@@ -31,10 +34,10 @@ def test_only_the_justified_rates_of_one_remain():
 
 
 def test_the_nulls_are_exactly_the_former_placeholders():
-    assert {c for c, r in RECORDS.items() if r["conversion_rate"] is None} == NULLED | NULL_FROM_THE_START
+    assert {c for c, r in RECORDS.items() if r["conversion_rate"] is None} == NULLED | NULL_FROM_THE_START | NULL_TARGET_REMOVED
 
 
-@pytest.mark.parametrize("code", sorted(NULLED | NULL_FROM_THE_START))
+@pytest.mark.parametrize("code", sorted(NULLED | NULL_FROM_THE_START | NULL_TARGET_REMOVED))
 def test_each_null_says_why(code):
     assert "conversion_rate is null" in RECORDS[code]["note"]
 

@@ -77,8 +77,9 @@ RATE_NULL = '        "conversion_rate": {\n          "oneOf": [\n            {"t
 MKD_REUSED = '"code": "MKD",\n        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:MKD",\n        "numeric_reused": false,'
 
 FRF_ISO = '"iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},\n        "iso_entries": [\n          {"entity": "ANDORRA", "numeric": "250"'
-# Since A2 patch 04, ADF is in the top-level historical_non_iso list (4-space indent).
-ADF_DATE = '    "name": "Andorran Franc",\n    "minor_units": 2,\n    "symbol": "F",\n    "entity": "France",\n    "synthetic": false,\n'
+# Since A2 patch 04 the codes ISO never listed are in the top-level historical_non_iso list (4-space indent). A3 removed
+# ADF (no source for its existence); these mutants use MCF, which CLDR lists.
+ADF_DATE = '    "name": "Monégasque Franc",\n    "minor_units": 2,\n    "symbol": "F",\n    "entity": "France",\n    "synthetic": false,\n'
 MONTH = '"pattern": "^\\\\d{4}-(0[1-9]|1[0-2])$",\n              "description": "First month'
 
 MUTANTS = [
@@ -154,7 +155,7 @@ MUTANTS = [
       [(REL, '    run_gate_step "fill_iso_withdrawn.py --check"   python3 tools/fill_iso_withdrawn.py --check\n', "")],
       "python3 tools/check_audit_table.py", kind="shell"),
     # -- a06: the List Three parity test ----------------------------------------------------------------------------------
-    M("A21-iso-claim-on-a-non-list-three-code", "a06", "ADF, which List Three does not list, carries an iso_withdrawn",
+    M("A21-iso-claim-on-a-non-list-three-code", "a06", "MCF, which List Three does not list, carries an iso_withdrawn",
       [(REG, ADF_DATE, ADF_DATE.replace('"synthetic": false,\n',
         '"synthetic": false,\n    "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},\n'))],
       PARITY3, ""),
@@ -209,8 +210,8 @@ MUTANTS = [
     M("B10-cuc-day-cites-the-gaceta", "b03", "CUC's day cites the Gaceta, which states no day",
       [(REG, '"legal_tender_end_source": "' + A178 + '"', '"legal_tender_end_source": "https://www.gacetaoficial.gob.cu/"')],
       LTE_T, "cucs_day"),
-    M("B11-historical-record-keeps-iso-org", "b04", "ADF keeps an iso.org source_url in historical_non_iso",
-      [(REG, '    "code": "ADF",\n', '    "code": "ADF",\n    "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:ADF",\n')],
+    M("B11-historical-record-keeps-iso-org", "b04", "MCF keeps an iso.org source_url in historical_non_iso",
+      [(REG, '    "code": "MCF",\n', '    "code": "MCF",\n    "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:MCF",\n')],
       PARITY3, "no_iso_claim"),
     M("B12-mxn-old-not-synthetic", "b04", "MXN_OLD loses its synthetic flag",
       [(REG, '    "synthetic": true,\n', '    "synthetic": false,\n')],

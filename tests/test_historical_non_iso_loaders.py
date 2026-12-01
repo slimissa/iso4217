@@ -78,10 +78,10 @@ def test_a_withdrawn_record_may_be_replaced_by_a_historical_code():
 def test_enrich_field_leaves_the_section_alone(tmp_path, field):
     # Every enrichment is an ISO derivation (classification, numeric reuse, an iso.org source_url, code_lifetime):
     # none applies to a code ISO never listed. A registry with a historical record must check clean in every mode.
-    # Since A2 patch 04 the real registry carries the section (11 records, none with a source_url or classification),
-    # so a mode that walked it would have something to insert and its --check would fail.
+    # Since A2 patch 04 the real registry carries the section (6 records since A3, none with a source_url or
+    # classification), so a mode that walked it would have something to insert and its --check would fail.
     reg = ROOT / "iso4217.json"
-    assert len(json.loads(reg.read_text(encoding="utf-8"))["historical_non_iso"]) == 11
+    assert len(json.loads(reg.read_text(encoding="utf-8"))["historical_non_iso"]) == 6
     assert ef.main(["--field", field, "--check", "--registry", str(reg), "--quiet"]) == 0
 
 

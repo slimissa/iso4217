@@ -23,7 +23,8 @@ FACTS = json.loads((ROOT / "tests" / "fixtures" / "six_list_three_facts.json").r
 WITHDRAWN = {c["code"]: c for c in REGISTRY["currencies"]["withdrawn"]}
 # The 11 codes List Three does not list moved to the top-level historical_non_iso list in v1.10.0 (A2, ADR 0018).
 NOT_IN_LIST_THREE: set[str] = set()
-HISTORICAL = {"ADF", "MCF", "SML", "VAL", "ARL", "ARM", "MKN", "YUG", "YUO", "YUR", "MXN_OLD"}
+# v1.10.0 A3 (owner decision O3): ADF, SML, VAL, YUG and YUO were removed, no source for their existence.
+HISTORICAL = {"MCF", "ARL", "ARM", "MKN", "YUR", "MXN_OLD"}
 
 
 def run(*args) -> subprocess.CompletedProcess:

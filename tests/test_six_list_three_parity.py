@@ -94,8 +94,10 @@ HISTORICAL = {h["code"]: h for h in REGISTRY.get("historical_non_iso", [])}
 class TestHistoricalNonIso:
     """ADR 0018: the codes ISO never listed live in the top-level historical_non_iso list and make no ISO claim."""
 
-    def test_they_are_the_eleven_codes_list_three_does_not_list(self):
-        assert set(HISTORICAL) == {"ADF", "MCF", "SML", "VAL", "ARL", "ARM", "MKN", "YUG", "YUO", "YUR", "MXN_OLD"}
+    def test_they_are_the_codes_list_three_does_not_list_that_have_a_source(self):
+        # A2 moved 11 codes here; A3 (owner decision O3) removed the five Unicode CLDR does not list either.
+        assert set(HISTORICAL) == {"MCF", "ARL", "ARM", "MKN", "YUR", "MXN_OLD"}
+        assert not {"ADF", "SML", "VAL", "YUG", "YUO"} & (set(HISTORICAL) | set(WITHDRAWN) | set(ACTIVE))
 
     @pytest.mark.parametrize("code", sorted(HISTORICAL))
     def test_each_is_absent_from_list_three_and_from_withdrawn(self, code):
@@ -107,12 +109,18 @@ class TestHistoricalNonIso:
         assert mxn["origin"]["source"].endswith("/docs/decisions/withdrawn-codes.md")
         assert "MXP" in ROWS  # what it stands for is in List Three
 
-    def test_the_other_ten_have_no_source_for_their_existence(self):
-        # The repository's history (CHANGELOG 1.3.0, tools/parse_source.py, the ADRs) names no source for these
-        # codes; ADR 0018 says such a code is removed, but removal is the owner's call (A2 brief, D2). Kept, origin null.
-        nulls = {c for c, h in HISTORICAL.items() if h["origin"] is None}
-        assert nulls == set(HISTORICAL) - {"MXN_OLD"}
-        assert all(HISTORICAL[c]["synthetic"] is False and HISTORICAL[c]["iso_equivalent"] is None for c in nulls)
+    def test_the_others_cite_unicode_cldr_at_a_release_tag(self):
+        # Owner decision O3: a code CLDR lists cites CLDR at a pinned release tag, never a branch; the rest were removed.
+        for code, h in HISTORICAL.items():
+            if code == "MXN_OLD":
+                continue
+            o = h["origin"]
+            assert o["text"] == "Unicode CLDR currency code, not ISO 4217", code
+            assert re.fullmatch(r"https://github\.com/unicode-org/cldr/blob/release-49/common/bcp47/currency\.xml#L\d+",
+                                o["source"]), code
+            assert re.fullmatch(r"https://github\.com/unicode-org/cldr/blob/release-49/common/supplemental/"
+                                r"supplementalData\.xml#L\d+", o["cldr"]["dates_source"]), code
+            assert h["synthetic"] is False and h["iso_equivalent"] is None, code
 
     @pytest.mark.parametrize("code", sorted(HISTORICAL))
     def test_no_day_without_an_issuer_source(self, code):
