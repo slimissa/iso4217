@@ -105,7 +105,21 @@ LOOKUP_FIELDS: tuple[str, ...] = (
     "pegged_to",
     "peg_type",
     "peg_rate",
+    # v1.10.0 (ADR 0018), the same ten columns the exports append:
+    "iso_withdrawn_text",
+    "iso_withdrawn_from",
+    "iso_withdrawn_to",
+    "legal_tender_end",
+    "legal_tender_end_source",
+    "recheck_date",
+    "withdrawn_date",
+    "code_lifetime_to",
+    "replaced_by",
+    "conversion_rate",
 )
+
+# The ADR 0018 fields: null (JSON null, an empty text cell) on an active currency and wherever the registry has none.
+ADR0018_FIELDS: tuple[str, ...] = LOOKUP_FIELDS[11:]
 
 LIST_DEFAULT_COLUMNS: tuple[str, ...] = (
     "code",
@@ -263,7 +277,23 @@ def _field_value(c: Currency, field: str, registry: CurrencyRegistry) -> Any:
     if field == "peg_rate":
         # Keep the float for JSON; text formatters turn None into ''.
         return c.peg_rate if c.peg_rate is not None else ""
+    if field in ADR0018_FIELDS:
+        return _adr0018_value(c, field, registry)
     raise KeyError(field)
+
+
+def _adr0018_value(c: Currency, field: str, registry: CurrencyRegistry) -> Any:
+    """One ADR 0018 field as the exports write it: None where null (and on every active currency), a rate as a float."""
+    if not registry.withdrawn(c.code):
+        return None
+    d = c.to_dict()
+    if field.startswith("iso_withdrawn_"):
+        return (d.get("iso_withdrawn") or {}).get(field[len("iso_withdrawn_"):])
+    if field == "code_lifetime_to":
+        return (d.get("code_lifetime") or {}).get("to")
+    if field == "conversion_rate":
+        return None if d.get("conversion_rate") is None else float(d["conversion_rate"])
+    return d.get(field)
 
 
 def _cell_str(value: Any) -> str:

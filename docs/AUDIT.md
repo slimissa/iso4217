@@ -50,6 +50,7 @@ validator that runs nowhere validates nothing. One exception to "read and report
 | `check_rules_refs.py` | — | version-and-hygiene.yml | yes |
 | `check_amendments.py` | — | monitor-amendments.yml | — |
 | `check_cross_language.sh` | — | validate.yml | yes |
+| `check_sql_dialects.py` | — | validate.yml | — |
 | `check_release_claims.py` | — | version-and-hygiene.yml | yes |
 | `check_js_lint.sh` | — | validate.yml | yes |
 | `check_formatting.sh` | — | validate.yml | yes |
@@ -93,6 +94,8 @@ Producers and enrichment tools missing from CI or the gate (rule 8 scope):
 Validators missing from CI or the gate:
 
 - `check_amendments.py`: not in the gate
+- `check_sql_dialects.py`: not in the gate (v1.10.0): it needs PostgreSQL and MySQL servers, which the `check-sql-dialects`
+  job of validate.yml starts; its SQLite leg runs in the gate through `tests/test_exports_cross_format.py`
 - `check_cross_language.sh`: not in CI (in CI since v1.9.7: the `cross-language` job of validate.yml)
 - `check_release_claims.py`: in CI (the Windows job of version-and-hygiene.yml); since v1.10.0 a released version's claims
   are checked at its tag, so later trees do not turn that job red

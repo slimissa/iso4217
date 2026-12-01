@@ -1062,6 +1062,8 @@ class TestCrossCheckWithExports:
         rows like ADA and BTC into the ISO comparison."""
         _, out, _ = run_cli(["list", "--all", "--tsv"])
         _, export_rows = self._parse_tsv(self.TSV_PATH)
+        # v1.10.0: the exports also carry historical_non_iso rows, which the CLI does not list (yet).
+        export_rows = [r for r in export_rows if r[6] in ("active", "withdrawn")]
         export_codes = {r[0] for r in export_rows}
         actual = list(csv.reader(io.StringIO(out), delimiter="\t"))[1:]
         actual_iso = [r for r in actual if r[0] in export_codes]

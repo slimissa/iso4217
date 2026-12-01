@@ -257,8 +257,9 @@ class TestConstants:
         assert DIALECT_FILES["european"] == "iso4217.european.csv"
         assert DIALECT_FILES["tsv"] == "iso4217.tsv"
 
-    def test_columns_has_eleven(self):
-        assert len(COLUMNS) == 11
+    def test_columns_has_twenty_one(self):
+        # v1.10.0: the eleven v1.9 columns, then ADR 0018's ten, appended (ADR 0018 "Exports").
+        assert len(COLUMNS) == 21
 
     def test_columns_first_seven_match_sql_export(self):
         """The first seven columns must be identical to the SQL export's,
@@ -274,8 +275,11 @@ class TestConstants:
         )
         assert COLUMNS[:7] == expected
 
-    def test_columns_last_four_are_peg_metadata(self):
-        assert COLUMNS[7:] == ("is_independent", "pegged_to", "peg_type", "peg_rate")
+    def test_columns_eight_to_eleven_are_peg_metadata(self):
+        assert COLUMNS[7:11] == ("is_independent", "pegged_to", "peg_type", "peg_rate")
+
+    def test_the_last_ten_are_adr_0018s_in_the_sql_order(self):
+        assert COLUMNS[11:] == ("iso_withdrawn_text", "iso_withdrawn_from", "iso_withdrawn_to", "legal_tender_end", "legal_tender_end_source", "recheck_date", "withdrawn_date", "code_lifetime_to", "replaced_by", "conversion_rate")
 
     def test_bom_only_on_excel_dialect(self):
         for name, has_bom in DIALECT_BOM.items():
@@ -313,8 +317,8 @@ class TestCurrencyRow:
         b = _build_row(code="EUR", numeric_code="978", name="Euro")
         assert a != b
 
-    def test_as_tuple_has_eleven_fields(self):
-        assert len(_build_row().as_tuple()) == 11
+    def test_as_tuple_has_twenty_one_fields(self):
+        assert len(_build_row().as_tuple()) == 21
 
     def test_as_tuple_order_matches_columns(self):
         row = _build_row(
@@ -342,6 +346,7 @@ class TestCurrencyRow:
             "P",
             "single",
             "1.0",
+            "", "", "", "", "", "", "", "", "", "",  # the ADR 0018 columns default to null (v1.10.0)
         )
 
 
@@ -1329,6 +1334,7 @@ class TestRealProject:
         expected = (
             len(registry["currencies"]["active"])
             + len(registry["currencies"]["withdrawn"])
+            + len(registry["historical_non_iso"])  # v1.10.0: back in the export
         )
         path = PROJECT_ROOT / DIALECT_FILES[dialect]
         content = path.read_text(encoding="utf-8").lstrip("\ufeff")
@@ -1651,9 +1657,10 @@ class TestRealProjectDataIntegrity:
                     r["code"], ch
                 )
 
-    def test_all_statuses_are_active_or_withdrawn(self):
+    def test_all_statuses_are_active_withdrawn_or_historical(self):
+        # v1.10.0: historical_non_iso rows are back, in the same table (ADR 0018 "Exports").
         for r in self._all_rows():
-            assert r["status"] in ("active", "withdrawn"), r["code"]
+            assert r["status"] in ("active", "withdrawn", "historical_non_iso"), r["code"]
 
     def test_all_is_independent_values_are_lowercase_boolean(self):
         for r in self._all_rows():
@@ -1717,6 +1724,8 @@ class TestRealProjectFullComparison:
         for status_key in ("active", "withdrawn"):
             for c in registry["currencies"][status_key]:
                 source[c["code"]] = (c, status_key)
+        for c in registry["historical_non_iso"]:  # v1.10.0
+            source[c["code"]] = (c, "historical_non_iso")
 
         with open(
             PROJECT_ROOT / "iso4217.csv", encoding="utf-8", newline=""
@@ -1753,6 +1762,20 @@ class TestRealProjectFullComparison:
             expected_rate = "" if src_rate is None else repr(float(src_rate))
             assert r["peg_rate"] == expected_rate, code
 
+            # v1.10.0, ADR 0018: empty is the null, and an active row has none of these fields.
+            iso = src.get("iso_withdrawn") or {}
+            want = {
+                "iso_withdrawn_text": iso.get("text"), "iso_withdrawn_from": iso.get("from"),
+                "iso_withdrawn_to": iso.get("to"), "legal_tender_end": src.get("legal_tender_end"),
+                "legal_tender_end_source": src.get("legal_tender_end_source"),
+                "recheck_date": src.get("recheck_date"), "withdrawn_date": src.get("withdrawn_date"),
+                "code_lifetime_to": (src.get("code_lifetime") or {}).get("to") if expected_status != "active" else None,
+                "replaced_by": src.get("replaced_by"),
+                "conversion_rate": None if src.get("conversion_rate") is None else repr(float(src["conversion_rate"])),
+            }
+            for col, value in want.items():
+                assert r[col] == ("" if value is None else value), (code, col)
+
     def test_no_json_entries_missing_from_csv(self):
         registry = json.loads(
             (PROJECT_ROOT / "iso4217.json").read_text(encoding="utf-8")
@@ -1761,6 +1784,7 @@ class TestRealProjectFullComparison:
         for status_key in ("active", "withdrawn"):
             for c in registry["currencies"][status_key]:
                 all_json_codes.add(c["code"])
+        all_json_codes |= {c["code"] for c in registry["historical_non_iso"]}  # v1.10.0
         with open(
             PROJECT_ROOT / "iso4217.csv", encoding="utf-8", newline=""
         ) as f:

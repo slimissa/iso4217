@@ -190,7 +190,9 @@ class TestReadmeCounts:
             f"{cls.count('indexation')} indexation |",
             f"| Withdrawn ISO currencies | {w} |",
             f"| Pegged active currencies | {len(pegged)} | {len(single)} single-anchor",
-            f"{a + w} rows: {a} active and {w} withdrawn.",
+            # v1.10.0 (A3): the Parquet file carries historical_non_iso rows again.
+            f"{a + w + len(REGISTRY['historical_non_iso'])} rows: {a} active, {w} withdrawn and "
+            f"{len(REGISTRY['historical_non_iso'])} `historical_non_iso`.",
             f"is null for all {w} withdrawn entries.",
         ):
             self._expect(phrase)

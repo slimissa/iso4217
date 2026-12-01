@@ -11,10 +11,11 @@ Generates four dialect-specific flat files at the repository root:
 Design invariants
 -----------------
 - **Every row is sorted by currency code, ascending.** Active rows first,
-  then withdrawn. Determinism is required so that CI diffing (--check mode)
+  then withdrawn, then (v1.10.0) historical_non_iso. Determinism is required so that CI diffing (--check mode)
   has no false positives.
 
-- **Non-ISO entries are excluded.** Active + withdrawn ISO 4217 only.
+- **Non-ISO instruments are excluded.** Active + withdrawn ISO 4217 and
+  (v1.10.0) the historical_non_iso codes.
   Crypto, stablecoins, commodities, and special-purpose codes belong in a
   future `non_iso_instruments` export (v1.6.0+), not in this seed.
 
@@ -41,7 +42,8 @@ Design invariants
 
 Schema
 ------
-Eleven columns, all dialects, same names, same order:
+Twenty-one columns, all dialects, same names, same order. The first eleven
+(v1.9):
 
     code            ISO 4217 alphabetic code (e.g. USD)
     numeric_code    ISO 4217 numeric code as text (preserves leading zeros)
@@ -55,13 +57,31 @@ Eleven columns, all dialects, same names, same order:
     peg_type        'single', 'basket', 'undisclosed', or empty
     peg_rate        Anchor rate, or empty for basket/undisclosed pegs
 
+Then the ten ADR 0018 columns (v1.10.0), empty (null) on active rows and
+wherever the registry has no value; never a placeholder:
+
+    iso_withdrawn_text       List Three's WthdrwlDt, exactly (withdrawn rows)
+    iso_withdrawn_from       First month it covers, YYYY-MM
+    iso_withdrawn_to         Last month it covers, YYYY-MM
+    legal_tender_end         Last legal-tender day, YYYY-MM-DD, issuer-sourced
+    legal_tender_end_source  The issuer document's URL
+    recheck_date             When a null legal_tender_end is looked at again
+    withdrawn_date           Deprecated alias of legal_tender_end
+    code_lifetime_to         End of the code's lifetime (ADR 0006): YYYY-MM
+    replaced_by              Code of the replacement currency
+    conversion_rate          Units of this currency per unit of replaced_by
+
+Rows: active, then withdrawn, then (v1.10.0) historical_non_iso, each
+sorted by code. CSV cannot tell an empty string from a null; for `symbol`
+and `entity` an empty field is "", for every ADR 0018 column it is null.
+
 The first seven columns have the same names as the SQL export's columns, so
 a join between the two exports is a straight comparison on `code`. The CSV
-export adds the four peg columns SQL deliberately omits; the SQL export
-carries withdrawn/replacement metadata the CSV export deliberately omits.
+export adds the four peg columns SQL deliberately omits; both carry the
+same ten ADR 0018 columns (v1.10.0).
 
-Deliberately excluded: countries, central banks, withdrawn-date and
-replacement metadata, notes, and non-ISO instruments.
+Deliberately excluded: countries, central banks, notes, iso_entries,
+historical_non_iso's origin, and non-ISO instruments.
 
 BOM policy
 ----------
@@ -104,6 +124,7 @@ import csv
 import io
 import json
 import os
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -170,6 +191,17 @@ COLUMNS: tuple[str, ...] = (
     "pegged_to",
     "peg_type",
     "peg_rate",
+    # v1.10.0 (ADR 0018), appended so positional readers of the first eleven keep working:
+    "iso_withdrawn_text",
+    "iso_withdrawn_from",
+    "iso_withdrawn_to",
+    "legal_tender_end",
+    "legal_tender_end_source",
+    "recheck_date",
+    "withdrawn_date",
+    "code_lifetime_to",
+    "replaced_by",
+    "conversion_rate",
 )
 
 # Exit codes (aligned with export_sql.py, refresh_market_caps.py, and
@@ -196,7 +228,7 @@ class CurrencyRow:
     "3.6725" stays "3.6725" and never becomes "3.6725000000000003".
 
     Frozen so rows can be put in sets or dicts without surprises.
-    `status` is either "active" or "withdrawn".
+    `status` is "active", "withdrawn" or (v1.10.0) "historical_non_iso".
     """
     code: str
     numeric_code: str
@@ -209,6 +241,17 @@ class CurrencyRow:
     pegged_to: str
     peg_type: str
     peg_rate: str
+    # ADR 0018 (v1.10.0), in ADR0018_COLUMNS order; "" is the null.
+    iso_withdrawn_text: str = ""
+    iso_withdrawn_from: str = ""
+    iso_withdrawn_to: str = ""
+    legal_tender_end: str = ""
+    legal_tender_end_source: str = ""
+    recheck_date: str = ""
+    withdrawn_date: str = ""
+    code_lifetime_to: str = ""
+    replaced_by: str = ""
+    conversion_rate: str = ""
 
     def as_tuple(self) -> tuple[str, ...]:
         """Return the row as a tuple in COLUMNS order."""
@@ -224,6 +267,7 @@ class CurrencyRow:
             self.pegged_to,
             self.peg_type,
             self.peg_rate,
+            *(getattr(self, c) for c in ADR0018_COLUMNS),
         )
 
 
@@ -248,6 +292,10 @@ class Registry:
         return sum(1 for r in self.rows if r.status == "withdrawn")
 
     @property
+    def historical_count(self) -> int:
+        return sum(1 for r in self.rows if r.status == "historical_non_iso")
+
+    @property
     def total_count(self) -> int:
         return len(self.rows)
 
@@ -259,6 +307,85 @@ class Registry:
 def _fatal(msg: str) -> None:
     print(f"FATAL: {msg}", file=sys.stderr)
     sys.exit(EXIT_FATAL)
+
+
+# ---------------------------------------------------------------------------
+# ADR 0018 columns (v1.10.0)
+# ---------------------------------------------------------------------------
+# The same ten columns, in the same order, in every export: SQL, CSV/TSV and Parquet. This function is duplicated in
+# tools/export_sql.py, tools/export_csv.py and tools/export_parquet.py on purpose (the exporters share no code; see
+# load_registry), and tests/test_exports_cross_format.py proves the three agree on every row, nulls included.
+# Values are native here: None is the null (SQL NULL, an empty CSV field, a Parquet null).
+
+ADR0018_COLUMNS: tuple[str, ...] = (
+    "iso_withdrawn_text",
+    "iso_withdrawn_from",
+    "iso_withdrawn_to",
+    "legal_tender_end",
+    "legal_tender_end_source",
+    "recheck_date",
+    "withdrawn_date",
+    "code_lifetime_to",
+    "replaced_by",
+    "conversion_rate",
+)
+
+# Row status per registry section, in output order.
+SECTION_STATUS: tuple[tuple[str, str], ...] = (
+    ("active", "active"),
+    ("withdrawn", "withdrawn"),
+    ("historical_non_iso", "historical_non_iso"),
+)
+
+_DAY = re.compile(r"\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])")
+_MONTH = re.compile(r"\d{4}-(0[1-9]|1[0-2])")
+
+
+def _adr0018_values(entry: dict, status: str, code: str) -> dict:
+    """The ten ADR 0018 values of one entry. All None for an active row; never a placeholder."""
+    out = dict.fromkeys(ADR0018_COLUMNS)
+    if status == "active":
+        return out
+
+    def day(field: str) -> Optional[str]:
+        v = entry.get(field)
+        if v is not None and not (isinstance(v, str) and _DAY.fullmatch(v)):
+            _fatal(f"Invalid '{field}' for {code}: {v!r}")
+        return v
+
+    iso = entry.get("iso_withdrawn")
+    if status == "historical_non_iso" and iso is not None:
+        _fatal(f"{code} is in historical_non_iso but carries iso_withdrawn")
+    # A missing iso_withdrawn exports as nulls (the schema, not the exporter, requires it on a withdrawn record).
+    if status == "withdrawn" and iso is not None:
+        if not isinstance(iso, dict) or not all(isinstance(iso.get(k), str) for k in ("text", "from", "to")):
+            _fatal(f"Invalid 'iso_withdrawn' for {code}: {iso!r}")
+        if not (_MONTH.fullmatch(iso["from"]) and _MONTH.fullmatch(iso["to"])):
+            _fatal(f"Invalid 'iso_withdrawn' months for {code}: {iso!r}")
+        out["iso_withdrawn_text"], out["iso_withdrawn_from"], out["iso_withdrawn_to"] = iso["text"], iso["from"], iso["to"]
+    out["legal_tender_end"] = day("legal_tender_end")
+    source = entry.get("legal_tender_end_source")
+    if source is not None and not (isinstance(source, str) and source.startswith(("http://", "https://"))):
+        _fatal(f"Invalid 'legal_tender_end_source' for {code}: {source!r}")
+    out["legal_tender_end_source"] = source
+    out["recheck_date"] = day("recheck_date")
+    out["withdrawn_date"] = day("withdrawn_date")
+    lifetime = entry.get("code_lifetime")
+    to = lifetime.get("to") if isinstance(lifetime, dict) else None
+    if to is not None and not (isinstance(to, str) and (_DAY.fullmatch(to) or _MONTH.fullmatch(to))):
+        _fatal(f"Invalid 'code_lifetime.to' for {code}: {to!r}")
+    out["code_lifetime_to"] = to
+    replaced_by = entry.get("replaced_by")
+    if replaced_by is not None and not (isinstance(replaced_by, str) and 3 <= len(replaced_by) <= 7):
+        _fatal(f"Invalid 'replaced_by' for {code}: {replaced_by!r}")
+    out["replaced_by"] = replaced_by
+    rate = entry.get("conversion_rate")
+    if rate is not None:
+        if isinstance(rate, bool) or not isinstance(rate, (int, float)) or not rate > 0:
+            _fatal(f"Invalid 'conversion_rate' for {code}: {rate!r}")
+        rate = float(rate)
+    out["conversion_rate"] = rate
+    return out
 
 
 def load_registry(path: Path) -> Registry:
@@ -306,20 +433,22 @@ def load_registry(path: Path) -> Registry:
         _fatal("Registry is missing 'currencies' object")
 
     rows: list[CurrencyRow] = []
-    for status_key, status_value in (("active", "active"), ("withdrawn", "withdrawn")):
-        entries = currencies.get(status_key, [])
+    for status_key, status_value in SECTION_STATUS:
+        # historical_non_iso is a top-level list (ADR 0018), beside `currencies`; the other two are inside it.
+        entries = data.get(status_key, []) if status_key == "historical_non_iso" else currencies.get(status_key, [])
         if not isinstance(entries, list):
-            _fatal(f"currencies.{status_key} is not an array")
-
+            _fatal(f"{status_key} is not an array")
         for entry in entries:
             rows.append(_row_from_entry(entry, status_value))
 
     # Deterministic ordering: sort by code, ascending. Active rows first,
     # then withdrawn. Identical to tools/export_sql.py's ordering, so a
     # row-by-row join between the two exports is a straight comparison.
+    # v1.10.0: historical_non_iso rows follow, in the same table, sorted by code too.
     active_rows = sorted((r for r in rows if r.status == "active"), key=lambda r: r.code)
     withdrawn_rows = sorted((r for r in rows if r.status == "withdrawn"), key=lambda r: r.code)
-    ordered = active_rows + withdrawn_rows
+    historical_rows = sorted((r for r in rows if r.status == "historical_non_iso"), key=lambda r: r.code)
+    ordered = active_rows + withdrawn_rows + historical_rows
 
     return Registry(
         version=version,
@@ -370,7 +499,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
 
     minor_units = entry.get("minor_units")
     # v1.10.0: a withdrawn record may have minor_units null (no source gives it, AYM); it exports as a null.
-    if minor_units is None and status == "withdrawn" and "minor_units" in entry:
+    if minor_units is None and status != "active" and "minor_units" in entry:
         pass
     elif not isinstance(minor_units, int) or minor_units < 0 or minor_units > 18:
         _fatal(f"Invalid or missing 'minor_units' for {code}: {minor_units!r}")
@@ -416,7 +545,17 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
         pegged_to=pegged_to,
         peg_type=peg_type,
         peg_rate=peg_rate,
+        **{c: _csv_cell(v) for c, v in _adr0018_values(entry, status, code).items()},
     )
+
+
+def _csv_cell(value) -> str:
+    """An ADR 0018 value as a CSV field: "" for null, repr() for a float (shortest round-trip), the text otherwise."""
+    if value is None:
+        return ""
+    if isinstance(value, float):
+        return repr(value)
+    return value
 
 
 # ---------------------------------------------------------------------------
@@ -747,7 +886,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         print(
             f"Wrote {path.name} "
             f"({registry.active_count} active + "
-            f"{registry.withdrawn_count} withdrawn = "
+            f"{registry.withdrawn_count} withdrawn + "
+            f"{registry.historical_count} historical_non_iso = "
             f"{registry.total_count} rows)",
             file=sys.stderr,
         )
@@ -759,7 +899,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         print(
             f"Wrote {path.name} "
             f"({registry.active_count} active + "
-            f"{registry.withdrawn_count} withdrawn = "
+            f"{registry.withdrawn_count} withdrawn + "
+            f"{registry.historical_count} historical_non_iso = "
             f"{registry.total_count} rows)",
             file=sys.stderr,
         )

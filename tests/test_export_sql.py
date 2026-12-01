@@ -497,7 +497,8 @@ class TestRowToInsert:
 
     def test_column_list_fixed(self, sample_row):
         stmt = _row_to_insert(sample_row)
-        expected_cols = "(code, numeric_code, name, minor_units, symbol, entity, status)"
+        # v1.10.0: the seven v1.9 columns, then ADR 0018's ten (ADR 0018 "Exports").
+        expected_cols = "(code, numeric_code, name, minor_units, symbol, entity, status, iso_withdrawn_text, iso_withdrawn_from, iso_withdrawn_to, legal_tender_end, legal_tender_end_source, recheck_date, withdrawn_date, code_lifetime_to, replaced_by, conversion_rate)"
         assert expected_cols in stmt
 
     def test_standard_escaping_used_by_default(self):
@@ -1057,6 +1058,7 @@ class TestRealProject:
         expected = (
             len(registry["currencies"]["active"])
             + len(registry["currencies"]["withdrawn"])
+            + len(registry["historical_non_iso"])  # v1.10.0: back in the export (ADR 0018 "Exports")
         )
         sql = (PROJECT_ROOT / "iso4217.sql").read_text(encoding="utf-8")
         actual = sql.count("INSERT INTO currencies")
@@ -1066,10 +1068,11 @@ class TestRealProject:
         )
 
     def test_ansi_file_has_mxn_old(self):
-        # v1.10.0: MXN_OLD left `withdrawn` for the top-level historical_non_iso list (ADR 0018). Until the exports
-        # carry that list (A2 patch 09), the SQL holds ISO's two lists only.
+        # v1.10.0: MXN_OLD left `withdrawn` for the top-level historical_non_iso list (ADR 0018). A3 brings that list
+        # back into the same table, status historical_non_iso; MXP stays a withdrawn row.
         sql = (PROJECT_ROOT / "iso4217.sql").read_text(encoding="utf-8")
-        assert "'MXN_OLD'" not in sql and "'MXP'" in sql
+        assert "VALUES ('MXN_OLD', '484', 'Mexican Peso (pre-1993)', 2, 'MXP', 'Mexico', 'historical_non_iso'," in sql
+        assert "VALUES ('MXP', '484'," in sql and "'withdrawn'" in sql
 
 # ---------------------------------------------------------------------------
 # v1.5.1 — JSON field name -> SQL column name mapping
@@ -1095,5 +1098,5 @@ def test_numeric_not_used_as_column_name(minimal_registry):
     as an identifier, because it would require quoting on every dialect."""
     sql = render_ansi(minimal_registry)
     # Column list appears in every INSERT
-    assert "(code, numeric_code, name, minor_units, symbol, entity, status)" in sql
+    assert "(code, numeric_code, name, minor_units, symbol, entity, status, iso_withdrawn_text, iso_withdrawn_from, iso_withdrawn_to, legal_tender_end, legal_tender_end_source, recheck_date, withdrawn_date, code_lifetime_to, replaced_by, conversion_rate)" in sql
     assert "(code, numeric, name," not in sql

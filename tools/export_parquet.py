@@ -24,7 +24,8 @@ Design invariants
   convention the schema cannot enforce.
 
 - **Deterministic row order.** Active currencies first, sorted by `code`
-  ascending; withdrawn currencies after, sorted by `code` ascending.
+  ascending; withdrawn currencies after, sorted by `code` ascending; then
+  (v1.10.0) historical_non_iso, sorted by `code`.
   Identical to the SQL and CSV exports. This is what makes the row-for-row
   cross-check in tests/test_export_parquet.py a straight comparison.
 
@@ -56,7 +57,10 @@ Slower than a byte comparison, but correct.
 
 Schema
 ------
-Eleven columns, declared once in PARQUET_SCHEMA below. The full rationale
+Twenty-one columns, declared once in PARQUET_SCHEMA below: the eleven of
+v1.9, then the ten ADR 0018 columns of v1.10.0 (null on active rows and
+wherever the registry has no value). Rows: active, withdrawn, then
+historical_non_iso, each sorted by code. The full rationale
 is in docs/decisions/parquet-schema.md.
 
 Usage
@@ -88,9 +92,11 @@ The wrapper stays zero-dependency; only this generator imports pyarrow.
 from __future__ import annotations
 
 import argparse
+import datetime
 import io
 import json
 import os
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -126,6 +132,17 @@ COLUMNS: tuple[str, ...] = (
     "pegged_to",
     "peg_type",
     "peg_rate",
+    # v1.10.0 (ADR 0018; ADR 0002 Amendment 1), appended after the eleven v1.9 columns:
+    "iso_withdrawn_text",
+    "iso_withdrawn_from",
+    "iso_withdrawn_to",
+    "legal_tender_end",
+    "legal_tender_end_source",
+    "recheck_date",
+    "withdrawn_date",
+    "code_lifetime_to",
+    "replaced_by",
+    "conversion_rate",
 )
 
 # The Parquet schema. Declared once, used by both the renderer and the
@@ -143,6 +160,17 @@ PARQUET_SCHEMA: pa.Schema = pa.schema(
         pa.field("pegged_to", pa.string(), nullable=True),
         pa.field("peg_type", pa.string(), nullable=True),
         pa.field("peg_rate", pa.float64(), nullable=True),
+        # ADR 0018 (v1.10.0). Days are date32; months and List Three's text stay strings (a month is not a day).
+        pa.field("iso_withdrawn_text", pa.string(), nullable=True),
+        pa.field("iso_withdrawn_from", pa.string(), nullable=True),
+        pa.field("iso_withdrawn_to", pa.string(), nullable=True),
+        pa.field("legal_tender_end", pa.date32(), nullable=True),
+        pa.field("legal_tender_end_source", pa.string(), nullable=True),
+        pa.field("recheck_date", pa.date32(), nullable=True),
+        pa.field("withdrawn_date", pa.date32(), nullable=True),
+        pa.field("code_lifetime_to", pa.string(), nullable=True),
+        pa.field("replaced_by", pa.string(), nullable=True),
+        pa.field("conversion_rate", pa.float64(), nullable=True),
     ]
 )
 
@@ -185,6 +213,17 @@ class CurrencyRow:
     pegged_to: Optional[str]
     peg_type: Optional[str]
     peg_rate: Optional[float]
+    # ADR 0018 (v1.10.0), in ADR0018_COLUMNS order. Days are datetime.date (Parquet date32); None is the null.
+    iso_withdrawn_text: Optional[str] = None
+    iso_withdrawn_from: Optional[str] = None
+    iso_withdrawn_to: Optional[str] = None
+    legal_tender_end: Optional[datetime.date] = None
+    legal_tender_end_source: Optional[str] = None
+    recheck_date: Optional[datetime.date] = None
+    withdrawn_date: Optional[datetime.date] = None
+    code_lifetime_to: Optional[str] = None
+    replaced_by: Optional[str] = None
+    conversion_rate: Optional[float] = None
 
     def as_dict(self) -> dict:
         """Return the row as a dict in COLUMNS order."""
@@ -200,6 +239,7 @@ class CurrencyRow:
             "pegged_to": self.pegged_to,
             "peg_type": self.peg_type,
             "peg_rate": self.peg_rate,
+            **{c: getattr(self, c) for c in ADR0018_COLUMNS},
         }
 
 
@@ -221,6 +261,10 @@ class Registry:
         return sum(1 for r in self.rows if r.status == "withdrawn")
 
     @property
+    def historical_count(self) -> int:
+        return sum(1 for r in self.rows if r.status == "historical_non_iso")
+
+    @property
     def total_count(self) -> int:
         return len(self.rows)
 
@@ -232,6 +276,85 @@ class Registry:
 def _fatal(msg: str) -> None:
     print(f"FATAL: {msg}", file=sys.stderr)
     sys.exit(EXIT_FATAL)
+
+
+# ---------------------------------------------------------------------------
+# ADR 0018 columns (v1.10.0)
+# ---------------------------------------------------------------------------
+# The same ten columns, in the same order, in every export: SQL, CSV/TSV and Parquet. This function is duplicated in
+# tools/export_sql.py, tools/export_csv.py and tools/export_parquet.py on purpose (the exporters share no code; see
+# load_registry), and tests/test_exports_cross_format.py proves the three agree on every row, nulls included.
+# Values are native here: None is the null (SQL NULL, an empty CSV field, a Parquet null).
+
+ADR0018_COLUMNS: tuple[str, ...] = (
+    "iso_withdrawn_text",
+    "iso_withdrawn_from",
+    "iso_withdrawn_to",
+    "legal_tender_end",
+    "legal_tender_end_source",
+    "recheck_date",
+    "withdrawn_date",
+    "code_lifetime_to",
+    "replaced_by",
+    "conversion_rate",
+)
+
+# Row status per registry section, in output order.
+SECTION_STATUS: tuple[tuple[str, str], ...] = (
+    ("active", "active"),
+    ("withdrawn", "withdrawn"),
+    ("historical_non_iso", "historical_non_iso"),
+)
+
+_DAY = re.compile(r"\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])")
+_MONTH = re.compile(r"\d{4}-(0[1-9]|1[0-2])")
+
+
+def _adr0018_values(entry: dict, status: str, code: str) -> dict:
+    """The ten ADR 0018 values of one entry. All None for an active row; never a placeholder."""
+    out = dict.fromkeys(ADR0018_COLUMNS)
+    if status == "active":
+        return out
+
+    def day(field: str) -> Optional[str]:
+        v = entry.get(field)
+        if v is not None and not (isinstance(v, str) and _DAY.fullmatch(v)):
+            _fatal(f"Invalid '{field}' for {code}: {v!r}")
+        return v
+
+    iso = entry.get("iso_withdrawn")
+    if status == "historical_non_iso" and iso is not None:
+        _fatal(f"{code} is in historical_non_iso but carries iso_withdrawn")
+    # A missing iso_withdrawn exports as nulls (the schema, not the exporter, requires it on a withdrawn record).
+    if status == "withdrawn" and iso is not None:
+        if not isinstance(iso, dict) or not all(isinstance(iso.get(k), str) for k in ("text", "from", "to")):
+            _fatal(f"Invalid 'iso_withdrawn' for {code}: {iso!r}")
+        if not (_MONTH.fullmatch(iso["from"]) and _MONTH.fullmatch(iso["to"])):
+            _fatal(f"Invalid 'iso_withdrawn' months for {code}: {iso!r}")
+        out["iso_withdrawn_text"], out["iso_withdrawn_from"], out["iso_withdrawn_to"] = iso["text"], iso["from"], iso["to"]
+    out["legal_tender_end"] = day("legal_tender_end")
+    source = entry.get("legal_tender_end_source")
+    if source is not None and not (isinstance(source, str) and source.startswith(("http://", "https://"))):
+        _fatal(f"Invalid 'legal_tender_end_source' for {code}: {source!r}")
+    out["legal_tender_end_source"] = source
+    out["recheck_date"] = day("recheck_date")
+    out["withdrawn_date"] = day("withdrawn_date")
+    lifetime = entry.get("code_lifetime")
+    to = lifetime.get("to") if isinstance(lifetime, dict) else None
+    if to is not None and not (isinstance(to, str) and (_DAY.fullmatch(to) or _MONTH.fullmatch(to))):
+        _fatal(f"Invalid 'code_lifetime.to' for {code}: {to!r}")
+    out["code_lifetime_to"] = to
+    replaced_by = entry.get("replaced_by")
+    if replaced_by is not None and not (isinstance(replaced_by, str) and 3 <= len(replaced_by) <= 7):
+        _fatal(f"Invalid 'replaced_by' for {code}: {replaced_by!r}")
+    out["replaced_by"] = replaced_by
+    rate = entry.get("conversion_rate")
+    if rate is not None:
+        if isinstance(rate, bool) or not isinstance(rate, (int, float)) or not rate > 0:
+            _fatal(f"Invalid 'conversion_rate' for {code}: {rate!r}")
+        rate = float(rate)
+    out["conversion_rate"] = rate
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -277,23 +400,26 @@ def load_registry(path: Path) -> Registry:
         _fatal("Registry is missing 'currencies' object")
 
     rows: list[CurrencyRow] = []
-    for status_key, status_value in (("active", "active"), ("withdrawn", "withdrawn")):
-        entries = currencies.get(status_key, [])
+    for status_key, status_value in SECTION_STATUS:
+        # historical_non_iso is a top-level list (ADR 0018), beside `currencies`; the other two are inside it.
+        entries = data.get(status_key, []) if status_key == "historical_non_iso" else currencies.get(status_key, [])
         if not isinstance(entries, list):
-            _fatal(f"currencies.{status_key} is not an array")
+            _fatal(f"{status_key} is not an array")
         for entry in entries:
             rows.append(_row_from_entry(entry, status_value))
 
     # Deterministic ordering — active first, sorted by code; withdrawn
     # after, sorted by code. Identical to export_sql.py and export_csv.py.
+    # v1.10.0: historical_non_iso rows follow, in the same table, sorted by code too.
     active_rows = sorted((r for r in rows if r.status == "active"), key=lambda r: r.code)
     withdrawn_rows = sorted((r for r in rows if r.status == "withdrawn"), key=lambda r: r.code)
+    historical_rows = sorted((r for r in rows if r.status == "historical_non_iso"), key=lambda r: r.code)
 
     return Registry(
         version=version,
         updated=updated,
         amendment=amendment,
-        rows=active_rows + withdrawn_rows,
+        rows=active_rows + withdrawn_rows + historical_rows,
     )
 
 
@@ -328,7 +454,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
 
     minor_units = entry.get("minor_units")
     # v1.10.0: a withdrawn record may have minor_units null (no source gives it, AYM); it exports as a null.
-    if minor_units is None and status == "withdrawn" and "minor_units" in entry:
+    if minor_units is None and status != "active" and "minor_units" in entry:
         pass
     elif not isinstance(minor_units, int) or minor_units < 0 or minor_units > 18:
         _fatal(f"Invalid or missing 'minor_units' for {code}: {minor_units!r}")
@@ -376,7 +502,13 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
         pegged_to=pegged_to,
         peg_type=peg_type,
         peg_rate=peg_rate,
+        **{c: (datetime.date.fromisoformat(v) if c in DATE_COLUMNS and v is not None else v)
+           for c, v in _adr0018_values(entry, status, code).items()},
     )
+
+
+# The ADR 0018 columns stored as Parquet date32 (full days); the others are strings or float64.
+DATE_COLUMNS: frozenset[str] = frozenset({"legal_tender_end", "recheck_date", "withdrawn_date"})
 
 
 # ---------------------------------------------------------------------------
@@ -429,6 +561,7 @@ def _build_table(registry: Registry) -> pa.Table:
         pa.array(column_data["pegged_to"], type=pa.string()),
         pa.array(column_data["peg_type"], type=pa.string()),
         pa.array(column_data["peg_rate"], type=pa.float64()),
+        *(pa.array(column_data[c], type=PARQUET_SCHEMA.field(c).type) for c in ADR0018_COLUMNS),
     ]
 
     return pa.Table.from_arrays(arrays, schema=schema_with_metadata)
@@ -638,7 +771,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     print(
         f"Wrote {PARQUET_PATH.name} "
         f"({registry.active_count} active + "
-        f"{registry.withdrawn_count} withdrawn = "
+        f"{registry.withdrawn_count} withdrawn + "
+        f"{registry.historical_count} historical_non_iso = "
         f"{registry.total_count} rows, "
         f"{len(content)} bytes)",
         file=sys.stderr,

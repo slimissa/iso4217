@@ -12,9 +12,10 @@ Design invariants
 -----------------
 - **Every INSERT is sorted by currency code, ascending.** Determinism is
   required so that CI diffing (--check mode) has no false positives.
-- **Non-ISO entries are excluded.** Active + withdrawn ISO 4217 only.
-  Crypto, stablecoins, commodities, and special-purpose codes belong in a
-  future `non_iso_instruments` table (v1.6.0+), not in this seed.
+- **Non-ISO instruments are excluded.** Active + withdrawn ISO 4217, and
+  (v1.10.0) the historical_non_iso codes ISO never listed, in the same
+  table. Crypto, stablecoins, commodities, and special-purpose codes belong
+  in a future `non_iso_instruments` table, not in this seed.
 - **Generated files are committed.** Regeneration is manual (or run under
   --check in CI to detect drift).
 - **Atomic writes.** Each file is written to a temporary sibling and then
@@ -25,17 +26,27 @@ Design invariants
 
 Schema
 ------
-One table, `currencies`, with seven columns:
+One table, `currencies`, with seventeen columns:
 
     code          ISO 4217 alphabetic code (primary key)
     numeric_code  ISO 4217 numeric code as text (preserves leading zeros)
     name          English name
-    minor_units   Decimal places, 0..18
+    minor_units   Decimal places, 0..18; NULL where no source gives it (AYM)
     symbol        Display symbol (may be empty)
     entity        Issuing entity (may be empty)
-    status        'active' or 'withdrawn'
+    status        'active', 'withdrawn' or (v1.10.0) 'historical_non_iso'
 
-Deliberately excluded: pegs, countries, central banks, non-ISO instruments.
+then ADR 0018's ten (v1.10.0; see ADR0018_COLUMNS and ADR 0018 "Exports"),
+NULL on every active row and wherever the registry has null:
+iso_withdrawn_text, iso_withdrawn_from, iso_withdrawn_to, legal_tender_end,
+legal_tender_end_source, recheck_date, withdrawn_date, code_lifetime_to,
+replaced_by, conversion_rate.
+
+The PostgreSQL, MySQL and SQLite files wrap the INSERTs in one transaction.
+tools/check_sql_dialects.py loads them into real databases.
+
+Deliberately excluded: pegs, countries, central banks, notes, non-ISO
+instruments.
 
 Escaping
 --------
@@ -72,6 +83,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -112,6 +124,13 @@ EXIT_MISSING: int = 3
 
 # SQL identifiers used in every dialect
 TABLE_NAME: str = "currencies"
+
+# Columns of every INSERT, in table order: the seven v1.9 columns, then ADR 0018's ten (v1.10.0).
+INSERT_COLUMNS: tuple[str, ...] = (
+    "code", "numeric_code", "name", "minor_units", "symbol", "entity", "status",
+    "iso_withdrawn_text", "iso_withdrawn_from", "iso_withdrawn_to", "legal_tender_end", "legal_tender_end_source",
+    "recheck_date", "withdrawn_date", "code_lifetime_to", "replaced_by", "conversion_rate",
+)
 INDEX_NAME: str = "idx_currencies_status"
 
 
@@ -125,7 +144,7 @@ class CurrencyRow:
     A single currency as it will appear in the SQL table.
 
     Frozen so rows can be put in sets or dicts without surprises.
-    `status` is either "active" or "withdrawn".
+    `status` is "active", "withdrawn" or (v1.10.0) "historical_non_iso".
     """
     code: str
     numeric_code: str
@@ -134,6 +153,17 @@ class CurrencyRow:
     symbol: str
     entity: str
     status: str
+    # ADR 0018 (v1.10.0), in ADR0018_COLUMNS order; None is SQL NULL.
+    iso_withdrawn_text: Optional[str] = None
+    iso_withdrawn_from: Optional[str] = None
+    iso_withdrawn_to: Optional[str] = None
+    legal_tender_end: Optional[str] = None
+    legal_tender_end_source: Optional[str] = None
+    recheck_date: Optional[str] = None
+    withdrawn_date: Optional[str] = None
+    code_lifetime_to: Optional[str] = None
+    replaced_by: Optional[str] = None
+    conversion_rate: Optional[float] = None
 
 
 @dataclass
@@ -157,6 +187,10 @@ class Registry:
         return sum(1 for r in self.rows if r.status == "withdrawn")
 
     @property
+    def historical_count(self) -> int:
+        return sum(1 for r in self.rows if r.status == "historical_non_iso")
+
+    @property
     def total_count(self) -> int:
         return len(self.rows)
 
@@ -168,6 +202,85 @@ class Registry:
 def _fatal(msg: str) -> None:
     print(f"FATAL: {msg}", file=sys.stderr)
     sys.exit(EXIT_FATAL)
+
+
+# ---------------------------------------------------------------------------
+# ADR 0018 columns (v1.10.0)
+# ---------------------------------------------------------------------------
+# The same ten columns, in the same order, in every export: SQL, CSV/TSV and Parquet. This function is duplicated in
+# tools/export_sql.py, tools/export_csv.py and tools/export_parquet.py on purpose (the exporters share no code; see
+# load_registry), and tests/test_exports_cross_format.py proves the three agree on every row, nulls included.
+# Values are native here: None is the null (SQL NULL, an empty CSV field, a Parquet null).
+
+ADR0018_COLUMNS: tuple[str, ...] = (
+    "iso_withdrawn_text",
+    "iso_withdrawn_from",
+    "iso_withdrawn_to",
+    "legal_tender_end",
+    "legal_tender_end_source",
+    "recheck_date",
+    "withdrawn_date",
+    "code_lifetime_to",
+    "replaced_by",
+    "conversion_rate",
+)
+
+# Row status per registry section, in output order.
+SECTION_STATUS: tuple[tuple[str, str], ...] = (
+    ("active", "active"),
+    ("withdrawn", "withdrawn"),
+    ("historical_non_iso", "historical_non_iso"),
+)
+
+_DAY = re.compile(r"\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])")
+_MONTH = re.compile(r"\d{4}-(0[1-9]|1[0-2])")
+
+
+def _adr0018_values(entry: dict, status: str, code: str) -> dict:
+    """The ten ADR 0018 values of one entry. All None for an active row; never a placeholder."""
+    out = dict.fromkeys(ADR0018_COLUMNS)
+    if status == "active":
+        return out
+
+    def day(field: str) -> Optional[str]:
+        v = entry.get(field)
+        if v is not None and not (isinstance(v, str) and _DAY.fullmatch(v)):
+            _fatal(f"Invalid '{field}' for {code}: {v!r}")
+        return v
+
+    iso = entry.get("iso_withdrawn")
+    if status == "historical_non_iso" and iso is not None:
+        _fatal(f"{code} is in historical_non_iso but carries iso_withdrawn")
+    # A missing iso_withdrawn exports as nulls (the schema, not the exporter, requires it on a withdrawn record).
+    if status == "withdrawn" and iso is not None:
+        if not isinstance(iso, dict) or not all(isinstance(iso.get(k), str) for k in ("text", "from", "to")):
+            _fatal(f"Invalid 'iso_withdrawn' for {code}: {iso!r}")
+        if not (_MONTH.fullmatch(iso["from"]) and _MONTH.fullmatch(iso["to"])):
+            _fatal(f"Invalid 'iso_withdrawn' months for {code}: {iso!r}")
+        out["iso_withdrawn_text"], out["iso_withdrawn_from"], out["iso_withdrawn_to"] = iso["text"], iso["from"], iso["to"]
+    out["legal_tender_end"] = day("legal_tender_end")
+    source = entry.get("legal_tender_end_source")
+    if source is not None and not (isinstance(source, str) and source.startswith(("http://", "https://"))):
+        _fatal(f"Invalid 'legal_tender_end_source' for {code}: {source!r}")
+    out["legal_tender_end_source"] = source
+    out["recheck_date"] = day("recheck_date")
+    out["withdrawn_date"] = day("withdrawn_date")
+    lifetime = entry.get("code_lifetime")
+    to = lifetime.get("to") if isinstance(lifetime, dict) else None
+    if to is not None and not (isinstance(to, str) and (_DAY.fullmatch(to) or _MONTH.fullmatch(to))):
+        _fatal(f"Invalid 'code_lifetime.to' for {code}: {to!r}")
+    out["code_lifetime_to"] = to
+    replaced_by = entry.get("replaced_by")
+    if replaced_by is not None and not (isinstance(replaced_by, str) and 3 <= len(replaced_by) <= 7):
+        _fatal(f"Invalid 'replaced_by' for {code}: {replaced_by!r}")
+    out["replaced_by"] = replaced_by
+    rate = entry.get("conversion_rate")
+    if rate is not None:
+        if isinstance(rate, bool) or not isinstance(rate, (int, float)) or not rate > 0:
+            _fatal(f"Invalid 'conversion_rate' for {code}: {rate!r}")
+        rate = float(rate)
+    out["conversion_rate"] = rate
+    return out
 
 
 def load_registry(path: Path) -> Registry:
@@ -209,11 +322,11 @@ def load_registry(path: Path) -> Registry:
         _fatal("Registry is missing 'currencies' object")
 
     rows: list[CurrencyRow] = []
-    for status_key, status_value in (("active", "active"), ("withdrawn", "withdrawn")):
-        entries = currencies.get(status_key, [])
+    for status_key, status_value in SECTION_STATUS:
+        # historical_non_iso is a top-level list (ADR 0018), beside `currencies`; the other two are inside it.
+        entries = data.get(status_key, []) if status_key == "historical_non_iso" else currencies.get(status_key, [])
         if not isinstance(entries, list):
-            _fatal(f"currencies.{status_key} is not an array")
-
+            _fatal(f"{status_key} is not an array")
         for entry in entries:
             rows.append(_row_from_entry(entry, status_value))
 
@@ -221,9 +334,11 @@ def load_registry(path: Path) -> Registry:
     # groups are already separated by the loop above; sorting the combined
     # list keeps active rows before withdrawn rows only if code order
     # happens to align, so we sort within each group and concatenate.
+    # v1.10.0: historical_non_iso rows follow, in the same table, sorted by code too.
     active_rows = sorted((r for r in rows if r.status == "active"), key=lambda r: r.code)
     withdrawn_rows = sorted((r for r in rows if r.status == "withdrawn"), key=lambda r: r.code)
-    ordered = active_rows + withdrawn_rows
+    historical_rows = sorted((r for r in rows if r.status == "historical_non_iso"), key=lambda r: r.code)
+    ordered = active_rows + withdrawn_rows + historical_rows
 
     return Registry(
         version=version,
@@ -263,7 +378,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
 
     minor_units = entry.get("minor_units")
     # v1.10.0: a withdrawn record may have minor_units null (no source gives it, AYM); it exports as a null.
-    if minor_units is None and status == "withdrawn" and "minor_units" in entry:
+    if minor_units is None and status != "active" and "minor_units" in entry:
         pass
     elif not isinstance(minor_units, int) or minor_units < 0 or minor_units > 18:
         _fatal(f"Invalid or missing 'minor_units' for {code}: {minor_units!r}")
@@ -279,6 +394,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
         symbol=symbol,
         entity=entity,
         status=status,
+        **_adr0018_values(entry, status, code),
     )
 
 
@@ -325,17 +441,27 @@ def _row_to_insert(row: CurrencyRow, dialect: str = "standard") -> str:
     doubled only).
     """
     esc = (lambda v: sql_escape_mysql(v)) if dialect == "mysql" else (lambda v: sql_escape_standard(v))
+
+    def text(v: Optional[str]) -> str:
+        return "NULL" if v is None else f"'{esc(v)}'"
+
+    def number(v) -> str:
+        # repr() of a float is the shortest literal that reads back as the same double, in every dialect.
+        return "NULL" if v is None else repr(v)
+
+    extra = [text(getattr(row, c)) for c in ADR0018_COLUMNS[:-1]] + [number(row.conversion_rate)]
     return (
         f"INSERT INTO {TABLE_NAME} "
-        f"(code, numeric_code, name, minor_units, symbol, entity, status) "
+        f"({', '.join(INSERT_COLUMNS)}) "
         f"VALUES ("
         f"'{esc(row.code)}', "
         f"'{esc(row.numeric_code)}', "
         f"'{esc(row.name)}', "
-        f"{'NULL' if row.minor_units is None else row.minor_units}, "
+        f"{number(row.minor_units)}, "
         f"'{esc(row.symbol)}', "
         f"'{esc(row.entity)}', "
-        f"'{esc(row.status)}'"
+        f"'{esc(row.status)}', "
+        + ", ".join(extra) +
         f");"
     )
 
@@ -357,10 +483,13 @@ def _render_header(dialect: str, registry: Registry) -> str:
         f"-- License:     {LICENSE_NAME}",
         f"--",
         f"-- Contents:    {registry.active_count} active + "
-        f"{registry.withdrawn_count} withdrawn = {registry.total_count} rows",
+        f"{registry.withdrawn_count} withdrawn + {registry.historical_count} historical_non_iso = "
+        f"{registry.total_count} rows",
         f"--",
-        f"-- Note:        Active codes are 3 chars (e.g., USD). Withdrawn codes",
-        f"--              may be up to 7 chars (e.g., MXN_OLD) for revaluation cases.",
+        f"-- Note:        Active and withdrawn codes are 3 chars (e.g., USD). A",
+        f"--              historical_non_iso code may be up to 7 chars (e.g., MXN_OLD).",
+        f"--              NULL means unknown or not applicable (ADR 0018): never a",
+        f"--              placeholder. Active rows have NULL in the ADR 0018 columns.",
         f"-- Excludes:    non-ISO instruments (crypto, stablecoins, commodities),",
         f"--              peg information, country relationships, central banks",
         f"--",
@@ -377,6 +506,7 @@ def _render_footer(registry: Registry) -> str:
         f"\n-- End of export\n"
         f"-- Active rows:    {registry.active_count}\n"
         f"-- Withdrawn rows: {registry.withdrawn_count}\n"
+        f"-- Historical non-ISO rows: {registry.historical_count}\n"
         f"-- Total rows:     {registry.total_count}\n"
     )
 
@@ -385,14 +515,29 @@ def _render_footer(registry: Registry) -> str:
 # Dialect renderers
 # ---------------------------------------------------------------------------
 
-def _render_body(registry: Registry, dialect: str = "standard") -> str:
+# The statements that open and close the INSERT block, per dialect (v1.10.0): every row loads, or none does. ANSI has
+# none: the files it targets disagree on the syntax (BEGIN, START TRANSACTION, BEGIN TRANSACTION, implicit in Oracle),
+# so a portable file leaves the transaction to the client.
+TRANSACTIONS: dict[str, tuple[str, str]] = {
+    "postgresql": ("BEGIN;", "COMMIT;"),
+    "mysql": ("START TRANSACTION;", "COMMIT;"),
+    "sqlite": ("BEGIN TRANSACTION;", "COMMIT;"),
+}
+
+
+def _render_body(registry: Registry, dialect: str = "standard", transaction: Optional[str] = None) -> str:
     """
     The INSERT block. Structure is identical across dialects; the escape
-    function used differs (see _row_to_insert).
+    function used differs (see _row_to_insert). `transaction` names the
+    dialect whose BEGIN/COMMIT statements wrap the block (none for ANSI).
     """
     lines = ["-- Data", ""]
+    if transaction is not None:
+        lines.append(TRANSACTIONS[transaction][0])
     for row in registry.rows:
         lines.append(_row_to_insert(row, dialect))
+    if transaction is not None:
+        lines.append(TRANSACTIONS[transaction][1])
     return "\n".join(lines)
 
 
@@ -414,14 +559,28 @@ def render_ansi(registry: Registry) -> str:
         "  minor_units   SMALLINT,",
         "  symbol        VARCHAR(20)   NULL,",
         "  entity        VARCHAR(100)  NULL,",
-        "  status        VARCHAR(10)   NOT NULL,",
+        "  status        VARCHAR(20)   NOT NULL,",
+        "  iso_withdrawn_text       VARCHAR(30)       NULL,",
+        "  iso_withdrawn_from       CHAR(7)           NULL,",
+        "  iso_withdrawn_to         CHAR(7)           NULL,",
+        "  legal_tender_end         DATE              NULL,",
+        "  legal_tender_end_source  VARCHAR(500)      NULL,",
+        "  recheck_date             DATE              NULL,",
+        "  withdrawn_date           DATE              NULL,",
+        "  code_lifetime_to         VARCHAR(10)       NULL,",
+        "  replaced_by              VARCHAR(7)        NULL,",
+        "  conversion_rate          DOUBLE PRECISION  NULL,",
         "  PRIMARY KEY (code),",
         "  CONSTRAINT chk_currencies_code_length CHECK (LENGTH(code) BETWEEN 3 AND 7),",
         "  CONSTRAINT chk_currencies_minor_units CHECK (minor_units BETWEEN 0 AND 18),",
-        "  CONSTRAINT chk_currencies_status CHECK (status IN ('active', 'withdrawn'))",
+        "  CONSTRAINT chk_currencies_status CHECK (status IN ('active', 'withdrawn', 'historical_non_iso')),",
+        "  CONSTRAINT chk_currencies_conversion_rate CHECK (conversion_rate > 0)",
         ");",
         "",
         "CREATE INDEX idx_currencies_status ON currencies (status);",
+        "",
+        "-- No transaction statement: their syntax differs across the databases this",
+        "-- file targets. Run it inside your client's transaction if you need one.",
         "",
         _render_body(registry, "standard"),
         _render_footer(registry),
@@ -448,11 +607,22 @@ def render_postgresql(registry: Registry) -> str:
         "  minor_units   SMALLINT,",
         "  symbol        VARCHAR(20)   NULL,",
         "  entity        VARCHAR(100)  NULL,",
-        "  status        VARCHAR(10)   NOT NULL,",
+        "  status        VARCHAR(20)   NOT NULL,",
+        "  iso_withdrawn_text       VARCHAR(30)       NULL,",
+        "  iso_withdrawn_from       CHAR(7)           NULL,",
+        "  iso_withdrawn_to         CHAR(7)           NULL,",
+        "  legal_tender_end         DATE              NULL,",
+        "  legal_tender_end_source  VARCHAR(500)      NULL,",
+        "  recheck_date             DATE              NULL,",
+        "  withdrawn_date           DATE              NULL,",
+        "  code_lifetime_to         VARCHAR(10)       NULL,",
+        "  replaced_by              VARCHAR(7)        NULL,",
+        "  conversion_rate          DOUBLE PRECISION  NULL,",
         "  PRIMARY KEY (code),",
         "  CONSTRAINT chk_currencies_code_length CHECK (LENGTH(code) BETWEEN 3 AND 7),",
         "  CONSTRAINT chk_currencies_minor_units CHECK (minor_units BETWEEN 0 AND 18),",
-        "  CONSTRAINT chk_currencies_status CHECK (status IN ('active', 'withdrawn'))",
+        "  CONSTRAINT chk_currencies_status CHECK (status IN ('active', 'withdrawn', 'historical_non_iso')),",
+        "  CONSTRAINT chk_currencies_conversion_rate CHECK (conversion_rate > 0)",
         ");",
         "",
         "CREATE INDEX idx_currencies_status ON currencies (status);",
@@ -461,7 +631,7 @@ def render_postgresql(registry: Registry) -> str:
         "--   Replace the INSERT below with:",
         "--     INSERT INTO currencies (...) VALUES (...) ON CONFLICT (code) DO NOTHING;",
         "",
-        _render_body(registry, "standard"),
+        _render_body(registry, "standard", "postgresql"),
         _render_footer(registry),
     ]
     return "\n".join(parts)
@@ -486,16 +656,27 @@ def render_mysql(registry: Registry) -> str:
         "  minor_units   TINYINT UNSIGNED,",
         "  symbol        VARCHAR(20)      NULL,",
         "  entity        VARCHAR(100)     NULL,",
-        "  status        VARCHAR(10)      NOT NULL,",
+        "  status        VARCHAR(20)      NOT NULL,",
+        "  iso_withdrawn_text       VARCHAR(30)   NULL,",
+        "  iso_withdrawn_from       CHAR(7)       NULL,",
+        "  iso_withdrawn_to         CHAR(7)       NULL,",
+        "  legal_tender_end         DATE          NULL,",
+        "  legal_tender_end_source  VARCHAR(500)  NULL,",
+        "  recheck_date             DATE          NULL,",
+        "  withdrawn_date           DATE          NULL,",
+        "  code_lifetime_to         VARCHAR(10)   NULL,",
+        "  replaced_by              VARCHAR(7)    NULL,",
+        "  conversion_rate          DOUBLE        NULL,",
         "  PRIMARY KEY (code),",
         "  CONSTRAINT chk_currencies_code_length CHECK (LENGTH(code) BETWEEN 3 AND 7),",
         "  CONSTRAINT chk_currencies_minor_units CHECK (minor_units BETWEEN 0 AND 18),",
-        "  CONSTRAINT chk_currencies_status CHECK (status IN ('active', 'withdrawn'))",
+        "  CONSTRAINT chk_currencies_status CHECK (status IN ('active', 'withdrawn', 'historical_non_iso')),",
+        "  CONSTRAINT chk_currencies_conversion_rate CHECK (conversion_rate > 0)",
         ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;",
         "",
         "CREATE INDEX idx_currencies_status ON currencies (status);",
         "",
-        _render_body(registry, "mysql"),
+        _render_body(registry, "mysql", "mysql"),
         _render_footer(registry),
     ]
     return "\n".join(parts)
@@ -515,22 +696,33 @@ def render_sqlite(registry: Registry) -> str:
         "DROP TABLE IF EXISTS currencies;",
         "",
         "CREATE TABLE currencies (",
-        "  code          TEXT     NOT NULL,  -- active: 3 chars; withdrawn: up to 7",
+        "  code          TEXT     NOT NULL,  -- active and withdrawn: 3 chars; historical_non_iso: up to 7",
         "  numeric_code  TEXT     NOT NULL,",
         "  name          TEXT     NOT NULL,",
         "  minor_units   INTEGER,",
         "  symbol        TEXT     NULL,",
         "  entity        TEXT     NULL,",
         "  status        TEXT     NOT NULL,",
+        "  iso_withdrawn_text       TEXT  NULL,",
+        "  iso_withdrawn_from       TEXT  NULL,",
+        "  iso_withdrawn_to         TEXT  NULL,",
+        "  legal_tender_end         TEXT  NULL,  -- YYYY-MM-DD",
+        "  legal_tender_end_source  TEXT  NULL,",
+        "  recheck_date             TEXT  NULL,  -- YYYY-MM-DD",
+        "  withdrawn_date           TEXT  NULL,  -- YYYY-MM-DD",
+        "  code_lifetime_to         TEXT  NULL,  -- YYYY-MM or YYYY-MM-DD",
+        "  replaced_by              TEXT  NULL,",
+        "  conversion_rate          REAL  NULL,",
         "  PRIMARY KEY (code),",
         "  CONSTRAINT chk_currencies_code_length CHECK (LENGTH(code) BETWEEN 3 AND 7),",
         "  CONSTRAINT chk_currencies_minor_units CHECK (minor_units BETWEEN 0 AND 18),",
-        "  CONSTRAINT chk_currencies_status CHECK (status IN ('active', 'withdrawn'))",
+        "  CONSTRAINT chk_currencies_status CHECK (status IN ('active', 'withdrawn', 'historical_non_iso')),",
+        "  CONSTRAINT chk_currencies_conversion_rate CHECK (conversion_rate > 0)",
         ") STRICT;",
         "",
         "CREATE INDEX idx_currencies_status ON currencies (status);",
         "",
-        _render_body(registry, "standard"),
+        _render_body(registry, "standard", "sqlite"),
         _render_footer(registry),
     ]
     return "\n".join(parts)
@@ -746,7 +938,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         print(
             f"Wrote {path.name} "
             f"({registry.active_count} active + "
-            f"{registry.withdrawn_count} withdrawn = "
+            f"{registry.withdrawn_count} withdrawn + "
+            f"{registry.historical_count} historical_non_iso = "
             f"{registry.total_count} rows)",
             file=sys.stderr,
         )
@@ -758,7 +951,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         print(
             f"Wrote {path.name} "
             f"({registry.active_count} active + "
-            f"{registry.withdrawn_count} withdrawn = "
+            f"{registry.withdrawn_count} withdrawn + "
+            f"{registry.historical_count} historical_non_iso = "
             f"{registry.total_count} rows)",
             file=sys.stderr,
         )

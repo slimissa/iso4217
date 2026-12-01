@@ -224,8 +224,9 @@ def project_root_in_tmp(
 # ===========================================================================
 
 class TestConstants:
-    def test_columns_has_eleven(self):
-        assert len(COLUMNS) == 11
+    def test_columns_has_twenty_one(self):
+        # v1.10.0: eleven, then ADR 0018's ten (ADR 0002 Amendment 1).
+        assert len(COLUMNS) == 21
 
     def test_columns_names_match_csv_export(self):
         """The Parquet columns must be identical to the CSV columns.
@@ -234,6 +235,8 @@ class TestConstants:
             "code", "numeric_code", "name", "minor_units", "symbol",
             "entity", "status", "is_independent", "pegged_to",
             "peg_type", "peg_rate",
+            "iso_withdrawn_text", "iso_withdrawn_from", "iso_withdrawn_to", "legal_tender_end", "legal_tender_end_source",
+            "recheck_date", "withdrawn_date", "code_lifetime_to", "replaced_by", "conversion_rate",
         )
 
     def test_schema_field_names_match_columns(self):
@@ -339,8 +342,8 @@ class TestCurrencyRow:
     def test_inequality(self):
         assert _build_row() != _build_row(code="EUR", numeric_code="978")
 
-    def test_as_dict_has_eleven_fields(self):
-        assert len(_build_row().as_dict()) == 11
+    def test_as_dict_has_twenty_one_fields(self):
+        assert len(_build_row().as_dict()) == 21
 
     def test_as_dict_keys_match_columns(self):
         assert tuple(_build_row().as_dict().keys()) == COLUMNS
@@ -683,7 +686,7 @@ class TestRenderParquet:
         content = render_parquet(minimal_registry)
         table = pq.read_table(io.BytesIO(content))
         assert table.num_rows == minimal_registry.total_count
-        assert table.num_columns == 11
+        assert table.num_columns == 21  # v1.10.0 (ADR 0002 Amendment 1)
 
     def test_metadata_present_in_file(self, minimal_registry: Registry):
         content = render_parquet(minimal_registry)
@@ -708,7 +711,7 @@ class TestRenderParquet:
         content = render_parquet(reg)
         table = pq.read_table(io.BytesIO(content))
         assert table.num_rows == 0
-        assert table.num_columns == 11
+        assert table.num_columns == 21  # v1.10.0 (ADR 0002 Amendment 1)
 
 
 # ===========================================================================
@@ -1102,6 +1105,7 @@ class TestRealProject:
         expected = (
             len(registry["currencies"]["active"])
             + len(registry["currencies"]["withdrawn"])
+            + len(registry["historical_non_iso"])  # v1.10.0: back in the export
         )
         t = pq.read_table(PROJECT_ROOT / "iso4217.parquet")
         assert t.num_rows == expected
@@ -1134,12 +1138,12 @@ class TestRealProject:
         assert set(dist.keys()) == {0, 2, 3, 4}
 
     def test_real_null_count_for_pegged_to(self):
-        """121 independent + 129 withdrawn = 250 nulls expected (v1.10.0: the 11 codes ISO never listed left `withdrawn`;
-        AYM joined it)."""
+        """121 independent + 129 withdrawn + 6 historical_non_iso = 256 nulls expected (v1.10.0: AYM joined `withdrawn`;
+        the historical rows came back in A3)."""
         t = pq.read_table(PROJECT_ROOT / "iso4217.parquet")
         values = t.column("pegged_to").to_pylist()
         nulls = sum(1 for v in values if v is None)
-        assert nulls == 250, f"expected 250 nulls, got {nulls}"
+        assert nulls == 256, f"expected 256 nulls, got {nulls}"
 
 
 # ===========================================================================
@@ -1342,7 +1346,7 @@ class TestPandasRead:
         if not path.exists():
             pytest.skip("iso4217.parquet not present")
         df = pd.read_parquet(path)
-        assert df.shape == (293, 11), df.shape  # 164 active + 129 withdrawn (v1.10.0, ADR 0018; AYM added)
+        assert df.shape == (299, 21), df.shape  # 164 active + 129 withdrawn + 6 historical_non_iso; 21 columns (v1.10.0)
 
     def test_column_names_match(self):
         pd = pytest.importorskip("pandas")
@@ -1379,14 +1383,17 @@ class TestPandasRead:
         if not path.exists():
             pytest.skip("iso4217.parquet not present")
         df = pd.read_parquet(path)
-        # pegged_to and peg_type are null for the 260 currencies with no
-        # peg at all: 121 independent + 128 withdrawn (v1.10.0: 11 codes left for historical_non_iso).
-        assert df["pegged_to"].isna().sum() == 250  # 129 withdrawn since AYM (v1.10.0)
-        assert df["peg_type"].isna().sum() == 250
+        # pegged_to and peg_type are null for the currencies with no peg at all: 121 independent + 129 withdrawn + 6
+        # historical_non_iso = 256 (v1.10.0: AYM joined withdrawn; the historical rows came back in A3).
+        assert df["pegged_to"].isna().sum() == 256
+        assert df["peg_type"].isna().sum() == 256
         # peg_rate is additionally null for the 2 currencies that have a
         # pegged_to and a peg_type but no numeric rate: MAD (basket) and
-        # KWD (undisclosed). Total: 260 + 2 = 262.
-        assert df["peg_rate"].isna().sum() == 252
+        # KWD (undisclosed). Total: 256 + 2 = 258.
+        assert df["peg_rate"].isna().sum() == 258
+        # v1.10.0, ADR 0018: every active row is null in the ten new columns; a withdrawn row has List Three's months.
+        assert df["iso_withdrawn_to"].isna().sum() == 164 + 6
+        assert df["legal_tender_end"].isna().sum() == 299 - 3  # CUC, USS and ANG have a sourced day
 
     def test_independent_three_decimal_currencies(self):
         # Locks in the corrected value for docs/v1.5.2-verification.md

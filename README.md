@@ -384,9 +384,9 @@ Four files, one per dialect, each self-contained and idempotent — safe to run 
 | [`iso4217.mysql.sql`](./iso4217.mysql.sql) | MySQL 8+ / MariaDB 10.4+ — `ENGINE=InnoDB`, `utf8mb4` |
 | [`iso4217.sqlite.sql`](./iso4217.sqlite.sql) | SQLite 3.37+ — `STRICT` tables for real type enforcement |
 
-**What is in them:** one `currencies` table with seven columns (`code`, `numeric_code`, `name`, `minor_units`, `symbol`, `entity`, `status`), one `INSERT` per active and withdrawn ISO 4217 code. `status` is `'active'` or `'withdrawn'`, enforced by a `CHECK` constraint. `code` is the primary key. The table is foreign-key-ready: add `FOREIGN KEY (currency) REFERENCES currencies(code)` to any transaction table and start joining.
+**What is in them:** one `currencies` table with seventeen columns: seven core columns (`code`, `numeric_code`, `name`, `minor_units`, `symbol`, `entity`, `status`), then ADR 0018's ten (`iso_withdrawn_text`, `iso_withdrawn_from`, `iso_withdrawn_to`, `legal_tender_end`, `legal_tender_end_source`, `recheck_date`, `withdrawn_date`, `code_lifetime_to`, `replaced_by`, `conversion_rate`; since v1.10.0). One `INSERT` per active and withdrawn ISO 4217 code and per `historical_non_iso` code. `status` is `'active'`, `'withdrawn'` or `'historical_non_iso'`, enforced by a `CHECK` constraint. `NULL` means unknown or not applicable, never a placeholder; every ADR 0018 column is `NULL` on an active row. The PostgreSQL, MySQL and SQLite files load the data in one transaction. CI loads them into real PostgreSQL 16 and MySQL 8 and reads them back (`tools/check_sql_dialects.py`). `code` is the primary key. The table is foreign-key-ready: add `FOREIGN KEY (currency) REFERENCES currencies(code)` to any transaction table and start joining.
 
-**What is intentionally absent:** pegs, countries, central banks, withdrawal metadata, and non-ISO instruments. The SQL export is a reference table for foreign keys, not a relational mirror of the JSON. If you need those fields, read the JSON, or use the CSV or Parquet.
+**What is intentionally absent:** pegs, countries, central banks, notes, `iso_entries`, `historical_non_iso`'s `origin`, and non-ISO instruments. The SQL export is a reference table for foreign keys, not a relational mirror of the JSON. If you need those fields, read the JSON, or use the CSV or Parquet.
 
 ### CSV and TSV
 
@@ -399,7 +399,7 @@ Four files, one per audience. No byte-order mark except where Excel needs it; LF
 | [`iso4217.european.csv`](./iso4217.european.csv) | European Excel locales — semicolon-delimited so it opens without an import dialog |
 | [`iso4217.tsv`](./iso4217.tsv) | Terminal, clipboard, Google Sheets, SQL clients — tab-separated |
 
-Eleven columns: SQL's seven plus four peg and independence columns (`is_independent`, `pegged_to`, `peg_type`, `peg_rate`). The first seven names match the SQL export's, so joining the two is a straight comparison on `code`. There is no comment header: a leading comment block would break `pandas.read_csv` and violate RFC 4180.
+Twenty-one columns: SQL's seven, four peg and independence columns (`is_independent`, `pegged_to`, `peg_type`, `peg_rate`), then the same ten ADR 0018 columns as SQL (since v1.10.0, appended so a positional reader of the first eleven keeps working). An empty field in an ADR 0018 column is a null. Rows: active, withdrawn, then `historical_non_iso`. The first seven names match the SQL export's, so joining the two is a straight comparison on `code`. There is no comment header: a leading comment block would break `pandas.read_csv` and violate RFC 4180.
 
 ```python
 import pandas as pd
@@ -408,9 +408,9 @@ df = pd.read_csv("iso4217.csv")
 
 ### Parquet
 
-[`iso4217.parquet`](./iso4217.parquet) — columnar, typed, snappy-compressed, readable by pandas, Polars, DuckDB, Spark, and every warehouse loader. 293 rows: 164 active and 129 withdrawn.
+[`iso4217.parquet`](./iso4217.parquet) — columnar, typed, snappy-compressed, readable by pandas, Polars, DuckDB, Spark, and every warehouse loader. 299 rows: 164 active, 129 withdrawn and 6 `historical_non_iso`.
 
-Columns, in order: `code`, `numeric_code`, `name`, `minor_units`, `symbol`, `entity`, `status`, `is_independent`, `pegged_to`, `peg_type`, `peg_rate`.
+Columns, in order: `code`, `numeric_code`, `name`, `minor_units`, `symbol`, `entity`, `status`, `is_independent`, `pegged_to`, `peg_type`, `peg_rate`, then ADR 0018's ten (`iso_withdrawn_text`, `iso_withdrawn_from`, `iso_withdrawn_to`, `legal_tender_end`, `legal_tender_end_source`, `recheck_date`, `withdrawn_date`, `code_lifetime_to`, `replaced_by`, `conversion_rate`). Days are `date32`; months and List Three's text are strings ([ADR 0002 Amendment 1](./docs/decisions/parquet-schema.md)).
 
 Three differences from the CSV, because Parquet has a type system:
 
@@ -420,7 +420,7 @@ Three differences from the CSV, because Parquet has a type system:
 
 **Footer metadata.** The file carries `iso4217.version`, `iso4217.updated`, and `iso4217.amendment` in its footer, so a consumer who receives only the `.parquet` file can tell which registry version produced it.
 
-The schema rationale is in [ADR 0002](./docs/decisions/parquet-schema.md). That decision applies to this flat, eleven-column file; it is the reason `countries[]` lives in a separate file.
+The schema rationale is in [ADR 0002](./docs/decisions/parquet-schema.md). That decision applies to this flat file (twenty-one columns since v1.10.0); it is the reason `countries[]` lives in a separate file.
 
 ### Comparison semantics
 
@@ -762,7 +762,7 @@ iso4217/
 ├── iso4217.excel.csv             # CURATED — CSV, Excel (UTF-8 BOM)
 ├── iso4217.european.csv          # CURATED — CSV, semicolon-delimited
 ├── iso4217.tsv                   # CURATED — TSV
-├── iso4217.parquet               # CURATED — flat Parquet, 11 columns
+├── iso4217.parquet               # CURATED — flat Parquet, 21 columns
 ├── iso4217.countries.parquet     # CURATED — one row per (currency, country)
 ├── currencies_by_region.parquet  # AGGREGATED — one row per (region, currency)
 ├── pegs_summary.parquet          # AGGREGATED — one row per anchor currency
@@ -934,7 +934,7 @@ Stated plainly, because a canonical registry is a claim and claims need their ed
 ## FAQ
 
 **Why is there no `countries` column in `iso4217.parquet`?**
-That file mirrors the CSV's eleven columns, one row per currency. A one-to-many relationship does not fit a flat table without repeating rows or nesting a list. The relationship lives in `iso4217.countries.parquet` in the shape it actually has. See [ADR 0002](./docs/decisions/parquet-schema.md) and [ADR 0007](./docs/decisions/aggregated-layer-0007.md).
+That file mirrors the CSV's columns, one row per currency. A one-to-many relationship does not fit a flat table without repeating rows or nesting a list. The relationship lives in `iso4217.countries.parquet` in the shape it actually has. See [ADR 0002](./docs/decisions/parquet-schema.md) and [ADR 0007](./docs/decisions/aggregated-layer-0007.md).
 
 **Why does the aggregated tool refuse to read `iso4217.json`?**
 So that every aggregate has an auditable upstream in a lower layer, and so the layering rule cannot be quietly bypassed. If an aggregate needs a column no CURATED file carries, the fix is to extend a CURATED generator.

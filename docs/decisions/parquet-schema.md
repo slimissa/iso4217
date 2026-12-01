@@ -191,3 +191,41 @@ have. They are logged as v1.7.0+ candidates.
 - PyArrow documentation: https://arrow.apache.org/docs/python/parquet.html
 - `tools/export_parquet.py` — the generator
 - `tests/test_export_parquet.py` — the tests
+
+## Amendment 1 (v1.10.0): the ADR 0018 columns and the historical rows
+
+**Status:** Proposed. ADR 0018 (Accepted 2026-11-29) asked every export to carry its fields and nulls; this is the
+Parquet half. The SQL and CSV shape is recorded in ADR 0018's "Exports" section.
+
+**Columns.** Twenty-one: the eleven above, unchanged in name, type and order, then ten ADR 0018 columns appended, in the
+same order as in the SQL and CSV exports:
+
+| Column | Type | Nullable | Source |
+|--------|------|----------|--------|
+| `iso_withdrawn_text` | `string` | yes | `iso_withdrawn.text` (List Three's WthdrwlDt, exactly) |
+| `iso_withdrawn_from` | `string` | yes | `iso_withdrawn.from`, `YYYY-MM` |
+| `iso_withdrawn_to` | `string` | yes | `iso_withdrawn.to`, `YYYY-MM` |
+| `legal_tender_end` | `date32` | yes | `legal_tender_end` |
+| `legal_tender_end_source` | `string` | yes | `legal_tender_end_source` |
+| `recheck_date` | `date32` | yes | `recheck_date` |
+| `withdrawn_date` | `date32` | yes | `withdrawn_date` (deprecated alias of `legal_tender_end`) |
+| `code_lifetime_to` | `string` | yes | `code_lifetime.to`: `YYYY-MM`, or a date as text (ADR 0006 Amendment 1) |
+| `replaced_by` | `string` | yes | `replaced_by` |
+| `conversion_rate` | `float64` | yes | `conversion_rate` |
+
+A full day is `date32`. A month is a `string`, because a month is not a day and a reader must not see `2002-03-01` where
+ISO said `2002-03`. `code_lifetime_to` is a string for the same reason, since it holds months and, for
+`historical_non_iso`, days.
+
+**Nulls.** Every ADR 0018 column is null on an active row and wherever the registry has null; there is no placeholder.
+`minor_units` becomes nullable (it was "no" above): AYM's is null, and List Three gives none. pandas' default NumPy
+backend reads that column as `float64` because it now holds a null; `dtype_backend="numpy_nullable"` keeps an integer
+dtype, and the Arrow type is `int8` either way.
+
+**Rows.** Active, then withdrawn, then `historical_non_iso` (status `"historical_non_iso"`), each sorted by `code`. The
+codes ISO never listed come back to the export they left in v1.10.0's second session. They sit in the same table, not a
+separate one: the A2 design, which no later finding contradicted. A `historical_non_iso` row has null
+`iso_withdrawn_*`, because there is no ISO list. Its `origin` is not exported.
+
+**Proof.** `tests/test_exports_cross_format.py` reads every format (SQL through SQLite, the four CSV/TSV dialects,
+Parquet) and requires the same rows, the same order and the same value, nulls included, in every shared column.

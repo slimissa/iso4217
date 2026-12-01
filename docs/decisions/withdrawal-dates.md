@@ -91,6 +91,38 @@ Every rule above is checked by a test or a gate step; none relies on a reviewer 
 
 The SIX XML files are not committed; only facts derived from them are (code, numeric, dates). SIX publishes no reuse terms for the files themselves; a request was sent on 2026-11-29.
 
+## Exports (amendment, v1.10.0)
+
+**Status:** Proposed (v1.10.0, third session). It records the SQL and CSV shape; ADR 0002 Amendment 1 records the
+Parquet shape. All three carry the same ten columns, in the same order, after the columns they already had:
+
+`iso_withdrawn_text`, `iso_withdrawn_from`, `iso_withdrawn_to`, `legal_tender_end`, `legal_tender_end_source`,
+`recheck_date`, `withdrawn_date`, `code_lifetime_to`, `replaced_by`, `conversion_rate`.
+
+- **SQL (four dialects).** One table, `currencies`, with 17 columns: the seven of v1.9, then the ten.
+  - Types: days are `DATE` (TEXT `YYYY-MM-DD` in SQLite's STRICT table); months and List Three's text are
+    `CHAR(7)`/`VARCHAR`; `conversion_rate` is `DOUBLE PRECISION` (MySQL `DOUBLE`, SQLite `REAL`).
+  - Nulls: `minor_units` and every new column are nullable, and a null is SQL `NULL`.
+  - `status` is `VARCHAR(20)`, and its CHECK accepts `historical_non_iso`. A new CHECK requires `conversion_rate > 0`
+    where set.
+  - Transactions: the PostgreSQL (`BEGIN`/`COMMIT`), MySQL (`START TRANSACTION`/`COMMIT`) and SQLite
+    (`BEGIN TRANSACTION`/`COMMIT`) files wrap the data in one transaction, so a failed row leaves no partial table. The
+    ANSI file does not: its targets disagree on the syntax, so it leaves the transaction to the client.
+- **CSV (four dialects).** Twenty-one columns: the eleven of v1.9, then the ten. A null is an empty field. CSV cannot tell
+  an empty string from a null: for `symbol` and `entity` an empty field is `""`, for every new column it is null. A rate
+  is written with `repr()`, so it reads back as the same double.
+- **Rows.** Active, then withdrawn, then `historical_non_iso` (status `historical_non_iso`), each sorted by `code`, in
+  every format. That is the same table, as A2's design proposed.
+  - The codes ISO never listed leave `currencies.withdrawn` but stay findable in every export.
+  - Active rows have null in all ten columns.
+  - A `historical_non_iso` row has null `iso_withdrawn_*`.
+  - Not exported: `origin`, `synthetic`, `iso_equivalent`, `iso_entries` and notes. They are in the JSON.
+- **Proof.**
+  - `tests/test_exports_cross_format.py` holds every format to the same rows, order and values, nulls included.
+  - `tools/check_sql_dialects.py` loads the SQL into real databases and reads it back:
+    - SQLite always.
+    - PostgreSQL 16 and MySQL 8 in CI job `check-sql-dialects`, which requires both, so an unreached database fails.
+
 ## Alternatives rejected
 
 | Alternative | Why rejected |

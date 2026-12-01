@@ -26,6 +26,8 @@ RELEASE_SH = PROJECT_ROOT / "scripts" / "release.sh"
 # Tools a workflow runs that are deliberately not gate steps. Each needs a reason.
 NOT_IN_GATE = {
     "check_amendments.py": "runs weekly in monitor-amendments.yml and needs the SIX site; it is a monitor, not a per-push check",
+    "check_sql_dialects.py": "needs PostgreSQL and MySQL servers (CI job check-sql-dialects starts them); its SQLite leg "
+                             "runs in the gate through tests/test_exports_cross_format.py",
 }
 
 
