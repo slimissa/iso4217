@@ -257,9 +257,9 @@ class TestConstants:
         assert DIALECT_FILES["european"] == "iso4217.european.csv"
         assert DIALECT_FILES["tsv"] == "iso4217.tsv"
 
-    def test_columns_has_twenty_one(self):
-        # v1.10.0: the eleven v1.9 columns, then ADR 0018's ten, appended (ADR 0018 "Exports").
-        assert len(COLUMNS) == 21
+    def test_columns_has_twenty_two(self):
+        # v1.10.0: the eleven v1.9 columns, then ADR 0018's ten, appended (ADR 0018 "Exports"); B: iso_name, last.
+        assert len(COLUMNS) == 22
 
     def test_columns_first_seven_match_sql_export(self):
         """The first seven columns must be identical to the SQL export's,
@@ -278,8 +278,8 @@ class TestConstants:
     def test_columns_eight_to_eleven_are_peg_metadata(self):
         assert COLUMNS[7:11] == ("is_independent", "pegged_to", "peg_type", "peg_rate")
 
-    def test_the_last_ten_are_adr_0018s_in_the_sql_order(self):
-        assert COLUMNS[11:] == ("iso_withdrawn_text", "iso_withdrawn_from", "iso_withdrawn_to", "legal_tender_end", "legal_tender_end_source", "recheck_date", "withdrawn_date", "code_lifetime_to", "replaced_by", "conversion_rate")
+    def test_the_next_ten_are_adr_0018s_in_the_sql_order_then_iso_name(self):
+        assert COLUMNS[11:] == ("iso_withdrawn_text", "iso_withdrawn_from", "iso_withdrawn_to", "legal_tender_end", "legal_tender_end_source", "recheck_date", "withdrawn_date", "code_lifetime_to", "replaced_by", "conversion_rate", "iso_name")
 
     def test_bom_only_on_excel_dialect(self):
         for name, has_bom in DIALECT_BOM.items():
@@ -317,8 +317,8 @@ class TestCurrencyRow:
         b = _build_row(code="EUR", numeric_code="978", name="Euro")
         assert a != b
 
-    def test_as_tuple_has_twenty_one_fields(self):
-        assert len(_build_row().as_tuple()) == 21
+    def test_as_tuple_has_twenty_two_fields(self):
+        assert len(_build_row().as_tuple()) == 22
 
     def test_as_tuple_order_matches_columns(self):
         row = _build_row(
@@ -347,6 +347,7 @@ class TestCurrencyRow:
             "single",
             "1.0",
             "", "", "", "", "", "", "", "", "", "",  # the ADR 0018 columns default to null (v1.10.0)
+            "",  # iso_name defaults to null (v1.10.0 B)
         )
 
 

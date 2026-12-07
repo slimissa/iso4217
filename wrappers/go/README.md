@@ -303,7 +303,8 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With Go
 |-------|------|-------------|
 | `.Code` | `string` | ISO 4217 alphabetic code |
 | `.Numeric` | `string` | ISO 4217 numeric code (3 digits) |
-| `.Name` | `string` | Official English name |
+| `.Name` | `string` | The registry's common English name (`Japanese Yen`) |
+| `.IsoName` | `*string` | ISO's name: List One's / List Three's CcyNm (`Yen`); nil for non-ISO entries (v1.10.0) |
 | `.MinorUnits` | `*int` | Decimal places (0, 2, 3, 8, 18); nil where no source gives it (AYM): the Checked conversions return `ErrUnknownMinorUnits` (v1.10.0) |
 | `.Symbol` | `*string` | Display symbol; nil when no source states one (`Format` prints the code) |
 | `.Entity` | `string` | Issuing entity |

@@ -37,6 +37,7 @@ function fields(c) {
     central_bank: c.centralBank,
     is_independent: c.isIndependent,
     country_count: c.countries.length,
+    iso_name: c.isoName,
   };
 }
 

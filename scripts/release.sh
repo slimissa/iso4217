@@ -493,6 +493,7 @@ run_gate() {
     run_gate_step "enrich_field.py --field numeric_reused --check"  python3 tools/enrich_field.py --field numeric_reused --check
     run_gate_step "enrich_field.py --field source_url --check"  python3 tools/enrich_field.py --field source_url --check
     run_gate_step "fill_iso_withdrawn.py --check"   python3 tools/fill_iso_withdrawn.py --check
+    run_gate_step "fill_iso_name.py --check"        python3 tools/fill_iso_name.py --check
         
     run_gate_step "check_cross_language.sh"         bash tools/check_cross_language.sh
     run_gate_step "check_js_lint.sh"                bash tools/check_js_lint.sh
@@ -819,6 +820,7 @@ print_plan() {
     echo "  python3 tools/enrich_field.py --field numeric_reused --check"
     echo "  python3 tools/enrich_field.py --field source_url --check"
     echo "  python3 tools/fill_iso_withdrawn.py --check"
+    echo "  python3 tools/fill_iso_name.py --check"
     echo "  bash tools/check_cross_language.sh"
     echo "  bash tools/check_js_lint.sh"
     echo "  bash tools/check_formatting.sh"

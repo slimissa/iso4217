@@ -78,6 +78,15 @@ class TestEveryWithdrawnRecord:
     def test_iso_entries_are_list_threes_rows_in_order(self, code):
         assert WITHDRAWN[code].get("iso_entries") == expected(code)[1]
 
+    @pytest.mark.parametrize("code", FILLED)
+    def test_iso_name_is_the_latest_rows_name(self, code):
+        # v1.10.0 B (brief D4): the CcyNm of the code's latest List Three row, written independently of
+        # tools/fill_iso_name.py. Every latest row of a code gives the same name (else the tool refuses to pick).
+        latest_to = max(months(r["text"])[1] for r in ROWS[code])
+        names = {r["name"] for r in ROWS[code] if months(r["text"])[1] == latest_to}
+        assert len(names) == 1, (code, names)
+        assert WITHDRAWN[code]["iso_name"] == names.pop()
+
     def test_every_withdrawn_code_is_in_list_three_or_an_exception(self):
         missing = set(WITHDRAWN) - set(ROWS)
         unexplained = sorted(c for c in missing if EXCEPTIONS.get(c, ("",))[0] != "not_in_list_three")

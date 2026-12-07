@@ -197,8 +197,8 @@ have. They are logged as v1.7.0+ candidates.
 **Status:** Proposed. ADR 0018 (Accepted 2026-11-29) asked every export to carry its fields and nulls; this is the
 Parquet half. The SQL and CSV shape is recorded in ADR 0018's "Exports" section.
 
-**Columns.** Twenty-one: the eleven above, unchanged in name, type and order, then ten ADR 0018 columns appended, in the
-same order as in the SQL and CSV exports:
+**Columns.** Twenty-two: the eleven above, unchanged in name, type and order, then ten ADR 0018 columns appended, in the
+same order as in the SQL and CSV exports, then (v1.10.0 B) `iso_name`, appended last so no earlier column moves:
 
 | Column | Type | Nullable | Source |
 |--------|------|----------|--------|
@@ -212,6 +212,7 @@ same order as in the SQL and CSV exports:
 | `code_lifetime_to` | `string` | yes | `code_lifetime.to`: `YYYY-MM`, or a date as text (ADR 0006 Amendment 1) |
 | `replaced_by` | `string` | yes | `replaced_by` |
 | `conversion_rate` | `float64` | yes | `conversion_rate` |
+| `iso_name` | `string` | yes | `iso_name` (v1.10.0 B: ISO's name; null on `historical_non_iso` rows) |
 
 A full day is `date32`. A month is a `string`, because a month is not a day and a reader must not see `2002-03-01` where
 ISO said `2002-03`. `code_lifetime_to` is a string for the same reason, since it holds months and, for

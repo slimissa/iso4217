@@ -43,8 +43,9 @@ class TestTheFixture:
 
     def test_every_row_is_well_formed(self):
         for row in FACTS["codes"]:
-            assert set(row) == {"code", "numeric", "minor_units", "is_fund"}, row
+            assert set(row) == {"code", "numeric", "minor_units", "is_fund", "name"}, row
             assert isinstance(row["is_fund"], bool), row
+            assert isinstance(row["name"], str) and row["name"], row
             assert len(row["code"]) == 3 and row["code"].isupper(), row
             assert row["numeric"] is None or (len(row["numeric"]) == 3 and row["numeric"].isdigit()), row
             assert row["minor_units"] is None or isinstance(row["minor_units"], int), row
@@ -73,6 +74,19 @@ class TestActiveAgainstListOne:
         bad = {c: (ACTIVE[c].get(field), LIST_ONE[c][field]) for c in sorted(set(ACTIVE) & set(LIST_ONE))
                if ACTIVE[c].get(field) != LIST_ONE[c][field]}
         assert not bad, f"{field} differs from List One (registry, List One): {bad}"
+
+
+class TestIsoNameIsListOnes:
+    # v1.10.0 B (brief D4, D6): every active code's iso_name is List One's CcyNm, exactly, trailing spaces trimmed.
+    def test_iso_name_equals_list_ones_ccynm_for_every_active_code(self):
+        bad = {c: (ACTIVE[c].get("iso_name"), LIST_ONE[c]["name"]) for c in sorted(ACTIVE)
+               if ACTIVE[c].get("iso_name") != LIST_ONE[c]["name"]}
+        assert not bad, f"iso_name differs from List One's CcyNm (registry, List One): {bad}"
+
+    def test_trailing_spaces_are_trimmed_and_nothing_else(self):
+        # SIX writes "Comorian Franc " for KMF: the trailing space goes, the name stays.
+        assert ACTIVE["KMF"]["iso_name"] == "Comorian Franc"
+        assert all(n["name"] == n["name"].rstrip(" ") for n in LIST_ONE.values())
 
 
 class TestFundsFollowListOnesIsFund:

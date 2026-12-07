@@ -40,7 +40,8 @@ then ADR 0018's ten (v1.10.0; see ADR0018_COLUMNS and ADR 0018 "Exports"),
 NULL on every active row and wherever the registry has null:
 iso_withdrawn_text, iso_withdrawn_from, iso_withdrawn_to, legal_tender_end,
 legal_tender_end_source, recheck_date, withdrawn_date, code_lifetime_to,
-replaced_by, conversion_rate.
+replaced_by, conversion_rate; then (v1.10.0 B) iso_name, ISO's name (List
+One's / List Three's CcyNm), NULL on historical_non_iso rows.
 
 The PostgreSQL, MySQL and SQLite files wrap the INSERTs in one transaction.
 tools/check_sql_dialects.py loads them into real databases.
@@ -125,11 +126,12 @@ EXIT_MISSING: int = 3
 # SQL identifiers used in every dialect
 TABLE_NAME: str = "currencies"
 
-# Columns of every INSERT, in table order: the seven v1.9 columns, then ADR 0018's ten (v1.10.0).
+# Columns of every INSERT, in table order: the seven v1.9 columns, then ADR 0018's ten (v1.10.0), then iso_name (v1.10.0
+# B, last so no earlier column moves).
 INSERT_COLUMNS: tuple[str, ...] = (
     "code", "numeric_code", "name", "minor_units", "symbol", "entity", "status",
     "iso_withdrawn_text", "iso_withdrawn_from", "iso_withdrawn_to", "legal_tender_end", "legal_tender_end_source",
-    "recheck_date", "withdrawn_date", "code_lifetime_to", "replaced_by", "conversion_rate",
+    "recheck_date", "withdrawn_date", "code_lifetime_to", "replaced_by", "conversion_rate", "iso_name",
 )
 INDEX_NAME: str = "idx_currencies_status"
 
@@ -164,6 +166,8 @@ class CurrencyRow:
     code_lifetime_to: Optional[str] = None
     replaced_by: Optional[str] = None
     conversion_rate: Optional[float] = None
+    # v1.10.0 B: ISO's name (List One / List Three CcyNm); NULL on historical_non_iso rows, which ISO does not name.
+    iso_name: Optional[str] = None
 
 
 @dataclass
@@ -234,6 +238,17 @@ SECTION_STATUS: tuple[tuple[str, str], ...] = (
 
 _DAY = re.compile(r"\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])")
 _MONTH = re.compile(r"\d{4}-(0[1-9]|1[0-2])")
+
+
+def _iso_name(entry: dict, status: str, code: str) -> Optional[str]:
+    """v1.10.0 B: ISO's name, required on active and withdrawn entries (tools/fill_iso_name.py writes it); a
+    historical_non_iso entry has none. An absent field is None, so an older registry still exports."""
+    value = entry.get("iso_name")
+    if value is not None and not (isinstance(value, str) and value):
+        _fatal(f"Invalid 'iso_name' for {code}: {value!r}")
+    if value is not None and status == "historical_non_iso":
+        _fatal(f"{code} is historical_non_iso and has an iso_name: ISO does not name it")
+    return value
 
 
 def _adr0018_values(entry: dict, status: str, code: str) -> dict:
@@ -398,6 +413,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
         entity=entity,
         status=status,
         **_adr0018_values(entry, status, code),
+        iso_name=_iso_name(entry, status, code),
     )
 
 
@@ -452,7 +468,7 @@ def _row_to_insert(row: CurrencyRow, dialect: str = "standard") -> str:
         # repr() of a float is the shortest literal that reads back as the same double, in every dialect.
         return "NULL" if v is None else repr(v)
 
-    extra = [text(getattr(row, c)) for c in ADR0018_COLUMNS[:-1]] + [number(row.conversion_rate)]
+    extra = [text(getattr(row, c)) for c in ADR0018_COLUMNS[:-1]] + [number(row.conversion_rate), text(row.iso_name)]
     return (
         f"INSERT INTO {TABLE_NAME} "
         f"({', '.join(INSERT_COLUMNS)}) "
@@ -573,6 +589,7 @@ def render_ansi(registry: Registry) -> str:
         "  code_lifetime_to         VARCHAR(10)       NULL,",
         "  replaced_by              VARCHAR(7)        NULL,",
         "  conversion_rate          DOUBLE PRECISION  NULL,",
+        "  iso_name                 VARCHAR(200)      NULL,",
         "  PRIMARY KEY (code),",
         "  CONSTRAINT chk_currencies_code_length CHECK (LENGTH(code) BETWEEN 3 AND 7),",
         "  CONSTRAINT chk_currencies_minor_units CHECK (minor_units BETWEEN 0 AND 18),",
@@ -621,6 +638,7 @@ def render_postgresql(registry: Registry) -> str:
         "  code_lifetime_to         VARCHAR(10)       NULL,",
         "  replaced_by              VARCHAR(7)        NULL,",
         "  conversion_rate          DOUBLE PRECISION  NULL,",
+        "  iso_name                 VARCHAR(200)      NULL,",
         "  PRIMARY KEY (code),",
         "  CONSTRAINT chk_currencies_code_length CHECK (LENGTH(code) BETWEEN 3 AND 7),",
         "  CONSTRAINT chk_currencies_minor_units CHECK (minor_units BETWEEN 0 AND 18),",
@@ -670,6 +688,7 @@ def render_mysql(registry: Registry) -> str:
         "  code_lifetime_to         VARCHAR(10)   NULL,",
         "  replaced_by              VARCHAR(7)    NULL,",
         "  conversion_rate          DOUBLE        NULL,",
+        "  iso_name                 VARCHAR(200)  NULL,",
         "  PRIMARY KEY (code),",
         "  CONSTRAINT chk_currencies_code_length CHECK (LENGTH(code) BETWEEN 3 AND 7),",
         "  CONSTRAINT chk_currencies_minor_units CHECK (minor_units BETWEEN 0 AND 18),",
@@ -716,6 +735,7 @@ def render_sqlite(registry: Registry) -> str:
         "  code_lifetime_to         TEXT  NULL,  -- YYYY-MM or YYYY-MM-DD",
         "  replaced_by              TEXT  NULL,",
         "  conversion_rate          REAL  NULL,",
+        "  iso_name                 TEXT  NULL,",
         "  PRIMARY KEY (code),",
         "  CONSTRAINT chk_currencies_code_length CHECK (LENGTH(code) BETWEEN 3 AND 7),",
         "  CONSTRAINT chk_currencies_minor_units CHECK (minor_units BETWEEN 0 AND 18),",

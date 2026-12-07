@@ -125,6 +125,9 @@ Parquet shape. All three carry the same ten columns, in the same order, after th
   - Active rows have null in all ten columns.
   - A `historical_non_iso` row has null `iso_withdrawn_*`.
   - Not exported: `origin`, `synthetic`, `iso_equivalent`, `iso_entries` and notes. They are in the JSON.
+- **v1.10.0 B: `iso_name`.** Every export appends one more column after the ten: `iso_name`, ISO's name for the code
+  (List One's CcyNm for an active row, the latest List Three row's for a withdrawn one; null on `historical_non_iso`
+  rows). SQL has 18 columns, CSV and Parquet 22. It is last so that no earlier column moves.
 - **Proof.**
   - `tests/test_exports_cross_format.py` holds every format to the same rows, order and values, nulls included.
   - `tools/check_sql_dialects.py` loads the SQL into real databases and reads it back:

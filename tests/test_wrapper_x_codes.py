@@ -32,7 +32,7 @@ def python_fields(c) -> dict:
     return {
         "numeric": c.numeric, "name": c.name, "classification": c.classification, "minor_units": c.minor_units,
         "symbol": c.symbol, "central_bank": c.central_bank, "is_independent": c.is_independent,
-        "country_count": len(c.countries),
+        "country_count": len(c.countries), "iso_name": c.iso_name,
     }
 
 
@@ -55,7 +55,8 @@ class TestTheFixture:
         s = ACTIVE[rec["code"]]
         want = {"numeric": s["numeric"], "name": s["name"], "classification": s["classification"],
                 "minor_units": s["minor_units"], "symbol": s["symbol"], "central_bank": s["central_bank"],
-                "is_independent": s["is_independent"], "country_count": len(s["countries"])}
+                "is_independent": s["is_independent"], "country_count": len(s["countries"]),
+                "iso_name": s["iso_name"]}
         assert rec["fields"] == want
 
 

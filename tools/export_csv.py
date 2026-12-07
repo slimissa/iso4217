@@ -71,6 +71,10 @@ wherever the registry has no value; never a placeholder:
     replaced_by              Code of the replacement currency
     conversion_rate          Units of this currency per unit of replaced_by
 
+Then (v1.10.0 B) iso_name: ISO's name for the code, List One's CcyNm (active)
+or the latest List Three row's (withdrawn), exactly as SIX writes it; empty
+(null) on historical_non_iso rows, which ISO does not name.
+
 Rows: active, then withdrawn, then (v1.10.0) historical_non_iso, each
 sorted by code. CSV cannot tell an empty string from a null. Since v1.10.0
 (schema 1.8.0) the registry has no empty symbol, so an empty `symbol` field is
@@ -203,6 +207,8 @@ COLUMNS: tuple[str, ...] = (
     "code_lifetime_to",
     "replaced_by",
     "conversion_rate",
+    # v1.10.0 B: ISO's name, appended so positional readers of the first twenty-one keep working.
+    "iso_name",
 )
 
 # Exit codes (aligned with export_sql.py, refresh_market_caps.py, and
@@ -253,6 +259,7 @@ class CurrencyRow:
     code_lifetime_to: str = ""
     replaced_by: str = ""
     conversion_rate: str = ""
+    iso_name: str = ""  # v1.10.0 B; empty (null) on historical_non_iso rows
 
     def as_tuple(self) -> tuple[str, ...]:
         """Return the row as a tuple in COLUMNS order."""
@@ -269,6 +276,7 @@ class CurrencyRow:
             self.peg_type,
             self.peg_rate,
             *(getattr(self, c) for c in ADR0018_COLUMNS),
+            self.iso_name,
         )
 
 
@@ -340,6 +348,16 @@ SECTION_STATUS: tuple[tuple[str, str], ...] = (
 
 _DAY = re.compile(r"\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])")
 _MONTH = re.compile(r"\d{4}-(0[1-9]|1[0-2])")
+
+
+def _iso_name(entry: dict, status: str, code: str) -> Optional[str]:
+    """v1.10.0 B: ISO's name (tools/fill_iso_name.py writes it); a historical_non_iso entry has none."""
+    value = entry.get("iso_name")
+    if value is not None and not (isinstance(value, str) and value):
+        _fatal(f"Invalid 'iso_name' for {code}: {value!r}")
+    if value is not None and status == "historical_non_iso":
+        _fatal(f"{code} is historical_non_iso and has an iso_name: ISO does not name it")
+    return value
 
 
 def _adr0018_values(entry: dict, status: str, code: str) -> dict:
@@ -552,6 +570,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
         peg_type=peg_type,
         peg_rate=peg_rate,
         **{c: _csv_cell(v) for c, v in _adr0018_values(entry, status, code).items()},
+        iso_name=_csv_cell(_iso_name(entry, status, code)),
     )
 
 

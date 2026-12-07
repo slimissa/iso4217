@@ -288,7 +288,8 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With `o
 |-------|------|-------------|
 | `.code` | `String` | ISO 4217 alphabetic code |
 | `.numeric` | `String` | ISO 4217 numeric code (3 digits) |
-| `.name` | `String` | Official English name |
+| `.name` | `String` | The registry's common English name (`Japanese Yen`) |
+| `.iso_name` | `Option<String>` | ISO's name: List One's / List Three's CcyNm (`Yen`); `None` for non-ISO entries (v1.10.0) |
 | `.minor_units` | `Option<u8>` | Decimal places (0, 2, 3, 8, 18); `None` where no source gives it (AYM): the `try_` conversions return `MinorError::UnknownMinorUnits` (v1.10.0) |
 | `.symbol` | `Option<String>` | Display symbol; `None` when no source states one (`format` prints the code) |
 | `.entity` | `String` | Issuing entity |

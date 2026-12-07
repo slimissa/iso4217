@@ -116,10 +116,12 @@ LOOKUP_FIELDS: tuple[str, ...] = (
     "code_lifetime_to",
     "replaced_by",
     "conversion_rate",
+    # v1.10.0 B: ISO's name, the exports' last column.
+    "iso_name",
 )
 
 # The ADR 0018 fields: null (JSON null, an empty text cell) on an active currency and wherever the registry has none.
-ADR0018_FIELDS: tuple[str, ...] = LOOKUP_FIELDS[11:]
+ADR0018_FIELDS: tuple[str, ...] = LOOKUP_FIELDS[11:21]
 
 LIST_DEFAULT_COLUMNS: tuple[str, ...] = (
     "code",
@@ -256,6 +258,8 @@ def _field_value(c: Currency, field: str, registry: CurrencyRegistry) -> Any:
     """
     if field == "code":
         return c.code
+    if field == "iso_name":
+        return c.iso_name  # v1.10.0 B: None (an empty text cell) for historical_non_iso, as in the exports
     if field == "numeric_code":
         return c.numeric
     if field == "name":

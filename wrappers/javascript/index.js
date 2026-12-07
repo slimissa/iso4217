@@ -317,9 +317,17 @@ class Currency {
     return this._data.numeric || '';
   }
 
-  /** @returns {string} Official English name (e.g., "US Dollar") */
+  /** @returns {string} The registry's common English name (e.g., "Japanese Yen"); ISO's own name is isoName */
   get name() {
     return this._data.name;
+  }
+
+  /**
+   * @returns {string|null} ISO's name for the code (v1.10.0): List One's CcyNm for an active code, the latest List
+   *   Three row's for a withdrawn one (e.g. "Yen"). null for non-ISO and historical_non_iso entries.
+   */
+  get isoName() {
+    return this._data.iso_name === undefined ? null : this._data.iso_name;
   }
 
   /**

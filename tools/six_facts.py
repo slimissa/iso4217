@@ -11,8 +11,9 @@ monitor compared only the amendment number. The parity test compares the codes t
 committed (its redistribution terms are undecided), so this tool is run by hand on a downloaded copy, and `--check` says
 whether the committed fixture is what that copy gives.
 
-Read from each <CcyNtry>: <Ccy>, <CcyNbr>, <CcyMnrUnts>, and (v1.10.0 B, ADR 0003 Amendment 1) the IsFund attribute of
-<CcyNm> as `is_fund` (true only where it says "true"). An entry without <Ccy> ("No universal currency") is skipped; a code
+Read from each <CcyNtry>: <Ccy>, <CcyNbr>, <CcyMnrUnts>, and (v1.10.0 B) the IsFund attribute of <CcyNm> as `is_fund`
+(true only where it says "true"; ADR 0003 Amendment 1) and <CcyNm> as `name`, trailing spaces trimmed (brief D4). List
+Three rows gain `name` too. An entry without <Ccy> ("No universal currency") is skipped; a code
 listed for several entities is one row, and the rows must agree (else exit 1). "N.A." minor units is written as null.
 
 v1.10.0 (ADR 0018) adds a List Three mode, `--list three`, writing tests/fixtures/six_list_three_facts.json for
@@ -72,6 +73,9 @@ def facts(xml_path: Path) -> dict:
             "numeric": (entry.findtext("CcyNbr") or "").strip() or None,
             "minor_units": None if minor in ("", "N.A.") else int(minor),
             "is_fund": (entry.find("CcyNm").get("IsFund") if entry.find("CcyNm") is not None else None) == "true",
+            # v1.10.0 B (brief D4): CcyNm exactly as written, trailing spaces trimmed ("Comorian Franc " -> "Comorian
+            # Franc"). A code named two ways across its entities fails below: the name is not picked, it is reported.
+            "name": (entry.findtext("CcyNm") or "").rstrip(" ") or None,
         }
         if code in rows and rows[code] != row:
             raise ValueError(f"List One gives {code} two ways: {rows[code]} and {row}")
@@ -103,7 +107,10 @@ def facts_three(xml_path: Path) -> dict:
         code, withdrawn = text("Ccy"), text("WthdrwlDt")
         if not code or not withdrawn:
             raise ValueError(f"a List Three row has no code or no WthdrwlDt: entity {text('CtryNm')!r}, code {code!r}")
-        rows.append({"code": code, "numeric": text("CcyNbr") or None, "entity": text("CtryNm"), "text": withdrawn})
+        name = entry.findtext("CcyNm")
+        rows.append({"code": code, "numeric": text("CcyNbr") or None, "entity": text("CtryNm"), "text": withdrawn,
+                     # v1.10.0 B (brief D4): CcyNm exactly as written, trailing spaces trimmed ("Nuevo Sol " -> "Nuevo Sol")
+                     "name": None if name is None else (name.rstrip(" ") or None)})
     return {
         "description": "Facts derived from SIX's ISO 4217 List Three by tools/six_facts.py --list three: one row per "
                        "List Three entry, in the list's order, WthdrwlDt copied as text (trailing whitespace trimmed). "

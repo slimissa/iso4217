@@ -27,9 +27,10 @@ REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
 SQL_COLUMNS = ("code", "numeric_code", "name", "minor_units", "symbol", "entity", "status",
                "iso_withdrawn_text", "iso_withdrawn_from", "iso_withdrawn_to", "legal_tender_end",
                "legal_tender_end_source", "recheck_date", "withdrawn_date", "code_lifetime_to", "replaced_by",
-               "conversion_rate")
-ADR0018 = SQL_COLUMNS[7:]
-NULLABLE = set(ADR0018) | {"minor_units", "symbol"}  # symbol: v1.10.0 B (schema 1.8.0), null where no source states one
+               "conversion_rate", "iso_name")
+ADR0018 = SQL_COLUMNS[7:17]
+# symbol: v1.10.0 B (schema 1.8.0), null where no source states one; iso_name: B, null on historical_non_iso rows
+NULLABLE = set(ADR0018) | {"minor_units", "symbol", "iso_name"}
 CSV_FILES = {"iso4217.csv": ",", "iso4217.excel.csv": ",", "iso4217.european.csv": ";", "iso4217.tsv": "\t"}
 STATUS_COUNTS = {
     "active": len(REGISTRY["currencies"]["active"]),
@@ -138,6 +139,14 @@ class TestTheNullCases:
         for r in ALL[fmt]:
             if r["status"] == "active":
                 assert all(r[c] is None for c in ADR0018), (fmt, r["code"])
+
+    @pytest.mark.parametrize("fmt", sorted(ALL))
+    def test_iso_name_is_the_registrys_and_null_only_on_historical_rows(self, fmt):
+        # v1.10.0 B (brief D4): ISO's name on every active and withdrawn row, exactly as iso4217.json holds it.
+        want = {r["code"]: r["iso_name"] for s in ("active", "withdrawn") for r in REGISTRY["currencies"][s]}
+        want.update({h["code"]: None for h in REGISTRY["historical_non_iso"]})
+        assert {r["code"]: r["iso_name"] for r in ALL[fmt]} == want, fmt
+        assert BY_CODE[fmt]["JPY"]["iso_name"] == "Yen" and BY_CODE[fmt]["KMF"]["iso_name"] == "Comorian Franc"
 
     @pytest.mark.parametrize("fmt", sorted(ALL))
     def test_a_sourced_day_and_its_rate_survive(self, fmt):

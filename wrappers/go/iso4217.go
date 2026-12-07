@@ -89,6 +89,7 @@ type rawCurrency struct {
 	Code          string       `json:"code"`
 	Numeric       string       `json:"numeric"`
 	Name          string       `json:"name"`
+	IsoName       *string      `json:"iso_name"`
 	MinorUnits    *int         `json:"minor_units"`
 	Symbol        *string      `json:"symbol"`
 	Entity        string       `json:"entity"`
@@ -160,8 +161,11 @@ type Currency struct {
 	Code string `json:"code"`
 	// ISO 4217 numeric currency code as a 3-digit string (e.g., "840").
 	Numeric string `json:"numeric"`
-	// Official English name of the currency (e.g., "US Dollar").
+	// The registry's common English name of the currency (e.g., "Japanese Yen"); ISO's own name is IsoName.
 	Name string `json:"name"`
+	// ISO's name for the code (v1.10.0): List One's CcyNm for an active code, the latest List Three row's for a
+	// withdrawn one (e.g. "Yen"). Nil for non-ISO and historical_non_iso entries, which ISO does not name.
+	IsoName *string `json:"iso_name"`
 	// Number of decimal places for the minor currency unit.
 	//
 	// 0 = no subdivision (JPY, KRW).
@@ -1056,6 +1060,7 @@ func newCurrency(raw rawCurrency) *Currency {
 		Code:                 raw.Code,
 		Numeric:              raw.Numeric,
 		Name:                 raw.Name,
+		IsoName:              raw.IsoName,
 		MinorUnits:           raw.MinorUnits,
 		Symbol:               raw.Symbol,
 		Entity:               raw.Entity,

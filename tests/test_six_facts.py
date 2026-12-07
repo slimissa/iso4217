@@ -41,9 +41,10 @@ def test_it_writes_one_row_per_code_sorted_with_the_publication_date(tmp_path):
     assert r.returncode == 0, r.stderr
     data = json.loads(out.read_text(encoding="utf-8"))
     assert data["published"] == "2026-09-17" and data["code_count"] == 3
-    assert data["codes"] == [{"code": "EUR", "numeric": "978", "minor_units": 2, "is_fund": False},
-                             {"code": "JPY", "numeric": "392", "minor_units": 0, "is_fund": False},
-                             {"code": "XDR", "numeric": "960", "minor_units": None, "is_fund": False}]
+    # v1.10.0 B: each row also carries CcyNm as `name` (the sample writes "x" for every entry).
+    assert data["codes"] == [{"code": "EUR", "numeric": "978", "minor_units": 2, "is_fund": False, "name": "x"},
+                             {"code": "JPY", "numeric": "392", "minor_units": 0, "is_fund": False, "name": "x"},
+                             {"code": "XDR", "numeric": "960", "minor_units": None, "is_fund": False, "name": "x"}]
 
 
 def test_is_fund_is_list_ones_isfund_attribute(tmp_path):
@@ -140,7 +141,7 @@ def test_three_trims_trailing_whitespace_only_and_writes_a_missing_numeric_as_nu
     run(list_three(tmp_path, SAMPLE_THREE), "--list", "three", "--out", out)
     rows = json.loads(out.read_text(encoding="utf-8"))["rows"]
     assert rows[2]["entity"] == "BURMA"  # List Three writes a trailing no-break space
-    assert rows[-1] == {"code": "XFO", "numeric": None, "entity": "ZZ09_Gold-Franc", "text": "2006-10"}
+    assert rows[-1] == {"code": "XFO", "numeric": None, "entity": "ZZ09_Gold-Franc", "text": "2006-10", "name": "x"}
 
 
 def test_three_check_passes_on_what_it_wrote_and_fails_on_any_difference(tmp_path):
@@ -179,5 +180,29 @@ def test_the_committed_list_three_fixture_has_the_shape_the_tool_writes():
     assert list(data) == ["description", "source", "published", "row_count", "code_count", "rows"]
     assert data["published"] == "2026-01-01" and data["row_count"] == len(data["rows"])
     assert data["code_count"] == len({r["code"] for r in data["rows"]})
-    assert all(list(r) == ["code", "numeric", "entity", "text"] for r in data["rows"])
+    assert all(list(r) == ["code", "numeric", "entity", "text", "name"] for r in data["rows"])  # name: v1.10.0 B
     assert all(r["text"] == r["text"].rstrip() and r["entity"] == r["entity"].rstrip() for r in data["rows"])
+    assert all(isinstance(r["name"], str) and r["name"] == r["name"].rstrip(" ") for r in data["rows"])
+
+
+def test_name_is_ccynm_with_trailing_spaces_trimmed_only(tmp_path):
+    # v1.10.0 B (brief D4): "Comorian Franc " loses its trailing space and nothing else.
+    xml = list_one(tmp_path, [("COMOROS (THE)", "KMF", "174", "0")])
+    xml.write_text(xml.read_text(encoding="utf-8").replace(
+        "<CcyNm>x</CcyNm><Ccy>KMF", "<CcyNm>Comorian Franc </CcyNm><Ccy>KMF"), encoding="utf-8")
+    out = tmp_path / "facts.json"
+    assert run(xml, "--out", out).returncode == 0
+    assert json.loads(out.read_text(encoding="utf-8"))["codes"][0]["name"] == "Comorian Franc"
+
+
+def test_a_code_list_one_names_two_ways_is_not_picked(tmp_path):
+    # v1.10.0 B (brief D4: "STOP for that code and report"): the tool refuses to write the fixture.
+    xml = list_one(tmp_path, [("A", "ABC", "001", "2"), ("B", "ABC", "001", "2")])
+    text = xml.read_text(encoding="utf-8")
+    first = text.index("<CcyNm>x</CcyNm><Ccy>ABC")
+    xml.write_text(text[:first] + "<CcyNm>Abc One</CcyNm><Ccy>ABC" + text[first + len("<CcyNm>x</CcyNm><Ccy>ABC"):],
+                   encoding="utf-8")
+    out = tmp_path / "facts.json"
+    r = run(xml, "--out", out)
+    assert r.returncode != 0 and "ABC" in (r.stdout + r.stderr)
+    assert not out.exists()

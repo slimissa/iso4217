@@ -36,6 +36,7 @@ def python_fields(c) -> dict:
         "iso_withdrawn_text": iso.get("text"), "iso_withdrawn_to": iso.get("to"), "code_lifetime_to": life.get("to"),
         "synthetic": c.synthetic, "iso_equivalent": c.iso_equivalent,
         "origin_text": origin.get("text"), "origin_source": origin.get("source"),
+        "iso_name": c.iso_name,  # v1.10.0 B: List Three's name for a withdrawn code; None for historical_non_iso
     }
 
 
@@ -66,7 +67,7 @@ class TestTheFixture:
             "recheck_date": source.get("recheck_date"), "iso_withdrawn_text": iso.get("text"),
             "iso_withdrawn_to": iso.get("to"), "code_lifetime_to": life.get("to"), "synthetic": source.get("synthetic"),
             "iso_equivalent": source.get("iso_equivalent"), "origin_text": origin.get("text"),
-            "origin_source": origin.get("source"),
+            "origin_source": origin.get("source"), "iso_name": source.get("iso_name"),
         }
         assert rec["fields"] == want
 

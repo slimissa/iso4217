@@ -271,7 +271,8 @@ If you install via pip, the JSON is bundled with the package and found automatic
 |----------|------|-------------|
 | `.code` | `str` | ISO 4217 alphabetic code |
 | `.numeric` | `str` | ISO 4217 numeric code (3 digits) |
-| `.name` | `str` | Official English name |
+| `.name` | `str` | The registry's common English name (`Japanese Yen`) |
+| `.iso_name` | `str \| None` | ISO's name: List One's / List Three's CcyNm (`Yen`); `None` for non-ISO entries (v1.10.0) |
 | `.minor_units` | `int \| None` | Decimal places (0, 2, 3, 8, 18); `None` where no source gives it (AYM): converting then raises `ValueError` (v1.10.0) |
 | `.symbol` | `Optional[str]` | Display symbol; None when no source states one (`format` prints the code) |
 | `.entity` | `str` | Issuing entity |

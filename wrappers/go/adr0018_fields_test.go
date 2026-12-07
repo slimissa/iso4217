@@ -47,6 +47,7 @@ func goFields(c *Currency) map[string]interface{} {
 		"legal_tender_end_source": str(c.LegalTenderEndSource), "recheck_date": str(c.RecheckDate),
 		"iso_withdrawn_text": nil, "iso_withdrawn_to": nil, "code_lifetime_to": nil, "synthetic": nil,
 		"iso_equivalent": str(c.IsoEquivalent), "origin_text": nil, "origin_source": nil,
+		"iso_name": str(c.IsoName),
 	}
 	if c.MinorUnits != nil {
 		out["minor_units"] = float64(*c.MinorUnits)

@@ -140,6 +140,7 @@ GREEN = [
     ("enrich_field.py", ("--field", "numeric_reused", "--check")),
     ("enrich_field.py", ("--field", "source_url", "--check")),
     ("fill_iso_withdrawn.py", ("--check",)),
+    ("fill_iso_name.py", ("--check",)),
     ("check_snapshot_freshness.py", ()),
     ("check_registry_freshness.py", ("--today", _REGISTRY_UPDATED)),
     ("export_sql.py", ("--check",)),
@@ -441,6 +442,37 @@ class TestFillIsoWithdrawnCheck:
 
 
 # ---------------------------------------------------------------------------
+# fill_iso_name.py --check (v1.10.0 B): 0 ok, 1 differs, 2 fatal
+# ---------------------------------------------------------------------------
+
+
+class TestFillIsoNameCheck:
+    def test_a_hand_edited_iso_name_exits_1(self, tree):
+        # A text edit, not edit_registry(): re-serialising the file would fail the byte check for the wrong reason.
+        path = tree / "iso4217.json"
+        text = path.read_text(encoding="utf-8")
+        old = '"iso_name": "Yen",'
+        assert text.count(old) == 1
+        path.write_text(text.replace(old, '"iso_name": "Japanese Yen",'), encoding="utf-8")
+        code, out = run(tree, "fill_iso_name.py", "--check")
+        assert code == 1 and "not what List One and List Three give" in out, out[-800:]
+
+    def test_a_dropped_iso_name_exits_1(self, tree):
+        path = tree / "iso4217.json"
+        text = path.read_text(encoding="utf-8")
+        old = '        "iso_name": "Yen",\n'
+        assert text.count(old) == 1
+        path.write_text(text.replace(old, ""), encoding="utf-8")
+        code, _ = run(tree, "fill_iso_name.py", "--check")
+        assert code == 1
+
+    def test_a_missing_list_one_fixture_exits_2(self, tree):
+        (tree / "tests" / "fixtures" / "six_list_one_facts.json").unlink()
+        code, out = run(tree, "fill_iso_name.py", "--check")
+        assert code == 2 and "fatal" in out, out[-800:]
+
+
+# ---------------------------------------------------------------------------
 # check_snapshot_freshness.py: 0 ok, 1 stale, 2 fatal
 # ---------------------------------------------------------------------------
 
@@ -704,6 +736,7 @@ COVERED = {
     "sync_wrappers.py",
     "enrich_field.py",
     "fill_iso_withdrawn.py",
+    "fill_iso_name.py",
     "check_snapshot_freshness.py",
     "check_registry_freshness.py",
     "export_sql.py",

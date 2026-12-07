@@ -46,6 +46,7 @@ function fields(c) {
     iso_equivalent: c.isoEquivalent,
     origin_text: v(origin.text),
     origin_source: v(origin.source),
+    iso_name: c.isoName,
   };
 }
 

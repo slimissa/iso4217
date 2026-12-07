@@ -52,6 +52,7 @@ STUB_PY = [
     "sync_wrappers", "check_release_claims", "check_mojibake", "check_line_endings", "check_snapshot_freshness",
     "check_registry_freshness", "check_country_codes", "vendor_iso3166", "check_readme_drift", "check_provenance",
     "check_audit_table", "enrich_field", "check_doc_paths", "check_rules_refs", "fill_iso_withdrawn",
+    "fill_iso_name",  # v1.10.0 B
 ]
 STUB_SH = ["check_cross_language", "check_js_lint", "check_formatting"]
 SITE_FILES = ["VERSION", "CHANGELOG.md", "iso4217.json", "README.md", "wrappers/python/setup.py",

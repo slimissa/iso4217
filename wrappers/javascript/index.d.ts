@@ -103,8 +103,10 @@ export declare class Currency {
   /** ISO 4217 numeric currency code as a 3-digit string (e.g., "840") */
   readonly numeric: string;
 
-  /** Official English name of the currency (e.g., "US Dollar") */
+  /** The registry's common English name of the currency (e.g., "Japanese Yen"); ISO's own name is isoName. */
   readonly name: string;
+  /** ISO's name for the code (v1.10.0): List One's / List Three's CcyNm (e.g. "Yen"); null for non-ISO entries. */
+  readonly isoName: string | null;
 
   /**
    * Number of decimal places for the minor currency unit.

@@ -38,7 +38,7 @@ func xCodeFields(c *Currency) map[string]interface{} {
 	out := map[string]interface{}{
 		"numeric": c.Numeric, "name": c.Name, "classification": str(c.Classification), "minor_units": nil,
 		"symbol": str(c.Symbol), "central_bank": str(c.CentralBank), "is_independent": nil,
-		"country_count": float64(len(c.Countries)),
+		"country_count": float64(len(c.Countries)), "iso_name": str(c.IsoName),
 	}
 	if c.MinorUnits != nil {
 		out["minor_units"] = float64(*c.MinorUnits)

@@ -296,6 +296,7 @@ Non-ISO fields vary by type; [`schema.json`](./schema.json) is the authority.
 | `code` | all | Three-letter alphabetic code. Primary key within its array. |
 | `numeric` | ISO entries | Three-digit numeric code, as a string (leading zeros preserved). |
 | `name`, `symbol`, `entity` | all | Display name, symbol, and issuing entity. `symbol` is null where no source states one (since v1.10.0, never an empty string); `format` then prints the code in its place, e.g. `USDC1,000.000000`. |
+| `iso_name` | active, withdrawn | ISO's own name for the code, exactly as SIX writes it (trailing spaces trimmed): List One's CcyNm for an active code, the latest List Three row's for a withdrawn one. `name` is the registry's common English name, so the two can differ (`Japanese Yen` / `Yen`). Written by `tools/fill_iso_name.py`, never by hand (v1.10.0). |
 | `minor_units` | all | Decimal places: ISO currencies use 0, 2, 3, or 4; non-ISO instruments may use more (BTC uses 8). The schema allows 0–18. Null on a withdrawn record whose minor unit no source gives (AYM, since v1.10.0); converting an amount in it is then an error in every wrapper. |
 | `source_url` | ISO entries | Link to the entry in the ISO 4217 online browsing platform. |
 | `classification` | active | What kind of unit it is. See [Enums](#enums). |
@@ -385,7 +386,7 @@ Four files, one per dialect, each self-contained and idempotent — safe to run 
 | [`iso4217.mysql.sql`](./iso4217.mysql.sql) | MySQL 8+ / MariaDB 10.4+ — `ENGINE=InnoDB`, `utf8mb4` |
 | [`iso4217.sqlite.sql`](./iso4217.sqlite.sql) | SQLite 3.37+ — `STRICT` tables for real type enforcement |
 
-**What is in them:** one `currencies` table with seventeen columns: seven core columns (`code`, `numeric_code`, `name`, `minor_units`, `symbol`, `entity`, `status`), then ADR 0018's ten (`iso_withdrawn_text`, `iso_withdrawn_from`, `iso_withdrawn_to`, `legal_tender_end`, `legal_tender_end_source`, `recheck_date`, `withdrawn_date`, `code_lifetime_to`, `replaced_by`, `conversion_rate`; since v1.10.0). One `INSERT` per active and withdrawn ISO 4217 code and per `historical_non_iso` code. `status` is `'active'`, `'withdrawn'` or `'historical_non_iso'`, enforced by a `CHECK` constraint. `NULL` means unknown or not applicable, never a placeholder; every ADR 0018 column is `NULL` on an active row. The PostgreSQL, MySQL and SQLite files load the data in one transaction. CI loads them into real PostgreSQL 16 and MySQL 8 and reads them back (`tools/check_sql_dialects.py`). `code` is the primary key. The table is foreign-key-ready: add `FOREIGN KEY (currency) REFERENCES currencies(code)` to any transaction table and start joining.
+**What is in them:** one `currencies` table with eighteen columns: seven core columns (`code`, `numeric_code`, `name`, `minor_units`, `symbol`, `entity`, `status`), then ADR 0018's ten (`iso_withdrawn_text`, `iso_withdrawn_from`, `iso_withdrawn_to`, `legal_tender_end`, `legal_tender_end_source`, `recheck_date`, `withdrawn_date`, `code_lifetime_to`, `replaced_by`, `conversion_rate`; since v1.10.0), then `iso_name` (ISO's name, NULL on `historical_non_iso` rows). One `INSERT` per active and withdrawn ISO 4217 code and per `historical_non_iso` code. `status` is `'active'`, `'withdrawn'` or `'historical_non_iso'`, enforced by a `CHECK` constraint. `NULL` means unknown or not applicable, never a placeholder; every ADR 0018 column is `NULL` on an active row. The PostgreSQL, MySQL and SQLite files load the data in one transaction. CI loads them into real PostgreSQL 16 and MySQL 8 and reads them back (`tools/check_sql_dialects.py`). `code` is the primary key. The table is foreign-key-ready: add `FOREIGN KEY (currency) REFERENCES currencies(code)` to any transaction table and start joining.
 
 **What is intentionally absent:** pegs, countries, central banks, notes, `iso_entries`, `historical_non_iso`'s `origin`, and non-ISO instruments. The SQL export is a reference table for foreign keys, not a relational mirror of the JSON. If you need those fields, read the JSON, or use the CSV or Parquet.
 
@@ -411,7 +412,7 @@ df = pd.read_csv("iso4217.csv")
 
 [`iso4217.parquet`](./iso4217.parquet) — columnar, typed, snappy-compressed, readable by pandas, Polars, DuckDB, Spark, and every warehouse loader. 313 rows: 178 active, 129 withdrawn and 6 `historical_non_iso`.
 
-Columns, in order: `code`, `numeric_code`, `name`, `minor_units`, `symbol`, `entity`, `status`, `is_independent`, `pegged_to`, `peg_type`, `peg_rate`, then ADR 0018's ten (`iso_withdrawn_text`, `iso_withdrawn_from`, `iso_withdrawn_to`, `legal_tender_end`, `legal_tender_end_source`, `recheck_date`, `withdrawn_date`, `code_lifetime_to`, `replaced_by`, `conversion_rate`). Days are `date32`; months and List Three's text are strings ([ADR 0002 Amendment 1](./docs/decisions/parquet-schema.md)).
+Columns, in order: `code`, `numeric_code`, `name`, `minor_units`, `symbol`, `entity`, `status`, `is_independent`, `pegged_to`, `peg_type`, `peg_rate`, then ADR 0018's ten (`iso_withdrawn_text`, `iso_withdrawn_from`, `iso_withdrawn_to`, `legal_tender_end`, `legal_tender_end_source`, `recheck_date`, `withdrawn_date`, `code_lifetime_to`, `replaced_by`, `conversion_rate`), then `iso_name`. Days are `date32`; months and List Three's text are strings ([ADR 0002 Amendment 1](./docs/decisions/parquet-schema.md)).
 
 Three differences from the CSV, because Parquet has a type system:
 
@@ -421,7 +422,7 @@ Three differences from the CSV, because Parquet has a type system:
 
 **Footer metadata.** The file carries `iso4217.version`, `iso4217.updated`, and `iso4217.amendment` in its footer, so a consumer who receives only the `.parquet` file can tell which registry version produced it.
 
-The schema rationale is in [ADR 0002](./docs/decisions/parquet-schema.md). That decision applies to this flat file (twenty-one columns since v1.10.0); it is the reason `countries[]` lives in a separate file.
+The schema rationale is in [ADR 0002](./docs/decisions/parquet-schema.md). That decision applies to this flat file (twenty-two columns since v1.10.0); it is the reason `countries[]` lives in a separate file.
 
 ### Comparison semantics
 
@@ -702,7 +703,7 @@ The script is deterministic and refuses to start unless the `gh` CLI is installe
 
 1. **Bumps eight version sites:** `VERSION`, the changelog heading and date (UTC), `iso4217.json` `meta.version` and `meta.updated`, the README registry badge, and the Python, JavaScript, and Rust package manifests.
 2. **Regenerates sixteen files:** 4 SQL, 4 CSV/TSV, `iso4217.parquet`, `iso4217.countries.parquet`, the 3 aggregated files, and the 3 wrapper copies of the JSON — in layer order.
-3. **Runs a 32-check gate:** `validate.py`, version consistency, the five export `--check` modes, wrapper sync, release claims, mojibake, line endings, snapshot freshness, registry freshness, country codes, country-currency membership, the vendored ISO 3166 snapshot, README drift, PROVENANCE fields, every verification doc (`--all`), the audit table, the cited `docs/` paths, the release-rule numbering, `enrich_field.py --check` for each of its four fields, `fill_iso_withdrawn.py --check` (List Three's values unedited), the cross-language suite, the JavaScript lint, the Go and Rust formatting check (`gofmt -l`, `cargo fmt --check`), and `pytest` on `tests/` and `wrappers/python/tests/` with `--fail-on-skip` (a skipped test fails the gate).
+3. **Runs a 33-check gate:** `validate.py`, version consistency, the five export `--check` modes, wrapper sync, release claims, mojibake, line endings, snapshot freshness, registry freshness, country codes, country-currency membership, the vendored ISO 3166 snapshot, README drift, PROVENANCE fields, every verification doc (`--all`), the audit table, the cited `docs/` paths, the release-rule numbering, `enrich_field.py --check` for each of its four fields, `fill_iso_withdrawn.py --check` (List Three's values unedited), `fill_iso_name.py --check` (ISO's names unedited), the cross-language suite, the JavaScript lint, the Go and Rust formatting check (`gofmt -l`, `cargo fmt --check`), and `pytest` on `tests/` and `wrappers/python/tests/` with `--fail-on-skip` (a skipped test fails the gate).
 4. **Commits and pushes** (it first checks that the gate left no untracked file and that every staged path is a plain modification, and prints the staged stat), then **polls every workflow** until each has a run for the release commit and every run has completed successfully. A missing run after 60 seconds, a failed run, a `gh` error, or the `--poll-timeout` expiring all stop the release before the tag.
 5. **Tags** only when everything is green. The tag message is the first 15 lines of the changelog section, headings included; it is read back from the tag and compared before the tag is pushed.
 6. **Writes a verification document**, `docs/v<version>-verification.md`, with the captured output of every check.
@@ -766,7 +767,7 @@ iso4217/
 ├── iso4217.excel.csv             # CURATED — CSV, Excel (UTF-8 BOM)
 ├── iso4217.european.csv          # CURATED — CSV, semicolon-delimited
 ├── iso4217.tsv                   # CURATED — TSV
-├── iso4217.parquet               # CURATED — flat Parquet, 21 columns
+├── iso4217.parquet               # CURATED — flat Parquet, 22 columns
 ├── iso4217.countries.parquet     # CURATED — one row per (currency, country)
 ├── currencies_by_region.parquet  # AGGREGATED — one row per (region, currency)
 ├── pegs_summary.parquet          # AGGREGATED — one row per anchor currency

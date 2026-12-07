@@ -84,6 +84,8 @@ struct RawCurrency {
     #[serde(default)]
     numeric: String,
     name: String,
+    #[serde(default)]
+    iso_name: Option<String>,
     minor_units: Option<u8>,
     #[serde(default)]
     symbol: Option<String>,
@@ -200,8 +202,11 @@ pub struct Currency {
     pub code: String,
     /// ISO 4217 numeric currency code as a 3-digit string (e.g., "840").
     pub numeric: String,
-    /// Official English name of the currency (e.g., "US Dollar").
+    /// The registry's common English name of the currency (e.g., "Japanese Yen"); ISO's own name is `iso_name`.
     pub name: String,
+    /// ISO's name for the code (v1.10.0): List One's CcyNm for an active code, the latest List Three row's for a
+    /// withdrawn one (e.g. "Yen"). `None` for non-ISO and historical_non_iso entries, which ISO does not name.
+    pub iso_name: Option<String>,
     /// Number of decimal places for the minor currency unit.
     ///
     /// 0 = no subdivision (JPY, KRW).
@@ -624,6 +629,7 @@ impl From<RawCurrency> for Currency {
             code: raw.code,
             numeric: raw.numeric,
             name: raw.name,
+            iso_name: raw.iso_name,
             minor_units: raw.minor_units,
             symbol: raw.symbol,
             entity: raw.entity,
@@ -2697,6 +2703,7 @@ mod adr0018_fields_fixture {
             "origin_source".into(),
             origin.map_or(Value::Null, |o| json!(o.source)),
         );
+        m.insert("iso_name".into(), s(&c.iso_name));
         m
     }
 
@@ -2812,6 +2819,7 @@ mod x_codes_fixture {
             c.is_independent.map_or(Value::Null, |b| json!(b)),
         );
         m.insert("country_count".into(), json!(c.countries.len()));
+        m.insert("iso_name".into(), s(&c.iso_name));
         m
     }
 

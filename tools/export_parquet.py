@@ -143,6 +143,7 @@ COLUMNS: tuple[str, ...] = (
     "code_lifetime_to",
     "replaced_by",
     "conversion_rate",
+    "iso_name",  # v1.10.0 B: ISO's name, appended last
 )
 
 # The Parquet schema. Declared once, used by both the renderer and the
@@ -171,6 +172,7 @@ PARQUET_SCHEMA: pa.Schema = pa.schema(
         pa.field("code_lifetime_to", pa.string(), nullable=True),
         pa.field("replaced_by", pa.string(), nullable=True),
         pa.field("conversion_rate", pa.float64(), nullable=True),
+        pa.field("iso_name", pa.string(), nullable=True),  # v1.10.0 B: null on historical_non_iso rows
     ]
 )
 
@@ -224,6 +226,7 @@ class CurrencyRow:
     code_lifetime_to: Optional[str] = None
     replaced_by: Optional[str] = None
     conversion_rate: Optional[float] = None
+    iso_name: Optional[str] = None  # v1.10.0 B
 
     def as_dict(self) -> dict:
         """Return the row as a dict in COLUMNS order."""
@@ -240,6 +243,7 @@ class CurrencyRow:
             "peg_type": self.peg_type,
             "peg_rate": self.peg_rate,
             **{c: getattr(self, c) for c in ADR0018_COLUMNS},
+            "iso_name": self.iso_name,
         }
 
 
@@ -308,6 +312,16 @@ SECTION_STATUS: tuple[tuple[str, str], ...] = (
 
 _DAY = re.compile(r"\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])")
 _MONTH = re.compile(r"\d{4}-(0[1-9]|1[0-2])")
+
+
+def _iso_name(entry: dict, status: str, code: str) -> Optional[str]:
+    """v1.10.0 B: ISO's name (tools/fill_iso_name.py writes it); a historical_non_iso entry has none."""
+    value = entry.get("iso_name")
+    if value is not None and not (isinstance(value, str) and value):
+        _fatal(f"Invalid 'iso_name' for {code}: {value!r}")
+    if value is not None and status == "historical_non_iso":
+        _fatal(f"{code} is historical_non_iso and has an iso_name: ISO does not name it")
+    return value
 
 
 def _adr0018_values(entry: dict, status: str, code: str) -> dict:
@@ -509,6 +523,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
         peg_rate=peg_rate,
         **{c: (datetime.date.fromisoformat(v) if c in DATE_COLUMNS and v is not None else v)
            for c, v in _adr0018_values(entry, status, code).items()},
+        iso_name=_iso_name(entry, status, code),
     )
 
 
@@ -567,6 +582,7 @@ def _build_table(registry: Registry) -> pa.Table:
         pa.array(column_data["peg_type"], type=pa.string()),
         pa.array(column_data["peg_rate"], type=pa.float64()),
         *(pa.array(column_data[c], type=PARQUET_SCHEMA.field(c).type) for c in ADR0018_COLUMNS),
+        pa.array(column_data["iso_name"], type=pa.string()),  # v1.10.0 B
     ]
 
     return pa.Table.from_arrays(arrays, schema=schema_with_metadata)

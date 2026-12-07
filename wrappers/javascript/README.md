@@ -268,7 +268,8 @@ If you install via npm, the JSON is bundled with the package and found automatic
 |----------|------|-------------|
 | `.code` | `string` | ISO 4217 alphabetic code |
 | `.numeric` | `string` | ISO 4217 numeric code (3 digits) |
-| `.name` | `string` | Official English name |
+| `.name` | `string` | The registry's common English name (`Japanese Yen`) |
+| `.isoName` | `string \| null` | ISO's name: List One's / List Three's CcyNm (`Yen`); `null` for non-ISO entries (v1.10.0) |
 | `.minorUnits` | `number \| null` | Decimal places (0, 2, 3, 8, 18); `null` where no source gives it (AYM): converting then throws |
 | `.symbol` | `string \| null` | Display symbol; null when no source states one (`format()` prints the code) |
 | `.entity` | `string` | Issuing entity |

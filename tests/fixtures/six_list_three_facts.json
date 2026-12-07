@@ -9,1015 +9,1184 @@
       "code": "AFA",
       "numeric": "004",
       "entity": "AFGHANISTAN",
-      "text": "2003-01"
+      "text": "2003-01",
+      "name": "Afghani"
     },
     {
       "code": "FIM",
       "numeric": "246",
       "entity": "ÅLAND ISLANDS",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "Markka"
     },
     {
       "code": "ALK",
       "numeric": "008",
       "entity": "ALBANIA",
-      "text": "1989-12"
+      "text": "1989-12",
+      "name": "Old Lek"
     },
     {
       "code": "ADP",
       "numeric": "020",
       "entity": "ANDORRA",
-      "text": "2003-07"
+      "text": "2003-07",
+      "name": "Andorran Peseta"
     },
     {
       "code": "ESP",
       "numeric": "724",
       "entity": "ANDORRA",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "Spanish Peseta"
     },
     {
       "code": "FRF",
       "numeric": "250",
       "entity": "ANDORRA",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "French Franc"
     },
     {
       "code": "AOK",
       "numeric": "024",
       "entity": "ANGOLA",
-      "text": "1991-03"
+      "text": "1991-03",
+      "name": "Kwanza"
     },
     {
       "code": "AON",
       "numeric": "024",
       "entity": "ANGOLA",
-      "text": "2000-02"
+      "text": "2000-02",
+      "name": "New Kwanza"
     },
     {
       "code": "AOR",
       "numeric": "982",
       "entity": "ANGOLA",
-      "text": "2000-02"
+      "text": "2000-02",
+      "name": "Kwanza Reajustado"
     },
     {
       "code": "ARA",
       "numeric": "032",
       "entity": "ARGENTINA",
-      "text": "1992-01"
+      "text": "1992-01",
+      "name": "Austral"
     },
     {
       "code": "ARP",
       "numeric": "032",
       "entity": "ARGENTINA",
-      "text": "1985-07"
+      "text": "1985-07",
+      "name": "Peso Argentino"
     },
     {
       "code": "ARY",
       "numeric": "032",
       "entity": "ARGENTINA",
-      "text": "1989 to 1990"
+      "text": "1989 to 1990",
+      "name": "Peso"
     },
     {
       "code": "RUR",
       "numeric": "810",
       "entity": "ARMENIA",
-      "text": "1994-08"
+      "text": "1994-08",
+      "name": "Russian Ruble"
     },
     {
       "code": "ATS",
       "numeric": "040",
       "entity": "AUSTRIA",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "Schilling"
     },
     {
       "code": "AYM",
       "numeric": "945",
       "entity": "AZERBAIJAN",
-      "text": "2005-10"
+      "text": "2005-10",
+      "name": "Azerbaijan Manat"
     },
     {
       "code": "AZM",
       "numeric": "031",
       "entity": "AZERBAIJAN",
-      "text": "2005-12"
+      "text": "2005-12",
+      "name": "Azerbaijanian Manat"
     },
     {
       "code": "RUR",
       "numeric": "810",
       "entity": "AZERBAIJAN",
-      "text": "1994-08"
+      "text": "1994-08",
+      "name": "Russian Ruble"
     },
     {
       "code": "BYB",
       "numeric": "112",
       "entity": "BELARUS",
-      "text": "2001-01"
+      "text": "2001-01",
+      "name": "Belarusian Ruble"
     },
     {
       "code": "BYR",
       "numeric": "974",
       "entity": "BELARUS",
-      "text": "2017-01"
+      "text": "2017-01",
+      "name": "Belarusian Ruble"
     },
     {
       "code": "RUR",
       "numeric": "810",
       "entity": "BELARUS",
-      "text": "1994-06"
+      "text": "1994-06",
+      "name": "Russian Ruble"
     },
     {
       "code": "BEC",
       "numeric": "993",
       "entity": "BELGIUM",
-      "text": "1990-03"
+      "text": "1990-03",
+      "name": "Convertible Franc"
     },
     {
       "code": "BEF",
       "numeric": "056",
       "entity": "BELGIUM",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "Belgian Franc"
     },
     {
       "code": "BEL",
       "numeric": "992",
       "entity": "BELGIUM",
-      "text": "1990-03"
+      "text": "1990-03",
+      "name": "Financial Franc"
     },
     {
       "code": "BOP",
       "numeric": "068",
       "entity": "BOLIVIA",
-      "text": "1987-02"
+      "text": "1987-02",
+      "name": "Peso boliviano"
     },
     {
       "code": "BAD",
       "numeric": "070",
       "entity": "BOSNIA AND HERZEGOVINA",
-      "text": "1998-07"
+      "text": "1998-07",
+      "name": "Dinar"
     },
     {
       "code": "BRB",
       "numeric": "076",
       "entity": "BRAZIL",
-      "text": "1986-03"
+      "text": "1986-03",
+      "name": "Cruzeiro"
     },
     {
       "code": "BRC",
       "numeric": "076",
       "entity": "BRAZIL",
-      "text": "1989-02"
+      "text": "1989-02",
+      "name": "Cruzado"
     },
     {
       "code": "BRE",
       "numeric": "076",
       "entity": "BRAZIL",
-      "text": "1993-03"
+      "text": "1993-03",
+      "name": "Cruzeiro"
     },
     {
       "code": "BRN",
       "numeric": "076",
       "entity": "BRAZIL",
-      "text": "1990-03"
+      "text": "1990-03",
+      "name": "New Cruzado"
     },
     {
       "code": "BRR",
       "numeric": "987",
       "entity": "BRAZIL",
-      "text": "1994-07"
+      "text": "1994-07",
+      "name": "Cruzeiro Real"
     },
     {
       "code": "BGJ",
       "numeric": "100",
       "entity": "BULGARIA",
-      "text": "1989 to 1990"
+      "text": "1989 to 1990",
+      "name": "Lev A/52"
     },
     {
       "code": "BGK",
       "numeric": "100",
       "entity": "BULGARIA",
-      "text": "1989 to 1990"
+      "text": "1989 to 1990",
+      "name": "Lev A/62"
     },
     {
       "code": "BGL",
       "numeric": "100",
       "entity": "BULGARIA",
-      "text": "2003-11"
+      "text": "2003-11",
+      "name": "Lev"
     },
     {
       "code": "BGN",
       "numeric": "975",
       "entity": "BULGARIA",
-      "text": "2026-01"
+      "text": "2026-01",
+      "name": "Bulgarian Lev"
     },
     {
       "code": "BUK",
       "numeric": "104",
       "entity": "BURMA",
-      "text": "1990-02"
+      "text": "1990-02",
+      "name": "Kyat"
     },
     {
       "code": "HRD",
       "numeric": "191",
       "entity": "CROATIA",
-      "text": "1995-01"
+      "text": "1995-01",
+      "name": "Croatian Dinar"
     },
     {
       "code": "HRK",
       "numeric": "191",
       "entity": "CROATIA",
-      "text": "2015-06"
+      "text": "2015-06",
+      "name": "Croatian Kuna"
     },
     {
       "code": "HRK",
       "numeric": "191",
       "entity": "CROATIA",
-      "text": "2023-01"
+      "text": "2023-01",
+      "name": "Kuna"
     },
     {
       "code": "CUC",
       "numeric": "931",
       "entity": "CUBA",
-      "text": "2021-06"
+      "text": "2021-06",
+      "name": "Peso Convertible"
     },
     {
       "code": "ANG",
       "numeric": "532",
       "entity": "CURAÇAO",
-      "text": "2025-03"
+      "text": "2025-03",
+      "name": "Netherlands Antillean Guilder"
     },
     {
       "code": "CYP",
       "numeric": "196",
       "entity": "CYPRUS",
-      "text": "2008-01"
+      "text": "2008-01",
+      "name": "Cyprus Pound"
     },
     {
       "code": "CSJ",
       "numeric": "203",
       "entity": "CZECHOSLOVAKIA",
-      "text": "1989 to 1990"
+      "text": "1989 to 1990",
+      "name": "Krona A/53"
     },
     {
       "code": "CSK",
       "numeric": "200",
       "entity": "CZECHOSLOVAKIA",
-      "text": "1993-03"
+      "text": "1993-03",
+      "name": "Koruna"
     },
     {
       "code": "ECS",
       "numeric": "218",
       "entity": "ECUADOR",
-      "text": "2000-09"
+      "text": "2000-09",
+      "name": "Sucre"
     },
     {
       "code": "ECV",
       "numeric": "983",
       "entity": "ECUADOR",
-      "text": "2000-09"
+      "text": "2000-09",
+      "name": "Unidad de Valor Constante (UVC)"
     },
     {
       "code": "GQE",
       "numeric": "226",
       "entity": "EQUATORIAL GUINEA",
-      "text": "1986-06"
+      "text": "1986-06",
+      "name": "Ekwele"
     },
     {
       "code": "EEK",
       "numeric": "233",
       "entity": "ESTONIA",
-      "text": "2011-01"
+      "text": "2011-01",
+      "name": "Kroon"
     },
     {
       "code": "XEU",
       "numeric": "954",
       "entity": "EUROPEAN MONETARY CO-OPERATION FUND (EMCF)",
-      "text": "1999-01"
+      "text": "1999-01",
+      "name": "European Currency Unit (E.C.U)"
     },
     {
       "code": "FIM",
       "numeric": "246",
       "entity": "FINLAND",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "Markka"
     },
     {
       "code": "FRF",
       "numeric": "250",
       "entity": "FRANCE",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "French Franc"
     },
     {
       "code": "FRF",
       "numeric": "250",
       "entity": "FRENCH  GUIANA",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "French Franc"
     },
     {
       "code": "FRF",
       "numeric": "250",
       "entity": "FRENCH SOUTHERN TERRITORIES",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "French Franc"
     },
     {
       "code": "GEK",
       "numeric": "268",
       "entity": "GEORGIA",
-      "text": "1995-10"
+      "text": "1995-10",
+      "name": "Georgian Coupon"
     },
     {
       "code": "RUR",
       "numeric": "810",
       "entity": "GEORGIA",
-      "text": "1994-04"
+      "text": "1994-04",
+      "name": "Russian Ruble"
     },
     {
       "code": "DDM",
       "numeric": "278",
       "entity": "GERMAN DEMOCRATIC REPUBLIC",
-      "text": "1990-07 to 1990-09"
+      "text": "1990-07 to 1990-09",
+      "name": "Mark der DDR"
     },
     {
       "code": "DEM",
       "numeric": "276",
       "entity": "GERMANY",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "Deutsche Mark"
     },
     {
       "code": "GHC",
       "numeric": "288",
       "entity": "GHANA",
-      "text": "2008-01"
+      "text": "2008-01",
+      "name": "Cedi"
     },
     {
       "code": "GHP",
       "numeric": "939",
       "entity": "GHANA",
-      "text": "2007-06"
+      "text": "2007-06",
+      "name": "Ghana Cedi"
     },
     {
       "code": "GRD",
       "numeric": "300",
       "entity": "GREECE",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "Drachma"
     },
     {
       "code": "FRF",
       "numeric": "250",
       "entity": "GUADELOUPE",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "French Franc"
     },
     {
       "code": "GNE",
       "numeric": "324",
       "entity": "GUINEA",
-      "text": "1989-12"
+      "text": "1989-12",
+      "name": "Syli"
     },
     {
       "code": "GNS",
       "numeric": "324",
       "entity": "GUINEA",
-      "text": "1986-02"
+      "text": "1986-02",
+      "name": "Syli"
     },
     {
       "code": "GWE",
       "numeric": "624",
       "entity": "GUINEA-BISSAU",
-      "text": "1978 to 1981"
+      "text": "1978 to 1981",
+      "name": "Guinea Escudo"
     },
     {
       "code": "GWP",
       "numeric": "624",
       "entity": "GUINEA-BISSAU",
-      "text": "1997-05"
+      "text": "1997-05",
+      "name": "Guinea-Bissau Peso"
     },
     {
       "code": "ITL",
       "numeric": "380",
       "entity": "HOLY SEE (VATICAN CITY STATE)",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "Italian Lira"
     },
     {
       "code": "ISJ",
       "numeric": "352",
       "entity": "ICELAND",
-      "text": "1989 to 1990"
+      "text": "1989 to 1990",
+      "name": "Old Krona"
     },
     {
       "code": "IEP",
       "numeric": "372",
       "entity": "IRELAND",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "Irish Pound"
     },
     {
       "code": "ILP",
       "numeric": "376",
       "entity": "ISRAEL",
-      "text": "1978 to 1981"
+      "text": "1978 to 1981",
+      "name": "Pound"
     },
     {
       "code": "ILR",
       "numeric": "376",
       "entity": "ISRAEL",
-      "text": "1989 to 1990"
+      "text": "1989 to 1990",
+      "name": "Old Shekel"
     },
     {
       "code": "ITL",
       "numeric": "380",
       "entity": "ITALY",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "Italian Lira"
     },
     {
       "code": "RUR",
       "numeric": "810",
       "entity": "KAZAKHSTAN",
-      "text": "1994-05"
+      "text": "1994-05",
+      "name": "Russian Ruble"
     },
     {
       "code": "RUR",
       "numeric": "810",
       "entity": "KYRGYZSTAN",
-      "text": "1993-01"
+      "text": "1993-01",
+      "name": "Russian Ruble"
     },
     {
       "code": "LAJ",
       "numeric": "418",
       "entity": "LAO",
-      "text": "1979-12"
+      "text": "1979-12",
+      "name": "Pathet Lao Kip"
     },
     {
       "code": "LVL",
       "numeric": "428",
       "entity": "LATVIA",
-      "text": "2014-01"
+      "text": "2014-01",
+      "name": "Latvian Lats"
     },
     {
       "code": "LVR",
       "numeric": "428",
       "entity": "LATVIA",
-      "text": "1994-12"
+      "text": "1994-12",
+      "name": "Latvian Ruble"
     },
     {
       "code": "LSM",
       "numeric": "426",
       "entity": "LESOTHO",
-      "text": "1985-05"
+      "text": "1985-05",
+      "name": "Loti"
     },
     {
       "code": "ZAL",
       "numeric": "991",
       "entity": "LESOTHO",
-      "text": "1995-03"
+      "text": "1995-03",
+      "name": "Financial Rand"
     },
     {
       "code": "LTL",
       "numeric": "440",
       "entity": "LITHUANIA",
-      "text": "2014-12"
+      "text": "2014-12",
+      "name": "Lithuanian Litas"
     },
     {
       "code": "LTT",
       "numeric": "440",
       "entity": "LITHUANIA",
-      "text": "1993-07"
+      "text": "1993-07",
+      "name": "Talonas"
     },
     {
       "code": "LUC",
       "numeric": "989",
       "entity": "LUXEMBOURG",
-      "text": "1990-03"
+      "text": "1990-03",
+      "name": "Luxembourg Convertible Franc"
     },
     {
       "code": "LUF",
       "numeric": "442",
       "entity": "LUXEMBOURG",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "Luxembourg Franc"
     },
     {
       "code": "LUL",
       "numeric": "988",
       "entity": "LUXEMBOURG",
-      "text": "1990-03"
+      "text": "1990-03",
+      "name": "Luxembourg Financial Franc"
     },
     {
       "code": "MGF",
       "numeric": "450",
       "entity": "MADAGASCAR",
-      "text": "2004-12"
+      "text": "2004-12",
+      "name": "Malagasy Franc"
     },
     {
       "code": "MWK",
       "numeric": "454",
       "entity": "MALAWI",
-      "text": "2016-02"
+      "text": "2016-02",
+      "name": "Kwacha"
     },
     {
       "code": "MVQ",
       "numeric": "462",
       "entity": "MALDIVES",
-      "text": "1989-12"
+      "text": "1989-12",
+      "name": "Maldive Rupee"
     },
     {
       "code": "MLF",
       "numeric": "466",
       "entity": "MALI",
-      "text": "1984-11"
+      "text": "1984-11",
+      "name": "Mali Franc"
     },
     {
       "code": "MTL",
       "numeric": "470",
       "entity": "MALTA",
-      "text": "2008-01"
+      "text": "2008-01",
+      "name": "Maltese Lira"
     },
     {
       "code": "MTP",
       "numeric": "470",
       "entity": "MALTA",
-      "text": "1983-06"
+      "text": "1983-06",
+      "name": "Maltese Pound"
     },
     {
       "code": "FRF",
       "numeric": "250",
       "entity": "MARTINIQUE",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "French Franc"
     },
     {
       "code": "MRO",
       "numeric": "478",
       "entity": "MAURITANIA",
-      "text": "2017-12"
+      "text": "2017-12",
+      "name": "Ouguiya"
     },
     {
       "code": "FRF",
       "numeric": "250",
       "entity": "MAYOTTE",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "French Franc"
     },
     {
       "code": "MXP",
       "numeric": "484",
       "entity": "MEXICO",
-      "text": "1993-01"
+      "text": "1993-01",
+      "name": "Mexican Peso"
     },
     {
       "code": "RUR",
       "numeric": "810",
       "entity": "MOLDOVA, REPUBLIC OF",
-      "text": "1993-12"
+      "text": "1993-12",
+      "name": "Russian Ruble"
     },
     {
       "code": "FRF",
       "numeric": "250",
       "entity": "MONACO",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "French Franc"
     },
     {
       "code": "MZE",
       "numeric": "508",
       "entity": "MOZAMBIQUE",
-      "text": "1978 to 1981"
+      "text": "1978 to 1981",
+      "name": "Mozambique Escudo"
     },
     {
       "code": "MZM",
       "numeric": "508",
       "entity": "MOZAMBIQUE",
-      "text": "2006-06"
+      "text": "2006-06",
+      "name": "Mozambique Metical"
     },
     {
       "code": "NLG",
       "numeric": "528",
       "entity": "NETHERLANDS",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "Netherlands Guilder"
     },
     {
       "code": "ANG",
       "numeric": "532",
       "entity": "NETHERLANDS ANTILLES",
-      "text": "2010-10"
+      "text": "2010-10",
+      "name": "Netherlands Antillean Guilder"
     },
     {
       "code": "NIC",
       "numeric": "558",
       "entity": "NICARAGUA",
-      "text": "1990-10"
+      "text": "1990-10",
+      "name": "Cordoba"
     },
     {
       "code": "PEH",
       "numeric": "604",
       "entity": "PERU",
-      "text": "1989 to 1990"
+      "text": "1989 to 1990",
+      "name": "Sol"
     },
     {
       "code": "PEI",
       "numeric": "604",
       "entity": "PERU",
-      "text": "1991-07"
+      "text": "1991-07",
+      "name": "Inti"
     },
     {
       "code": "PEN",
       "numeric": "604",
       "entity": "PERU",
-      "text": "2015-12"
+      "text": "2015-12",
+      "name": "Nuevo Sol"
     },
     {
       "code": "PES",
       "numeric": "604",
       "entity": "PERU",
-      "text": "1986-02"
+      "text": "1986-02",
+      "name": "Sol"
     },
     {
       "code": "PLZ",
       "numeric": "616",
       "entity": "POLAND",
-      "text": "1997-01"
+      "text": "1997-01",
+      "name": "Zloty"
     },
     {
       "code": "PTE",
       "numeric": "620",
       "entity": "PORTUGAL",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "Portuguese Escudo"
     },
     {
       "code": "FRF",
       "numeric": "250",
       "entity": "RÉUNION",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "French Franc"
     },
     {
       "code": "ROK",
       "numeric": "642",
       "entity": "ROMANIA",
-      "text": "1989 to 1990"
+      "text": "1989 to 1990",
+      "name": "Leu A/52"
     },
     {
       "code": "ROL",
       "numeric": "642",
       "entity": "ROMANIA",
-      "text": "2005-06"
+      "text": "2005-06",
+      "name": "Old Leu"
     },
     {
       "code": "RON",
       "numeric": "946",
       "entity": "ROMANIA",
-      "text": "2015-06"
+      "text": "2015-06",
+      "name": "New Romanian Leu"
     },
     {
       "code": "RUR",
       "numeric": "810",
       "entity": "RUSSIAN FEDERATION",
-      "text": "2004-01"
+      "text": "2004-01",
+      "name": "Russian Ruble"
     },
     {
       "code": "FRF",
       "numeric": "250",
       "entity": "SAINT MARTIN",
-      "text": "1999-01"
+      "text": "1999-01",
+      "name": "French Franc"
     },
     {
       "code": "FRF",
       "numeric": "250",
       "entity": "SAINT PIERRE AND MIQUELON",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "French Franc"
     },
     {
       "code": "FRF",
       "numeric": "250",
       "entity": "SAINT-BARTHÉLEMY",
-      "text": "1999-01"
+      "text": "1999-01",
+      "name": "French Franc"
     },
     {
       "code": "ITL",
       "numeric": "380",
       "entity": "SAN MARINO",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "Italian Lira"
     },
     {
       "code": "STD",
       "numeric": "678",
       "entity": "SAO TOME AND PRINCIPE",
-      "text": "2017-12"
+      "text": "2017-12",
+      "name": "Dobra"
     },
     {
       "code": "CSD",
       "numeric": "891",
       "entity": "SERBIA AND MONTENEGRO",
-      "text": "2006-10"
+      "text": "2006-10",
+      "name": "Serbian Dinar"
     },
     {
       "code": "EUR",
       "numeric": "978",
       "entity": "SERBIA AND MONTENEGRO",
-      "text": "2006-10"
+      "text": "2006-10",
+      "name": "Euro"
     },
     {
       "code": "SLL",
       "numeric": "694",
       "entity": "SIERRA LEONE",
-      "text": "2023-12"
+      "text": "2023-12",
+      "name": "Leone"
     },
     {
       "code": "ANG",
       "numeric": "532",
       "entity": "SINT MAARTEN (DUTCH PART)",
-      "text": "2025-03"
+      "text": "2025-03",
+      "name": "Netherlands Antillean Guilder"
     },
     {
       "code": "SKK",
       "numeric": "703",
       "entity": "SLOVAKIA",
-      "text": "2009-01"
+      "text": "2009-01",
+      "name": "Slovak Koruna"
     },
     {
       "code": "SIT",
       "numeric": "705",
       "entity": "SLOVENIA",
-      "text": "2007-01"
+      "text": "2007-01",
+      "name": "Tolar"
     },
     {
       "code": "ZAL",
       "numeric": "991",
       "entity": "SOUTH AFRICA",
-      "text": "1995-03"
+      "text": "1995-03",
+      "name": "Financial Rand"
     },
     {
       "code": "SDG",
       "numeric": "938",
       "entity": "SOUTH SUDAN",
-      "text": "2012-09"
+      "text": "2012-09",
+      "name": "Sudanese Pound"
     },
     {
       "code": "RHD",
       "numeric": "716",
       "entity": "SOUTHERN RHODESIA",
-      "text": "1978 to 1981"
+      "text": "1978 to 1981",
+      "name": "Rhodesian Dollar"
     },
     {
       "code": "ESA",
       "numeric": "996",
       "entity": "SPAIN",
-      "text": "1978 to 1981"
+      "text": "1978 to 1981",
+      "name": "Spanish Peseta"
     },
     {
       "code": "ESB",
       "numeric": "995",
       "entity": "SPAIN",
-      "text": "1994-12"
+      "text": "1994-12",
+      "name": "\"A\" Account (convertible Peseta Account)"
     },
     {
       "code": "ESP",
       "numeric": "724",
       "entity": "SPAIN",
-      "text": "2002-03"
+      "text": "2002-03",
+      "name": "Spanish Peseta"
     },
     {
       "code": "SDD",
       "numeric": "736",
       "entity": "SUDAN",
-      "text": "2007-07"
+      "text": "2007-07",
+      "name": "Sudanese Dinar"
     },
     {
       "code": "SDP",
       "numeric": "736",
       "entity": "SUDAN",
-      "text": "1998-06"
+      "text": "1998-06",
+      "name": "Sudanese Pound"
     },
     {
       "code": "SRG",
       "numeric": "740",
       "entity": "SURINAME",
-      "text": "2003-12"
+      "text": "2003-12",
+      "name": "Surinam Guilder"
     },
     {
       "code": "SZL",
       "numeric": "748",
       "entity": "SWAZILAND",
-      "text": "2018-08"
+      "text": "2018-08",
+      "name": "Lilangeni"
     },
     {
       "code": "CHC",
       "numeric": "948",
       "entity": "SWITZERLAND",
-      "text": "2004-11"
+      "text": "2004-11",
+      "name": "WIR Franc (for electronic)"
     },
     {
       "code": "RUR",
       "numeric": "810",
       "entity": "TAJIKISTAN",
-      "text": "1995-05"
+      "text": "1995-05",
+      "name": "Russian Ruble"
     },
     {
       "code": "TJR",
       "numeric": "762",
       "entity": "TAJIKISTAN",
-      "text": "2001-04"
+      "text": "2001-04",
+      "name": "Tajik Ruble"
     },
     {
       "code": "IDR",
       "numeric": "360",
       "entity": "TIMOR-LESTE",
-      "text": "2002-07"
+      "text": "2002-07",
+      "name": "Rupiah"
     },
     {
       "code": "TPE",
       "numeric": "626",
       "entity": "TIMOR-LESTE",
-      "text": "2002-11"
+      "text": "2002-11",
+      "name": "Timor Escudo"
     },
     {
       "code": "TRL",
       "numeric": "792",
       "entity": "TURKEY",
-      "text": "2005-12"
+      "text": "2005-12",
+      "name": "Old Turkish Lira"
     },
     {
       "code": "TRY",
       "numeric": "949",
       "entity": "TURKEY",
-      "text": "2009-01"
+      "text": "2009-01",
+      "name": "New Turkish Lira"
     },
     {
       "code": "RUR",
       "numeric": "810",
       "entity": "TURKMENISTAN",
-      "text": "1993-10"
+      "text": "1993-10",
+      "name": "Russian Ruble"
     },
     {
       "code": "TMM",
       "numeric": "795",
       "entity": "TURKMENISTAN",
-      "text": "2009-01"
+      "text": "2009-01",
+      "name": "Turkmenistan Manat"
     },
     {
       "code": "UGS",
       "numeric": "800",
       "entity": "UGANDA",
-      "text": "1987-05"
+      "text": "1987-05",
+      "name": "Uganda Shilling"
     },
     {
       "code": "UGW",
       "numeric": "800",
       "entity": "UGANDA",
-      "text": "1989 to 1990"
+      "text": "1989 to 1990",
+      "name": "Old Shilling"
     },
     {
       "code": "UAK",
       "numeric": "804",
       "entity": "UKRAINE",
-      "text": "1996-09"
+      "text": "1996-09",
+      "name": "Karbovanet"
     },
     {
       "code": "SUR",
       "numeric": "810",
       "entity": "UNION OF SOVIET SOCIALIST REPUBLICS",
-      "text": "1990-12"
+      "text": "1990-12",
+      "name": "Rouble"
     },
     {
       "code": "USS",
       "numeric": "998",
       "entity": "UNITED STATES",
-      "text": "2014-03"
+      "text": "2014-03",
+      "name": "US Dollar (Same day)"
     },
     {
       "code": "UYN",
       "numeric": "858",
       "entity": "URUGUAY",
-      "text": "1989-12"
+      "text": "1989-12",
+      "name": "Old Uruguay Peso"
     },
     {
       "code": "UYP",
       "numeric": "858",
       "entity": "URUGUAY",
-      "text": "1993-03"
+      "text": "1993-03",
+      "name": "Uruguayan Peso"
     },
     {
       "code": "RUR",
       "numeric": "810",
       "entity": "UZBEKISTAN",
-      "text": "1994-07"
+      "text": "1994-07",
+      "name": "Russian Ruble"
     },
     {
       "code": "VEB",
       "numeric": "862",
       "entity": "VENEZUELA",
-      "text": "2008-01"
+      "text": "2008-01",
+      "name": "Bolivar"
     },
     {
       "code": "VEF",
       "numeric": "937",
       "entity": "VENEZUELA",
-      "text": "2011-12"
+      "text": "2011-12",
+      "name": "Bolivar Fuerte"
     },
     {
       "code": "VEF",
       "numeric": "937",
       "entity": "VENEZUELA (BOLIVARIAN REPUBLIC OF)",
-      "text": "2016-02"
+      "text": "2016-02",
+      "name": "Bolivar"
     },
     {
       "code": "VEF",
       "numeric": "937",
       "entity": "VENEZUELA (BOLIVARIAN REPUBLIC OF)",
-      "text": "2018-08"
+      "text": "2018-08",
+      "name": "Bolívar"
     },
     {
       "code": "VNC",
       "numeric": "704",
       "entity": "VIETNAM",
-      "text": "1989-1990"
+      "text": "1989-1990",
+      "name": "Old Dong"
     },
     {
       "code": "YDD",
       "numeric": "720",
       "entity": "YEMEN, DEMOCRATIC",
-      "text": "1991-09"
+      "text": "1991-09",
+      "name": "Yemeni Dinar"
     },
     {
       "code": "YUD",
       "numeric": "890",
       "entity": "YUGOSLAVIA",
-      "text": "1990-01"
+      "text": "1990-01",
+      "name": "New Yugoslavian Dinar"
     },
     {
       "code": "YUM",
       "numeric": "891",
       "entity": "YUGOSLAVIA",
-      "text": "2003-07"
+      "text": "2003-07",
+      "name": "New Dinar"
     },
     {
       "code": "YUN",
       "numeric": "890",
       "entity": "YUGOSLAVIA",
-      "text": "1995-11"
+      "text": "1995-11",
+      "name": "Yugoslavian Dinar"
     },
     {
       "code": "ZRN",
       "numeric": "180",
       "entity": "ZAIRE",
-      "text": "1999-06"
+      "text": "1999-06",
+      "name": "New Zaire"
     },
     {
       "code": "ZRZ",
       "numeric": "180",
       "entity": "ZAIRE",
-      "text": "1994-02"
+      "text": "1994-02",
+      "name": "Zaire"
     },
     {
       "code": "ZMK",
       "numeric": "894",
       "entity": "ZAMBIA",
-      "text": "2012-12"
+      "text": "2012-12",
+      "name": "Zambian Kwacha"
     },
     {
       "code": "ZWC",
       "numeric": "716",
       "entity": "ZIMBABWE",
-      "text": "1989-12"
+      "text": "1989-12",
+      "name": "Rhodesian Dollar"
     },
     {
       "code": "ZWD",
       "numeric": "716",
       "entity": "ZIMBABWE",
-      "text": "2006-08"
+      "text": "2006-08",
+      "name": "Zimbabwe Dollar (old)"
     },
     {
       "code": "ZWD",
       "numeric": "716",
       "entity": "ZIMBABWE",
-      "text": "2008-08"
+      "text": "2008-08",
+      "name": "Zimbabwe Dollar"
     },
     {
       "code": "ZWN",
       "numeric": "942",
       "entity": "ZIMBABWE",
-      "text": "2006-09"
+      "text": "2006-09",
+      "name": "Zimbabwe Dollar (new)"
     },
     {
       "code": "ZWR",
       "numeric": "935",
       "entity": "ZIMBABWE",
-      "text": "2009-06"
+      "text": "2009-06",
+      "name": "Zimbabwe Dollar"
     },
     {
       "code": "ZWL",
       "numeric": "932",
       "entity": "ZIMBABWE",
-      "text": "2024-09"
+      "text": "2024-09",
+      "name": "Zimbabwe Dollar"
     },
     {
       "code": "XFO",
       "numeric": null,
       "entity": "ZZ01_Gold-Franc",
-      "text": "2006-10"
+      "text": "2006-10",
+      "name": "Gold-Franc"
     },
     {
       "code": "XRE",
       "numeric": null,
       "entity": "ZZ02_RINET Funds Code",
-      "text": "1999-11"
+      "text": "1999-11",
+      "name": "RINET Funds Code"
     },
     {
       "code": "XFU",
       "numeric": null,
       "entity": "ZZ05_UIC-Franc",
-      "text": "2013-11"
+      "text": "2013-11",
+      "name": "UIC-Franc"
     }
   ]
 }

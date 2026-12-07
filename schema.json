@@ -235,6 +235,7 @@
         "code",
         "numeric",
         "name",
+        "iso_name",
         "minor_units",
         "symbol",
         "entity",
@@ -272,7 +273,12 @@
         "name": {
           "type": "string",
           "minLength": 3,
-          "description": "Official English name of the currency per ISO 4217."
+          "description": "The registry's common English name for the currency (e.g. \"Japanese Yen\"). Not ISO's: ISO's own name is `iso_name` (since schema 1.8.0)."
+        },
+        "iso_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ISO's name for the code: List One's CcyNm exactly as SIX writes it, trailing spaces trimmed (e.g. \"Yen\"). Written by tools/fill_iso_name.py from tests/fixtures/six_list_one_facts.json; never by hand (since schema 1.8.0)."
         },
         "minor_units": {
           "oneOf": [{"type": "null"}, {"type": "integer", "minimum": 0, "maximum": 18}],
@@ -457,6 +463,7 @@
         "code",
         "numeric",
         "name",
+        "iso_name",
         "minor_units",
         "symbol",
         "entity",
@@ -486,7 +493,12 @@
         "name": {
           "type": "string",
           "minLength": 3,
-          "description": "Official English name."
+          "description": "The registry's common English name for the currency. Not ISO's: ISO's own name is `iso_name` (since schema 1.8.0)."
+        },
+        "iso_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ISO's name for the code: the CcyNm of the code's latest List Three row, exactly as SIX writes it, trailing spaces trimmed. Written by tools/fill_iso_name.py from tests/fixtures/six_list_three_facts.json; never by hand (since schema 1.8.0)."
         },
         "minor_units": {
           "oneOf": [

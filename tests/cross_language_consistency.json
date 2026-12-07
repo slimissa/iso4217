@@ -1791,7 +1791,8 @@
       "synthetic",
       "iso_equivalent",
       "origin_text",
-      "origin_source"
+      "origin_source",
+      "iso_name"
     ],
     "records": [
       {
@@ -1812,7 +1813,8 @@
           "synthetic": null,
           "iso_equivalent": null,
           "origin_text": null,
-          "origin_source": null
+          "origin_source": null,
+          "iso_name": "Peso Convertible"
         }
       },
       {
@@ -1833,7 +1835,8 @@
           "synthetic": null,
           "iso_equivalent": null,
           "origin_text": null,
-          "origin_source": null
+          "origin_source": null,
+          "iso_name": "Azerbaijan Manat"
         }
       },
       {
@@ -1854,7 +1857,8 @@
           "synthetic": null,
           "iso_equivalent": null,
           "origin_text": null,
-          "origin_source": null
+          "origin_source": null,
+          "iso_name": "Zimbabwe Dollar"
         }
       },
       {
@@ -1875,7 +1879,8 @@
           "synthetic": true,
           "iso_equivalent": "MXP",
           "origin_text": "A synthetic identifier this registry made up for the pre-1993 Mexican peso, which ISO lists as MXP (ADR 0001)",
-          "origin_source": "https://github.com/slimissa/iso4217/blob/main/docs/decisions/withdrawn-codes.md"
+          "origin_source": "https://github.com/slimissa/iso4217/blob/main/docs/decisions/withdrawn-codes.md",
+          "iso_name": null
         }
       },
       {
@@ -1896,7 +1901,8 @@
           "synthetic": false,
           "iso_equivalent": null,
           "origin_text": "Unicode CLDR currency code, not ISO 4217",
-          "origin_source": "https://github.com/unicode-org/cldr/blob/release-49/common/bcp47/currency.xml#L176"
+          "origin_source": "https://github.com/unicode-org/cldr/blob/release-49/common/bcp47/currency.xml#L176",
+          "iso_name": null
         }
       }
     ],
@@ -1910,7 +1916,7 @@
       "amount": 1,
       "message": "AYM has no known minor unit"
     },
-    "vector_count": 98
+    "vector_count": 103
   },
   "x_codes": {
     "description": "List One's X-codes as active ISO codes (v1.10.0 B, ADR 0018 decision 1, ADR 0003 Amendment 1). Every record is found by currency() and active() only (non_iso() returns null for each), every field reads the registry's value (null as null; country_count is the length of countries), a currency without a symbol formats with its code in the symbol's place, and converting an amount whose minor unit List One gives as N.A. is an error. Read by the Python, JavaScript, Go and Rust suites.",
@@ -1922,7 +1928,8 @@
       "symbol",
       "central_bank",
       "is_independent",
-      "country_count"
+      "country_count",
+      "iso_name"
     ],
     "records": [
       {
@@ -1937,7 +1944,8 @@
           "symbol": null,
           "central_bank": null,
           "is_independent": null,
-          "country_count": 0
+          "country_count": 0,
+          "iso_name": "Gold"
         }
       },
       {
@@ -1952,7 +1960,8 @@
           "symbol": null,
           "central_bank": null,
           "is_independent": null,
-          "country_count": 0
+          "country_count": 0,
+          "iso_name": "Codes specifically reserved for testing purposes"
         }
       },
       {
@@ -1967,7 +1976,8 @@
           "symbol": null,
           "central_bank": null,
           "is_independent": null,
-          "country_count": 0
+          "country_count": 0,
+          "iso_name": "The codes assigned for transactions where no currency is involved"
         }
       },
       {
@@ -1982,7 +1992,8 @@
           "symbol": null,
           "central_bank": null,
           "is_independent": null,
-          "country_count": 0
+          "country_count": 0,
+          "iso_name": "Arab Accounting Dinar"
         }
       }
     ],
@@ -2003,6 +2014,6 @@
       "amount": 1,
       "message": "{code} has no known minor unit"
     },
-    "vector_count": 56
+    "vector_count": 60
   }
 }

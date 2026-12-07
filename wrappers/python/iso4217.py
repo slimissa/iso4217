@@ -316,8 +316,14 @@ class Currency:
 
     @property
     def name(self) -> str:
-        """Official English name of the currency."""
+        """The registry's common English name of the currency (e.g. "Japanese Yen"). ISO's own name is :attr:`iso_name`."""
         return self._data["name"]
+
+    @property
+    def iso_name(self) -> Optional[str]:
+        """ISO's name for the code (v1.10.0): List One's CcyNm for an active code, the latest List Three row's for a
+        withdrawn one (e.g. "Yen"). None for non-ISO and historical_non_iso entries, which ISO does not name."""
+        return self._data.get("iso_name")
 
     @property
     def minor_units(self) -> Optional[int]:
