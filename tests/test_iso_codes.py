@@ -9,6 +9,8 @@ if any of these fail, the registry data is wrong.
 import sys
 from pathlib import Path
 
+import pytest
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
@@ -481,26 +483,18 @@ class TestNonISO:
         assert usdc is not None, "USDC not found in stablecoins"
         assert usdc.get("pegged_to") == "USD"
 
-    def test_xau_is_commodity(self):
+    # v1.10.0 B (ADR 0018 decision 1): XAU, XAG, XPT and XPD were non_iso.commodities; List One lists them, so they are
+    # active ISO codes, `precious_metal` (ADR 0003 Amendment 1), with List One's "N.A." minor unit as null, and
+    # non_iso.commodities is gone.
+    @pytest.mark.parametrize("code,numeric", [("XAU", "959"), ("XAG", "961"), ("XPT", "962"), ("XPD", "964")])
+    def test_precious_metals_are_active_iso_codes_not_non_iso(self, code, numeric):
         r = _registry()
-        xau = _non_iso(r, "commodities", "XAU")
-        assert xau is not None, "XAU not found in commodities"
-        assert xau.get("type") == "commodity"
-
-    def test_xag_is_commodity(self):
-        r = _registry()
-        xag = _non_iso(r, "commodities", "XAG")
-        assert xag is not None, "XAG not found in commodities"
-
-    def test_xpt_is_commodity(self):
-        r = _registry()
-        xpt = _non_iso(r, "commodities", "XPT")
-        assert xpt is not None, "XPT not found in commodities"
-
-    def test_xpd_is_commodity(self):
-        r = _registry()
-        xpd = _non_iso(r, "commodities", "XPD")
-        assert xpd is not None, "XPD not found in commodities"
+        rec = next((c for c in r["currencies"]["active"] if c["code"] == code), None)
+        assert rec is not None, f"{code} not in active"
+        assert (rec["numeric"], rec["classification"], rec["minor_units"], rec["countries"]) == (
+            numeric, "precious_metal", None, [])
+        assert "commodities" not in r["non_iso"]
+        assert all(c["code"] != code for cat in r["non_iso"].values() for c in cat)
 
     def test_all_non_iso_have_type(self):
         """Every non-ISO currency must have a type field."""

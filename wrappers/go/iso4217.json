@@ -24,8 +24,7 @@
       "SIX ISO 4217 List Three (published 2026-01-01)"
     ],
     "crypto_source": "CoinGecko top 10 by market capitalization, 2026-07-29",
-    "stablecoin_source": "CoinGecko top 5 stablecoins by market capitalization, 2026-07-29",
-    "commodity_source": "ISO 4217-compatible codes per SIX Group guidance"
+    "stablecoin_source": "CoinGecko top 5 stablecoins by market capitalization, 2026-07-29"
   },
   "currencies": {
     "active": [
@@ -4296,6 +4295,134 @@
             "relationship": "issuing"
           }
         ]
+      },
+      {
+        "code": "XAD",
+        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XAD",
+        "numeric_reused": false,
+        "classification": "fund",
+        "numeric": "396",
+        "name": "Arab Accounting Dinar",
+        "minor_units": 2,
+        "symbol": null,
+        "entity": "Arab Monetary Fund",
+        "central_bank": null,
+        "pegged_to": null,
+        "is_independent": null,
+        "countries": [],
+        "note": "ISO 4217 List One (2026-09-17) lists XAD as \"Arab Accounting Dinar\", numeric 396, minor units 2, under the entity \"ARAB MONETARY FUND\" and marks it IsFund=\"true\". Only List One's facts are recorded: it states no symbol, central bank, independence or country, so those are null or empty (ADR 0018 decision 1)."
+      },
+      {
+        "code": "XAG",
+        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XAG",
+        "numeric_reused": false,
+        "classification": "precious_metal",
+        "numeric": "961",
+        "name": "Silver",
+        "minor_units": null,
+        "symbol": null,
+        "entity": "Silver",
+        "central_bank": null,
+        "pegged_to": null,
+        "is_independent": null,
+        "countries": [],
+        "note": "ISO 4217 List One (2026-09-17) lists XAG as \"Silver\", numeric 961, minor units N.A., under the entity \"ZZ11_Silver\"; \"ZZ11\" is SIX's sort key. Only List One's facts are recorded: it states no symbol, central bank, independence or country, so those are null or empty (ADR 0018 decision 1)."
+      },
+      {
+        "code": "XAU",
+        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XAU",
+        "numeric_reused": false,
+        "classification": "precious_metal",
+        "numeric": "959",
+        "name": "Gold",
+        "minor_units": null,
+        "symbol": null,
+        "entity": "Gold",
+        "central_bank": null,
+        "pegged_to": null,
+        "is_independent": null,
+        "countries": [],
+        "note": "ISO 4217 List One (2026-09-17) lists XAU as \"Gold\", numeric 959, minor units N.A., under the entity \"ZZ08_Gold\"; \"ZZ08\" is SIX's sort key. Only List One's facts are recorded: it states no symbol, central bank, independence or country, so those are null or empty (ADR 0018 decision 1)."
+      },
+      {
+        "code": "XDR",
+        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XDR",
+        "numeric_reused": false,
+        "classification": "supranational_unit",
+        "numeric": "960",
+        "name": "SDR (Special Drawing Right)",
+        "minor_units": null,
+        "symbol": null,
+        "entity": "International Monetary Fund (IMF)",
+        "central_bank": null,
+        "pegged_to": null,
+        "is_independent": null,
+        "countries": [],
+        "note": "ISO 4217 List One (2026-09-17) lists XDR as \"SDR (Special Drawing Right)\", numeric 960, minor units N.A., under the entity \"INTERNATIONAL MONETARY FUND (IMF)\". Only List One's facts are recorded: it states no symbol, central bank, independence or country, so those are null or empty (ADR 0018 decision 1)."
+      },
+      {
+        "code": "XPD",
+        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XPD",
+        "numeric_reused": false,
+        "classification": "precious_metal",
+        "numeric": "964",
+        "name": "Palladium",
+        "minor_units": null,
+        "symbol": null,
+        "entity": "Palladium",
+        "central_bank": null,
+        "pegged_to": null,
+        "is_independent": null,
+        "countries": [],
+        "note": "ISO 4217 List One (2026-09-17) lists XPD as \"Palladium\", numeric 964, minor units N.A., under the entity \"ZZ09_Palladium\"; \"ZZ09\" is SIX's sort key. Only List One's facts are recorded: it states no symbol, central bank, independence or country, so those are null or empty (ADR 0018 decision 1)."
+      },
+      {
+        "code": "XPT",
+        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XPT",
+        "numeric_reused": false,
+        "classification": "precious_metal",
+        "numeric": "962",
+        "name": "Platinum",
+        "minor_units": null,
+        "symbol": null,
+        "entity": "Platinum",
+        "central_bank": null,
+        "pegged_to": null,
+        "is_independent": null,
+        "countries": [],
+        "note": "ISO 4217 List One (2026-09-17) lists XPT as \"Platinum\", numeric 962, minor units N.A., under the entity \"ZZ10_Platinum\"; \"ZZ10\" is SIX's sort key. Only List One's facts are recorded: it states no symbol, central bank, independence or country, so those are null or empty (ADR 0018 decision 1)."
+      },
+      {
+        "code": "XSU",
+        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XSU",
+        "numeric_reused": false,
+        "classification": "supranational_unit",
+        "numeric": "994",
+        "name": "Sucre",
+        "minor_units": null,
+        "symbol": null,
+        "entity": "Sistema Unitario de Compensacion Regional de Pagos \"SUCRE\"",
+        "central_bank": null,
+        "pegged_to": null,
+        "is_independent": null,
+        "countries": [],
+        "note": "ISO 4217 List One (2026-09-17) lists XSU as \"Sucre\", numeric 994, minor units N.A., under the entity \"SISTEMA UNITARIO DE COMPENSACION REGIONAL DE PAGOS \"SUCRE\"\". Only List One's facts are recorded: it states no symbol, central bank, independence or country, so those are null or empty (ADR 0018 decision 1)."
+      },
+      {
+        "code": "XUA",
+        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XUA",
+        "numeric_reused": false,
+        "classification": "supranational_unit",
+        "numeric": "965",
+        "name": "ADB Unit of Account",
+        "minor_units": null,
+        "symbol": null,
+        "entity": "Member Countries of the African Development Bank Group",
+        "central_bank": null,
+        "pegged_to": null,
+        "is_independent": null,
+        "countries": [],
+        "note": "ISO 4217 List One (2026-09-17) lists XUA as \"ADB Unit of Account\", numeric 965, minor units N.A., under the entity \"MEMBER COUNTRIES OF THE AFRICAN DEVELOPMENT BANK GROUP\". Only List One's facts are recorded: it states no symbol, central bank, independence or country, so those are null or empty (ADR 0018 decision 1)."
       }
     ],
     "withdrawn": [
@@ -7221,93 +7348,7 @@
         "is_independent": true
       }
     ],
-    "commodities": [
-      {
-        "code": "XAU",
-        "name": "Gold (troy ounce)",
-        "minor_units": 2,
-        "symbol": "XAU",
-        "type": "commodity",
-        "entity": "N/A",
-        "note": "ISO 4217-compatible code for gold. Not a currency. Minor units of 2 is a practical convention for USD-denominated pricing; no ISO standard exists.",
-        "is_independent": true
-      },
-      {
-        "code": "XAG",
-        "name": "Silver (troy ounce)",
-        "minor_units": 2,
-        "symbol": "XAG",
-        "type": "commodity",
-        "entity": "N/A",
-        "note": "ISO 4217-compatible code for silver. Not a currency. Minor units of 2 is a practical convention.",
-        "is_independent": true
-      },
-      {
-        "code": "XPT",
-        "name": "Platinum (troy ounce)",
-        "minor_units": 2,
-        "symbol": "XPT",
-        "type": "commodity",
-        "entity": "N/A",
-        "note": "ISO 4217-compatible code for platinum. Not a currency.",
-        "is_independent": true
-      },
-      {
-        "code": "XPD",
-        "name": "Palladium (troy ounce)",
-        "minor_units": 2,
-        "symbol": "XPD",
-        "type": "commodity",
-        "entity": "N/A",
-        "note": "ISO 4217-compatible code for palladium. Not a currency.",
-        "is_independent": true
-      }
-    ],
     "special_purpose": [
-      {
-        "code": "XDR",
-        "numeric": "960",
-        "name": "Special Drawing Rights",
-        "minor_units": 0,
-        "symbol": "XDR",
-        "type": "basket",
-        "entity": "International Monetary Fund",
-        "iso_status": "iso_code",
-        "note": "Genuine ISO 4217 code (numeric 960) for IMF Special Drawing Rights. Basket of USD, EUR, CNY, JPY, GBP. It is in special_purpose because it is a unit of account, not a tradable currency — not because it lacks ISO standing."
-      },
-      {
-        "code": "XUA",
-        "numeric": "965",
-        "name": "ADB Unit of Account",
-        "minor_units": 0,
-        "symbol": "XUA",
-        "type": "unit_of_account",
-        "entity": "African Development Bank",
-        "iso_status": "iso_code",
-        "note": "Genuine ISO 4217 code (numeric 965) for the African Development Bank's unit of account. Used for accounting and capital subscriptions among AfDB member states, not as a circulating currency. It is in special_purpose because it is a unit of account, not because it lacks ISO standing."
-      },
-      {
-        "code": "XSU",
-        "numeric": "994",
-        "name": "SUCRE",
-        "minor_units": 0,
-        "symbol": "XSU",
-        "type": "unit_of_account",
-        "entity": "Unified System for Regional Compensation (SUCRE / ALBA)",
-        "iso_status": "iso_code",
-        "note": "Genuine ISO 4217 code (numeric 994) for the SUCRE, a regional unit of account for trade settlement among ALBA member states. Not a circulating currency. It is in special_purpose because it is a unit of account, not because it lacks ISO standing."
-      },
-      {
-        "code": "XAD",
-        "numeric": "396",
-        "name": "Arab Accounting Dinar",
-        "minor_units": 2,
-        "symbol": "XAD",
-        "type": "unit_of_account",
-        "entity": "Arab Monetary Fund",
-        "iso_status": "iso_code",
-        "note": "Genuine ISO 4217 code (numeric 396) for the Arab Monetary Fund's accounting unit and reporting currency, added by amendment 179 (effective 2025-05-12) as a fund code. It is in special_purpose because it is a unit of account, not because it lacks ISO standing. Applied in v1.8.0; v1.0.0 through v1.7.15 omitted it."
-      },
       {
         "code": "CNH",
         "name": "Chinese Yuan (Offshore)",

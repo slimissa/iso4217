@@ -147,6 +147,15 @@ function checkOptional(obj, key, kind, path) {
   if (has(obj, key) && obj[key] !== null) checkKind(obj[key], kind, `${path}.${key}`);
 }
 
+// v1.10.0 B (item 4 of docs/WRAPPER_VALIDATION.md): an active entry may have minor_units null only when it carries a
+// classification other than these, i.e. one of List One's X-codes (List One gives "N.A."). No classification: not null.
+const CURRENCY_CLASSIFICATIONS = ['circulating', 'indexation', 'settlement'];
+
+function isXCode(entry) {
+  const cls = entry !== null && typeof entry === 'object' && !Array.isArray(entry) ? entry.classification : undefined;
+  return typeof cls === 'string' && !CURRENCY_CLASSIFICATIONS.includes(cls);
+}
+
 function validateEntry(entry, path, minorUnitsNullable = false, lifetimeToNullable = false) {
   checkKind(entry, 'object', path);
   for (const [key, kind] of [['code', 'string'], ['name', 'string'], ['minor_units', 'integer']]) {
@@ -214,7 +223,8 @@ function validateRegistryData(data) {
     for (const key of keys) {
       if (!has(group, key)) continue;
       checkKind(group[key], 'array', `$.${section}.${key}`);
-      group[key].forEach((entry, i) => validateEntry(entry, `$.${section}.${key}[${i}]`, key === 'withdrawn'));
+      group[key].forEach((entry, i) =>
+        validateEntry(entry, `$.${section}.${key}[${i}]`, key === 'withdrawn' || (key === 'active' && isXCode(entry))));
     }
   }
   // v1.10.0 (ADR 0018): the codes ISO never listed, a top-level array; minor_units and code_lifetime.to may be null.
@@ -355,8 +365,12 @@ class Currency {
     return this._data.entity || '';
   }
 
-  /** @returns {string} Official name of the central bank */
+  /**
+   * @returns {string|null} Official name of the central bank. null where the registry states none (since v1.10.0,
+   *   List One's X-codes); an entry without the field (withdrawn, non-ISO) gives '' as before.
+   */
   get centralBank() {
+    if (this._data.central_bank === null) return null;
     return this._data.central_bank || '';
   }
 
@@ -414,10 +428,13 @@ class Currency {
 
   /**
    * True if the currency floats independently or is a managed float
-   * without a fixed anchor. False if hard-pegged or currency board.
-   * @returns {boolean}
+   * without a fixed anchor. False if hard-pegged or currency board. null
+   * where it does not apply and no source states it (since v1.10.0, List
+   * One's X-codes); an entry without the field gives false as before.
+   * @returns {boolean|null}
    */
   get isIndependent() {
+    if (this._data.is_independent === null) return null;
     return this._data.is_independent === true;
   }
 
@@ -1117,6 +1134,7 @@ class CurrencyRegistry {
     const muDist = {};
     for (const c of this._active.values()) {
       const mu = c.minorUnits;
+      if (mu === null) continue; // v1.10.0 B: an X-code List One gives "N.A." for; not counted (as in Go and Rust)
       muDist[mu] = (muDist[mu] || 0) + 1;
     }
 

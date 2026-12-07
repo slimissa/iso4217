@@ -92,13 +92,13 @@ type rawCurrency struct {
 	MinorUnits    *int         `json:"minor_units"`
 	Symbol        *string      `json:"symbol"`
 	Entity        string       `json:"entity"`
-	CentralBank   string       `json:"central_bank"`
+	CentralBank   optString    `json:"central_bank"`
 	PeggedTo      *string      `json:"pegged_to"`
 	PegType       *string      `json:"peg_type"`
 	PeggedSince   *string      `json:"pegged_since"`
 	PegRate       *float64     `json:"peg_rate"`
 	PegBandPct    *float64     `json:"peg_band_pct"`
-	IsIndependent *bool        `json:"is_independent"`
+	IsIndependent optBool      `json:"is_independent"`
 	Note          *string      `json:"note"`
 	Countries     []rawCountry `json:"countries"`
 	// Withdrawn fields
@@ -177,8 +177,9 @@ type Currency struct {
 	Symbol *string `json:"symbol"`
 	// Issuing entity or monetary authority.
 	Entity string `json:"entity"`
-	// Official name of the central bank.
-	CentralBank string `json:"central_bank"`
+	// Official name of the central bank. Nil where the registry states none (since v1.10.0, List One's X-codes); an
+	// entry without the field (withdrawn, non-ISO) has "" as before.
+	CentralBank *string `json:"central_bank"`
 	// The currency or basket this currency is pegged to, or nil if floating.
 	PeggedTo *string `json:"pegged_to"`
 	// How to interpret PeggedTo: "single" (a parseable ISO 4217 code, e.g.
@@ -195,8 +196,9 @@ type Currency struct {
 	PegRate *float64 `json:"peg_rate"`
 	// Allowed deviation from the peg as a percentage. 0.0 = fixed peg.
 	PegBandPct *float64 `json:"peg_band_pct"`
-	// True if the currency floats independently; false if hard-pegged.
-	IsIndependent bool `json:"is_independent"`
+	// True if the currency floats independently; false if hard-pegged. Nil where it does not apply and no source states
+	// it (since v1.10.0, List One's X-codes); an entry without the field (withdrawn, non-ISO) has false as before.
+	IsIndependent *bool `json:"is_independent"`
 	// Optional note for special cases or market conventions.
 	Note *string `json:"note"`
 	// Countries and territories where this currency is primary legal tender.
@@ -544,7 +546,8 @@ type RegistrySummary struct {
 	PeggedCurrencies int `json:"pegged_currencies"`
 	// Number of active currencies that float independently.
 	IndependentCurrencies int `json:"independent_currencies"`
-	// Distribution of minor_units values across active currencies.
+	// Distribution of minor_units values across active currencies. A code whose minor unit is unknown (since v1.10.0,
+	// the X-codes List One gives "N.A." for) is not counted, in all four wrappers.
 	MinorUnitsDistribution map[int]int `json:"minor_units_distribution"`
 }
 
@@ -691,6 +694,18 @@ func checkOptionalAll(obj map[string]interface{}, keys []string, kind, path stri
 	return nil
 }
 
+// isXCode is true for an entry with a classification other than circulating, indexation or settlement: one of List
+// One's X-codes, whose active entry may have minor_units null (v1.10.0 B, item 4 of docs/WRAPPER_VALIDATION.md). An
+// entry with no classification is not one.
+func isXCode(v interface{}) bool {
+	entry, ok := v.(map[string]interface{})
+	if !ok {
+		return false
+	}
+	cls, ok := entry["classification"].(string)
+	return ok && cls != "circulating" && cls != "indexation" && cls != "settlement"
+}
+
 // validateEntry checks one entry. minorUnitsNullable is true for currencies.withdrawn and historical_non_iso, where a null
 // minor_units means that no source gives the minor unit (v1.10.0, AYM); lifetimeToNullable is true for historical_non_iso,
 // where code_lifetime.to is null when the record's source states no end.
@@ -828,7 +843,8 @@ func validateRegistryData(v interface{}) error {
 				return err
 			}
 			for i, e := range val.([]interface{}) {
-				if err := validateEntry(e, fmt.Sprintf("%s[%d]", path, i), key == "withdrawn", false); err != nil {
+				nullable := key == "withdrawn" || (key == "active" && isXCode(e))
+				if err := validateEntry(e, fmt.Sprintf("%s[%d]", path, i), nullable, false); err != nil {
 					return err
 				}
 			}
@@ -981,11 +997,60 @@ func loadRegistryFrom(data []byte) (*CurrencyRegistry, error) {
 	return r, nil
 }
 
-func newCurrency(raw rawCurrency) *Currency {
-	isIndependent := false
-	if raw.IsIndependent != nil {
-		isIndependent = *raw.IsIndependent
+// optBool and optString tell a field that is absent from one that is null (v1.10.0 B). encoding/json calls
+// UnmarshalJSON only for a field that is present, null included, so `set` is false exactly when the field is absent.
+type optBool struct {
+	set bool
+	v   *bool
+}
+
+func (o *optBool) UnmarshalJSON(b []byte) error {
+	o.set = true
+	if string(b) == "null" {
+		return nil
 	}
+	var v bool
+	if err := json.Unmarshal(b, &v); err != nil {
+		return err
+	}
+	o.v = &v
+	return nil
+}
+
+type optString struct {
+	set bool
+	v   *string
+}
+
+func (o *optString) UnmarshalJSON(b []byte) error {
+	o.set = true
+	if string(b) == "null" {
+		return nil
+	}
+	var v string
+	if err := json.Unmarshal(b, &v); err != nil {
+		return err
+	}
+	o.v = &v
+	return nil
+}
+
+// orDefault keeps an explicit null as nil (List One's X-codes, v1.10.0 B) and gives an absent field its old default.
+func (o optBool) orDefault(d bool) *bool {
+	if !o.set {
+		return &d
+	}
+	return o.v
+}
+
+func (o optString) orDefault(d string) *string {
+	if !o.set {
+		return &d
+	}
+	return o.v
+}
+
+func newCurrency(raw rawCurrency) *Currency {
 
 	return &Currency{
 		Code:                 raw.Code,
@@ -994,13 +1059,13 @@ func newCurrency(raw rawCurrency) *Currency {
 		MinorUnits:           raw.MinorUnits,
 		Symbol:               raw.Symbol,
 		Entity:               raw.Entity,
-		CentralBank:          raw.CentralBank,
+		CentralBank:          raw.CentralBank.orDefault(""),
 		PeggedTo:             raw.PeggedTo,
 		PegType:              raw.PegType,
 		PeggedSince:          raw.PeggedSince,
 		PegRate:              raw.PegRate,
 		PegBandPct:           raw.PegBandPct,
-		IsIndependent:        isIndependent,
+		IsIndependent:        raw.IsIndependent.orDefault(false),
 		Note:                 raw.Note,
 		Countries:            convertCountries(raw.Countries),
 		WithdrawnDate:        raw.WithdrawnDate,
@@ -1173,7 +1238,7 @@ func (r *CurrencyRegistry) PeggedTo(anchorCode string) []*Currency {
 func (r *CurrencyRegistry) Independent() []*Currency {
 	var result []*Currency
 	for _, c := range r.AllActive() {
-		if c.IsIndependent {
+		if c.IsIndependent != nil && *c.IsIndependent {
 			result = append(result, c)
 		}
 	}
@@ -1272,7 +1337,7 @@ func (r *CurrencyRegistry) PeggedCount() int {
 func (r *CurrencyRegistry) IndependentCount() int {
 	count := 0
 	for _, c := range r.active {
-		if c.IsIndependent {
+		if c.IsIndependent != nil && *c.IsIndependent {
 			count++
 		}
 	}

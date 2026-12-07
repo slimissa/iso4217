@@ -182,7 +182,7 @@ historical_price_dem = 100.0
 historical_price_eur = historical_price_dem / dem.conversion_rate
 ```
 
-### Non-ISO currencies (crypto, commodities)
+### Non-ISO currencies (crypto, stablecoins)
 
 ```python
 btc = registry.currency("BTC")
@@ -192,8 +192,9 @@ btc.to_minor(0.5)  # 50000000
 eth = registry.currency("ETH")
 eth.minor_units    # 18
 
-gold = registry.currency("XAU")
-gold.type          # "commodity"
+# Since v1.10.0, XAU and the other ISO X-codes are active ISO codes, not non-ISO
+registry.non_iso("XAU")           # None
+registry.active("XAU").classification  # "precious_metal"
 ```
 
 ---

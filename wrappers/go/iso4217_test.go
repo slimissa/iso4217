@@ -455,7 +455,7 @@ func TestAEDPeg(t *testing.T) {
 	if !aed.IsPegged() {
 		t.Error("AED should be pegged")
 	}
-	if aed.IsIndependent {
+	if aed.IsIndependent == nil || *aed.IsIndependent {
 		t.Error("AED should not be independent")
 	}
 	if aed.PeggedTo == nil {
@@ -506,7 +506,7 @@ func TestUSDIndependent(t *testing.T) {
 	if usd.IsPegged() {
 		t.Error("USD should not be pegged")
 	}
-	if !usd.IsIndependent {
+	if usd.IsIndependent == nil || !*usd.IsIndependent {
 		t.Error("USD should be independent")
 	}
 }
@@ -521,7 +521,7 @@ func TestHKDIsPegged(t *testing.T) {
 	if !hkd.IsPegged() {
 		t.Error("HKD should be pegged to USD")
 	}
-	if hkd.IsIndependent {
+	if hkd.IsIndependent == nil || *hkd.IsIndependent {
 		t.Error("HKD should not be independent")
 	}
 }
@@ -727,18 +727,25 @@ func TestNonISOETH(t *testing.T) {
 	}
 }
 
-func TestNonISOXAU(t *testing.T) {
+// v1.10.0 B (ADR 0018 decision 1): XAU is an active ISO code from List One, no longer non-ISO.
+func TestXAUIsActiveNotNonISO(t *testing.T) {
 	r := testRegistry(t)
-	xau := r.NonISO("XAU")
+	if r.NonISO("XAU") != nil {
+		t.Fatal("NonISO(\"XAU\") should be nil: XAU is active since v1.10.0")
+	}
+	xau := r.Active("XAU")
 	if xau == nil {
-		t.Fatal("XAU not found in non-ISO")
+		t.Fatal("XAU not found in active")
 	}
-
-	if xau.Type == nil {
-		t.Fatal("XAU Type is nil")
+	if xau.Classification == nil || *xau.Classification != "precious_metal" {
+		t.Errorf("XAU Classification = %v, want precious_metal", xau.Classification)
 	}
-	if *xau.Type != "commodity" {
-		t.Errorf("XAU Type = %q, want 'commodity'", *xau.Type)
+	if xau.MinorUnits != nil || xau.Symbol != nil || xau.CentralBank != nil || xau.IsIndependent != nil {
+		t.Errorf("XAU: List One states no minor unit, symbol, central bank or independence; got %v %v %v %v",
+			xau.MinorUnits, xau.Symbol, xau.CentralBank, xau.IsIndependent)
+	}
+	if r.Currency("XAU") != xau {
+		t.Error("Currency(\"XAU\") should resolve to the active record")
 	}
 }
 
@@ -1274,7 +1281,7 @@ func TestCrossLanguageConsistency(t *testing.T) {
 			if c == nil {
 				t.Fatalf("%s not found", v.Code)
 			}
-			if v.IsIndependent != nil && c.IsIndependent != *v.IsIndependent {
+			if v.IsIndependent != nil && (c.IsIndependent == nil || *c.IsIndependent != *v.IsIndependent) {
 				t.Errorf("%s.IsIndependent = %v, expected %v", v.Code, c.IsIndependent, *v.IsIndependent)
 			}
 			if v.IsPegged != nil && c.IsPegged() != *v.IsPegged {

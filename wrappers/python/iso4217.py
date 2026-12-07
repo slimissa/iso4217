@@ -113,6 +113,16 @@ def _check_optional(obj: Dict[str, Any], key: str, kind: str, path: str) -> None
         _check_kind(obj[key], kind, f"{path}.{key}")
 
 
+# v1.10.0 B (item 4 of docs/WRAPPER_VALIDATION.md): an active entry may have minor_units null only when it carries a
+# classification other than these, i.e. one of List One's X-codes (List One gives "N.A."). No classification: not null.
+_CURRENCY_CLASSIFICATIONS = ("circulating", "indexation", "settlement")
+
+
+def _is_x_code(entry: Any) -> bool:
+    cls = entry.get("classification") if isinstance(entry, dict) else None
+    return isinstance(cls, str) and cls not in _CURRENCY_CLASSIFICATIONS
+
+
 def _validate_entry(entry: Any, path: str, minor_units_nullable: bool = False, lifetime_to_nullable: bool = False) -> None:
     _check_kind(entry, "object", path)
     for key, kind in (("code", "string"), ("name", "string"), ("minor_units", "integer")):
@@ -182,7 +192,8 @@ def _validate_registry_data(data: Any) -> None:
                 continue
             _check_kind(group[key], "array", f"$.{section}.{key}")
             for i, entry in enumerate(group[key]):
-                _validate_entry(entry, f"$.{section}.{key}[{i}]", minor_units_nullable=(key == "withdrawn"))
+                _validate_entry(entry, f"$.{section}.{key}[{i}]",
+                                minor_units_nullable=(key == "withdrawn" or (key == "active" and _is_x_code(entry))))
     # v1.10.0 (ADR 0018): the codes ISO never listed, a top-level array; minor_units may be null as in withdrawn.
     if "historical_non_iso" in data:
         _check_kind(data["historical_non_iso"], "array", "$.historical_non_iso")
@@ -348,8 +359,9 @@ class Currency:
         return self._data.get("entity", "")
 
     @property
-    def central_bank(self) -> str:
-        """Official name of the central bank."""
+    def central_bank(self) -> Optional[str]:
+        """Official name of the central bank. None where the registry states none (since v1.10.0, List One's X-codes);
+        an entry without the field (withdrawn, non-ISO) gives "" as before."""
         return self._data.get("central_bank", "")
 
     # -- Peg properties -----------------------------------------------------
@@ -413,10 +425,12 @@ class Currency:
         return self._data.get("peg_mechanism")
 
     @property
-    def is_independent(self) -> bool:
+    def is_independent(self) -> Optional[bool]:
         """
         True if the currency floats independently or is a managed float
         without a fixed anchor. False if hard-pegged or currency board.
+        None where it does not apply and no source states it (since v1.10.0,
+        List One's X-codes: the field is null).
 
         Defaults to False when the field is absent — the conservative
         choice, matching the CSV export's rendering. Reporting a pegged
@@ -1158,6 +1172,8 @@ class CurrencyRegistry:
         """
         mu_dist: Dict[int, int] = {}
         for c in self._active.values():
+            if c.minor_units is None:  # v1.10.0 B: an X-code List One gives "N.A." for; not counted (as in Go and Rust)
+                continue
             mu_dist[c.minor_units] = mu_dist.get(c.minor_units, 0) + 1
 
         return {

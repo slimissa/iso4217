@@ -218,7 +218,7 @@ let historical_price_dem = 100.0;
 let historical_price_eur = historical_price_dem / dem.conversion_rate.unwrap();
 ```
 
-### Non-ISO currencies (crypto, commodities)
+### Non-ISO currencies (crypto, stablecoins)
 
 ```rust
 let btc = registry.currency("BTC").unwrap();
@@ -228,8 +228,9 @@ assert_eq!(btc.to_minor(0.5), 50_000_000);
 let eth = registry.currency("ETH").unwrap();
 assert_eq!(eth.minor_units, 18);
 
-let gold = registry.non_iso("XAU").unwrap();
-assert_eq!(gold.currency_type.as_deref(), Some("commodity"));
+// Since v1.10.0, XAU and the other ISO X-codes are active ISO codes, not non-ISO
+assert!(registry.non_iso("XAU").is_none());
+assert_eq!(registry.active("XAU").unwrap().classification.as_deref(), Some("precious_metal"));
 ```
 
 ---

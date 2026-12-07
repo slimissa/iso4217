@@ -203,7 +203,7 @@ const historicalPriceDEM = 100;
 const historicalPriceEUR = historicalPriceDEM / dem.conversionRate;
 ```
 
-### Non-ISO currencies (crypto, commodities)
+### Non-ISO currencies (crypto, stablecoins)
 
 ```javascript
 const btc = registry.currency('BTC');
@@ -213,8 +213,9 @@ btc.toMinor(0.5);   // 50000000
 const eth = registry.currency('ETH');
 eth.minorUnits;     // 18
 
-const gold = registry.currency('XAU');
-gold.type;          // "commodity"
+// Since v1.10.0, XAU and the other ISO X-codes are active ISO codes, not non-ISO
+registry.nonIso('XAU');                    // null
+registry.active('XAU').classification;     // "precious_metal"
 ```
 
 ---

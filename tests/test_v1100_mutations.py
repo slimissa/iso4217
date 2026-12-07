@@ -288,8 +288,8 @@ MUTANTS = [
       [(RSW, "        self.minor_units.ok_or(MinorError::UnknownMinorUnits)\n", "        Ok(self.minor_units.unwrap_or(0))\n")],
       "unknown_minor_unit", kind="cargo"),
     M("C06-sql-null-minor-units-fatal", "c01", "export_sql.py refuses a withdrawn record's null minor_units",
-      [(ESQL, '    if minor_units is None and status != "active" and "minor_units" in entry:\n        pass\n    elif',
-        '    if')],
+      [(ESQL, '                                   and entry["classification"] not in ("circulating", "indexation", "settlement"))):\n        pass\n    elif',
+        '                                   and entry["classification"] not in ("circulating", "indexation", "settlement"))):\n        raise SystemExit(1)\n    elif')],
       NULLMU_T, "sql"),
     # c02: AYM, from ISO's List Three, with nulls where List Three gives nothing.
     M("C07-aym-minor-units-invented", "c02", "AYM gets minor_units 2, which List Three does not give",

@@ -186,8 +186,11 @@ class TestReadmeCounts:
             f"| **Withdrawn ISO 4217 currencies** | {w} —",
             f"active[]    {a} entries",
             f"withdrawn[] {w} entries",
-            f"| Active ISO currencies | {a} | {cls.count('circulating')} circulating, {cls.count('fund')} fund, "
-            f"{cls.count('indexation')} indexation |",
+            # v1.10.0 B (ADR 0003 Amendment 1): every classification present is counted, in the enum's order.
+            f"| Active ISO currencies | {a} | " + ", ".join(
+                f"{cls.count(v)} {v}" for v in ("circulating", "fund", "indexation", "settlement", "precious_metal",
+                                                 "supranational_unit", "bond_market_unit", "testing", "no_currency")
+                if cls.count(v)) + " |",
             f"| Withdrawn ISO currencies | {w} |",
             f"| Pegged active currencies | {len(pegged)} | {len(single)} single-anchor",
             # v1.10.0 (A3): the Parquet file carries historical_non_iso rows again.

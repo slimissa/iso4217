@@ -89,16 +89,18 @@ struct RawCurrency {
     symbol: Option<String>,
     #[serde(default)]
     entity: String,
-    #[serde(default)]
-    central_bank: String,
+    // v1.10.0 B: an explicit null (List One's X-codes) stays None; an absent field keeps its old default, "".
+    #[serde(default = "some_empty_string")]
+    central_bank: Option<String>,
     // Peg fields
     pegged_to: Option<String>,
     peg_type: Option<String>,
     pegged_since: Option<String>,
     peg_rate: Option<f64>,
     peg_band_pct: Option<f64>,
-    #[serde(default)]
-    is_independent: bool,
+    // v1.10.0 B: an explicit null (List One's X-codes) stays None; an absent field keeps its old default, false.
+    #[serde(default = "some_false")]
+    is_independent: Option<bool>,
     // Optional fields
     note: Option<String>,
     #[serde(default)]
@@ -216,8 +218,9 @@ pub struct Currency {
     pub symbol: Option<String>,
     /// Issuing entity or monetary authority.
     pub entity: String,
-    /// Official name of the central bank.
-    pub central_bank: String,
+    /// Official name of the central bank. `None` where the registry states none (since v1.10.0, List One's X-codes);
+    /// an entry without the field (withdrawn, non-ISO) has `Some("")` as before.
+    pub central_bank: Option<String>,
     /// The currency or basket this currency is pegged to, or `None` if floating.
     pub pegged_to: Option<String>,
     /// How to interpret `pegged_to`.
@@ -238,8 +241,10 @@ pub struct Currency {
     pub peg_rate: Option<f64>,
     /// Allowed deviation from the peg as a percentage. 0.0 = fixed peg.
     pub peg_band_pct: Option<f64>,
-    /// `true` if the currency floats independently; `false` if hard-pegged.
-    pub is_independent: bool,
+    /// `Some(true)` if the currency floats independently; `Some(false)` if hard-pegged. `None` where it does not apply
+    /// and no source states it (since v1.10.0, List One's X-codes); an entry without the field (withdrawn, non-ISO) has
+    /// `Some(false)` as before.
+    pub is_independent: Option<bool>,
     /// Optional note for special cases or market conventions.
     pub note: Option<String>,
     /// Countries and territories where this currency is primary legal tender.
@@ -786,6 +791,22 @@ fn require<'a>(
 /// `minor_units_nullable` is true for `currencies.withdrawn` and `historical_non_iso`, where a null `minor_units` means
 /// that no source gives the minor unit (v1.10.0, AYM); `lifetime_to_nullable` is true for `historical_non_iso`, where
 /// `code_lifetime.to` is null when the record's source states no end.
+fn some_false() -> Option<bool> {
+    Some(false)
+}
+
+fn some_empty_string() -> Option<String> {
+    Some(String::new())
+}
+
+/// True for an entry with a classification other than circulating, indexation or settlement: one of List One's X-codes,
+/// whose active entry may have `minor_units` null (v1.10.0 B, item 4 of docs/WRAPPER_VALIDATION.md). An entry with no
+/// classification is not one.
+fn is_x_code(entry: &serde_json::Value) -> bool {
+    matches!(entry.get("classification").and_then(|c| c.as_str()),
+             Some(c) if !matches!(c, "circulating" | "indexation" | "settlement"))
+}
+
 fn validate_entry(
     entry: &serde_json::Value,
     path: &str,
@@ -960,7 +981,7 @@ fn validate_registry_data(root: &serde_json::Value) -> Result<(), String> {
                     validate_entry(
                         entry,
                         &format!("{}[{}]", lpath, i),
-                        *key == "withdrawn",
+                        *key == "withdrawn" || (*key == "active" && is_x_code(entry)),
                         false,
                     )?;
                 }
@@ -1311,7 +1332,7 @@ impl CurrencyRegistry {
     /// Return all active currencies that are independently floating.
     pub fn independent(&self) -> Vec<&Currency> {
         self.active_in_order()
-            .filter(|c| c.is_independent)
+            .filter(|c| c.is_independent == Some(true))
             .collect()
     }
 
@@ -1391,7 +1412,10 @@ impl CurrencyRegistry {
 
     /// Number of active currencies that float independently.
     pub fn independent_count(&self) -> usize {
-        self.active.values().filter(|c| c.is_independent).count()
+        self.active
+            .values()
+            .filter(|c| c.is_independent == Some(true))
+            .count()
     }
 
     /// Return a summary with registry statistics.
@@ -1603,7 +1627,7 @@ mod tests {
         assert_eq!(usd.numeric, "840");
         assert_eq!(usd.minor_units, Some(2));
         assert_eq!(usd.name, "US Dollar");
-        assert!(usd.is_independent);
+        assert_eq!(usd.is_independent, Some(true));
         assert!(!usd.is_pegged());
     }
 
@@ -1698,7 +1722,7 @@ mod tests {
         let reg = registry();
         let aed = reg.active("AED").unwrap();
         assert_eq!(aed.pegged_to.as_deref(), Some("USD"));
-        assert!(!aed.is_independent);
+        assert_eq!(aed.is_independent, Some(false));
         assert!(aed.is_pegged());
         assert_eq!(aed.peg_rate, Some(3.6725));
     }
@@ -2071,9 +2095,12 @@ mod tests {
 
             if let Some(expected) = v.is_independent {
                 assert_eq!(
-                    c.is_independent, expected,
-                    "{}.is_independent = {}, expected {}",
-                    v.code, c.is_independent, expected
+                    c.is_independent,
+                    Some(expected),
+                    "{}.is_independent = {:?}, expected {}",
+                    v.code,
+                    c.is_independent,
+                    expected
                 );
             }
             if let Some(expected) = v.is_pegged {

@@ -154,11 +154,19 @@ VES	928	Venezuelan Bolívar Soberano	2	Bs.S	Venezuela	active	true
 VND	704	Vietnamese Dong	0	₫	Vietnam	active	true													
 VUV	548	Vanuatu Vatu	0	VT	Vanuatu	active	true													
 WST	882	Samoan Tala	2	WS$	Samoa	active	true													
+XAD	396	Arab Accounting Dinar	2		Arab Monetary Fund	active														
 XAF	950	Central African CFA Franc	0	CFA	Economic and Monetary Community of Central Africa (CEMAC)	active	false	EUR	single	655.957										
+XAG	961	Silver			Silver	active														
+XAU	959	Gold			Gold	active														
 XCD	951	East Caribbean Dollar	2	EC$	Eastern Caribbean Currency Union	active	false	USD	single	2.7										
 XCG	532	Caribbean Guilder	2	Cg	Curaçao and Sint Maarten	active	false	USD	single	1.79										
+XDR	960	SDR (Special Drawing Right)			International Monetary Fund (IMF)	active														
 XOF	952	West African CFA Franc	0	CFA	West African Economic and Monetary Union (UEMOA)	active	false	EUR	single	655.957										
+XPD	964	Palladium			Palladium	active														
 XPF	953	CFP Franc	0	₣	French Pacific Territories	active	false	EUR	single	119.332										
+XPT	962	Platinum			Platinum	active														
+XSU	994	Sucre			"Sistema Unitario de Compensacion Regional de Pagos ""SUCRE"""	active														
+XUA	965	ADB Unit of Account			Member Countries of the African Development Bank Group	active														
 YER	886	Yemeni Rial	2	﷼	Yemen	active	true													
 ZAR	710	South African Rand	2	R	South Africa	active	true													
 ZMW	967	Zambian Kwacha	2	ZK	Zambia	active	true													

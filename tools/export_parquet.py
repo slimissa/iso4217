@@ -156,7 +156,7 @@ PARQUET_SCHEMA: pa.Schema = pa.schema(
         pa.field("symbol", pa.string(), nullable=True),
         pa.field("entity", pa.string(), nullable=True),
         pa.field("status", pa.string(), nullable=False),
-        pa.field("is_independent", pa.bool_(), nullable=False),
+        pa.field("is_independent", pa.bool_(), nullable=True),  # v1.10.0 B: null on List One's X-codes
         pa.field("pegged_to", pa.string(), nullable=True),
         pa.field("peg_type", pa.string(), nullable=True),
         pa.field("peg_rate", pa.float64(), nullable=True),
@@ -209,7 +209,7 @@ class CurrencyRow:
     symbol: Optional[str]
     entity: str
     status: str
-    is_independent: bool
+    is_independent: Optional[bool]
     pegged_to: Optional[str]
     peg_type: Optional[str]
     peg_rate: Optional[float]
@@ -454,7 +454,10 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
 
     minor_units = entry.get("minor_units")
     # v1.10.0: a withdrawn record may have minor_units null (no source gives it, AYM); it exports as a null.
-    if minor_units is None and status != "active" and "minor_units" in entry:
+    # v1.10.0 B: also an active X-code, for which List One gives "N.A." (ADR 0018 decision 1); never a currency of a country.
+    if minor_units is None and "minor_units" in entry and (
+            status != "active" or (isinstance(entry.get("classification"), str)
+                                   and entry["classification"] not in ("circulating", "indexation", "settlement"))):
         pass
     elif not isinstance(minor_units, int) or minor_units < 0 or minor_units > 18:
         _fatal(f"Invalid or missing 'minor_units' for {code}: {minor_units!r}")
@@ -468,6 +471,8 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
     is_independent_raw = entry.get("is_independent")
     if isinstance(is_independent_raw, bool):
         is_independent = is_independent_raw
+    elif is_independent_raw is None and "is_independent" in entry:
+        is_independent = None  # v1.10.0 B: an explicit null (an X-code: not applicable, not stated) stays null
     elif is_independent_raw is None:
         is_independent = False
     else:

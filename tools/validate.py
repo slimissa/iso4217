@@ -93,6 +93,9 @@ MAX_MINOR_UNITS = 18
 # v1.10.0 B (ADR 0003 Amendment 1): five values for List One's X-codes.
 VALID_CLASSIFICATIONS = {"circulating", "fund", "settlement", "indexation", "precious_metal", "supranational_unit",
                          "bond_market_unit", "testing", "no_currency"}
+# The classifications of a currency of some country: never countryless, never a null minor unit, central bank or
+# independence flag. Funds are absent because XAD, a fund (List One IsFund="true"), belongs to no country.
+CURRENCY_CLASSIFICATIONS = {"circulating", "indexation", "settlement"}
 
 # Matches any http(s) URL, used to reject URLs inside `note` text.
 NOTE_URL_PATTERN = re.compile(r"https?://")
@@ -327,6 +330,20 @@ def validate_active_currencies(active: List[Dict]) -> List[ValidationError]:
     for i, currency in enumerate(active):
         code = currency.get("code", f"[index {i}]")
         prefix = f"currencies.active[{i}] ({code})"
+        # v1.10.0 B (ADR 0018 decision 1, ADR 0003 Amendment 1): List One's X-codes are active but belong to no country,
+        # and List One states no minor unit (but XAD's), central bank or independence for them: those are [] or null.
+        # A circulating, indexation or settlement code (a currency of some country) may not have any of them missing.
+        countryless = currency.get("classification") not in CURRENCY_CLASSIFICATIONS
+        for field in ("minor_units", "central_bank", "is_independent"):
+            if currency.get(field, 0) is None and not countryless:
+                errors.append(ValidationError(
+                    severity="error",
+                    category="integrity",
+                    field=f"{prefix}.{field}",
+                    code="NULL_ON_A_CURRENCY",
+                    message=f"{code} is {currency.get('classification')!r} but its {field} is null; only List One's "
+                            f"X-codes and funds may leave it unstated (ADR 0018 decision 1)."
+                ))
 
         # Check required fields exist
         for field in ["code", "numeric", "name", "minor_units", "symbol", "entity", "central_bank", "countries", "is_independent"]:
@@ -498,7 +515,7 @@ def validate_active_currencies(active: List[Dict]) -> List[ValidationError]:
 
         # Countries validation
         countries = currency.get("countries", [])
-        if not countries:
+        if not countries and not countryless:
             errors.append(ValidationError(
                 severity="error",
                 category="integrity",
@@ -509,7 +526,7 @@ def validate_active_currencies(active: List[Dict]) -> List[ValidationError]:
 
         # Must have at least one issuing country
         has_issuer = any(c.get("relationship") == "issuing" for c in countries)
-        if not has_issuer:
+        if not has_issuer and countries:
             errors.append(ValidationError(
                 severity="error",
                 category="business_logic",
@@ -555,16 +572,17 @@ def validate_active_currencies(active: List[Dict]) -> List[ValidationError]:
                     message=f"Country name is empty for code '{country_code}'."
                 ))
 
-        # Symbol should be non-empty for major currencies
-        symbol = currency.get("symbol", "")
-        if not symbol and code not in {"USDC", "DAI"}:
+        # Symbol: null where no source states one (v1.10.0 B, ADR 0018); "" is refused by the schema. A currency of some
+        # country without one is worth a look; an X-code without one is expected.
+        symbol = currency.get("symbol")
+        if symbol is None and not countryless:
             errors.append(ValidationError(
                 severity="warning",
                 category="business_logic",
                 field=f"{prefix}.symbol",
                 code="EMPTY_SYMBOL",
-                message=f"{code} has an empty symbol. Is there really no display symbol?",
-                suggestion="Use the currency code itself (e.g., 'CHF') if no dedicated symbol exists."
+                message=f"{code} has no symbol. Is there really no display symbol?",
+                suggestion="Set the symbol its source states; leave it null only when no source states one."
             ))
 
         # Entity should not be empty
@@ -578,9 +596,9 @@ def validate_active_currencies(active: List[Dict]) -> List[ValidationError]:
                 message=f"{code} has an empty entity field."
             ))
 
-        # Central bank should not be empty
+        # Central bank should not be empty (null is handled above: X-codes only)
         central_bank = currency.get("central_bank", "")
-        if not central_bank.strip():
+        if central_bank is not None and not central_bank.strip():
             errors.append(ValidationError(
                 severity="error",
                 category="integrity",

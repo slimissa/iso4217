@@ -203,7 +203,7 @@ historicalPriceDEM := 100.0
 historicalPriceEUR := historicalPriceDEM / *dem.ConversionRate
 ```
 
-### Non-ISO currencies (crypto, commodities)
+### Non-ISO currencies (crypto, stablecoins)
 
 ```go
 btc := registry.Currency("BTC")
@@ -213,8 +213,9 @@ fmt.Println(btc.ToMinor(0.5))  // 50000000
 eth := registry.Currency("ETH")
 fmt.Println(eth.MinorUnits)    // 18
 
-gold := registry.NonISO("XAU")
-fmt.Println(*gold.Type)        // "commodity"
+// Since v1.10.0, XAU and the other ISO X-codes are active ISO codes, not non-ISO
+fmt.Println(registry.NonISO("XAU") == nil)           // true
+fmt.Println(*registry.Active("XAU").Classification)  // "precious_metal"
 ```
 
 ---

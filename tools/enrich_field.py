@@ -4,7 +4,8 @@ Enrich ISO 4217 entries with the v1.6.0 fields.
 
 Four modes, each adding one field to the appropriate entries:
 
-  classification   Static table (11 codes) + default "circulating".
+  classification   Static tables (11 fund and indexation codes; v1.10.0 B: XAD and the 13 other X-codes of
+                   ADR 0003 Amendment 1) + default "circulating".
   numeric_reused   Derived: true if numeric also on a withdrawn entry.
   source_url       Derived: URL from note, or ISO OBP default.
   code_lifetime    Derived: to = withdrawn_date, from = null unless known.
@@ -51,7 +52,17 @@ EXIT_FATAL = 2
 # Active currencies that are fund units, not circulating currency.
 FUND_CODES: frozenset[str] = frozenset({
     "BOV", "CHE", "CHW", "CLF", "COU", "MXV", "USN", "USS", "UYI", "UYW",
+    "XAD",  # v1.10.0 B: List One IsFund="true" (ADR 0003 Amendment 1)
 })
+
+# v1.10.0 B (ADR 0003 Amendment 1): List One's X-codes other than XAD, by the group List One files them under.
+X_CODE_CLASSIFICATIONS: dict[str, str] = {
+    "XAU": "precious_metal", "XAG": "precious_metal", "XPT": "precious_metal", "XPD": "precious_metal",
+    "XDR": "supranational_unit", "XUA": "supranational_unit", "XSU": "supranational_unit",
+    "XBA": "bond_market_unit", "XBB": "bond_market_unit", "XBC": "bond_market_unit", "XBD": "bond_market_unit",
+    "XTS": "testing",
+    "XXX": "no_currency",
+}
 
 # Active currencies that are indexation units.
 INDEXATION_CODES: frozenset[str] = frozenset({"VED"})
@@ -77,6 +88,8 @@ def derive_classification(entry: dict, data: dict) -> str:
         return "indexation"
     if code in FUND_CODES:
         return "fund"
+    if code in X_CODE_CLASSIFICATIONS:
+        return X_CODE_CLASSIFICATIONS[code]
     return "circulating"
 
 

@@ -127,7 +127,8 @@
           "type": "string"
         },
         "commodity_source": {
-          "type": "string"
+          "type": "string",
+          "description": "Removed in v1.10.0 with non_iso.commodities: XAU, XAG, XPT and XPD are active ISO codes from List One (ADR 0018 decision 1). Kept here so an older registry still validates."
         }
       }
     },
@@ -167,7 +168,6 @@
       "required": [
         "cryptocurrencies",
         "stablecoins",
-        "commodities",
         "special_purpose"
       ],
       "additionalProperties": false,
@@ -182,12 +182,6 @@
           "type": "array",
           "items": {
             "$ref": "#/definitions/stablecoin"
-          }
-        },
-        "commodities": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/commodity"
           }
         },
         "special_purpose": {
@@ -281,10 +275,8 @@
           "description": "Official English name of the currency per ISO 4217."
         },
         "minor_units": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 18,
-          "description": "Number of decimal places for the minor currency unit."
+          "oneOf": [{"type": "null"}, {"type": "integer", "minimum": 0, "maximum": 18}],
+          "description": "Number of decimal places for the minor currency unit. Null where List One gives \"N.A.\" (since schema 1.8.0, List One's X-codes: precious metals, supranational and bond market units, XTS, XXX); never null on a circulating, indexation or settlement code."
         },
         "symbol": {
           "oneOf": [{"type": "null"}, {"type": "string", "minLength": 1}],
@@ -296,12 +288,11 @@
           "description": "The sovereign entity, monetary union, or organization that issues this currency."
         },
         "central_bank": {
-          "type": "string",
-          "minLength": 3,
-          "description": "Official name of the central bank or monetary authority."
+          "oneOf": [{"type": "null"}, {"type": "string", "minLength": 3}],
+          "description": "Official name of the central bank or monetary authority. Null where no source states one (since schema 1.8.0, List One's X-codes); never null on a circulating, indexation or settlement code."
         },
         "pegged_to": {
-          "description": "ISO 4217 code of the anchor currency (only when peg_type is 'single'), free-text description of a basket/undisclosed peg, or null if floating.",
+          "description": "ISO 4217 code of the anchor currency (only when peg_type is 'single'), free-text description of a basket/undisclosed peg, or null if floating. On a code whose is_independent is null (List One's X-codes, since schema 1.8.0), null means no peg is stated, not that it floats.",
           "oneOf": [
             {
               "type": "null"
@@ -359,8 +350,8 @@
           ]
         },
         "is_independent": {
-          "type": "boolean",
-          "description": "true if the currency floats independently or managed float. false if hard-pegged."
+          "oneOf": [{"type": "null"}, {"type": "boolean"}],
+          "description": "true if the currency floats independently or managed float. false if hard-pegged. Null where it does not apply or no source states it (since schema 1.8.0, List One's X-codes); never null on a circulating, indexation or settlement code."
         },
         "note": {
           "type": "string",
@@ -368,14 +359,26 @@
         },
         "countries": {
           "type": "array",
-          "minItems": 1,
+          "minItems": 0,
           "items": {
             "$ref": "#/definitions/countryReference"
           },
-          "description": "Countries and territories where this currency is primary legal tender."
+          "description": "Countries and territories where this currency is primary legal tender. Empty for a code that belongs to no country (since schema 1.8.0, List One's X-codes, XAD included); at least one on a circulating, indexation or settlement code."
         }
       },
       "allOf": [
+        {
+          "$comment": "v1.10.0 B (schema 1.8.0, ADR 0018 decision 1): only List One's X-codes and funds may lack countries, a minor unit, a central bank or an independence flag. A circulating, indexation or settlement code has all four.",
+          "if": {"properties": {"classification": {"enum": ["circulating", "indexation", "settlement"]}}, "required": ["classification"]},
+          "then": {
+            "properties": {
+              "countries": {"minItems": 1},
+              "minor_units": {"type": "integer"},
+              "central_bank": {"type": "string"},
+              "is_independent": {"type": "boolean"}
+            }
+          }
+        },
         {
           "$comment": "If pegged_to is a string (i.e. the currency is pegged to something), peg_type must be present and non-null so consumers know how to interpret pegged_to.",
           "if": {
@@ -839,60 +842,6 @@
         "note": {
           "type": "string",
           "minLength": 10
-        },
-        "is_independent": {
-          "type": "boolean",
-          "description": "True if the instrument trades independently; False if its value is pegged to or otherwise directly derived from another asset. Optional; when absent, consumers must treat it as False."
-        }
-      }
-    },
-    "commodity": {
-      "type": "object",
-      "required": [
-        "code",
-        "name",
-        "minor_units",
-        "symbol",
-        "type",
-        "entity",
-        "note"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "code": {
-          "type": "string",
-          "pattern": "^X[A-Z]{2}$",
-          "description": "ISO 4217-compatible commodity code. Convention: 'X' prefix."
-        },
-        "name": {
-          "type": "string",
-          "minLength": 3,
-          "description": "Commodity name with standard trading unit."
-        },
-        "minor_units": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 8,
-          "description": "Practical convention for price precision. Not standardized by ISO."
-        },
-        "symbol": {
-          "type": "string",
-          "minLength": 3,
-          "description": "Typically the code itself (XAU, XAG)."
-        },
-        "type": {
-          "type": "string",
-          "const": "commodity"
-        },
-        "entity": {
-          "type": "string",
-          "const": "N/A",
-          "description": "Commodities have no issuing entity."
-        },
-        "note": {
-          "type": "string",
-          "minLength": 10,
-          "description": "Must clarify that minor_units is conventional and this is not a currency."
         },
         "is_independent": {
           "type": "boolean",

@@ -302,10 +302,11 @@ class TestParquetSchema:
         assert f.type == pa.string()
         assert f.nullable is False
 
-    def test_is_independent_is_non_nullable_bool(self):
+    def test_is_independent_is_a_nullable_bool(self):
+        # v1.10.0 B: null on List One's X-codes, which state no independence (ADR 0018 decision 1). Was non-nullable.
         f = PARQUET_SCHEMA.field("is_independent")
         assert f.type == pa.bool_()
-        assert f.nullable is False
+        assert f.nullable is True
 
     def test_pegged_to_is_nullable_string(self):
         f = PARQUET_SCHEMA.field("pegged_to")
@@ -1135,16 +1136,20 @@ class TestRealProject:
         dist = {}
         for v in active:
             dist[v] = dist.get(v, 0) + 1
-        # 0, 2, 3, 4 all present in the current registry
-        assert set(dist.keys()) == {0, 2, 3, 4}
+        # 0, 2, 3, 4 all present in the current registry; v1.10.0 B: None for the X-codes List One gives "N.A." for
+        assert set(dist.keys()) == {0, 2, 3, 4, None}
+        assert sorted(d["code"][i] for i in range(len(d["code"]))
+                      if d["status"][i] == "active" and d["minor_units"][i] is None) == [
+            "XAG", "XAU", "XDR", "XPD", "XPT", "XSU", "XUA"]
 
     def test_real_null_count_for_pegged_to(self):
-        """121 independent + 129 withdrawn + 6 historical_non_iso = 256 nulls expected (v1.10.0: AYM joined `withdrawn`;
-        the historical rows came back in A3)."""
+        """121 independent + 8 X-codes + 129 withdrawn + 6 historical_non_iso = 264 nulls expected (v1.10.0: AYM joined
+        `withdrawn`; the historical rows came back in A3; B moved XAD, XAG, XAU, XDR, XPD, XPT, XSU, XUA to active, with no
+        peg stated)."""
         t = pq.read_table(PROJECT_ROOT / "iso4217.parquet")
         values = t.column("pegged_to").to_pylist()
         nulls = sum(1 for v in values if v is None)
-        assert nulls == 256, f"expected 256 nulls, got {nulls}"
+        assert nulls == 264, f"expected 264 nulls, got {nulls}"
 
 
 # ===========================================================================
@@ -1191,7 +1196,8 @@ class TestCrossCheckWithCSV:
             assert pq_row["symbol"] == (csv_row["symbol"] or None), code  # v1.10.0 B: CSV's empty symbol is null
             assert pq_row["entity"] == csv_row["entity"], code
             assert pq_row["status"] == csv_row["status"], code
-            assert pq_row["is_independent"] == (csv_row["is_independent"] == "true"), code
+            # v1.10.0 B: CSV's empty is_independent (an X-code) is Parquet's null
+            assert pq_row["is_independent"] == (None if csv_row["is_independent"] == "" else csv_row["is_independent"] == "true"), code
 
             # CSV encodes null as empty string; Parquet uses None
             csv_pegged = csv_row["pegged_to"] or None
@@ -1347,7 +1353,7 @@ class TestPandasRead:
         if not path.exists():
             pytest.skip("iso4217.parquet not present")
         df = pd.read_parquet(path)
-        assert df.shape == (299, 21), df.shape  # 164 active + 129 withdrawn + 6 historical_non_iso; 21 columns (v1.10.0)
+        assert df.shape == (307, 21), df.shape  # 172 active + 129 withdrawn + 6 historical_non_iso; 21 columns (v1.10.0)
 
     def test_column_names_match(self):
         pd = pytest.importorskip("pandas")
@@ -1363,7 +1369,12 @@ class TestPandasRead:
         if not path.exists():
             pytest.skip("iso4217.parquet not present")
         df = pd.read_parquet(path)
-        assert df["is_independent"].dtype == bool
+        # v1.10.0 B: the column holds nulls (List One's X-codes), so pandas' NumPy backend reads it as object; every value
+        # is a bool or a null, and the nulls are exactly the X-codes.
+        assert all(v is None or isinstance(v, bool) for v in df["is_independent"])
+        assert sorted(df.loc[df["is_independent"].isna(), "code"]) == [
+            "XAD", "XAG", "XAU", "XDR", "XPD", "XPT", "XSU", "XUA"]
+        assert pq.read_schema(path).field("is_independent").type == pa.bool_()
 
     def test_minor_units_is_integer_dtype(self):
         pd = pytest.importorskip("pandas")
@@ -1376,7 +1387,7 @@ class TestPandasRead:
         assert pq.read_schema(path).field("minor_units").type == pa.int8()
         df = pd.read_parquet(path, dtype_backend="numpy_nullable")
         assert "int" in str(df["minor_units"].dtype).lower()
-        assert df["minor_units"].isna().sum() == 1
+        assert df["minor_units"].isna().sum() == 1 + 7  # AYM; v1.10.0 B: XAG, XAU, XDR, XPD, XPT, XSU, XUA ("N.A.")
 
     def test_null_counts_match_registry(self):
         pd = pytest.importorskip("pandas")
@@ -1384,17 +1395,18 @@ class TestPandasRead:
         if not path.exists():
             pytest.skip("iso4217.parquet not present")
         df = pd.read_parquet(path)
-        # pegged_to and peg_type are null for the currencies with no peg at all: 121 independent + 129 withdrawn + 6
-        # historical_non_iso = 256 (v1.10.0: AYM joined withdrawn; the historical rows came back in A3).
-        assert df["pegged_to"].isna().sum() == 256
-        assert df["peg_type"].isna().sum() == 256
+        # pegged_to and peg_type are null for the currencies with no peg at all: 121 independent + 8 X-codes + 129 withdrawn
+        # + 6 historical_non_iso = 264 (v1.10.0: AYM joined withdrawn; the historical rows came back in A3; B moved eight
+        # X-codes to active, with no peg stated).
+        assert df["pegged_to"].isna().sum() == 264
+        assert df["peg_type"].isna().sum() == 264
         # peg_rate is additionally null for the 2 currencies that have a
         # pegged_to and a peg_type but no numeric rate: MAD (basket) and
-        # KWD (undisclosed). Total: 256 + 2 = 258.
-        assert df["peg_rate"].isna().sum() == 258
+        # KWD (undisclosed). Total: 264 + 2 = 266.
+        assert df["peg_rate"].isna().sum() == 266
         # v1.10.0, ADR 0018: every active row is null in the ten new columns; a withdrawn row has List Three's months.
-        assert df["iso_withdrawn_to"].isna().sum() == 164 + 6
-        assert df["legal_tender_end"].isna().sum() == 299 - 3  # CUC, USS and ANG have a sourced day
+        assert df["iso_withdrawn_to"].isna().sum() == 172 + 6
+        assert df["legal_tender_end"].isna().sum() == 307 - 3  # CUC, USS and ANG have a sourced day
 
     def test_independent_three_decimal_currencies(self):
         # Locks in the corrected value for docs/v1.5.2-verification.md

@@ -42,15 +42,8 @@ EXCEPTIONS = {
     "XBD": ("not_active", DEFERRED, "2027-03-31"),
     "XTS": ("not_active", DEFERRED, "2027-03-31"),
     "XXX": ("not_active", DEFERRED, "2027-03-31"),
-    # Kept in non_iso (commodities, special purpose) until v1.10.0.
-    "XAU": ("not_active", DEFERRED, "2027-03-31"),
-    "XAG": ("not_active", DEFERRED, "2027-03-31"),
-    "XPT": ("not_active", DEFERRED, "2027-03-31"),
-    "XPD": ("not_active", DEFERRED, "2027-03-31"),
-    "XDR": ("not_active", DEFERRED, "2027-03-31"),
-    "XUA": ("not_active", DEFERRED, "2027-03-31"),
-    "XSU": ("not_active", DEFERRED, "2027-03-31"),
-    "XAD": ("not_active", DEFERRED, "2027-03-31"),
+    # XAU, XAG, XPT, XPD (non_iso.commodities) and XDR, XUA, XSU, XAD (non_iso.special_purpose) became active in v1.10.0 B
+    # (ADR 0018 decision 1): their exceptions are gone.
     # The v1.9.7 data corrections held BLOCKED exceptions here until each landed with its primary source: CUC (amendment
     # 178: 30 June 2021), USS (amendment 158: 28 March 2014), ANG and XCG (CBCS: XCG legal tender as of 31 March 2025, NAf
     # cash payments until 30 June 2025). None remains; BLOCKED stays defined so the source-metadata guard below keeps working.
@@ -129,9 +122,10 @@ class TestTheExceptions:
         else:
             assert code in ACTIVE and code not in LIST_ONE, f"{code} no longer needs its exception: remove it"
 
-    def test_the_deferred_set_is_exactly_the_fourteen_x_codes(self):
+    def test_the_deferred_set_is_exactly_the_six_x_codes_not_yet_added(self):
+        # v1.10.0 B: the eight X-codes that were non_iso are active; the six that were absent remain (patch 04 adds them).
         deferred = {c for c, (_d, reason, _e) in EXCEPTIONS.items() if reason == DEFERRED}
-        assert deferred == {"XBA", "XBB", "XBC", "XBD", "XTS", "XXX", "XAU", "XAG", "XPT", "XPD", "XDR", "XUA", "XSU", "XAD"}
+        assert deferred == {"XBA", "XBB", "XBC", "XBD", "XTS", "XXX"}
 
 
 class TestTheSourceMetadataClaimsNoMoreThanTheData:

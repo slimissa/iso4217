@@ -26,8 +26,11 @@ error: Python and JavaScript keep `FileNotFoundError` and `Error`; Go and Rust e
    `.special_purpose` are each absent or an array, and every element is an object.
 4. Every entry has `code` (a non-empty string), `name` (a string) and `minor_units` (an integer from 0 to 36). Since
    v1.10.0, `minor_units` may be `null` in `currencies.withdrawn` (the key is still required): no source gives that
-   code's minor unit (AYM). The typed value is `None` / `null` / `nil` / `None`, and converting or formatting an
-   amount in that currency is an error in all four wrappers.
+   code's minor unit (AYM). Since v1.10.0 B it may also be `null` in `currencies.active` when the entry has a string
+   `classification` other than `circulating`, `indexation` and `settlement`: one of List One's X-codes, for which List
+   One gives "N.A." (XAU, XTS, XXX ...). An active entry without a classification may not have it null. The typed value
+   is `None` / `null` / `nil` / `None`, and converting or formatting an amount in that currency is an error in all four
+   wrappers.
 5. When present and not null, these entry fields have these types. Strings: `numeric`, `symbol`, `entity`,
    `central_bank`, `pegged_to`, `peg_type`, `pegged_since`, `note`, `withdrawn_date`, `replaced_by`, `type`,
    `peg_mechanism`, `classification`, `source_url`, and since v1.10.0 `legal_tender_end`, `legal_tender_end_source`,

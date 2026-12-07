@@ -146,6 +146,10 @@ def test_active_currencies_have_required_fields():
         assert "numeric" in c, f"Missing 'numeric' in {code}"
         assert "name" in c, f"Missing 'name' in {code}"
         assert "minor_units" in c, f"Missing 'minor_units' in {code}"
+        # v1.10.0 B: null only on an X-code List One gives "N.A." for (ADR 0018 decision 1), never on a currency.
+        if c["minor_units"] is None:
+            assert c.get("classification") not in ("circulating", "indexation", "settlement"), code
+            continue
         assert isinstance(c["minor_units"], int), (
             f"minor_units is {type(c['minor_units']).__name__} in {code}, expected int"
         )
@@ -181,6 +185,11 @@ def test_active_currencies_have_countries():
     for c in active:
         code = c.get("code", "[unknown]")
         countries = c.get("countries", [])
+        # v1.10.0 B (ADR 0018 decision 1): List One's X-codes belong to no country; every currency has one.
+        if c.get("classification") not in ("circulating", "indexation", "settlement"):
+            if not countries:
+                assert code.startswith("X"), code
+                continue
         assert len(countries) > 0, f"{code} has no countries"
 
         issuers = [ct for ct in countries if ct.get("relationship") == "issuing"]

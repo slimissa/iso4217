@@ -125,8 +125,8 @@ export declare class Currency {
   /** Issuing entity or monetary authority. */
   readonly entity: string;
 
-  /** Official name of the central bank. */
-  readonly centralBank: string;
+  /** Official name of the central bank. null where the registry states none (since v1.10.0, List One's X-codes). */
+  readonly centralBank: string | null;
 
   // -- Peg properties -----------------------------------------------------
 
@@ -156,8 +156,10 @@ export declare class Currency {
   /**
    * `true` if the currency floats independently or is a managed float
    * without a fixed anchor. `false` if hard-pegged or currency board.
+   * `null` where it does not apply and no source states it (since v1.10.0,
+   * List One's X-codes).
    */
-  readonly isIndependent: boolean;
+  readonly isIndependent: boolean | null;
 
   /** Convenience property: `true` if this currency is pegged to something. */
   readonly isPegged: boolean;
@@ -347,7 +349,9 @@ export interface RegistrySummary {
   independentCurrencies: number;
 
   /**
-   * Distribution of minor_units values across active currencies.
+   * Distribution of minor_units values across active currencies. A code whose
+   * minor unit is unknown (since v1.10.0, the X-codes List One gives "N.A."
+   * for) is not counted, in all four wrappers.
    * Keys are the minor_units value (0, 2, 3, etc.), values are counts.
    *
    * @example { 0: 5, 2: 49, 3: 7 }

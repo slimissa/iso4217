@@ -272,7 +272,8 @@ def _field_value(c: Currency, field: str, registry: CurrencyRegistry) -> Any:
         # v1.10.0: a code ISO never listed (ADR 0018), the exports' status value.
         return "historical_non_iso" if registry.historical_non_iso(c.code) else "active"
     if field == "is_independent":
-        return bool(c.is_independent)
+        # v1.10.0 B: None (List One's X-codes: not applicable, not stated) stays None, '' in text, as in the exports.
+        return None if c.is_independent is None else bool(c.is_independent)
     if field == "pegged_to":
         return c.pegged_to or ""
     if field == "peg_type":

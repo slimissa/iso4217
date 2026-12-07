@@ -385,12 +385,14 @@ def test_summary_counts_are_consistent():
         f"independent_count={registry.independent_count}"
     )
 
-    # Minor units distribution must sum to active count
+    # Minor units distribution must sum to the active codes with a known minor unit. v1.10.0 B: the 13 X-codes List
+    # One gives "N.A." for (null) are not counted, in all four wrappers; every other active code is.
+    known = sum(1 for c in registry.all_active() if c.minor_units is not None)
     total = sum(summary["minor_units_distribution"].values())
-    assert total == registry.active_count, (
-        f"minor_units_distribution sums to {total}, "
-        f"expected {registry.active_count}"
+    assert total == known == registry.active_count - sum(1 for c in registry.all_active() if c.minor_units is None), (
+        f"minor_units_distribution sums to {total}, expected {known}"
     )
+    assert None not in summary["minor_units_distribution"]
 
 
 def test_summary_types_are_correct():

@@ -151,7 +151,8 @@ class TestTheNullCases:
         want = {
             "legal_tender_end": STATUS_COUNTS["active"] + sum(1 for r in recs if r["legal_tender_end"] is None),
             "conversion_rate": STATUS_COUNTS["active"] + sum(1 for r in recs if r["conversion_rate"] is None),
-            "minor_units": sum(1 for r in recs if r["minor_units"] is None),
+            # v1.10.0 B: plus the active X-codes List One gives "N.A." for
+            "minor_units": sum(1 for r in recs + REGISTRY["currencies"]["active"] if r["minor_units"] is None),
         }
         for fmt, rows in ALL.items():
             got = {c: sum(1 for r in rows if r[c] is None) for c in want}

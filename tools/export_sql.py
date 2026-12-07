@@ -378,7 +378,10 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
 
     minor_units = entry.get("minor_units")
     # v1.10.0: a withdrawn record may have minor_units null (no source gives it, AYM); it exports as a null.
-    if minor_units is None and status != "active" and "minor_units" in entry:
+    # v1.10.0 B: also an active X-code, for which List One gives "N.A." (ADR 0018 decision 1); never a currency of a country.
+    if minor_units is None and "minor_units" in entry and (
+            status != "active" or (isinstance(entry.get("classification"), str)
+                                   and entry["classification"] not in ("circulating", "indexation", "settlement"))):
         pass
     elif not isinstance(minor_units, int) or minor_units < 0 or minor_units > 18:
         _fatal(f"Invalid or missing 'minor_units' for {code}: {minor_units!r}")

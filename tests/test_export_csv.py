@@ -1633,6 +1633,12 @@ class TestRendererExcelGaps:
         )
 
 
+# v1.10.0 B (ADR 0018 decision 1): List One's X-codes in `active`. List One gives "N.A." minor units for all but XAD
+# (2), and states no independence for any of them.
+X_CODES_NA_MINOR_UNITS = {"XAG", "XAU", "XDR", "XPD", "XPT", "XSU", "XUA"}
+X_CODES_NO_INDEPENDENCE = X_CODES_NA_MINOR_UNITS | {"XAD"}
+
+
 class TestRealProjectDataIntegrity:
     """Full-file scans the first pass only spot-checked. Every row in
     the committed iso4217.csv is now validated for the invariants the
@@ -1664,20 +1670,26 @@ class TestRealProjectDataIntegrity:
             assert r["status"] in ("active", "withdrawn", "historical_non_iso"), r["code"]
 
     def test_all_is_independent_values_are_lowercase_boolean(self):
+        # v1.10.0 B: empty (null) only on List One's X-codes, which state no independence (ADR 0018 decision 1).
         for r in self._all_rows():
-            assert r["is_independent"] in ("true", "false"), r["code"]
+            if r["code"] in X_CODES_NO_INDEPENDENCE:
+                assert r["is_independent"] == "", r["code"]
+            else:
+                assert r["is_independent"] in ("true", "false"), r["code"]
 
     def test_all_minor_units_are_in_range(self):
-        # v1.10.0: empty (a null) only on a withdrawn row whose minor unit no source gives.
+        # v1.10.0: empty (a null) only on a withdrawn row whose minor unit no source gives (AYM), and (B) on an active
+        # X-code List One gives "N.A." for.
         for r in self._all_rows():
             if r["minor_units"] == "":
-                assert r["status"] == "withdrawn", r["code"]
+                assert r["status"] == "withdrawn" or r["code"] in X_CODES_NA_MINOR_UNITS, r["code"]
                 continue
             mu = int(r["minor_units"])
             assert 0 <= mu <= 18, (r["code"], mu)
 
-    def test_the_only_empty_minor_units_is_aym(self):
-        assert [r["code"] for r in self._all_rows() if r["minor_units"] == ""] == ["AYM"]
+    def test_the_only_empty_minor_units_are_aym_and_list_ones_na_x_codes(self):
+        empty = sorted(r["code"] for r in self._all_rows() if r["minor_units"] == "")
+        assert empty == sorted({"AYM"} | X_CODES_NA_MINOR_UNITS)
 
     def test_all_peg_types_are_known_or_empty(self):
         for r in self._all_rows():
@@ -1750,7 +1762,9 @@ class TestRealProjectFullComparison:
             assert r["status"] == expected_status, code
 
             src_ind = src.get("is_independent")
-            if src_ind is None:
+            if src_ind is None and "is_independent" in src:
+                expected_ind = ""  # v1.10.0 B: an explicit null (List One's X-codes) is an empty field
+            elif src_ind is None:
                 expected_ind = "false"
             else:
                 expected_ind = "true" if src_ind else "false"

@@ -1,6 +1,6 @@
 # ISO 4217 Currency Registry
 
-**A canonical, versioned, machine-readable registry of ISO 4217 currency codes — 164 active currencies covering the complete ISO 4217 standard, 129 withdrawn currencies with revaluation chains, and 22 commonly used non-ISO instruments.**
+**A canonical, versioned, machine-readable registry of ISO 4217 currency codes — 172 active currencies, 129 withdrawn currencies with revaluation chains, and 14 commonly used non-ISO instruments.**
 
 One JSON file is the source of truth. Everything else — SQL, CSV, Parquet, four language wrappers, a command-line tool, and three analytical tables — is regenerated from it and re-verified on every push.
 
@@ -44,9 +44,9 @@ One JSON file is the source of truth. Everything else — SQL, CSV, Parquet, fou
 
 | | |
 |---|---|
-| **Active ISO 4217 currencies** | 164 — every currently assigned alphabetic code |
+| **Active ISO 4217 currencies** | 172 — List One's codes; the six X-codes List One lists but `active` lacks are added next (v1.10.0) |
 | **Withdrawn ISO 4217 currencies** | 129 — the codes ISO's List Three lists, with replacement code, conversion rate and ISO's withdrawal month (6 codes it never listed, MXN_OLD and five Unicode CLDR lists, are in `historical_non_iso`) |
-| **Non-ISO instruments** | 22 — 7 cryptocurrencies, 6 stablecoins, 4 commodities, 5 special-purpose |
+| **Non-ISO instruments** | 14 — 7 cryptocurrencies, 6 stablecoins, 1 special-purpose (CNH); the ISO X-codes moved to `active` (v1.10.0) |
 | **ISO amendment applied** | 180 (dated 2025-09-22) |
 | **Source of truth** | [`iso4217.json`](./iso4217.json), validated against [`schema.json`](./schema.json) |
 | **Export formats** | SQL (4 dialects), CSV/TSV (4 variants), Parquet (1 flat file) |
@@ -213,7 +213,7 @@ Regeneration order follows the layers: CURATED first, then AGGREGATED. `export_a
 ```text
 meta        version, updated, amendment, amendment_date, schema_version, license
 source      standard, maintenance agency, last verification date, sources used
-currencies  active[]    164 entries
+currencies  active[]    172 entries
             withdrawn[] 129 entries
 historical_non_iso[]    6 entries (codes ISO never listed; ADR 0018)
 non_iso     cryptocurrencies[], stablecoins[], commodities[], special_purpose[]
@@ -316,7 +316,7 @@ Non-ISO fields vary by type; [`schema.json`](./schema.json) is the authority.
 
 | Group | Count | Notes |
 |-------|-------|-------|
-| Active ISO currencies | 164 | 154 circulating, 9 fund, 1 indexation |
+| Active ISO currencies | 172 | 154 circulating, 10 fund, 1 indexation, 4 precious_metal, 3 supranational_unit |
 | Pegged active currencies | 43 | 41 single-anchor (all with a numeric `peg_rate`), 1 basket (MAD), 1 undisclosed (KWD) |
 | Withdrawn ISO currencies | 129 | Every one has `replaced_by` (null only for AYM, which List Three gives none), `iso_withdrawn`, `legal_tender_end` (a sourced day or null) and `code_lifetime.to` |
 | Cryptocurrencies | 7 | Selected from the top 10 by market cap |
@@ -409,7 +409,7 @@ df = pd.read_csv("iso4217.csv")
 
 ### Parquet
 
-[`iso4217.parquet`](./iso4217.parquet) — columnar, typed, snappy-compressed, readable by pandas, Polars, DuckDB, Spark, and every warehouse loader. 299 rows: 164 active, 129 withdrawn and 6 `historical_non_iso`.
+[`iso4217.parquet`](./iso4217.parquet) — columnar, typed, snappy-compressed, readable by pandas, Polars, DuckDB, Spark, and every warehouse loader. 307 rows: 172 active, 129 withdrawn and 6 `historical_non_iso`.
 
 Columns, in order: `code`, `numeric_code`, `name`, `minor_units`, `symbol`, `entity`, `status`, `is_independent`, `pegged_to`, `peg_type`, `peg_rate`, then ADR 0018's ten (`iso_withdrawn_text`, `iso_withdrawn_from`, `iso_withdrawn_to`, `legal_tender_end`, `legal_tender_end_source`, `recheck_date`, `withdrawn_date`, `code_lifetime_to`, `replaced_by`, `conversion_rate`). Days are `date32`; months and List Three's text are strings ([ADR 0002 Amendment 1](./docs/decisions/parquet-schema.md)).
 
