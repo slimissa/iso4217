@@ -25,7 +25,8 @@ nothing stated) is `None` / `null` / `nil` / `None`, while an absent field keeps
 1. The root is an object.
 2. `meta`, `source`, `currencies` and `non_iso` are each absent or an object.
 3. `currencies.active`, `currencies.withdrawn` and `non_iso.cryptocurrencies`, `.stablecoins`, `.commodities`,
-   `.special_purpose` are each absent or an array, and every element is an object.
+   `.special_purpose` are each absent or an array, and every element is an object. (`.commodities` is absent from the
+   registry since v1.10.0; the wrappers still accept it, so an older file loads.)
 4. Every entry has `code` (a non-empty string), `name` (a string) and `minor_units` (an integer from 0 to 36). Since
    v1.10.0, `minor_units` may be `null` in `currencies.withdrawn` (the key is still required): no source gives that
    code's minor unit (AYM). Since v1.10.0 B it may also be `null` in `currencies.active` when the entry has a string

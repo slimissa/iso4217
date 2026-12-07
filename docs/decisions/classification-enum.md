@@ -1,6 +1,6 @@
 # ADR 0003 — Classification enum for active currencies
 
-**Status:** Accepted
+**Status:** Accepted; Amendment 1 (v1.10.0, List One's X-codes) Proposed
 **Date:** 2026-09-26
 **Context:** v1.6.0 — separating circulating currencies from fund and indexation units
 

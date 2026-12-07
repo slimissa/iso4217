@@ -48,7 +48,6 @@ Non-ISO currencies are accepted under these guidelines:
 |----------|-------------------|-----------------|
 | Cryptocurrencies | Top 10 by market cap (CoinGecko) | `type: "cryptocurrency"`, `market_cap_rank`, `introduced`, `is_independent`, `note` |
 | Stablecoins | Top 10 by market cap | `type: "stablecoin"`, `pegged_to`, `peg_mechanism`, `is_independent`, `note` |
-| Commodities | Widely traded with X-prefix convention | `type: "commodity"`, `is_independent`, `note` explaining it's not a currency |
 | Special purpose | IMF units, offshore variants | `type` explaining the category, `iso_status`, `note` explaining ISO relationship |
 
 All non-ISO currencies must have a `note` field clearly stating they are not ISO 4217 codes.

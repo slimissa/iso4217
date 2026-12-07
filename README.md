@@ -216,7 +216,7 @@ source      standard, maintenance agency, last verification date, sources used
 currencies  active[]    178 entries
             withdrawn[] 129 entries
 historical_non_iso[]    6 entries (codes ISO never listed; ADR 0018)
-non_iso     cryptocurrencies[], stablecoins[], commodities[], special_purpose[]
+non_iso     cryptocurrencies[], stablecoins[], special_purpose[]   (commodities[] removed in v1.10.0: the metals are active)
 ```
 
 ### An active entry
@@ -322,8 +322,7 @@ Non-ISO fields vary by type; [`schema.json`](./schema.json) is the authority.
 | Withdrawn ISO currencies | 129 | Every one has `replaced_by` (null only for AYM, which List Three gives none), `iso_withdrawn`, `legal_tender_end` (a sourced day or null) and `code_lifetime.to` |
 | Cryptocurrencies | 7 | Selected from the top 10 by market cap |
 | Stablecoins | 6 | Selected from the top stablecoins by market cap |
-| Commodities | 4 | Precious metals with ISO-compatible codes |
-| Special purpose | 5 | IMF and other supranational units of account, offshore variants |
+| Special purpose | 1 | CNH, the offshore renminbi (the IMF, AfDB, SUCRE and Arab Monetary Fund units are active ISO codes since v1.10.0) |
 
 The non-ISO counts are inclusive: BTC and ETH are among the seven cryptocurrencies, not excluded from them. The selection rule is documented in the CHANGELOG entries for v1.4.0, which record which entries were excluded and why.
 
@@ -331,14 +330,23 @@ The non-ISO counts are inclusive: BTC and ETH are among the seven cryptocurrenci
 
 Four closed vocabularies appear in the registry. Every value is one of those listed; no other value is valid.
 
-**`classification`** — active currencies only
+**`classification`** — active currencies only ([ADR 0003](./docs/decisions/classification-enum.md) and its Amendment 1, v1.10.0)
 
 | Value | Meaning | Count |
 |-------|---------|-------|
-| `circulating` | Primary legal tender. USD, EUR, JPY. | 156 |
-| `fund` | Fund, unit of account, or complementary currency. CLF, USN, CHE. | 10 |
+| `circulating` | Primary legal tender. USD, EUR, JPY. | 154 |
+| `fund` | A code List One marks `IsFund="true"`: CLF, USN, CHE, XAD ... | 10 |
 | `indexation` | Indexation unit. VED. | 1 |
 | `settlement` | Reserved for a companion to a circulating currency. Defined, currently unused. | 0 |
+| `precious_metal` | XAU, XAG, XPT, XPD (List One "N.A." minor units, no country). | 4 |
+| `supranational_unit` | XDR (IMF), XUA (African Development Bank), XSU (SUCRE). | 3 |
+| `bond_market_unit` | XBA, XBB, XBC, XBD, the European bond market units. | 4 |
+| `testing` | XTS, reserved for testing. | 1 |
+| `no_currency` | XXX, a transaction with no currency. | 1 |
+
+List One's fourteen X-codes belong to no country: their `countries` is empty and `central_bank`, `is_independent`,
+`pegged_to` and `symbol` are null, because List One states none of them (ADR 0018 decision 1). Filter on
+`classification` (or on a non-empty `countries`) to get the currencies of countries.
 
 **`peg_type`** — active currencies, when `pegged_to` is set
 
@@ -981,7 +989,7 @@ static const CurrencyInfo CURRENCY_TABLE[] = {
     { "USD", "840", 2, "$",  "United States" },
     { "EUR", "978", 2, "€",  "European Union" },
     { "JPY", "392", 0, "¥",  "Japan" },
-    /* ... 164 more entries ... */
+    /* ... 175 more entries ... */
 };
 ```
 

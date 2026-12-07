@@ -207,3 +207,21 @@ class TestVerifiedAgainstNamesOnlyWhatWasChecked:
         for which in ("one", "three"):
             facts = json.loads((ROOT / "tests" / "fixtures" / f"six_list_{which}_facts.json").read_text(encoding="utf-8"))
             assert f"SIX ISO 4217 List {which.title()} (published {facts['published']})" in REGISTRY["source"]["verified_against"]
+
+
+def test_the_docs_state_the_b_counts():
+    # v1.10.0 B: the README's counts and the decisions it rests on.
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for line in ("currencies  active[]    178 entries",
+                 "| **Active ISO 4217 currencies** | 178 — every code SIX's List One lists, the 14 X-codes included (v1.10.0) |",
+                 "| `precious_metal` | XAU, XAG, XPT, XPD (List One \"N.A.\" minor units, no country). | 4 |",
+                 "| Special purpose | 1 | CNH, the offshore renminbi",
+                 "313 rows: 178 active, 129 withdrawn and 6 `historical_non_iso`.",
+                 "3. **Runs a 33-check gate:**"):
+        assert line in readme, line
+    adr3 = (ROOT / "docs" / "decisions" / "classification-enum.md").read_text(encoding="utf-8")
+    assert "## Amendment 1 (v1.10.0): List One's X-codes" in adr3 and "Amendment 1 (v1.10.0, List One's X-codes) Proposed" in adr3
+    schema = json.loads((ROOT / "schema.json").read_text(encoding="utf-8"))
+    for d in ("activeCurrency", "withdrawnCurrency"):
+        assert "common English name" in schema["definitions"][d]["properties"]["name"]["description"]
+        assert "iso_name" in schema["definitions"][d]["required"]
