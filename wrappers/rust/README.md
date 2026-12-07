@@ -81,7 +81,7 @@ assert_eq!(jpy.name, "Japanese Yen");
 assert_eq!(jpy.minor_units, 0);  // no subdivision
 assert_eq!(jpy.symbol.as_deref(), Some("¥"));
 assert_eq!(jpy.entity, "Japan");
-assert_eq!(jpy.central_bank, "Bank of Japan");
+assert_eq!(jpy.central_bank.as_deref(), Some("Bank of Japan"));
 ```
 
 ### Minor/major unit conversion
@@ -116,7 +116,7 @@ eur.format(1234.56);         // "€1,234.56"
 let aed = registry.active("AED").unwrap();
 
 assert!(aed.is_pegged());
-assert!(!aed.is_independent);
+assert_eq!(aed.is_independent, Some(false));
 assert_eq!(aed.pegged_to.as_deref(), Some("USD"));
 assert_eq!(aed.peg_rate, Some(3.6725));
 assert_eq!(aed.pegged_since.as_deref(), Some("1997-11-01"));
@@ -292,12 +292,12 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With `o
 | `.minor_units` | `Option<u8>` | Decimal places (0, 2, 3, 8, 18); `None` where no source gives it (AYM): the `try_` conversions return `MinorError::UnknownMinorUnits` (v1.10.0) |
 | `.symbol` | `Option<String>` | Display symbol; `None` when no source states one (`format` prints the code) |
 | `.entity` | `String` | Issuing entity |
-| `.central_bank` | `String` | Central bank name |
+| `.central_bank` | `Option<String>` | Central bank name; `None` on List One's X-codes (v1.10.0), `Some("")` where the entry has no field |
 | `.pegged_to` | `Option<String>` | Anchor currency or basket |
 | `.pegged_since` | `Option<String>` | Peg establishment date |
 | `.peg_rate` | `Option<f64>` | Official peg rate |
 | `.peg_band_pct` | `Option<f64>` | Peg band percentage |
-| `.is_independent` | `bool` | Floats independently |
+| `.is_independent` | `Option<bool>` | Floats independently; `None` on List One's X-codes (v1.10.0), `Some(false)` where the entry has no field |
 | `.note` | `Option<String>` | Special case note |
 | `.countries` | `Vec<Country>` | Country references |
 | `.withdrawn_date` | `Option<String>` | Deprecated alias of `legal_tender_end` (v1.10.0) |

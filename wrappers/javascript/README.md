@@ -272,12 +272,12 @@ If you install via npm, the JSON is bundled with the package and found automatic
 | `.minorUnits` | `number \| null` | Decimal places (0, 2, 3, 8, 18); `null` where no source gives it (AYM): converting then throws |
 | `.symbol` | `string \| null` | Display symbol; null when no source states one (`format()` prints the code) |
 | `.entity` | `string` | Issuing entity |
-| `.centralBank` | `string` | Central bank name |
+| `.centralBank` | `string \| null` | Central bank name; `null` on List One's X-codes (v1.10.0) |
 | `.peggedTo` | `string \| null` | Anchor currency or basket |
 | `.peggedSince` | `string \| null` | Peg establishment date |
 | `.pegRate` | `number \| null` | Official peg rate |
 | `.pegBandPct` | `number \| null` | Peg band percentage |
-| `.isIndependent` | `boolean` | Floats independently |
+| `.isIndependent` | `boolean \| null` | Floats independently; `null` on List One's X-codes (v1.10.0) |
 | `.isPegged` | `boolean` | Convenience: `peggedTo !== null` |
 | `.note` | `string \| null` | Special case note |
 | `.countries` | `Array` | Country references |

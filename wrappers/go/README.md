@@ -81,7 +81,7 @@ fmt.Println(jpy.Name)         // "Japanese Yen"
 fmt.Println(jpy.MinorUnits)   // 0  (no subdivision)
 fmt.Println(jpy.Symbol)       // "¥"
 fmt.Println(jpy.Entity)       // "Japan"
-fmt.Println(jpy.CentralBank)  // "Bank of Japan"
+fmt.Println(*jpy.CentralBank) // "Bank of Japan"
 ```
 
 ### Minor/major unit conversion
@@ -116,7 +116,7 @@ eur.Format(1234.56)   // "€1234.56"
 aed := registry.Active("AED")
 
 fmt.Println(aed.IsPegged())         // true
-fmt.Println(aed.IsIndependent)      // false
+fmt.Println(*aed.IsIndependent)     // false
 fmt.Println(*aed.PeggedTo)          // "USD"
 fmt.Println(*aed.PegRate)           // 3.6725
 fmt.Println(*aed.PeggedSince)       // "1997-11-01"
@@ -307,12 +307,12 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With Go
 | `.MinorUnits` | `*int` | Decimal places (0, 2, 3, 8, 18); nil where no source gives it (AYM): the Checked conversions return `ErrUnknownMinorUnits` (v1.10.0) |
 | `.Symbol` | `*string` | Display symbol; nil when no source states one (`Format` prints the code) |
 | `.Entity` | `string` | Issuing entity |
-| `.CentralBank` | `string` | Central bank name |
+| `.CentralBank` | `*string` | Central bank name; nil on List One's X-codes (v1.10.0), "" where the entry has no field |
 | `.PeggedTo` | `*string` | Anchor currency or basket, or nil |
 | `.PeggedSince` | `*string` | Peg establishment date, or nil |
 | `.PegRate` | `*float64` | Official peg rate, or nil |
 | `.PegBandPct` | `*float64` | Peg band percentage, or nil |
-| `.IsIndependent` | `bool` | Floats independently |
+| `.IsIndependent` | `*bool` | Floats independently; nil on List One's X-codes (v1.10.0), false where the entry has no field |
 | `.Note` | `*string` | Special case note, or nil |
 | `.Countries` | `[]Country` | Country references |
 | `.WithdrawnDate` | `*string` | Deprecated alias of `LegalTenderEnd` (v1.10.0) |

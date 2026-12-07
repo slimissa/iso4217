@@ -19,6 +19,8 @@ error: Python and JavaScript keep `FileNotFoundError` and `Error`; Go and Rust e
 ## The contract
 
 `$` is the root. Unknown fields are ignored. `null` counts as absent for an optional entry field, never for a section.
+Since v1.10.0 B the typed value keeps the difference for `central_bank` and `is_independent`: `null` (List One's X-codes,
+nothing stated) is `None` / `null` / `nil` / `None`, while an absent field keeps its old default (`""`, `false`).
 
 1. The root is an object.
 2. `meta`, `source`, `currencies` and `non_iso` are each absent or an object.

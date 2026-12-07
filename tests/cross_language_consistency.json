@@ -1911,5 +1911,98 @@
       "message": "AYM has no known minor unit"
     },
     "vector_count": 98
+  },
+  "x_codes": {
+    "description": "List One's X-codes as active ISO codes (v1.10.0 B, ADR 0018 decision 1, ADR 0003 Amendment 1). Every record is found by currency() and active() only (non_iso() returns null for each), every field reads the registry's value (null as null; country_count is the length of countries), a currency without a symbol formats with its code in the symbol's place, and converting an amount whose minor unit List One gives as N.A. is an error. Read by the Python, JavaScript, Go and Rust suites.",
+    "fields": [
+      "numeric",
+      "name",
+      "classification",
+      "minor_units",
+      "symbol",
+      "central_bank",
+      "is_independent",
+      "country_count"
+    ],
+    "records": [
+      {
+        "code": "XAU",
+        "section": "active",
+        "why": "a precious metal, formerly non_iso.commodities: List One's N.A. minor unit, no symbol, no country",
+        "fields": {
+          "numeric": "959",
+          "name": "Gold",
+          "classification": "precious_metal",
+          "minor_units": null,
+          "symbol": null,
+          "central_bank": null,
+          "is_independent": null,
+          "country_count": 0
+        }
+      },
+      {
+        "code": "XTS",
+        "section": "active",
+        "why": "the testing code, absent before v1.10.0",
+        "fields": {
+          "numeric": "963",
+          "name": "Codes specifically reserved for testing purposes",
+          "classification": "testing",
+          "minor_units": null,
+          "symbol": null,
+          "central_bank": null,
+          "is_independent": null,
+          "country_count": 0
+        }
+      },
+      {
+        "code": "XXX",
+        "section": "active",
+        "why": "the no-currency code, absent before v1.10.0 (no longer a placeholder for an unknown code: QQQ is)",
+        "fields": {
+          "numeric": "999",
+          "name": "The codes assigned for transactions where no currency is involved",
+          "classification": "no_currency",
+          "minor_units": null,
+          "symbol": null,
+          "central_bank": null,
+          "is_independent": null,
+          "country_count": 0
+        }
+      },
+      {
+        "code": "XAD",
+        "section": "active",
+        "why": "a fund (IsFund=\"true\"), formerly non_iso.special_purpose: minor units 2, no symbol, so format prints the code",
+        "fields": {
+          "numeric": "396",
+          "name": "Arab Accounting Dinar",
+          "classification": "fund",
+          "minor_units": 2,
+          "symbol": null,
+          "central_bank": null,
+          "is_independent": null,
+          "country_count": 0
+        }
+      }
+    ],
+    "format": [
+      {
+        "code": "XAD",
+        "amount": 1000,
+        "formatted": "XAD1,000.00"
+      }
+    ],
+    "unknown_minor_units": {
+      "codes": [
+        "XAU",
+        "XTS",
+        "XXX"
+      ],
+      "call": "to_minor",
+      "amount": 1,
+      "message": "{code} has no known minor unit"
+    },
+    "vector_count": 56
   }
 }

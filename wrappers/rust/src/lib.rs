@@ -893,6 +893,10 @@ fn validate_entry(
     Ok(())
 }
 
+/// Entry fields whose explicit null is kept through `drop_null_fields` (v1.10.0 B): for these, null (List One's X-codes:
+/// not stated) and absent (withdrawn and non-ISO entries: the old default, "" or false) mean different things.
+const NULL_IS_NOT_ABSENT: [&str; 2] = ["central_bank", "is_independent"];
+
 /// The contract treats a null optional entry field as absent. serde would reject `null` for a field typed as a
 /// plain `Vec`, so nulls are dropped from the entries before typed decoding (the other wrappers treat them as absent
 /// by construction).
@@ -915,7 +919,7 @@ fn drop_null_fields(root: &mut serde_json::Value) {
     {
         for entry in list {
             if let Some(obj) = entry.as_object_mut() {
-                obj.retain(|_, v| !v.is_null());
+                obj.retain(|k, v| !v.is_null() || NULL_IS_NOT_ABSENT.contains(&k.as_str()));
             }
         }
     }
@@ -925,7 +929,9 @@ fn drop_null_fields(root: &mut serde_json::Value) {
                 if let Some(list) = group.get_mut(*key).and_then(|v| v.as_array_mut()) {
                     for entry in list {
                         if let Some(obj) = entry.as_object_mut() {
-                            obj.retain(|_, v| !v.is_null());
+                            obj.retain(|k, v| {
+                                !v.is_null() || NULL_IS_NOT_ABSENT.contains(&k.as_str())
+                            });
                         }
                     }
                 }
@@ -2774,6 +2780,124 @@ mod adr0018_fields_fixture {
             "the fixture's vector_count"
         );
         println!("ADR0018_FIELDS rust vectors={}", vectors);
+    }
+}
+
+// List One's X-codes as active ISO codes (v1.10.0 B; ADR 0018 decision 1, ADR 0003 Amendment 1): the `x_codes` group of
+// tests/cross_language_consistency.json. Every record is found by currency() and active() only, every field reads the value
+// given (null as None), a currency without a symbol formats with its code, and converting an amount whose minor unit is
+// unknown is an error. The same group is read by the Python, JavaScript and Go suites.
+#[cfg(test)]
+mod x_codes_fixture {
+    use super::*;
+    use serde_json::{json, Value};
+
+    fn s(v: &Option<String>) -> Value {
+        v.as_ref().map_or(Value::Null, |x| json!(x))
+    }
+
+    fn rust_fields(c: &Currency) -> serde_json::Map<String, Value> {
+        let mut m = serde_json::Map::new();
+        m.insert("numeric".into(), json!(c.numeric));
+        m.insert("name".into(), json!(c.name));
+        m.insert("classification".into(), s(&c.classification));
+        m.insert(
+            "minor_units".into(),
+            c.minor_units.map_or(Value::Null, |n| json!(n)),
+        );
+        m.insert("symbol".into(), s(&c.symbol));
+        m.insert("central_bank".into(), s(&c.central_bank));
+        m.insert(
+            "is_independent".into(),
+            c.is_independent.map_or(Value::Null, |b| json!(b)),
+        );
+        m.insert("country_count".into(), json!(c.countries.len()));
+        m
+    }
+
+    /// JSON numbers compare by value: 2 and 2.0 are the same minor unit.
+    fn same(a: &Value, b: &Value) -> bool {
+        match (a.as_f64(), b.as_f64()) {
+            (Some(x), Some(y)) => x == y,
+            _ => a == b,
+        }
+    }
+
+    #[test]
+    fn x_codes() {
+        let path = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../tests/cross_language_consistency.json"
+        );
+        let fixture: Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+        let g = fixture
+            .get("x_codes")
+            .expect("tests/cross_language_consistency.json has no x_codes group");
+        let r = CurrencyRegistry::load().unwrap();
+        let mut vectors: u64 = 0;
+        for rec in g["records"].as_array().unwrap() {
+            let code = rec["code"].as_str().unwrap();
+            let section = rec["section"].as_str().unwrap();
+            vectors += 1;
+            let c = r
+                .currency(code)
+                .unwrap_or_else(|| panic!("{}: currency() did not find it", code));
+            for (name, found) in [
+                ("active", r.active(code).is_some()),
+                ("withdrawn", r.withdrawn(code).is_some()),
+                ("non_iso", r.non_iso(code).is_some()),
+                ("historical_non_iso", r.historical_non_iso(code).is_some()),
+            ] {
+                vectors += 1;
+                assert_eq!(found, name == section, "{}: {} found={}", code, name, found);
+            }
+            let got = rust_fields(c);
+            for name in g["fields"].as_array().unwrap() {
+                let name = name.as_str().unwrap();
+                vectors += 1;
+                assert!(
+                    same(&got[name], &rec["fields"][name]),
+                    "{}.{} = {}, expected {}",
+                    code,
+                    name,
+                    got[name],
+                    rec["fields"][name]
+                );
+            }
+        }
+        for v in g["format"].as_array().unwrap() {
+            vectors += 1;
+            let code = v["code"].as_str().unwrap();
+            let got = r
+                .currency(code)
+                .unwrap()
+                .format(v["amount"].as_f64().unwrap());
+            assert_eq!(got, v["formatted"].as_str().unwrap(), "{}.format", code);
+        }
+        let u = &g["unknown_minor_units"];
+        let amount = u["amount"].as_f64().unwrap();
+        for code in u["codes"].as_array().unwrap() {
+            let code = code.as_str().unwrap();
+            vectors += 1;
+            let c = r.currency(code).unwrap();
+            let err = match u["call"].as_str().unwrap() {
+                "to_minor" => c.try_to_minor(amount).err(),
+                "from_minor" => c.try_from_minor(amount as i64).err(),
+                "format" => c.try_format(amount).err(),
+                other => panic!("unknown call {}", other),
+            };
+            assert_eq!(err, Some(MinorError::UnknownMinorUnits), "{}", code);
+            assert_eq!(
+                format!("{} has {}", code, err.unwrap()),
+                u["message"].as_str().unwrap().replace("{code}", code)
+            );
+        }
+        assert_eq!(
+            vectors,
+            g["vector_count"].as_u64().unwrap(),
+            "the fixture's vector_count"
+        );
+        println!("X_CODES rust vectors={}", vectors);
     }
 }
 

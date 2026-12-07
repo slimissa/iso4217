@@ -275,12 +275,12 @@ If you install via pip, the JSON is bundled with the package and found automatic
 | `.minor_units` | `int \| None` | Decimal places (0, 2, 3, 8, 18); `None` where no source gives it (AYM): converting then raises `ValueError` (v1.10.0) |
 | `.symbol` | `Optional[str]` | Display symbol; None when no source states one (`format` prints the code) |
 | `.entity` | `str` | Issuing entity |
-| `.central_bank` | `str` | Central bank name |
+| `.central_bank` | `str \| None` | Central bank name; `None` on List One's X-codes (v1.10.0) |
 | `.pegged_to` | `str \| None` | Anchor currency or basket |
 | `.pegged_since` | `str \| None` | Peg establishment date |
 | `.peg_rate` | `float \| None` | Official peg rate |
 | `.peg_band_pct` | `float \| None` | Peg band percentage |
-| `.is_independent` | `bool` | Floats independently |
+| `.is_independent` | `bool \| None` | Floats independently; `None` on List One's X-codes (v1.10.0) |
 | `.is_pegged` | `bool` | Convenience: `pegged_to is not None` |
 | `.note` | `str \| None` | Special case note |
 | `.countries` | `List[Dict]` | Country references |
