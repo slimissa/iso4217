@@ -331,6 +331,27 @@
         }
       ],
       "is_independent": false
+    },
+    {
+      "code": "USDC",
+      "description": "USD Coin \u2014 non-ISO stablecoin with no symbol (v1.10.0 B): format prints the code in the symbol's place, no space",
+      "minor_units": 6,
+      "conversions": [
+        {
+          "major": 1.5,
+          "minor": 1500000
+        }
+      ],
+      "formatting": [
+        {
+          "major": 1000.0,
+          "formatted": "USDC1,000.000000"
+        },
+        {
+          "major": -2.5,
+          "formatted": "USDC-2.500000"
+        }
+      ]
     }
   ],
   "lookup_tests": [

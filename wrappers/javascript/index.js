@@ -342,9 +342,12 @@ class Currency {
     return n;
   }
 
-  /** @returns {string} Primary display symbol (may be empty) */
+  /**
+   * @returns {string|null} Primary display symbol, or null when no source states one (since v1.10.0; never ''). format()
+   *   prints the code in its place.
+   */
   get symbol() {
-    return this._data.symbol || '';
+    return this._data.symbol === undefined ? null : this._data.symbol;
   }
 
   /** @returns {string} Issuing entity or monetary authority */
@@ -651,7 +654,8 @@ class Currency {
    * rounded value, so format() and toMinor() cannot disagree. It does not use Intl: the result does not depend on the
    * runtime's locale data. It never throws for a number: NaN is "nan", infinity (or an amount whose scaled value
    * overflows) is "inf" or "-inf" after the symbol. Fractional currencies get comma thousands separators; 0-decimal
-   * currencies print ungrouped (ADR 0013, D5 and D6).
+   * currencies print ungrouped (ADR 0013, D5 and D6). A currency without a symbol (symbol is null) prints its code in
+   * the symbol's place, with no space: XAD 1000 is "XAD1,000.00" (v1.10.0; the same in all four wrappers).
    *
    * @param {number} majorAmount - Amount in major units
    * @returns {string} Formatted string like "$100.50" or "¥500"
@@ -668,7 +672,7 @@ class Currency {
     if (typeof majorAmount !== 'number') {
       throw new TypeError(`Cannot format ${majorAmount}: expected a number`);
     }
-    const symbol = this.symbol;
+    const symbol = this.symbol === null ? this.code : this.symbol;
     if (Number.isNaN(majorAmount)) {
       return `${symbol}nan`;
     }

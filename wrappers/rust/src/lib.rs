@@ -86,7 +86,7 @@ struct RawCurrency {
     name: String,
     minor_units: Option<u8>,
     #[serde(default)]
-    symbol: String,
+    symbol: Option<String>,
     #[serde(default)]
     entity: String,
     #[serde(default)]
@@ -211,8 +211,9 @@ pub struct Currency {
     /// [`Currency::try_to_minor`], [`Currency::try_from_minor`] and [`Currency::try_format`] return
     /// [`MinorError::UnknownMinorUnits`] for it; `to_minor`, `from_minor` and `format` panic.
     pub minor_units: Option<u8>,
-    /// Primary display symbol. May be empty string if none exists.
-    pub symbol: String,
+    /// Primary display symbol, or `None` when no source states one (since v1.10.0; never the empty string).
+    /// [`Currency::format`] prints the code in its place.
+    pub symbol: Option<String>,
     /// Issuing entity or monetary authority.
     pub entity: String,
     /// Official name of the central bank.
@@ -518,7 +519,9 @@ impl Currency {
     /// The amount is rounded exactly as [`Currency::to_minor`] rounds it (half away from zero) and its digits are
     /// printed from that rounded value, so `format` and `to_minor` cannot disagree. It never panics: NaN is `nan`,
     /// infinity (or an amount whose scaled value overflows `f64`) is `inf` or `-inf` after the symbol. Fractional
-    /// currencies get comma thousands separators; 0-decimal currencies print ungrouped (ADR 0013, D5 and D6).
+    /// currencies get comma thousands separators; 0-decimal currencies print ungrouped (ADR 0013, D5 and D6). A
+    /// currency without a symbol (`symbol` is `None`) prints its code in the symbol's place, with no space: XAD 1000 is
+    /// `XAD1,000.00` (v1.10.0; the same in all four wrappers).
     ///
     /// # Examples
     ///
@@ -548,10 +551,10 @@ impl Currency {
     /// v1.10.0) instead of panicking. For a known minor unit it returns `Ok` of exactly what `format` returns.
     pub fn try_format(&self, major_amount: f64) -> Result<String, MinorError> {
         let n = self.known_minor_units()? as usize;
-        let infinity =
-            |negative: bool| format!("{}{}inf", self.symbol, if negative { "-" } else { "" });
+        let symbol = self.symbol.as_deref().unwrap_or(&self.code);
+        let infinity = |negative: bool| format!("{}{}inf", symbol, if negative { "-" } else { "" });
         if major_amount.is_nan() {
-            return Ok(format!("{}nan", self.symbol));
+            return Ok(format!("{}nan", symbol));
         }
         if major_amount.is_infinite() {
             return Ok(infinity(major_amount < 0.0));
@@ -575,7 +578,7 @@ impl Currency {
         }
         Ok(format!(
             "{}{}{}",
-            self.symbol,
+            symbol,
             if negative { "-" } else { "" },
             digits
         ))

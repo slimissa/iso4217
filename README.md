@@ -7,7 +7,7 @@ One JSON file is the source of truth. Everything else — SQL, CSV, Parquet, fou
 [![Validate](https://github.com/slimissa/iso4217/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/slimissa/iso4217/actions/workflows/validate.yml)
 [![Version and Hygiene](https://github.com/slimissa/iso4217/actions/workflows/version-and-hygiene.yml/badge.svg?branch=main)](https://github.com/slimissa/iso4217/actions/workflows/version-and-hygiene.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Schema Version](https://img.shields.io/badge/schema-1.7.0-green.svg)](./schema.json)
+[![Schema Version](https://img.shields.io/badge/schema-1.8.0-green.svg)](./schema.json)
 [![Registry Version](https://img.shields.io/badge/registry-1.9.7-orange.svg)](./iso4217.json)
 
 ---
@@ -295,7 +295,7 @@ Non-ISO fields vary by type; [`schema.json`](./schema.json) is the authority.
 |-------|-------|---------|
 | `code` | all | Three-letter alphabetic code. Primary key within its array. |
 | `numeric` | ISO entries | Three-digit numeric code, as a string (leading zeros preserved). |
-| `name`, `symbol`, `entity` | all | Display name, symbol (may be an empty string), and issuing entity. |
+| `name`, `symbol`, `entity` | all | Display name, symbol, and issuing entity. `symbol` is null where no source states one (since v1.10.0, never an empty string); `format` then prints the code in its place, e.g. `USDC1,000.000000`. |
 | `minor_units` | all | Decimal places: ISO currencies use 0, 2, 3, or 4; non-ISO instruments may use more (BTC uses 8). The schema allows 0–18. Null on a withdrawn record whose minor unit no source gives (AYM, since v1.10.0); converting an amount in it is then an error in every wrapper. |
 | `source_url` | ISO entries | Link to the entry in the ISO 4217 online browsing platform. |
 | `classification` | active | What kind of unit it is. See [Enums](#enums). |

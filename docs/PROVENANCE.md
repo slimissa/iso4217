@@ -249,7 +249,7 @@ How to read it:
 | `source_url` | active, withdrawn | ADR 0005: the entry's primary source address | With the entry | `tools/enrich_field.py` (`--field source_url --check`, CI and gate), `schema.json`, `tools/validate.py` |
 | `stablecoin_source` | source | Names the issuer transparency pages and CoinGecko (section 1) | Weekly (manual) | `schema.json` (type only) |
 | `standard` | source | The edition of ISO 4217 the data follows | When ISO publishes a new edition | `schema.json` (enum) |
-| `symbol` | active, withdrawn, non_iso | Unicode CLDR currency data and the central bank (section 1) | Annual spot-check | `schema.json` (type only), `tools/validate.py`, `tests/test_export_csv.py` |
+| `symbol` | active, withdrawn, non_iso, historical_non_iso | Unicode CLDR currency data and the central bank (section 1); null where no source states one (v1.10.0, ADR 0018: unknown is null) | Annual spot-check | `schema.json` (null or a non-empty string), `tools/validate.py`, `tests/test_export_csv.py`, `tests/test_exports_cross_format.py` |
 | `synthetic` | historical_non_iso | ADR 0001: true for an identifier this registry made up (MXN_OLD), false otherwise | When a synthetic identifier is added | `schema.json`, `tools/validate.py`, `tests/test_six_list_three_parity.py` |
 | `type` | non_iso | The maintainer's classification of the instrument; an enumerated value for special-purpose entries | When the entry is added | `schema.json` (enum for special-purpose), `tools/validate.py` |
 | `updated` | meta | The UTC date of the release that last changed the data, set by `scripts/release.sh` | Every release | `tools/check_registry_freshness.py` (180 days), `tools/validate.py`, `schema.json` |

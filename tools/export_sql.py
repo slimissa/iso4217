@@ -32,7 +32,7 @@ One table, `currencies`, with seventeen columns:
     numeric_code  ISO 4217 numeric code as text (preserves leading zeros)
     name          English name
     minor_units   Decimal places, 0..18; NULL where no source gives it (AYM)
-    symbol        Display symbol (may be empty)
+    symbol        Display symbol; NULL where no source states one (v1.10.0)
     entity        Issuing entity (may be empty)
     status        'active', 'withdrawn' or (v1.10.0) 'historical_non_iso'
 
@@ -150,7 +150,7 @@ class CurrencyRow:
     numeric_code: str
     name: str
     minor_units: Optional[int]
-    symbol: str
+    symbol: Optional[str]
     entity: str
     status: str
     # ADR 0018 (v1.10.0), in ADR0018_COLUMNS order; None is SQL NULL.
@@ -383,7 +383,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
     elif not isinstance(minor_units, int) or minor_units < 0 or minor_units > 18:
         _fatal(f"Invalid or missing 'minor_units' for {code}: {minor_units!r}")
 
-    symbol = entry.get("symbol") or ""
+    symbol = entry.get("symbol")  # v1.10.0 (schema 1.8.0): None where no source states one; exported as NULL
     entity = entry.get("entity") or ""
 
     return CurrencyRow(
@@ -458,7 +458,7 @@ def _row_to_insert(row: CurrencyRow, dialect: str = "standard") -> str:
         f"'{esc(row.numeric_code)}', "
         f"'{esc(row.name)}', "
         f"{number(row.minor_units)}, "
-        f"'{esc(row.symbol)}', "
+        f"{text(row.symbol)}, "
         f"'{esc(row.entity)}', "
         f"'{esc(row.status)}', "
         + ", ".join(extra) +

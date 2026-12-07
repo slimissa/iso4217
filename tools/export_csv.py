@@ -49,7 +49,7 @@ Twenty-one columns, all dialects, same names, same order. The first eleven
     numeric_code    ISO 4217 numeric code as text (preserves leading zeros)
     name            English name
     minor_units     Decimal places, 0..18
-    symbol          Display symbol (may be empty)
+    symbol          Display symbol; empty where no source states one (null)
     entity          Issuing entity (may be empty)
     status          'active' or 'withdrawn'
     is_independent  'true' or 'false'
@@ -72,8 +72,9 @@ wherever the registry has no value; never a placeholder:
     conversion_rate          Units of this currency per unit of replaced_by
 
 Rows: active, then withdrawn, then (v1.10.0) historical_non_iso, each
-sorted by code. CSV cannot tell an empty string from a null; for `symbol`
-and `entity` an empty field is "", for every ADR 0018 column it is null.
+sorted by code. CSV cannot tell an empty string from a null. Since v1.10.0
+(schema 1.8.0) the registry has no empty symbol, so an empty `symbol` field is
+null; an empty `entity` is "", and every empty ADR 0018 field is null.
 
 The first seven columns have the same names as the SQL export's columns, so
 a join between the two exports is a straight comparison on `code`. The CSV
@@ -506,7 +507,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
 
     # Optional text fields — absent and empty are equivalent, both render
     # as a zero-length field between two delimiters.
-    symbol = entry.get("symbol") or ""
+    symbol = _csv_cell(entry.get("symbol"))  # v1.10.0: null (no source states one) is an empty field
     entity = entry.get("entity") or ""
     pegged_to = entry.get("pegged_to") or ""
     peg_type = entry.get("peg_type") or ""

@@ -272,7 +272,7 @@ If you install via pip, the JSON is bundled with the package and found automatic
 | `.numeric` | `str` | ISO 4217 numeric code (3 digits) |
 | `.name` | `str` | Official English name |
 | `.minor_units` | `int \| None` | Decimal places (0, 2, 3, 8, 18); `None` where no source gives it (AYM): converting then raises `ValueError` (v1.10.0) |
-| `.symbol` | `str` | Display symbol |
+| `.symbol` | `Optional[str]` | Display symbol; None when no source states one (`format` prints the code) |
 | `.entity` | `str` | Issuing entity |
 | `.central_bank` | `str` | Central bank name |
 | `.pegged_to` | `str \| None` | Anchor currency or basket |

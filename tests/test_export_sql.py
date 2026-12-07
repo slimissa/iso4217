@@ -344,9 +344,11 @@ class TestRowFromEntry:
         row = _row_from_entry(self._entry(), "withdrawn")
         assert row.status == "withdrawn"
 
-    def test_missing_symbol_defaults_empty(self):
+    def test_a_null_symbol_stays_null(self):
+        # v1.10.0 B (schema 1.8.0): no source states a symbol -> None -> SQL NULL (was "" before v1.10.0).
         row = _row_from_entry(self._entry(symbol=None), "active")
-        assert row.symbol == ""
+        assert row.symbol is None
+        assert "VALUES ('USD', '840', 'US Dollar', 2, NULL, " in export_sql._row_to_insert(row, "postgresql")
 
     def test_missing_entity_defaults_empty(self):
         row = _row_from_entry(self._entry(entity=None), "active")

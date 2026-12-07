@@ -119,8 +119,8 @@ export declare class Currency {
    */
   readonly minorUnits: number | null;
 
-  /** Primary display symbol. May be empty string if none exists. */
-  readonly symbol: string;
+  /** Primary display symbol, or null when no source states one (since v1.10.0). format() prints the code instead. */
+  readonly symbol: string | null;
 
   /** Issuing entity or monetary authority. */
   readonly entity: string;

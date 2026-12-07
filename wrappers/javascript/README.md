@@ -269,7 +269,7 @@ If you install via npm, the JSON is bundled with the package and found automatic
 | `.numeric` | `string` | ISO 4217 numeric code (3 digits) |
 | `.name` | `string` | Official English name |
 | `.minorUnits` | `number \| null` | Decimal places (0, 2, 3, 8, 18); `null` where no source gives it (AYM): converting then throws |
-| `.symbol` | `string` | Display symbol |
+| `.symbol` | `string \| null` | Display symbol; null when no source states one (`format()` prints the code) |
 | `.entity` | `string` | Issuing entity |
 | `.centralBank` | `string` | Central bank name |
 | `.peggedTo` | `string \| null` | Anchor currency or basket |

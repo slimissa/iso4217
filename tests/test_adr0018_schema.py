@@ -41,9 +41,10 @@ GOOD_ENTRIES = [{"entity": "ANDORRA", "numeric": "020", "text": "2003-07"}]
 class TestTheSchemaVersion:
     def test_the_bump_is_minor_and_every_site_follows(self):
         # 1.5.0 in A1 (fields added as optional); 1.6.0 in A2 (nullable alias and rate, required fields); 1.7.0 in A3
-        # (nullable minor_units and replaced_by, month-precision code_lifetime.to).
-        assert SCHEMA["$id"].endswith("/v1.7.0/schema.json")
-        assert REGISTRY["meta"]["schema_version"] == "1.7.0"
+        # (nullable minor_units and replaced_by, month-precision code_lifetime.to); 1.8.0 in B (nullable symbol, the
+        # X-codes in active, iso_name).
+        assert SCHEMA["$id"].endswith("/v1.8.0/schema.json")
+        assert REGISTRY["meta"]["schema_version"] == "1.8.0"
 
     def test_the_registry_still_validates(self):
         assert _errors(REGISTRY) == []

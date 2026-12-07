@@ -304,7 +304,7 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With Go
 | `.Numeric` | `string` | ISO 4217 numeric code (3 digits) |
 | `.Name` | `string` | Official English name |
 | `.MinorUnits` | `*int` | Decimal places (0, 2, 3, 8, 18); nil where no source gives it (AYM): the Checked conversions return `ErrUnknownMinorUnits` (v1.10.0) |
-| `.Symbol` | `string` | Display symbol |
+| `.Symbol` | `*string` | Display symbol; nil when no source states one (`Format` prints the code) |
 | `.Entity` | `string` | Issuing entity |
 | `.CentralBank` | `string` | Central bank name |
 | `.PeggedTo` | `*string` | Anchor currency or basket, or nil |

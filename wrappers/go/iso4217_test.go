@@ -194,8 +194,8 @@ func TestJPYProperties(t *testing.T) {
 	if mu(jpy) != 0 {
 		t.Errorf("JPY MinorUnits = %d, want 0", mu(jpy))
 	}
-	if jpy.Symbol != "¥" {
-		t.Errorf("JPY Symbol = %q, want '¥'", jpy.Symbol)
+	if jpy.Symbol == nil || *jpy.Symbol != "¥" {
+		t.Errorf("JPY Symbol = %v, want '¥'", jpy.Symbol)
 	}
 }
 

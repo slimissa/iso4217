@@ -330,9 +330,17 @@ class Currency:
         return n
 
     @property
-    def symbol(self) -> str:
-        """Primary display symbol. May be empty string if none exists."""
-        return self._data.get("symbol", "")
+    def symbol(self) -> Optional[str]:
+        """Primary display symbol, or None when no source states one (since v1.10.0; never the empty string).
+
+        :meth:`format` prints the code in its place (ADR 0018: unknown is null, not "")."""
+        return self._data.get("symbol")
+
+    @property
+    def _display_symbol(self) -> str:
+        """What :meth:`format` prints before the amount: the symbol, or the code when there is none (v1.10.0)."""
+        s = self.symbol
+        return self.code if s is None else s
 
     @property
     def entity(self) -> str:
@@ -680,7 +688,8 @@ class Currency:
         from that rounded value, so ``format`` and ``to_minor`` cannot disagree (ADR 0013). It does not raise for a
         number: NaN is ``nan``, infinity (or a float amount whose scaled value overflows a double) is ``inf`` or
         ``-inf``, each after the symbol. Fractional currencies get comma thousands separators; 0-decimal currencies
-        print ungrouped.
+        print ungrouped. A currency without a symbol (``symbol`` is None) prints its code in the symbol's place, with
+        no space: XAD 1000 is ``XAD1,000.00`` (v1.10.0; the same in all four wrappers).
 
         Args:
             major_amount: Amount in major units. A Decimal is formatted exactly.
@@ -703,10 +712,10 @@ class Currency:
         major_amount = _as_amount(major_amount)
         kind = _non_finite(major_amount)
         if kind is not None:
-            return f"{self.symbol}{kind}"
+            return f"{self._display_symbol}{kind}"
         r = self._round_scaled(major_amount)
         if r is None:  # a finite float whose scaled value overflows a double
-            return f"{self.symbol}{'-' if major_amount < 0 else ''}inf"
+            return f"{self._display_symbol}{'-' if major_amount < 0 else ''}inf"
         n = self.minor_units
         # Sign comes from the sign bit of the amount when there are decimals, and from the rounded value when there
         # are none: a negative amount that rounds to zero prints "$-0.00" but "¥0" (today's behavior in all four).
@@ -715,7 +724,7 @@ class Currency:
         if n > 0:
             digits = digits.rjust(n + 1, "0")
             digits = f"{int(digits[:-n]):,}.{digits[-n:]}"
-        return f"{self.symbol}{'-' if negative else ''}{digits}"
+        return f"{self._display_symbol}{'-' if negative else ''}{digits}"
 
     # -- Magic methods ------------------------------------------------------
 

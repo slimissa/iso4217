@@ -29,7 +29,7 @@ SQL_COLUMNS = ("code", "numeric_code", "name", "minor_units", "symbol", "entity"
                "legal_tender_end_source", "recheck_date", "withdrawn_date", "code_lifetime_to", "replaced_by",
                "conversion_rate")
 ADR0018 = SQL_COLUMNS[7:]
-NULLABLE = set(ADR0018) | {"minor_units"}
+NULLABLE = set(ADR0018) | {"minor_units", "symbol"}  # symbol: v1.10.0 B (schema 1.8.0), null where no source states one
 CSV_FILES = {"iso4217.csv": ",", "iso4217.excel.csv": ",", "iso4217.european.csv": ";", "iso4217.tsv": "\t"}
 STATUS_COUNTS = {
     "active": len(REGISTRY["currencies"]["active"]),

@@ -197,8 +197,8 @@ class CurrencyRow:
     Python types. The renderer converts these to Arrow arrays; the
     comparison converts the committed table back to this shape.
 
-    `symbol` and `entity` default to empty string when absent — matching
-    the CSV export. `pegged_to`, `peg_type`, and `peg_rate` are None when
+    `entity` defaults to empty string when absent — matching the CSV
+    export. `symbol` is None where no source states one (v1.10.0). `pegged_to`, `peg_type`, and `peg_rate` are None when
     not applicable — this is the substantive difference from CSV.
     """
 
@@ -206,7 +206,7 @@ class CurrencyRow:
     numeric_code: str
     name: str
     minor_units: Optional[int]
-    symbol: str
+    symbol: Optional[str]
     entity: str
     status: str
     is_independent: bool
@@ -460,7 +460,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
         _fatal(f"Invalid or missing 'minor_units' for {code}: {minor_units!r}")
 
     # Optional text: absent becomes empty string, matching CSV.
-    symbol = entry.get("symbol") or ""
+    symbol = entry.get("symbol")  # v1.10.0 (schema 1.8.0): None where no source states one; a Parquet null
     entity = entry.get("entity") or ""
 
     # is_independent: conservative default of False on absent field,

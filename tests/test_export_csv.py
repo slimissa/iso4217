@@ -599,7 +599,8 @@ class TestRowFromEntry:
 
     # -- optional text fields ----------------------------------------------
 
-    def test_missing_symbol_defaults_empty(self):
+    def test_a_null_symbol_is_an_empty_field(self):
+        # v1.10.0 B (schema 1.8.0): null where no source states a symbol; CSV writes null as an empty field.
         assert _row_from_entry(self._entry(symbol=None), "active").symbol == ""
 
     def test_missing_entity_defaults_empty(self):
@@ -1386,7 +1387,7 @@ class TestRealProject:
         assert usd_csv["numeric_code"] == usd_json["numeric"]
         assert usd_csv["name"] == usd_json["name"]
         assert usd_csv["minor_units"] == str(usd_json["minor_units"])
-        assert usd_csv["symbol"] == usd_json.get("symbol", "")
+        assert usd_csv["symbol"] == usd_json["symbol"] == "$"
         assert usd_csv["entity"] == usd_json.get("entity", "")
         assert usd_csv["status"] == "active"
 
@@ -1456,7 +1457,7 @@ class TestCrossCheckWithSQL:
                     r["numeric_code"],
                     r["name"],
                     None if r["minor_units"] == "" else int(r["minor_units"]),  # v1.10.0: AYM's null
-                    r["symbol"],
+                    r["symbol"] or None,  # v1.10.0 B: an empty symbol field is null (SQL NULL); no symbol is ""
                     r["entity"],
                     r["status"],
                 )
@@ -1744,7 +1745,7 @@ class TestRealProjectFullComparison:
             assert r["numeric_code"] == src["numeric"], code
             assert r["name"] == src["name"], code
             assert r["minor_units"] == ("" if src["minor_units"] is None else str(src["minor_units"])), code
-            assert r["symbol"] == src.get("symbol", ""), code
+            assert r["symbol"] == (src["symbol"] if src["symbol"] is not None else ""), code  # v1.10.0 B: null -> ""
             assert r["entity"] == src.get("entity", ""), code
             assert r["status"] == expected_status, code
 

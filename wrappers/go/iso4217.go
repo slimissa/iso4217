@@ -90,7 +90,7 @@ type rawCurrency struct {
 	Numeric       string       `json:"numeric"`
 	Name          string       `json:"name"`
 	MinorUnits    *int         `json:"minor_units"`
-	Symbol        string       `json:"symbol"`
+	Symbol        *string      `json:"symbol"`
 	Entity        string       `json:"entity"`
 	CentralBank   string       `json:"central_bank"`
 	PeggedTo      *string      `json:"pegged_to"`
@@ -172,8 +172,9 @@ type Currency struct {
 	// nil = unknown: a withdrawn code whose minor unit no source gives (since v1.10.0, AYM). ToMinorChecked,
 	// FromMinorChecked and FormatChecked return ErrUnknownMinorUnits for it; ToMinor, FromMinor and Format panic.
 	MinorUnits *int `json:"minor_units"`
-	// Primary display symbol. May be empty if none exists.
-	Symbol string `json:"symbol"`
+	// Primary display symbol, or nil when no source states one (since v1.10.0; never ""). Format prints the code in
+	// its place.
+	Symbol *string `json:"symbol"`
 	// Issuing entity or monetary authority.
 	Entity string `json:"entity"`
 	// Official name of the central bank.
@@ -436,7 +437,9 @@ func (c *Currency) FromMinorChecked(minorAmount int64) (float64, error) {
 // The amount is rounded exactly as ToMinor rounds it (half away from zero) and its digits are printed from that
 // rounded value, so Format and ToMinor cannot disagree. It never panics: NaN is "nan", infinity (or an amount whose
 // scaled value overflows float64) is "inf" or "-inf" after the symbol. 2-decimal and other fractional currencies get
-// comma thousands separators; 0-decimal currencies print ungrouped (ADR 0013, D5, D6).
+// comma thousands separators; 0-decimal currencies print ungrouped (ADR 0013, D5, D6). A currency without a symbol
+// (Symbol is nil) prints its code in the symbol's place, with no space: XAD 1000 is "XAD1,000.00" (v1.10.0; the same
+// in all four wrappers).
 //
 // Examples:
 //
@@ -462,20 +465,24 @@ func (c *Currency) FormatChecked(majorAmount float64) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	symbol := c.Code
+	if c.Symbol != nil {
+		symbol = *c.Symbol
+	}
 	switch {
 	case math.IsNaN(majorAmount):
-		return c.Symbol + "nan", nil
+		return symbol + "nan", nil
 	case math.IsInf(majorAmount, 1):
-		return c.Symbol + "inf", nil
+		return symbol + "inf", nil
 	case math.IsInf(majorAmount, -1):
-		return c.Symbol + "-inf", nil
+		return symbol + "-inf", nil
 	}
 	r, err := c.roundScaled(majorAmount)
 	if err != nil { // a finite amount whose scaled value overflows float64
 		if majorAmount < 0 {
-			return c.Symbol + "-inf", nil
+			return symbol + "-inf", nil
 		}
-		return c.Symbol + "inf", nil
+		return symbol + "inf", nil
 	}
 	// Sign comes from the sign bit of the amount when there are decimals, and from the rounded value when there are
 	// none: a negative amount that rounds to zero prints "$-0.00" but "¥0" (today's behavior in all four wrappers).
@@ -488,9 +495,9 @@ func (c *Currency) FormatChecked(majorAmount float64) (string, error) {
 		digits = groupThousands(digits[:len(digits)-n]) + "." + digits[len(digits)-n:]
 	}
 	if negative {
-		return c.Symbol + "-" + digits, nil
+		return symbol + "-" + digits, nil
 	}
-	return c.Symbol + digits, nil
+	return symbol + digits, nil
 }
 
 // groupThousands inserts a comma every three digits, counting from the right. Go's fmt has no grouping verb.

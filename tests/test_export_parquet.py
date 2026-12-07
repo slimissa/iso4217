@@ -531,8 +531,9 @@ class TestRowFromEntry:
 
     # ---- optional text ----
 
-    def test_missing_symbol_becomes_empty_string(self):
-        assert _row_from_entry(self._entry(symbol=None), "active").symbol == ""
+    def test_a_null_symbol_stays_null(self):
+        # v1.10.0 B (schema 1.8.0): no source states a symbol -> a Parquet null (was "" before v1.10.0).
+        assert _row_from_entry(self._entry(symbol=None), "active").symbol is None
 
     def test_missing_entity_becomes_empty_string(self):
         assert _row_from_entry(self._entry(entity=None), "active").entity == ""
@@ -1187,7 +1188,7 @@ class TestCrossCheckWithCSV:
             assert pq_row["numeric_code"] == csv_row["numeric_code"], code
             assert pq_row["name"] == csv_row["name"], code
             assert pq_row["minor_units"] == (None if csv_row["minor_units"] == "" else int(csv_row["minor_units"])), code
-            assert pq_row["symbol"] == csv_row["symbol"], code
+            assert pq_row["symbol"] == (csv_row["symbol"] or None), code  # v1.10.0 B: CSV's empty symbol is null
             assert pq_row["entity"] == csv_row["entity"], code
             assert pq_row["status"] == csv_row["status"], code
             assert pq_row["is_independent"] == (csv_row["is_independent"] == "true"), code

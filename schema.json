@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://raw.githubusercontent.com/slimissa/iso4217/v1.7.0/schema.json",
+  "$id": "https://raw.githubusercontent.com/slimissa/iso4217/v1.8.0/schema.json",
   "title": "ISO 4217 Currency Registry Schema",
   "description": "JSON Schema for the canonical ISO 4217 currency registry. Validates structure, types, patterns, and constraints for active ISO currencies, withdrawn currencies, and non-ISO financial instruments.",
   "type": "object",
@@ -287,9 +287,8 @@
           "description": "Number of decimal places for the minor currency unit."
         },
         "symbol": {
-          "type": "string",
-          "minLength": 0,
-          "description": "Primary currency symbol for display purposes."
+          "oneOf": [{"type": "null"}, {"type": "string", "minLength": 1}],
+          "description": "Primary currency symbol for display purposes, or null when no source states one (ADR 0018: unknown is null; since schema 1.8.0, never the empty string)."
         },
         "entity": {
           "type": "string",
@@ -494,8 +493,8 @@
           "description": "Decimal places of the minor unit, or null when no source gives it (v1.10.0: AYM, which List Three lists without one). Never a placeholder."
         },
         "symbol": {
-          "type": "string",
-          "minLength": 0
+          "oneOf": [{"type": "null"}, {"type": "string", "minLength": 1}],
+          "description": "Display symbol, or null when no source states one (since schema 1.8.0, never the empty string)."
         },
         "entity": {
           "type": "string",
@@ -640,7 +639,7 @@
         "numeric": {"oneOf": [{"type": "null"}, {"type": "string", "pattern": "^\\d{3}$"}]},
         "name": {"type": "string", "minLength": 3},
         "minor_units": {"oneOf": [{"type": "null"}, {"type": "integer", "minimum": 0, "maximum": 18}]},
-        "symbol": {"type": "string"},
+        "symbol": {"oneOf": [{"type": "null"}, {"type": "string", "minLength": 1}]},
         "entity": {"type": "string", "minLength": 2},
         "synthetic": {"type": "boolean", "description": "True for an identifier this registry made up (ADR 0001)."},
         "iso_equivalent": {"oneOf": [{"type": "null"}, {"type": "string", "pattern": "^[A-Z]{3}$"}], "description": "The ISO code a synthetic identifier stands for (MXN_OLD: MXP), or null."},
@@ -803,7 +802,8 @@
           "maximum": 18
         },
         "symbol": {
-          "type": "string"
+          "oneOf": [{"type": "null"}, {"type": "string", "minLength": 1}],
+          "description": "Display symbol, or null when no source states one (since schema 1.8.0)."
         },
         "type": {
           "type": "string",

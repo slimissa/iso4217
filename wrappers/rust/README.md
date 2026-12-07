@@ -79,7 +79,7 @@ assert_eq!(jpy.code, "JPY");
 assert_eq!(jpy.numeric, "392");
 assert_eq!(jpy.name, "Japanese Yen");
 assert_eq!(jpy.minor_units, 0);  // no subdivision
-assert_eq!(jpy.symbol, "¥");
+assert_eq!(jpy.symbol.as_deref(), Some("¥"));
 assert_eq!(jpy.entity, "Japan");
 assert_eq!(jpy.central_bank, "Bank of Japan");
 ```
@@ -289,7 +289,7 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With `o
 | `.numeric` | `String` | ISO 4217 numeric code (3 digits) |
 | `.name` | `String` | Official English name |
 | `.minor_units` | `Option<u8>` | Decimal places (0, 2, 3, 8, 18); `None` where no source gives it (AYM): the `try_` conversions return `MinorError::UnknownMinorUnits` (v1.10.0) |
-| `.symbol` | `String` | Display symbol |
+| `.symbol` | `Option<String>` | Display symbol; `None` when no source states one (`format` prints the code) |
 | `.entity` | `String` | Issuing entity |
 | `.central_bank` | `String` | Central bank name |
 | `.pegged_to` | `Option<String>` | Anchor currency or basket |

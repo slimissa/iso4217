@@ -148,8 +148,8 @@ MUTANTS = [
       [(SCHEMA, '                   "conversion_rate", "code_lifetime"],\n      "additionalProperties": false,',
         '                   "conversion_rate", "code_lifetime"],\n      "additionalProperties": true,')],
       SCHEMA_T, "HistoricalNonIso"),
-    M("A12-schema-bumped-but-meta-not", "a03", "schema.json says 1.7.0 while iso4217.json's meta.schema_version says 1.6.0",
-      [(REG, '    "schema_version": "1.7.0",', '    "schema_version": "1.6.0",')],
+    M("A12-schema-bumped-but-meta-not", "a03", "schema.json says 1.8.0 while iso4217.json's meta.schema_version says 1.7.0",
+      [(REG, '    "schema_version": "1.8.0",', '    "schema_version": "1.7.0",')],
       "python3 tools/check_version_consistency.py", kind="shell"),
     # -- a04: the List Three facts ----------------------------------------------------------------------------------------
     M("A13-trailing-whitespace-kept", "a04", "List Three text is not trimmed (BURMA keeps its no-break space)",
