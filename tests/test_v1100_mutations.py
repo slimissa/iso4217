@@ -1,13 +1,19 @@
 """
-v1.10.0 mutation sweep, sessions A1 and A2 (the additive and replacing halves of ADR 0018): each fix has at least one
-mutant, and every mutant is killed by the guard named for it.
+v1.10.0 mutation sweep, sessions A1, A2, A3 (ADR 0018) and B (List One's X-codes): each fix has at least one mutant, and
+every mutant is killed by the guard named for it.
 
 Items: a01 the ISO 3166 schema 1.1.0 detector, a02 the v1.14.1 re-vendor, a03 the schema's new optional fields, a04 the List
 Three facts, a05 the iso_withdrawn fill, a06 the List Three parity test. A2 items: b00 claims at the tag, b01 the nullable
 schema, b02 the historical_non_iso loaders, b03 legal_tender_end, b04 the historical move, b06 the placeholder rates, b08 the
 required fields, b11 the enforcement checks, b12 the docs. b05, b07, b09 and b10 made no change, so they have no mutant.
+A3 items ("nothing the registry knows is lost on the way out"): c01 the nullable minor_units and its errors, c02 AYM, c03 the
+CLDR origins and removals, c04 code_lifetime.to, c05 the exports, c06 the wrappers' ADR 0018 fields and historical_non_iso,
+c07 the provenance checks, c08 the docs. B items ("if ISO lists it, the registry lists it as ISO"): d01 the nullable symbol
+and format(), d02 the classification values and IsFund, d03 the eight X-codes moved to active, d04 the six added, d05 the
+x_codes fixture group, d06 the exact List One parity, d07 iso_name, d08 verified_against, d09 the docs.
 
-Kinds: "pytest" (a test file, optionally -k) and "shell" (a command run from the copy's root). The machinery is the v1.9.6
+Kinds: "pytest" (a test file, optionally -k), "shell" (a command run from the copy's root), "go" (go test -run in
+wrappers/go) and "cargo" (cargo test --lib with a name filter in wrappers/rust). The machinery is the v1.9.6
 and v1.9.7 sweeps': the same project copy, edits in the copy only, an anchor that must match exactly once, and a control
 run on the unbroken copy first.
 """
@@ -99,6 +105,21 @@ AYM_MU = '        "iso_name": "Azerbaijan Manat",\n        "minor_units": null,'
 MCF_HEAD = '  {\n    "code": "MCF",\n    "code_lifetime": {"from": null, "to": "2002-02-17"},\n'
 MCF_SRC = "https://github.com/unicode-org/cldr/blob/release-49/common/bcp47/currency.xml#L176"
 FRF_LIFE = '        "code": "FRF",\n        "code_lifetime": {"from": null, "to": "2002-03"},'
+
+# Session B (d01 to d09)
+PARITY1 = "tests/test_six_list_one_parity.py"
+XCODES_T = "tests/test_wrapper_x_codes.py"
+XVAL_T = "tests/test_x_codes_validation.py"
+ISO_NAME_T = "tests/test_fill_iso_name.py"
+SIXF_T = "tests/test_six_facts.py"
+VALIDATE = "tools/validate.py"
+SIXF = "tools/six_facts.py"
+ENRICH_F = "tools/enrich_field.py"
+FILL_NAME = "tools/fill_iso_name.py"
+FIXTURE = "tests/cross_language_consistency.json"
+XAU_HEAD = ('        "code": "XAU",\n        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XAU",\n'
+            '        "numeric_reused": false,\n        "classification": "precious_metal",\n        "numeric": "959",\n'
+            '        "name": "Gold",\n        "iso_name": "Gold",\n        "minor_units": null,\n        "symbol": null,\n')
 
 FRF_ISO = '"iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},\n        "iso_entries": [\n          {"entity": "ANDORRA", "numeric": "250"'
 # Since A2 patch 04 the codes ISO never listed are in the top-level historical_non_iso list (4-space indent). A3 removed
@@ -376,6 +397,118 @@ MUTANTS = [
     M("C30-adr-0006-not-amended", "c08", "ADR 0006's Amendment 1 heading is gone",
       [(ADR6, "## Amendment 1 (v1.10.0): `to` is a fact of ISO's lists", "## Notes")],
       ENFORCE_T, "a3_counts"),
+    # -- session B: d01 to d09 ----------------------------------------------------------------------------------------------
+    # d01: symbol may be null (never ""), and format() prints the code in its place, the same in all four wrappers.
+    M("D01-aym-symbol-empty-again", "d01", "AYM's symbol is \"\" again instead of null",
+      [(REG, '        "iso_name": "Azerbaijan Manat",\n        "minor_units": null,\n        "symbol": null,',
+        '        "iso_name": "Azerbaijan Manat",\n        "minor_units": null,\n        "symbol": "",')],
+      "python3 tools/validate.py", kind="shell"),
+    M("D02-python-format-without-the-code", "d01", "the Python wrapper prints nothing where a symbol is missing",
+      [(PYW, "        return self.code if s is None else s", '        return "" if s is None else s')],
+      XCODES_T, "format_without_a_symbol"),
+    M("D03-javascript-format-without-the-code", "d01", "the JavaScript wrapper prints nothing where a symbol is missing",
+      [(JSW, "    const symbol = this.symbol === null ? this.code : this.symbol;",
+        "    const symbol = this.symbol === null ? '' : this.symbol;")],
+      XCODES_T, "javascript"),
+    M("D04-go-format-without-the-code", "d01", "the Go wrapper prints nothing where a symbol is missing",
+      [(GOW, "\tsymbol := c.Code\n\tif c.Symbol != nil {", "\tsymbol := \"\"\n\tif c.Symbol != nil {")],
+      "TestXCodesFixture", kind="go"),
+    M("D05-rust-format-without-the-code", "d01", "the Rust wrapper prints nothing where a symbol is missing",
+      [(RSW, "        let symbol = self.symbol.as_deref().unwrap_or(&self.code);",
+        "        let symbol = self.symbol.as_deref().unwrap_or(\"\");")],
+      "x_codes", kind="cargo"),
+    M("D06-sql-writes-an-empty-symbol", "d01", "export_sql.py writes '' for a null symbol",
+      [(ESQL, '        f"{text(row.symbol)}, "', '        f"\'{esc(row.symbol or \'\')}\', "')],
+      "python3 tools/export_sql.py --check", kind="shell"),
+    # d02: the classification values for the X-codes; funds follow List One's IsFund.
+    M("D07-xad-not-a-fund", "d02", "XAD is classified supranational_unit though List One marks it IsFund=\"true\"",
+      [(REG, '        "code": "XAD",\n        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XAD",\n'
+             '        "numeric_reused": false,\n        "classification": "fund",',
+        '        "code": "XAD",\n        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XAD",\n'
+        '        "numeric_reused": false,\n        "classification": "supranational_unit",')],
+      PARITY1, "fund_if_and_only_if"),
+    M("D08-six-facts-loses-isfund", "d02", "six_facts.py writes is_fund false for every code",
+      [(SIXF, '"is_fund": (entry.find("CcyNm").get("IsFund") if entry.find("CcyNm") is not None else None) == "true",',
+        '"is_fund": False,')],
+      SIXF_T, "is_fund"),
+    M("D09-validate-lacks-testing", "d02", "validate.py does not know the value `testing`",
+      [(VALIDATE, '"bond_market_unit", "testing", "no_currency"}', '"bond_market_unit", "no_currency"}')],
+      "python3 tools/validate.py --no-schema", kind="shell"),
+    # d03: the eight non-ISO X-codes are active, built from List One only; currencies may not lose their facts.
+    M("D10-xau-keeps-its-old-minor-units", "d03", "XAU keeps the non-ISO minor units 2 List One does not give",
+      [(REG, XAU_HEAD, XAU_HEAD.replace('"minor_units": null', '"minor_units": 2'))],
+      PARITY1, "numeric_code_and_minor_units_agree"),
+    M("D11-validate-lets-a-currency-be-null", "d03", "validate.py no longer refuses a null on a currency of a country",
+      [(VALIDATE, '            if currency.get(field, 0) is None and not countryless:',
+        '            if currency.get(field, 0) is None and False:')],
+      XVAL_T, "refused_by_validate_py"),
+    M("D12-rust-loses-explicit-nulls", "d03", "the Rust loader drops XAU's null central_bank and gives it \"\"",
+      [(RSW, 'const NULL_IS_NOT_ABSENT: [&str; 2] = ["central_bank", "is_independent"];',
+        'const NULL_IS_NOT_ABSENT: [&str; 2] = ["", ""];')],
+      "x_codes", kind="cargo"),
+    M("D13-go-absent-is-unknown", "d03", "Go reads an absent is_independent as nil instead of false",
+      [(GOW, "func (o optBool) orDefault(d bool) *bool {\n\tif !o.set {\n\t\treturn &d\n\t}",
+        "func (o optBool) orDefault(d bool) *bool {\n\tif !o.set {\n\t\treturn nil\n\t}")],
+      "TestCrossLanguageConsistency|TestIsIndependent|TestXAUIsActiveNotNonISO", kind="go"),
+    M("D14-csv-writes-false-for-unknown", "d03", "export_csv.py writes false for an X-code's null is_independent",
+      [(ECSV, '        is_independent = ""  # v1.10.0 B: an explicit null', '        is_independent = "false"  # v1.10.0 B: an explicit null')],
+      "python3 tools/export_csv.py --check", kind="shell"),
+    # d04: the six X-codes that were absent.
+    M("D15-xts-classified-no-currency", "d04", "enrich_field.py classifies XTS as no_currency",
+      [(ENRICH_F, '    "XTS": "testing",', '    "XTS": "no_currency",')],
+      "python3 tools/enrich_field.py --field classification --check", kind="shell"),
+    M("D16-xbc-numeric-reuse-hidden", "d04", "XBC's numeric_reused is false though XRE carries 957",
+      [(REG, '        "code": "XBC",\n        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XBC",\n        "numeric_reused": true,',
+        '        "code": "XBC",\n        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XBC",\n        "numeric_reused": false,')],
+      "python3 tools/enrich_field.py --field numeric_reused --check", kind="shell"),
+    # d05: the x_codes group, read by all four runners.
+    M("D17-x-codes-vector-count-off", "d05", "the x_codes group declares one vector fewer than it holds",
+      [(FIXTURE, '    "vector_count": 60', '    "vector_count": 59')],
+      XCODES_T, "vector_count"),
+    M("D18-npm-test-skips-x-codes", "d05", "npm test no longer runs x_codes.test.js",
+      [("wrappers/javascript/package.json", " && node x_codes.test.js", "")],
+      "tests/test_js_test_script.py", ""),
+    # d06: active is exactly List One's codes, with no exceptions.
+    M("D19-xts-missing-from-active", "d06", "XTS is not active (renamed XTQ)",
+      [(REG, '        "code": "XTS",', '        "code": "XTQ",')],
+      PARITY1, "exactly_list_ones"),
+    # d07: iso_name is ISO's name, written by tools/fill_iso_name.py.
+    M("D20-jpy-iso-name-by-hand", "d07", "JPY's iso_name is edited by hand",
+      [(REG, '        "name": "Japanese Yen",\n        "iso_name": "Yen",', '        "name": "Japanese Yen",\n        "iso_name": "Japanese Yen",')],
+      "python3 tools/fill_iso_name.py --check", kind="shell"),
+    M("D21-fill-takes-the-earliest-row", "d07", "fill_iso_name.py names a withdrawn code after its earliest List Three row",
+      [(FILL_NAME, '        latest_to = max(parse_withdrawn(r["text"])[1] for r in rows)',
+        '        latest_to = min(parse_withdrawn(r["text"])[1] for r in rows)')],
+      ISO_NAME_T, "latest_row"),
+    M("D22-six-facts-keeps-trailing-spaces", "d07", "six_facts.py keeps List One's trailing spaces in a name",
+      [(SIXF, '            "name": (entry.findtext("CcyNm") or "").rstrip(" ") or None,',
+        '            "name": (entry.findtext("CcyNm") or "") or None,')],
+      SIXF_T, "trailing_spaces"),
+    M("D23-csv-drops-iso-name", "d07", "export_csv.py writes iso_name empty on every row",
+      [(ECSV, "        iso_name=_csv_cell(_iso_name(entry, status, code)),", "        iso_name=\"\",")],
+      "python3 tools/export_csv.py --check", kind="shell"),
+    M("D24-gate-skips-iso-name", "d07", "release.sh's gate no longer runs fill_iso_name.py --check",
+      [("scripts/release.sh", '    run_gate_step "fill_iso_name.py --check"        python3 tools/fill_iso_name.py --check\n', "")],
+      "tests/test_ci_parity.py", ""),
+    M("D25-ci-job-removed", "d07", "the check-iso-name CI job is gone",
+      [(".github/workflows/version-and-hygiene.yml",
+        "      - name: Check iso_name\n        run: python3 tools/fill_iso_name.py --check\n",
+        "      - name: Check iso_name\n        run: echo skipped\n")],
+      "python3 tools/check_audit_table.py", kind="shell"),
+    # d08: verified_against names only what the repository shows was checked.
+    M("D26-swift-claimed-again", "d08", "verified_against names the SWIFT table again",
+      [(REG, '      "Central bank official websites for minor unit verification",',
+        '      "SWIFT ISO 4217 public table",\n      "Central bank official websites for minor unit verification",')],
+      ENFORCE_T, "VerifiedAgainst"),
+    # d09: the docs state B's counts.
+    M("D27-readme-metals-count-stale", "d09", "the README says 5 precious metals",
+      [("README.md", '| `precious_metal` | XAU, XAG, XPT, XPD (List One "N.A." minor units, no country). | 4 |',
+        '| `precious_metal` | XAU, XAG, XPT, XPD (List One "N.A." minor units, no country). | 5 |')],
+      ENFORCE_T, "b_counts"),
+    M("D28-name-described-as-isos-again", "d09", "schema.json says again that `name` is ISO's official name",
+      [(SCHEMA, "The registry's common English name for the currency (e.g. \\\"Japanese Yen\\\"). Not ISO's",
+        "Official English name of the currency per ISO 4217 (e.g. \\\"Japanese Yen\\\"). Not ISO's")],
+      ENFORCE_T, "b_counts"),
 ]
 
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
@@ -456,7 +589,8 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     a1 = {f"a{n:02d}" for n in range(1, 7)}
     a2 = {"b00", "b01", "b02", "b03", "b04", "b06", "b08", "b11", "b12"}  # b05, b07, b09 and b10 changed nothing
     a3 = {f"c{n:02d}" for n in range(1, 9)}  # patches 01 to 08 of session A3
-    assert {m.fix for m in MUTANTS} == a1 | a2 | a3, "every A1, A2 and A3 item that changed something needs a mutant"
+    b = {f"d{n:02d}" for n in range(1, 10)}  # patches 01 to 09 of session B
+    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b, "every A1, A2, A3 and B item that changed something needs a mutant"
 
 
 def test_every_target_file_exists():
