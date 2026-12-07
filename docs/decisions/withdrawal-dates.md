@@ -151,5 +151,5 @@ Parquet shape. All three carry the same ten columns, in the same order, after th
 2. **Sourcing legal-tender days:** where no issuer document is found, `legal_tender_end` is null with a `recheck_date`; the current unsourced value is not kept.
 3. **Deprecation:** `withdrawn_date` stays as an alias through the v1.10.x line and is removed in v2.0.0.
 4. **SIX reuse terms:** a request was sent to SIX on 2026-11-29. Until an answer, only derived facts are committed.
-5. **`verified_against`:** "SWIFT ISO 4217 public table" and "SIX Group amendment summaries" are removed in v1.10.0 unless evidence is added.
+5. **`verified_against`:** "SWIFT ISO 4217 public table" and "SIX Group amendment summaries" are removed in v1.10.0 unless evidence is added. (Done in v1.10.0 B: no script, fixture or report showed either was checked. "Central bank official websites for minor unit verification" has no evidence either and is left for the owner to decide.)
 6. **ISO 3166 dependency:** done. iso3166 v1.14.1 (2026-11-29) lists CW and SX with XCG; iso4217 v1.10.0 re-vendors it and removes the v1.9.7 allowlist entries.

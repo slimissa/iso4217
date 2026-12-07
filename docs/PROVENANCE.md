@@ -253,7 +253,7 @@ How to read it:
 | `synthetic` | historical_non_iso | ADR 0001: true for an identifier this registry made up (MXN_OLD), false otherwise | When a synthetic identifier is added | `schema.json`, `tools/validate.py`, `tests/test_six_list_three_parity.py` |
 | `type` | non_iso | The maintainer's classification of the instrument; an enumerated value for special-purpose entries | When the entry is added | `schema.json` (enum for special-purpose), `tools/validate.py` |
 | `updated` | meta | The UTC date of the release that last changed the data, set by `scripts/release.sh` | Every release | `tools/check_registry_freshness.py` (180 days), `tools/validate.py`, `schema.json` |
-| `verified_against` | source | The maintainer's list of sources consulted in the last verification | Each verification | `schema.json` (array only) |
+| `verified_against` | source | The sources the data was checked against, each backed by evidence in the repository: a script, a fixture or a report (ADR 0018 decision 5; v1.10.0 B removed the SWIFT table and SIX's amendment summaries, which had none) | Each verification | `schema.json` (array only), `tests/test_adr0018_enforcement.py`, `tests/test_six_list_one_parity.py` |
 | `version` | meta | The `VERSION` file, bumped by `scripts/release.sh` | Every release | `tools/check_version_consistency.py`, `schema.json` |
 | `withdrawn_date` | withdrawn | Deprecated alias of `legal_tender_end` (ADR 0018, v1.10.0): the same day, or null where that is null; removed in v2.0.0. Before v1.10.0 it held a mix of ISO effective dates and legislation dates | With `legal_tender_end` | `schema.json`, `tools/validate.py`, `tests/test_legal_tender_end.py` |
 

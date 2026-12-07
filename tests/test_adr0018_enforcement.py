@@ -182,3 +182,28 @@ def test_the_docs_state_the_a3_counts():
     assert "CLDR does not list ADF, SML, VAL, YUG or YUO" in adr
     assert f"`historical_non_iso` holds {n} after five removals" in adr
     assert "## Amendment 1 (v1.10.0): `to` is a fact of ISO's lists" in adr6
+
+
+class TestVerifiedAgainstNamesOnlyWhatWasChecked:
+    """ADR 0018 decision 5, brief D5 (v1.10.0 B). `verified_against` names a source only where the repository holds evidence
+    that the data was checked against it: a script, a fixture or a report. SIX's List One and List Three have fixtures
+    (tests/fixtures/six_list_*_facts.json) and parity tests. The SWIFT table and SIX's amendment summaries had neither:
+    tools/update_from_iso.py can fetch them by hand, but nothing it fetched is kept (tools/sources/ is git-ignored), and
+    tools/check_amendments.py reads only the latest amendment number. They are removed. "Central bank official websites
+    for minor unit verification" has no evidence either; it stays for the owner to decide (SPEC.md, finding F1)."""
+
+    def test_the_list_is_exactly_what_remains(self):
+        assert REGISTRY["source"]["verified_against"] == [
+            "Central bank official websites for minor unit verification",
+            "SIX ISO 4217 List One (published 2026-09-17)",
+            "SIX ISO 4217 List Three (published 2026-01-01)",
+        ]
+
+    def test_the_two_unverified_sources_are_gone(self):
+        named = " | ".join(REGISTRY["source"]["verified_against"])
+        assert "SWIFT" not in named and "amendment summar" not in named.lower()
+
+    def test_each_six_list_named_has_its_fixture(self):
+        for which in ("one", "three"):
+            facts = json.loads((ROOT / "tests" / "fixtures" / f"six_list_{which}_facts.json").read_text(encoding="utf-8"))
+            assert f"SIX ISO 4217 List {which.title()} (published {facts['published']})" in REGISTRY["source"]["verified_against"]

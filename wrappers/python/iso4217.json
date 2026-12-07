@@ -17,8 +17,6 @@
     "last_amendment_date": "2025-09-22",
     "last_verified": "2026-11-28",
     "verified_against": [
-      "SWIFT ISO 4217 public table",
-      "SIX Group amendment summaries",
       "Central bank official websites for minor unit verification",
       "SIX ISO 4217 List One (published 2026-09-17)",
       "SIX ISO 4217 List Three (published 2026-01-01)"
