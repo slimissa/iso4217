@@ -47,6 +47,7 @@ def M(id, fix, defect, edits, target, expr="", kind="pytest"):
 
 
 PARITY = "tests/test_six_list_one_parity.py"
+XCG_HEAD = '"code": "XCG",\n        "source_url": "https://www.caribbean-guilder.com/faq",'
 REG = "iso4217.json"
 SNAP = "tools/iso3166_snapshot.json"
 FACTS = "tests/fixtures/six_list_one_facts.json"
@@ -73,15 +74,15 @@ CW_SNAPSHOT = ('        "alpha_2": "CW",\n        "alpha_3": "CUW",\n        "bo
 MUTANTS = [
     # -- 01, 02, 04: the stopped data corrections; the parity guard holds each code's state ---------------------------
     # X01 since the second v1.9.7 bundle: CUC landed, so its exception is gone; putting it back must fail as stale.
-    M("X01-cuc-blocked-exception-put-back", "01", "CUC moved to withdrawn but its blocked exception was kept",
-      [(PARITY, 'EXCEPTIONS = {\n',
-        'EXCEPTIONS = {\n    "CUC": ("not_in_list_one", BLOCKED, "2027-03-31"),\n')],
-      PARITY, "each_is_still_needed"),
-    # X02 since the third v1.9.7 bundle: USS landed (amendment 158), so its exception is gone; putting it back must fail.
-    M("X02-uss-blocked-exception-put-back", "02", "USS moved to withdrawn but its blocked exception was kept",
-      [(PARITY, 'EXCEPTIONS = {\n',
-        'EXCEPTIONS = {\n    "USS": ("not_in_list_one", BLOCKED, "2027-03-31"),\n')],
-      PARITY, "each_is_still_needed"),
+    # X01, X02, X05, X06, X07, X09 and X10 since v1.10.0 B: the List One parity check takes no exceptions (brief D6), so
+    # "an exception put back" is no longer a defect that can be written. Each mutant puts back what an exception used to
+    # excuse, or the exception machinery itself, and the exact check must fail.
+    M("X01-cuc-blocked-exception-put-back", "01", "CUC, which List One no longer lists, is active again (XCG renamed)",
+      [(REG, XCG_HEAD, XCG_HEAD.replace('"XCG"', '"CUC"'))],
+      PARITY, "every_active_code_is_in_list_one"),
+    M("X02-uss-blocked-exception-put-back", "02", "USS, which List One no longer lists, is active instead of USN",
+      [(REG, '"code": "USN",', '"code": "USS",')],
+      PARITY, "every_list_one_code_is_active"),
     M("X03-snapshot-cw-edited-by-hand", "03", "the ISO 3166 snapshot's CW currency is edited by hand (never by hand: re-vendor)",
       [(SNAP, CW_SNAPSHOT, CW_SNAPSHOT.replace('"XCG"', '"ANG"'))],
       "python3 tools/vendor_iso3166.py --check", kind="shell"),
@@ -92,30 +93,28 @@ MUTANTS = [
         '"code": "XCG",\n        "source_url": "https://www.caribbean-guilder.com/faq",\n        "numeric_reused": true,\n'
         '        "classification": "circulating",\n        "numeric": "999",')],
       PARITY, "numeric_code_and_minor_units_agree"),
-    M("X05-ang-blocked-exception-put-back", "04", "ANG moved to withdrawn but its blocked exception was kept",
-      [(PARITY, 'EXCEPTIONS = {\n',
-        'EXCEPTIONS = {\n    "ANG": ("not_in_list_one", BLOCKED, "2027-03-31"),\n')],
-      PARITY, "each_is_still_needed"),
-    M("X06-xcg-blocked-exception-put-back", "04", "XCG became active but its blocked exception was kept",
-      [(PARITY, 'EXCEPTIONS = {\n',
-        'EXCEPTIONS = {\n    "XCG": ("not_active", BLOCKED, "2027-03-31"),\n')],
-      PARITY, "each_is_still_needed"),
+    M("X05-ang-blocked-exception-put-back", "04", "ANG is active again instead of XCG",
+      [(REG, XCG_HEAD, XCG_HEAD.replace('"XCG"', '"ANG"'))],
+      PARITY, "the_active_codes_are_exactly_list_ones"),
+    M("X06-xcg-blocked-exception-put-back", "04", "XCG, which List One lists, is not active",
+      [(REG, XCG_HEAD, XCG_HEAD.replace('"XCG"', '"XCQ"'))],
+      PARITY, "every_list_one_code_is_active"),
     # -- 05: the source metadata claims no more than the data ---------------------------------------------------------
-    # X07 since the third v1.9.7 bundle: verified_against names List One (patch 04), so the mutant puts a blocked correction back.
-    M("X07-list-one-claimed-as-verified", "05", "verified_against names SIX List One while a correction is blocked",
-      [(PARITY, 'EXCEPTIONS = {\n',
-        'EXCEPTIONS = {\n    "ANG": ("not_in_list_one", BLOCKED, "2027-03-31"),\n')],
+    M("X07-list-one-claimed-as-verified", "05", "verified_against stops naming SIX List One though active is List One",
+      [(REG, '"SIX ISO 4217 List One (published 2026-09-17)",', '"SIX ISO 4217 first list (published 2026-09-17)",')],
       PARITY, "SourceMetadata"),
     # -- 06: the parity guard and its tool ----------------------------------------------------------------------------
     M("X08-a-fixture-row-altered", "06", "List One's numeric for EUR is changed in the fixture",
       [(FACTS, '      "code": "EUR",\n      "numeric": "978",', '      "code": "EUR",\n      "numeric": "979",')],
       PARITY, "numeric_code_and_minor_units_agree"),
-    M("X09-an-exception-past-its-expiry", "06", "a deferred exception expired and still excuses its code",
-      [(PARITY, 'EXCEPTIONS = {\n', 'EXCEPTIONS = {\n    "XBA": ("not_active", DEFERRED, "2026-01-31"),\n')],
-      PARITY, "none_has_expired"),
-    M("X10-a-stale-exception-kept", "06", "an exception for a code that already agrees (USD) is accepted",
-      [(PARITY, 'EXCEPTIONS = {\n', 'EXCEPTIONS = {\n    "USD": ("not_active", DEFERRED, "2027-03-31"),\n')],
-      PARITY, "each_is_still_needed"),
+    M("X09-an-exception-past-its-expiry", "06", "an exception list with an expiry date is back in the parity check",
+      [(PARITY, 'LIST_ONE = {row["code"]: row for row in FACTS["codes"]}\n',
+        'LIST_ONE = {row["code"]: row for row in FACTS["codes"]}\nEXCEPTIONS = {"XBA": ("not_active", "deferred", "2027-03-31")}\n')],
+      PARITY, "NoExceptions"),
+    M("X10-a-stale-exception-kept", "06", "a helper that excuses a code (USD) is back in the parity check",
+      [(PARITY, 'LIST_ONE = {row["code"]: row for row in FACTS["codes"]}\n',
+        'LIST_ONE = {row["code"]: row for row in FACTS["codes"]}\n\n\ndef _excused(code, direction):\n    return code == "USD"\n')],
+      PARITY, "NoExceptions"),
     M("X11-six-facts-writes-zero-for-na", "06", "the tool writes minor units 0 for List One's N.A.",
       [(SIXF, 'None if minor in ("", "N.A.") else int(minor)', '0 if minor in ("", "N.A.") else int(minor)')],
       "tests/test_six_facts.py", ""),

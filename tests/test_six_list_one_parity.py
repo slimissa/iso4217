@@ -1,22 +1,24 @@
 """
-The registry's active section against SIX's ISO 4217 List One (v1.9.7).
+The registry's active section against SIX's ISO 4217 List One (v1.9.7; exact since v1.10.0 B).
 
 v1.9.6 claimed amendment 180 while List One (published 2026-09-17) no longer listed CUC, USS or ANG and listed XCG. The
 amendment monitor (tools/check_amendments.py) compares only the amendment number, so it said "up to date". This test compares
 the codes: tests/fixtures/six_list_one_facts.json holds one row per List One code (written by tools/six_facts.py from SIX's
 XML, which is not committed), and
 
-  - every `active` code is in the fixture, with the same numeric code and minor units;
-  - every fixture code is `active`;
+  - the `active` codes are exactly List One's codes;
+  - every active code has List One's numeric code, minor units (List One's "N.A." is null) and IsFund.
 
-except the codes named in EXCEPTIONS, each with a reason and an expiry date. After its expiry an exception fails the test,
-and an exception that is no longer needed (the code now agrees) fails it too, so the list can only shrink.
+v1.9.7 allowed named, dated exceptions. Since v1.10.0 B (ADR 0018 decision 1: the fourteen X-codes are active) there are
+none, and there is no way to add one: a code that is active and not in List One, or in List One and not active, fails here.
 """
 
 from __future__ import annotations
 
+import ast
 import datetime as dt
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -27,26 +29,6 @@ FACTS = json.loads(FIXTURE.read_text(encoding="utf-8"))
 REGISTRY = json.loads((PROJECT_ROOT / "iso4217.json").read_text(encoding="utf-8"))
 ACTIVE = {c["code"]: c for c in REGISTRY["currencies"]["active"]}
 LIST_ONE = {row["code"]: row for row in FACTS["codes"]}
-
-DEFERRED = "deferred to v1.10.0"
-BLOCKED = ("blocked in v1.9.7: no attached primary source gives the day the currency ceased to be legal tender "
-           "(D2 stop; List Three gives only the month)")
-
-# code -> (direction, reason, expiry). "not_active": in List One, not in `active`. "not_in_list_one": in `active`, not in
-# List One. Dated and named one by one; never a pattern.
-EXCEPTIONS = {
-    # XBA, XBB, XBC, XBD, XTS and XXX were absent until v1.10.0 B added them from List One: their exceptions are gone.
-    # XAU, XAG, XPT, XPD (non_iso.commodities) and XDR, XUA, XSU, XAD (non_iso.special_purpose) became active in v1.10.0 B
-    # (ADR 0018 decision 1): their exceptions are gone.
-    # The v1.9.7 data corrections held BLOCKED exceptions here until each landed with its primary source: CUC (amendment
-    # 178: 30 June 2021), USS (amendment 158: 28 March 2014), ANG and XCG (CBCS: XCG legal tender as of 31 March 2025, NAf
-    # cash payments until 30 June 2025). None remains; BLOCKED stays defined so the source-metadata guard below keeps working.
-}
-
-
-def _excused(code: str, direction: str) -> bool:
-    entry = EXCEPTIONS.get(code)
-    return entry is not None and entry[0] == direction
 
 
 class TestTheFixture:
@@ -69,13 +51,22 @@ class TestTheFixture:
 
 
 class TestActiveAgainstListOne:
+    def test_the_active_codes_are_exactly_list_ones(self):
+        only_active = sorted(set(ACTIVE) - set(LIST_ONE))
+        only_list_one = sorted(set(LIST_ONE) - set(ACTIVE))
+        assert not only_active and not only_list_one, (
+            f"List One ({FACTS['published']}) and `active` differ: active only {only_active}, List One only {only_list_one}")
+
     def test_every_active_code_is_in_list_one(self):
-        missing = sorted(c for c in ACTIVE if c not in LIST_ONE and not _excused(c, "not_in_list_one"))
+        missing = sorted(c for c in ACTIVE if c not in LIST_ONE)
         assert not missing, f"active in iso4217.json but not in List One ({FACTS['published']}): {missing}"
 
     def test_every_list_one_code_is_active(self):
-        missing = sorted(c for c in LIST_ONE if c not in ACTIVE and not _excused(c, "not_active"))
+        missing = sorted(c for c in LIST_ONE if c not in ACTIVE)
         assert not missing, f"in List One ({FACTS['published']}) but not active in iso4217.json: {missing}"
+
+    def test_there_are_178(self):
+        assert len(ACTIVE) == len(LIST_ONE) == FACTS["code_count"] == 178
 
     @pytest.mark.parametrize("field", ["numeric", "minor_units"])
     def test_numeric_code_and_minor_units_agree(self, field):
@@ -96,38 +87,30 @@ class TestFundsFollowListOnesIsFund:
             "BOV", "CHE", "CHW", "CLF", "COU", "MXV", "USN", "UYI", "UYW", "XAD"]
 
 
-class TestTheExceptions:
-    def test_each_has_a_known_direction_a_reason_and_a_date(self):
-        for code, (direction, reason, expiry) in EXCEPTIONS.items():
-            assert direction in ("not_active", "not_in_list_one"), code
-            assert reason in (DEFERRED, BLOCKED), code
-            dt.date.fromisoformat(expiry)
+class TestNoExceptions:
+    # v1.10.0 B (brief D6): the exception list and its 2027-03-31 expiry clause are gone. This file must not grow them back:
+    # no module-level name that holds exceptions, no helper that excuses a code, no expiry date.
+    SOURCE = Path(__file__).read_text(encoding="utf-8")
 
-    # v1.10.0 B: loops, not parametrize. The list is empty since all fourteen X-codes are active, and an empty
-    # parametrize would be a skip (CI runs --fail-on-skip).
-    def test_none_has_expired(self):
-        for code in sorted(EXCEPTIONS):
-            expiry = dt.date.fromisoformat(EXCEPTIONS[code][2])
-            assert dt.date.today() <= expiry, f"the exception for {code} expired on {expiry}: {EXCEPTIONS[code][1]}"
+    def test_no_exception_list_or_excusing_helper(self):
+        names = {node.targets[0].id for node in ast.parse(self.SOURCE).body
+                 if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name)}
+        names |= {node.name for node in ast.parse(self.SOURCE).body if isinstance(node, ast.FunctionDef)}
+        bad = sorted(n for n in names if "EXCEPT" in n.upper() or "EXCUS" in n.upper() or "DEFER" in n.upper()
+                     or "BLOCK" in n.upper())
+        assert not bad, f"the List One parity check takes no exceptions: {bad}"
 
-    def test_each_is_still_needed(self):
-        for code in sorted(EXCEPTIONS):
-            direction = EXCEPTIONS[code][0]
-            if direction == "not_active":
-                assert code in LIST_ONE and code not in ACTIVE, f"{code} no longer needs its exception: remove it"
-            else:
-                assert code in ACTIVE and code not in LIST_ONE, f"{code} no longer needs its exception: remove it"
-
-    def test_no_x_code_is_deferred_any_more(self):
-        # v1.10.0 B: all fourteen X-codes are active.
-        deferred = {c for c, (_d, reason, _e) in EXCEPTIONS.items() if reason == DEFERRED}
-        assert deferred == set()
+    def test_no_expiry_date(self):
+        # No date literal at all: an exception needs an expiry, and nothing else in this check needs a date.
+        dates = [n.value for n in ast.walk(ast.parse(self.SOURCE)) if isinstance(n, ast.Constant)
+                 and isinstance(n.value, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", n.value)]
+        assert not dates, f"the List One parity check takes no exceptions, so it needs no expiry date: {dates}"
 
 
 class TestTheSourceMetadataClaimsNoMoreThanTheData:
-    def test_list_one_is_not_named_as_verified_while_a_correction_is_blocked(self):
-        # v1.9.7: `source.verified_against` and `last_verified` say the data matches what they name. While a BLOCKED exception
-        # stands, the registry knowingly differs from List One. Since the third v1.9.7 bundle none stands and both lists are named.
-        blocked = sorted(c for c, (_d, reason, _e) in EXCEPTIONS.items() if reason == BLOCKED)
-        named = [s for s in REGISTRY["source"]["verified_against"] if "List One" in s or "List Three" in s]
-        assert not (blocked and named), f"verified_against names {named} while {blocked} still differ from List One"
+    def test_verified_against_names_list_one_only_because_active_is_list_one(self):
+        # v1.9.7: `source.verified_against` and `last_verified` say the data matches what they name. Since v1.10.0 B the
+        # active set is exactly List One (above), so naming List One is a claim the data meets.
+        named = [s for s in REGISTRY["source"]["verified_against"] if "List One" in s]
+        assert named, "verified_against should name SIX's List One: the active set is exactly List One's"
+        assert set(ACTIVE) == set(LIST_ONE)
