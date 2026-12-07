@@ -253,8 +253,8 @@
       "properties": {
         "classification": {
           "type": "string",
-          "enum": ["circulating", "fund", "settlement", "indexation"],
-          "description": "Whether this code is a circulating currency, a fund unit, a settlement unit, or an indexation unit. Required on every active entry."
+          "enum": ["circulating", "fund", "settlement", "indexation", "precious_metal", "supranational_unit", "bond_market_unit", "testing", "no_currency"],
+          "description": "Whether this code is a circulating currency, a fund unit (List One IsFund=\"true\"), a settlement unit, an indexation unit, or one of List One's X-codes: a precious metal (XAU, XAG, XPT, XPD), a supranational unit of account (XDR, XUA, XSU), a bond market unit (XBA to XBD), the testing code (XTS) or the no-currency code (XXX). ADR 0003 and its Amendment 1. Required on every active entry."
         },
         "numeric_reused": {
           "type": "boolean",

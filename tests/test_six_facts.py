@@ -41,9 +41,24 @@ def test_it_writes_one_row_per_code_sorted_with_the_publication_date(tmp_path):
     assert r.returncode == 0, r.stderr
     data = json.loads(out.read_text(encoding="utf-8"))
     assert data["published"] == "2026-09-17" and data["code_count"] == 3
-    assert data["codes"] == [{"code": "EUR", "numeric": "978", "minor_units": 2},
-                             {"code": "JPY", "numeric": "392", "minor_units": 0},
-                             {"code": "XDR", "numeric": "960", "minor_units": None}]
+    assert data["codes"] == [{"code": "EUR", "numeric": "978", "minor_units": 2, "is_fund": False},
+                             {"code": "JPY", "numeric": "392", "minor_units": 0, "is_fund": False},
+                             {"code": "XDR", "numeric": "960", "minor_units": None, "is_fund": False}]
+
+
+def test_is_fund_is_list_ones_isfund_attribute(tmp_path):
+    # v1.10.0 B (ADR 0003 Amendment 1): true only where <CcyNm IsFund="true">; absent or any other value is false.
+    xml = list_one(tmp_path, [("BOLIVIA", "BOV", "984", "2"), ("ARAB MONETARY FUND", "XAD", "396", "2"),
+                              ("BOLIVIA", "BOB", "068", "2")])
+    text = xml.read_text(encoding="utf-8")
+    text = text.replace("<CcyNm>x</CcyNm><Ccy>BOV", '<CcyNm IsFund="true">x</CcyNm><Ccy>BOV')
+    text = text.replace("<CcyNm>x</CcyNm><Ccy>XAD", '<CcyNm IsFund="true">x</CcyNm><Ccy>XAD')
+    text = text.replace("<CcyNm>x</CcyNm><Ccy>BOB", '<CcyNm IsFund="false">x</CcyNm><Ccy>BOB')
+    xml.write_text(text, encoding="utf-8")
+    out = tmp_path / "facts.json"
+    assert run(xml, "--out", out).returncode == 0
+    funds = {r["code"]: r["is_fund"] for r in json.loads(out.read_text(encoding="utf-8"))["codes"]}
+    assert funds == {"BOB": False, "BOV": True, "XAD": True}
 
 
 def test_check_passes_on_what_it_wrote_and_fails_on_any_difference(tmp_path):

@@ -11,7 +11,8 @@ monitor compared only the amendment number. The parity test compares the codes t
 committed (its redistribution terms are undecided), so this tool is run by hand on a downloaded copy, and `--check` says
 whether the committed fixture is what that copy gives.
 
-Read from each <CcyNtry>: <Ccy>, <CcyNbr>, <CcyMnrUnts>. An entry without <Ccy> ("No universal currency") is skipped; a code
+Read from each <CcyNtry>: <Ccy>, <CcyNbr>, <CcyMnrUnts>, and (v1.10.0 B, ADR 0003 Amendment 1) the IsFund attribute of
+<CcyNm> as `is_fund` (true only where it says "true"). An entry without <Ccy> ("No universal currency") is skipped; a code
 listed for several entities is one row, and the rows must agree (else exit 1). "N.A." minor units is written as null.
 
 v1.10.0 (ADR 0018) adds a List Three mode, `--list three`, writing tests/fixtures/six_list_three_facts.json for
@@ -70,6 +71,7 @@ def facts(xml_path: Path) -> dict:
             "code": code,
             "numeric": (entry.findtext("CcyNbr") or "").strip() or None,
             "minor_units": None if minor in ("", "N.A.") else int(minor),
+            "is_fund": (entry.find("CcyNm").get("IsFund") if entry.find("CcyNm") is not None else None) == "true",
         }
         if code in rows and rows[code] != row:
             raise ValueError(f"List One gives {code} two ways: {rows[code]} and {row}")

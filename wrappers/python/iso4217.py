@@ -545,7 +545,9 @@ class Currency:
     def classification(self) -> Optional[str]:
         """
         Classification of an active currency: "circulating", "fund",
-        "settlement", or "indexation". None for withdrawn and non-ISO
+        "settlement", "indexation", or (v1.10.0, ADR 0003 Amendment 1, List
+        One's X-codes) "precious_metal", "supranational_unit",
+        "bond_market_unit", "testing", "no_currency". None for withdrawn and non-ISO
         entries, and for v1.5.x registries that predate this field.
 
         See the README's Enums section for the meaning of each value.
@@ -1090,7 +1092,8 @@ class CurrencyRegistry:
         Find all active currencies with the given classification.
 
         Args:
-            cls: One of "circulating", "fund", "settlement", "indexation".
+            cls: One of "circulating", "fund", "settlement", "indexation", "precious_metal", "supranational_unit",
+                "bond_market_unit", "testing", "no_currency" (ADR 0003 and its Amendment 1).
 
         Returns:
             List of active Currency objects whose classification matches.

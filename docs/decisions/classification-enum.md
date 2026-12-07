@@ -66,6 +66,44 @@ that matter differently to different consumers.
 into two buckets. A finer taxonomy adds vocabulary without adding
 information. Revisit if future fund codes need finer discrimination.
 
+## Amendment 1 (v1.10.0): List One's X-codes
+
+**Status:** Proposed (v1.10.0, session B). It becomes Accepted when the owner commits it.
+
+**Context.** ADR 0018 decision 1 (approved 2026-11-29) moves the fourteen codes that SIX's List One lists outside
+`active` into `active`: XAU, XAG, XPT, XPD (until now `non_iso.commodities`); XDR, XUA, XSU, XAD (until now
+`non_iso.special_purpose`); XBA, XBB, XBC, XBD, XTS, XXX (until now absent). None of them is a circulating currency,
+and only one of them is a fund. The four values above cannot say what the other thirteen are.
+
+**Decision.** Five values are added. Each is a group that List One itself draws: List One files ten of the codes under
+its "ZZnn_" sort keys, by kind, and names the other four for their issuing organization.
+
+| Value | Codes | What List One says |
+|-------|-------|--------------------|
+| `precious_metal` | XAU, XAG, XPT, XPD | `ZZ08_Gold`, `ZZ11_Silver`, `ZZ10_Platinum`, `ZZ09_Palladium` |
+| `supranational_unit` | XDR, XUA, XSU | issued for the IMF, the African Development Bank Group's members, and the SUCRE system |
+| `bond_market_unit` | XBA, XBB, XBC, XBD | `ZZ01_` to `ZZ04_Bond Markets Unit European_...` |
+| `testing` | XTS | `ZZ06_Testing_Code`: "Codes specifically reserved for testing purposes" |
+| `no_currency` | XXX | `ZZ07_No_Currency`: "The codes assigned for transactions where no currency is involved" |
+
+**Funds follow List One's `IsFund` attribute, as the existing ten do.** Every code whose List One `CcyNm` carries
+`IsFund="true"` is `fund`, and no other code is. In List One of 2026-09-17 that is BOV, CHE, CHW, CLF, COU, MXV, USN,
+UYI, UYW and XAD. So XAD, the Arab Monetary Fund's Arab Accounting Dinar, is `fund`, not `supranational_unit`, though
+it is a supranational unit of account too. The nine `fund` codes this ADR chose match List One's `IsFund` exactly, and
+`tests/test_six_list_one_parity.py` now checks the rule for every active code.
+
+**Why not fewer.** `testing` and `no_currency` could be one value ("reserved"), but List One gives them separate
+entries and separate meanings: XTS marks a test, XXX marks a transaction with no currency. A consumer filtering one
+out must not drop the other. `precious_metal` and `bond_market_unit` could fold into `supranational_unit`, but a metal
+has no issuer and a bond unit is not a unit of account of any organization today; the merged value would be false
+for them. `settlement` stays defined and unused.
+
+**Consequences.**
+- `classification` has nine values. `validate.py`, the schema and every wrapper's documentation list them.
+- `by_classification("circulating")` is unchanged: none of the fourteen is circulating.
+- A consumer that treated every active code as a currency of some country must now filter on `classification`, or on
+  `countries` being non-empty: the thirteen non-fund X-codes and XAD have no country (ADR 0018 decision 1).
+
 ## References
 
 - `docs/decisions/v1.6.0-candidates.md` — the deferred-items list

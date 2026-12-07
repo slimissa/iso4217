@@ -551,7 +551,9 @@ class Currency {
 
   /**
    * Classification of an active currency: "circulating", "fund",
-   * "settlement", or "indexation". `null` for withdrawn and non-ISO
+   * "settlement", "indexation", or (v1.10.0, ADR 0003 Amendment 1) one of
+   * List One's X-code values: "precious_metal", "supranational_unit",
+   * "bond_market_unit", "testing", "no_currency". `null` for withdrawn and non-ISO
    * entries, and for v1.5.x registries that predate this field.
    * @returns {string|null}
    */
@@ -1057,7 +1059,8 @@ class CurrencyRegistry {
    * Find all active currencies with the given classification.
    *
    * @param {string} cls - One of "circulating", "fund", "settlement",
-   *   "indexation".
+   *   "indexation", "precious_metal", "supranational_unit", "bond_market_unit",
+   *   "testing", "no_currency" (ADR 0003 and its Amendment 1).
    * @returns {Currency[]} Active currencies whose classification matches.
    *   Empty array if none match or if the registry predates v1.6.0.
    */

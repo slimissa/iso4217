@@ -74,7 +74,8 @@ class TestTheFixture:
 
     def test_every_row_is_well_formed(self):
         for row in FACTS["codes"]:
-            assert set(row) == {"code", "numeric", "minor_units"}, row
+            assert set(row) == {"code", "numeric", "minor_units", "is_fund"}, row
+            assert isinstance(row["is_fund"], bool), row
             assert len(row["code"]) == 3 and row["code"].isupper(), row
             assert row["numeric"] is None or (len(row["numeric"]) == 3 and row["numeric"].isdigit()), row
             assert row["minor_units"] is None or isinstance(row["minor_units"], int), row
@@ -94,6 +95,18 @@ class TestActiveAgainstListOne:
         bad = {c: (ACTIVE[c].get(field), LIST_ONE[c][field]) for c in sorted(set(ACTIVE) & set(LIST_ONE))
                if ACTIVE[c].get(field) != LIST_ONE[c][field]}
         assert not bad, f"{field} differs from List One (registry, List One): {bad}"
+
+
+class TestFundsFollowListOnesIsFund:
+    # v1.10.0 B (ADR 0003 Amendment 1): an active code is `fund` exactly when List One marks it IsFund="true".
+    def test_fund_if_and_only_if_is_fund(self):
+        bad = {c: (ACTIVE[c]["classification"], LIST_ONE[c]["is_fund"]) for c in sorted(set(ACTIVE) & set(LIST_ONE))
+               if (ACTIVE[c]["classification"] == "fund") != LIST_ONE[c]["is_fund"]}
+        assert not bad, f"classification 'fund' disagrees with List One's IsFund (registry, IsFund): {bad}"
+
+    def test_list_one_marks_ten_funds(self):
+        assert sorted(c for c, r in LIST_ONE.items() if r["is_fund"]) == [
+            "BOV", "CHE", "CHW", "CLF", "COU", "MXV", "USN", "UYI", "UYW", "XAD"]
 
 
 class TestTheExceptions:

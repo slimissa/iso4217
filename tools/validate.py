@@ -90,7 +90,9 @@ VALID_NON_ISO_TYPES = {"cryptocurrency", "stablecoin", "commodity", "basket", "o
 MAX_MINOR_UNITS = 18
 
 # v1.6.0 — classification and code_lifetime enums
-VALID_CLASSIFICATIONS = {"circulating", "fund", "settlement", "indexation"}
+# v1.10.0 B (ADR 0003 Amendment 1): five values for List One's X-codes.
+VALID_CLASSIFICATIONS = {"circulating", "fund", "settlement", "indexation", "precious_metal", "supranational_unit",
+                         "bond_market_unit", "testing", "no_currency"}
 
 # Matches any http(s) URL, used to reject URLs inside `note` text.
 NOTE_URL_PATTERN = re.compile(r"https?://")
@@ -1063,7 +1065,7 @@ def validate_v160_fields(registry: Dict) -> List[ValidationError]:
     """
     Validate the fields introduced in v1.6.0:
 
-        classification  — active only, required, one of four values
+        classification  — active only, required, one of nine values (ADR 0003 and Amendment 1)
         numeric_reused  — active only, required, boolean
         source_url      — active + withdrawn, required, http(s) URI
         code_lifetime   — withdrawn only, required, {from, to} shape

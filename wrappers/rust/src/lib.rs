@@ -258,7 +258,9 @@ pub struct Currency {
     /// Peg mechanism for stablecoins (e.g., "Fiat-collateralized").
     pub peg_mechanism: Option<String>,
     /// Classification of active currencies: "circulating", "fund",
-    /// "settlement", or "indexation". None for withdrawn entries.
+    /// "settlement", "indexation", or (v1.10.0, ADR 0003 Amendment 1) one of
+    /// List One's X-code values: "precious_metal", "supranational_unit",
+    /// "bond_market_unit", "testing", "no_currency". None for withdrawn entries.
     pub classification: Option<String>,
     /// True when this active currency's numeric code also appears on a
     /// withdrawn entry.
@@ -1349,8 +1351,9 @@ impl CurrencyRegistry {
 
     /// Find all active currencies with the given classification.
     ///
-    /// `cls` is one of `"circulating"`, `"fund"`, `"settlement"`, or
-    /// `"indexation"`. Returns an empty `Vec` if none match.
+    /// `cls` is one of `"circulating"`, `"fund"`, `"settlement"`, `"indexation"`,
+    /// `"precious_metal"`, `"supranational_unit"`, `"bond_market_unit"`, `"testing"`
+    /// or `"no_currency"` (ADR 0003 and its Amendment 1). Returns an empty `Vec` if none match.
     ///
     /// ```rust
     /// # use iso4217::CurrencyRegistry;

@@ -232,7 +232,9 @@ type Currency struct {
 	// Peg mechanism for stablecoins (e.g., "Fiat-collateralized").
 	PegMechanism *string `json:"peg_mechanism,omitempty"`
 	// Classification of active currencies: "circulating", "fund",
-	// "settlement", or "indexation". Nil for withdrawn entries.
+	// "settlement", "indexation", or (v1.10.0, ADR 0003 Amendment 1) one of
+	// List One's X-code values: "precious_metal", "supranational_unit",
+	// "bond_market_unit", "testing", "no_currency". Nil for withdrawn entries.
 	Classification *string `json:"classification,omitempty"`
 	// NumericReused is true when this active currency's numeric code
 	// also appears on a withdrawn entry.
@@ -1221,7 +1223,8 @@ func (r *CurrencyRegistry) UsedIn(countryCode string) []*Currency {
 }
 
 // ByClassification returns all active currencies with the given
-// classification ("circulating", "fund", "settlement", "indexation").
+// classification ("circulating", "fund", "settlement", "indexation", "precious_metal", "supranational_unit",
+// "bond_market_unit", "testing", "no_currency"; ADR 0003 and its Amendment 1).
 //
 // Returns an empty slice if none match, or if the registry predates
 // v1.6.0 and no entry carries a classification field.
