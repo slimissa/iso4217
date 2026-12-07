@@ -1635,7 +1635,7 @@ class TestRendererExcelGaps:
 
 # v1.10.0 B (ADR 0018 decision 1): List One's X-codes in `active`. List One gives "N.A." minor units for all but XAD
 # (2), and states no independence for any of them.
-X_CODES_NA_MINOR_UNITS = {"XAG", "XAU", "XDR", "XPD", "XPT", "XSU", "XUA"}
+X_CODES_NA_MINOR_UNITS = {"XAG", "XAU", "XDR", "XPD", "XPT", "XSU", "XUA", "XBA", "XBB", "XBC", "XBD", "XTS", "XXX"}
 X_CODES_NO_INDEPENDENCE = X_CODES_NA_MINOR_UNITS | {"XAD"}
 
 

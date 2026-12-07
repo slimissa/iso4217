@@ -118,8 +118,8 @@ func TestActiveCaseInsensitive(t *testing.T) {
 func TestActiveNotFound(t *testing.T) {
 	r := testRegistry(t)
 
-	if c := r.Active("XXX"); c != nil {
-		t.Errorf("Expected nil for 'XXX', got %v", c)
+	if c := r.Active("QQQ"); c != nil { // QQQ, not XXX: XXX is an active ISO code since v1.10.0
+		t.Errorf("Expected nil for 'QQQ', got %v", c)
 	}
 }
 
@@ -153,8 +153,8 @@ func TestCurrencyFindsNonISO(t *testing.T) {
 func TestCurrencyNotFound(t *testing.T) {
 	r := testRegistry(t)
 
-	if c := r.Currency("XXX"); c != nil {
-		t.Errorf("Expected nil for 'XXX', got %v", c)
+	if c := r.Currency("QQQ"); c != nil {
+		t.Errorf("Expected nil for 'QQQ', got %v", c)
 	}
 }
 
@@ -169,7 +169,7 @@ func TestContains(t *testing.T) {
 		{"usd", true},
 		{"DEM", true},
 		{"BTC", true},
-		{"XXX", false},
+		{"QQQ", false}, // XXX is an active ISO code since v1.10.0
 		{"", false},
 	}
 

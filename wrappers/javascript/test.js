@@ -124,8 +124,9 @@ test('contains("USD") returns true', () => {
   assert(registry.has('USD') === true, `expected true, got ${registry.has('USD')}`);
 });
 
-test('contains("XXX") returns false', () => {
-  assert(registry.has('XXX') === false, `expected false, got ${registry.has('XXX')}`);
+// QQQ, not XXX: XXX is an active ISO code since v1.10.0 (ADR 0018 decision 1).
+test('contains("QQQ") returns false', () => {
+  assert(registry.has('QQQ') === false, `expected false, got ${registry.has('QQQ')}`);
 });
 
 test('Non-ISO lookup: BTC exists, minor_units=8', () => {

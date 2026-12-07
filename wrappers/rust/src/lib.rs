@@ -1757,7 +1757,7 @@ mod tests {
         let reg = registry();
         assert!(reg.contains("USD"));
         assert!(reg.contains("usd"));
-        assert!(!reg.contains("XXX"));
+        assert!(!reg.contains("QQQ")); // XXX is an active ISO code since v1.10.0
     }
 
     #[test]

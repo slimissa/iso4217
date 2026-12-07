@@ -387,9 +387,9 @@
       "expected_code": "BTC"
     },
     {
-      "description": "Nonexistent code returns null/nil/None",
+      "description": "Nonexistent code returns null/nil/None (QQQ; XXX is an active ISO code since v1.10.0)",
       "lookups": [
-        "XXX",
+        "QQQ",
         "NOTACURRENCY"
       ],
       "method": "active",
@@ -1078,7 +1078,13 @@
           "XPD",
           "XPT",
           "XSU",
-          "XUA"
+          "XUA",
+          "XBA",
+          "XBB",
+          "XBC",
+          "XBD",
+          "XTS",
+          "XXX"
         ],
         "all_withdrawn": [
           "ATS",
@@ -1408,6 +1414,12 @@
           "XPT",
           "XSU",
           "XUA",
+          "XBA",
+          "XBB",
+          "XBC",
+          "XBD",
+          "XTS",
+          "XXX",
           "ATS",
           "BEF",
           "DEM",

@@ -35,13 +35,7 @@ BLOCKED = ("blocked in v1.9.7: no attached primary source gives the day the curr
 # code -> (direction, reason, expiry). "not_active": in List One, not in `active`. "not_in_list_one": in `active`, not in
 # List One. Dated and named one by one; never a pattern.
 EXCEPTIONS = {
-    # Not ISO-active in this registry by design until v1.10.0 decides the X-codes (bond units, testing, no currency).
-    "XBA": ("not_active", DEFERRED, "2027-03-31"),
-    "XBB": ("not_active", DEFERRED, "2027-03-31"),
-    "XBC": ("not_active", DEFERRED, "2027-03-31"),
-    "XBD": ("not_active", DEFERRED, "2027-03-31"),
-    "XTS": ("not_active", DEFERRED, "2027-03-31"),
-    "XXX": ("not_active", DEFERRED, "2027-03-31"),
+    # XBA, XBB, XBC, XBD, XTS and XXX were absent until v1.10.0 B added them from List One: their exceptions are gone.
     # XAU, XAG, XPT, XPD (non_iso.commodities) and XDR, XUA, XSU, XAD (non_iso.special_purpose) became active in v1.10.0 B
     # (ADR 0018 decision 1): their exceptions are gone.
     # The v1.9.7 data corrections held BLOCKED exceptions here until each landed with its primary source: CUC (amendment
@@ -109,23 +103,25 @@ class TestTheExceptions:
             assert reason in (DEFERRED, BLOCKED), code
             dt.date.fromisoformat(expiry)
 
-    @pytest.mark.parametrize("code", sorted(EXCEPTIONS))
-    def test_none_has_expired(self, code):
-        expiry = dt.date.fromisoformat(EXCEPTIONS[code][2])
-        assert dt.date.today() <= expiry, f"the exception for {code} expired on {expiry}: {EXCEPTIONS[code][1]}"
+    # v1.10.0 B: loops, not parametrize. The list is empty since all fourteen X-codes are active, and an empty
+    # parametrize would be a skip (CI runs --fail-on-skip).
+    def test_none_has_expired(self):
+        for code in sorted(EXCEPTIONS):
+            expiry = dt.date.fromisoformat(EXCEPTIONS[code][2])
+            assert dt.date.today() <= expiry, f"the exception for {code} expired on {expiry}: {EXCEPTIONS[code][1]}"
 
-    @pytest.mark.parametrize("code", sorted(EXCEPTIONS))
-    def test_each_is_still_needed(self, code):
-        direction = EXCEPTIONS[code][0]
-        if direction == "not_active":
-            assert code in LIST_ONE and code not in ACTIVE, f"{code} no longer needs its exception: remove it"
-        else:
-            assert code in ACTIVE and code not in LIST_ONE, f"{code} no longer needs its exception: remove it"
+    def test_each_is_still_needed(self):
+        for code in sorted(EXCEPTIONS):
+            direction = EXCEPTIONS[code][0]
+            if direction == "not_active":
+                assert code in LIST_ONE and code not in ACTIVE, f"{code} no longer needs its exception: remove it"
+            else:
+                assert code in ACTIVE and code not in LIST_ONE, f"{code} no longer needs its exception: remove it"
 
-    def test_the_deferred_set_is_exactly_the_six_x_codes_not_yet_added(self):
-        # v1.10.0 B: the eight X-codes that were non_iso are active; the six that were absent remain (patch 04 adds them).
+    def test_no_x_code_is_deferred_any_more(self):
+        # v1.10.0 B: all fourteen X-codes are active.
         deferred = {c for c, (_d, reason, _e) in EXCEPTIONS.items() if reason == DEFERRED}
-        assert deferred == {"XBA", "XBB", "XBC", "XBD", "XTS", "XXX"}
+        assert deferred == set()
 
 
 class TestTheSourceMetadataClaimsNoMoreThanTheData:

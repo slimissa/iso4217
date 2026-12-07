@@ -45,7 +45,7 @@ btc = registry.currency("BTC")
 
 # Check existence
 "JPY" in registry  # True
-"XXX" in registry  # False
+"QQQ" in registry  # False
 ```
 
 ### Basic properties

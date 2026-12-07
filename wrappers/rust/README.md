@@ -63,7 +63,7 @@ let btc = registry.currency("BTC");
 
 // Check existence
 assert!(registry.contains("JPY"));
-assert!(!registry.contains("XXX"));
+assert!(!registry.contains("QQQ"));
 
 // Case-insensitive lookup
 assert!(registry.active("usd").is_some());

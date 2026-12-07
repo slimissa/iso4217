@@ -48,7 +48,7 @@ const btc = registry.currency('BTC');
 
 // Check existence
 registry.has('JPY');  // true
-registry.has('XXX');  // false
+registry.has('QQQ');  // false
 ```
 
 ### Basic properties

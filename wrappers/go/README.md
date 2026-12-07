@@ -63,7 +63,7 @@ btc := registry.Currency("BTC")
 
 // Check existence
 fmt.Println(registry.Contains("JPY"))  // true
-fmt.Println(registry.Contains("XXX"))  // false
+fmt.Println(registry.Contains("QQQ"))  // false
 
 // Case-insensitive lookup
 fmt.Println(registry.Active("usd") != nil)  // true
