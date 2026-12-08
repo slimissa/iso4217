@@ -151,7 +151,8 @@ class TestTheNullCases:
     @pytest.mark.parametrize("fmt", sorted(ALL))
     def test_a_sourced_day_and_its_rate_survive(self, fmt):
         cuc = BY_CODE[fmt]["CUC"]
-        assert (cuc["legal_tender_end"], cuc["withdrawn_date"], cuc["recheck_date"]) == ("2021-06-30", "2021-06-30", None)
+        assert (cuc["legal_tender_end"], cuc["recheck_date"]) == ("2021-06-30", None)
+        assert cuc["withdrawn_date"] is None  # 2.0.0: the registry has no withdrawn_date; patch 07 drops the column
         assert cuc["legal_tender_end_source"].endswith("dl-currency-iso-amendment-178.pdf")
         assert cuc["conversion_rate"] == 1 / 24  # bit-exact: repr() in text formats, float64 in Parquet
 

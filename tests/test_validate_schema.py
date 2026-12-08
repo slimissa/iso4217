@@ -207,7 +207,8 @@ def test_withdrawn_currencies_have_required_fields():
 
     for c in withdrawn:
         code = c.get("code", "[unknown]")
-        assert "withdrawn_date" in c, f"Missing 'withdrawn_date' in {code}"
+        assert "withdrawn_date" not in c, f"{code} still carries withdrawn_date (removed in 2.0.0)"
+        assert "legal_tender_end" in c, f"Missing 'legal_tender_end' in {code}"
         assert "replaced_by" in c, f"Missing 'replaced_by' in {code}"
         assert "conversion_rate" in c, f"Missing 'conversion_rate' in {code}"
         # ADR 0018 (v1.10.0): null when no official rate exists; otherwise a positive number.

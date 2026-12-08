@@ -4711,7 +4711,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "AUSTRIA", "numeric": "040", "text": "2002-03"}
@@ -4733,7 +4732,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "BELGIUM", "numeric": "056", "text": "2002-03"}
@@ -4755,7 +4753,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "GERMANY", "numeric": "276", "text": "2002-03"}
@@ -4777,7 +4774,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ANDORRA", "numeric": "724", "text": "2002-03"},
@@ -4800,7 +4796,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ÅLAND ISLANDS", "numeric": "246", "text": "2002-03"},
@@ -4823,7 +4818,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ANDORRA", "numeric": "250", "text": "2002-03"},
@@ -4856,7 +4850,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "GREECE", "numeric": "300", "text": "2002-03"}
@@ -4878,7 +4871,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "IRELAND", "numeric": "372", "text": "2002-03"}
@@ -4900,7 +4892,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "HOLY SEE (VATICAN CITY STATE)", "numeric": "380", "text": "2002-03"},
@@ -4924,7 +4915,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "LUXEMBOURG", "numeric": "442", "text": "2002-03"}
@@ -4946,7 +4936,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "NETHERLANDS", "numeric": "528", "text": "2002-03"}
@@ -4968,7 +4957,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "PORTUGAL", "numeric": "620", "text": "2002-03"}
@@ -4990,7 +4978,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2009-01", "from": "2009-01", "to": "2009-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "SLOVAKIA", "numeric": "703", "text": "2009-01"}
@@ -5012,7 +4999,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2011-01", "from": "2011-01", "to": "2011-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ESTONIA", "numeric": "233", "text": "2011-01"}
@@ -5034,7 +5020,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2014-01", "from": "2014-01", "to": "2014-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "LATVIA", "numeric": "428", "text": "2014-01"}
@@ -5056,7 +5041,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2014-12", "from": "2014-12", "to": "2014-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "LITHUANIA", "numeric": "440", "text": "2014-12"}
@@ -5078,7 +5062,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2023-01", "from": "2023-01", "to": "2023-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "CROATIA", "numeric": "191", "text": "2015-06"},
@@ -5101,7 +5084,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2026-01", "from": "2026-01", "to": "2026-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "BULGARIA", "numeric": "975", "text": "2026-01"}
@@ -5123,7 +5105,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2008-01", "from": "2008-01", "to": "2008-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "CYPRUS", "numeric": "196", "text": "2008-01"}
@@ -5145,7 +5126,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2008-01", "from": "2008-01", "to": "2008-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "MALTA", "numeric": "470", "text": "2008-01"}
@@ -5167,7 +5147,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2007-01", "from": "2007-01", "to": "2007-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "SLOVENIA", "numeric": "705", "text": "2007-01"}
@@ -5189,7 +5168,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2005-06", "from": "2005-06", "to": "2005-06", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ROMANIA", "numeric": "642", "text": "2005-06"}
@@ -5211,7 +5189,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2005-12", "from": "2005-12", "to": "2005-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "TURKEY", "numeric": "792", "text": "2005-12"}
@@ -5233,7 +5210,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2004-01", "from": "2004-01", "to": "2004-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ARMENIA", "numeric": "810", "text": "1994-08"},
@@ -5265,7 +5241,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1986-03", "from": "1986-03", "to": "1986-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "BRAZIL", "numeric": "076", "text": "1986-03"}
@@ -5288,7 +5263,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1989-02", "from": "1989-02", "to": "1989-02", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "BRAZIL", "numeric": "076", "text": "1989-02"}
@@ -5311,7 +5285,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1990-03", "from": "1990-03", "to": "1990-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "BRAZIL", "numeric": "076", "text": "1990-03"}
@@ -5334,7 +5307,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1993-03", "from": "1993-03", "to": "1993-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "BRAZIL", "numeric": "076", "text": "1993-03"}
@@ -5357,7 +5329,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1994-07", "from": "1994-07", "to": "1994-07", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "BRAZIL", "numeric": "987", "text": "1994-07"}
@@ -5380,7 +5351,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1990-01", "from": "1990-01", "to": "1990-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "YUGOSLAVIA", "numeric": "890", "text": "1990-01"}
@@ -5403,7 +5373,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1995-11", "from": "1995-11", "to": "1995-11", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "YUGOSLAVIA", "numeric": "890", "text": "1995-11"}
@@ -5426,7 +5395,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2003-07", "from": "2003-07", "to": "2003-07", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "YUGOSLAVIA", "numeric": "891", "text": "2003-07"}
@@ -5449,7 +5417,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1991-03", "from": "1991-03", "to": "1991-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ANGOLA", "numeric": "024", "text": "1991-03"}
@@ -5472,7 +5439,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2000-02", "from": "2000-02", "to": "2000-02", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ANGOLA", "numeric": "024", "text": "2000-02"}
@@ -5495,7 +5461,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2000-02", "from": "2000-02", "to": "2000-02", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ANGOLA", "numeric": "982", "text": "2000-02"}
@@ -5518,7 +5483,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1989 to 1990", "from": "1989-01", "to": "1990-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "BULGARIA", "numeric": "100", "text": "1989 to 1990"}
@@ -5541,7 +5505,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1989 to 1990", "from": "1989-01", "to": "1990-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "BULGARIA", "numeric": "100", "text": "1989 to 1990"}
@@ -5564,7 +5527,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2003-11", "from": "2003-11", "to": "2003-11", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "BULGARIA", "numeric": "100", "text": "2003-11"}
@@ -5587,7 +5549,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1993-03", "from": "1993-03", "to": "1993-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "CZECHOSLOVAKIA", "numeric": "200", "text": "1993-03"}
@@ -5610,7 +5571,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1989 to 1990", "from": "1989-01", "to": "1990-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "CZECHOSLOVAKIA", "numeric": "203", "text": "1989 to 1990"}
@@ -5633,7 +5593,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1985-07", "from": "1985-07", "to": "1985-07", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ARGENTINA", "numeric": "032", "text": "1985-07"}
@@ -5656,7 +5615,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1992-01", "from": "1992-01", "to": "1992-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ARGENTINA", "numeric": "032", "text": "1992-01"}
@@ -5679,7 +5637,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1989 to 1990", "from": "1989-01", "to": "1990-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ARGENTINA", "numeric": "032", "text": "1989 to 1990"}
@@ -5702,7 +5659,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1989-12", "from": "1989-12", "to": "1989-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "GUINEA", "numeric": "324", "text": "1989-12"}
@@ -5725,7 +5681,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1997-05", "from": "1997-05", "to": "1997-05", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "GUINEA-BISSAU", "numeric": "624", "text": "1997-05"}
@@ -5748,7 +5703,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1978 to 1981", "from": "1978-01", "to": "1981-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "GUINEA-BISSAU", "numeric": "624", "text": "1978 to 1981"}
@@ -5771,7 +5725,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1986-02", "from": "1986-02", "to": "1986-02", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "GUINEA", "numeric": "324", "text": "1986-02"}
@@ -5794,7 +5747,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2001-01", "from": "2001-01", "to": "2001-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "BELARUS", "numeric": "112", "text": "2001-01"}
@@ -5817,7 +5769,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2017-01", "from": "2017-01", "to": "2017-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "BELARUS", "numeric": "974", "text": "2017-01"}
@@ -5840,7 +5791,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1990-03", "from": "1990-03", "to": "1990-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "BELGIUM", "numeric": "993", "text": "1990-03"}
@@ -5863,7 +5813,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1990-03", "from": "1990-03", "to": "1990-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "BELGIUM", "numeric": "992", "text": "1990-03"}
@@ -5886,7 +5835,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2000-09", "from": "2000-09", "to": "2000-09", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ECUADOR", "numeric": "218", "text": "2000-09"}
@@ -5909,7 +5857,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2000-09", "from": "2000-09", "to": "2000-09", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ECUADOR", "numeric": "983", "text": "2000-09"}
@@ -5932,7 +5879,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1989 to 1990", "from": "1989-01", "to": "1990-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "PERU", "numeric": "604", "text": "1989 to 1990"}
@@ -5955,7 +5901,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1991-07", "from": "1991-07", "to": "1991-07", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "PERU", "numeric": "604", "text": "1991-07"}
@@ -5978,7 +5923,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1986-02", "from": "1986-02", "to": "1986-02", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "PERU", "numeric": "604", "text": "1986-02"}
@@ -6001,7 +5945,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1990-10", "from": "1990-10", "to": "1990-10", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "NICARAGUA", "numeric": "558", "text": "1990-10"}
@@ -6024,7 +5967,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1993-01", "from": "1993-01", "to": "1993-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "MEXICO", "numeric": "484", "text": "1993-01"}
@@ -6047,7 +5989,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2008-08", "from": "2008-08", "to": "2008-08", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ZIMBABWE", "numeric": "716", "text": "2006-08"},
@@ -6071,7 +6012,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2006-09", "from": "2006-09", "to": "2006-09", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ZIMBABWE", "numeric": "942", "text": "2006-09"}
@@ -6094,7 +6034,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2009-06", "from": "2009-06", "to": "2009-06", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ZIMBABWE", "numeric": "935", "text": "2009-06"}
@@ -6117,7 +6056,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2024-09", "from": "2024-09", "to": "2024-09", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ZIMBABWE", "numeric": "932", "text": "2024-09"}
@@ -6140,7 +6078,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1989-12", "from": "1989-12", "to": "1989-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ZIMBABWE", "numeric": "716", "text": "1989-12"}
@@ -6163,7 +6100,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1994-02", "from": "1994-02", "to": "1994-02", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ZAIRE", "numeric": "180", "text": "1994-02"}
@@ -6186,7 +6122,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1999-06", "from": "1999-06", "to": "1999-06", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ZAIRE", "numeric": "180", "text": "1999-06"}
@@ -6209,7 +6144,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2012-12", "from": "2012-12", "to": "2012-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ZAMBIA", "numeric": "894", "text": "2012-12"}
@@ -6232,7 +6166,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1990-02", "from": "1990-02", "to": "1990-02", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "BURMA", "numeric": "104", "text": "1990-02"}
@@ -6255,7 +6188,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1990-07 to 1990-09", "from": "1990-07", "to": "1990-09", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "GERMAN DEMOCRATIC REPUBLIC", "numeric": "278", "text": "1990-07 to 1990-09"}
@@ -6278,7 +6210,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1979-12", "from": "1979-12", "to": "1979-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "LAO", "numeric": "418", "text": "1979-12"}
@@ -6301,7 +6232,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2001-04", "from": "2001-04", "to": "2001-04", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "TAJIKISTAN", "numeric": "762", "text": "2001-04"}
@@ -6324,7 +6254,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2009-01", "from": "2009-01", "to": "2009-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "TURKMENISTAN", "numeric": "795", "text": "2009-01"}
@@ -6347,7 +6276,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2002-11", "from": "2002-11", "to": "2002-11", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "TIMOR-LESTE", "numeric": "626", "text": "2002-11"}
@@ -6370,7 +6298,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1989-1990", "from": "1989-01", "to": "1990-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "VIETNAM", "numeric": "704", "text": "1989-1990"}
@@ -6393,7 +6320,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1991-09", "from": "1991-09", "to": "1991-09", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "YEMEN, DEMOCRATIC", "numeric": "720", "text": "1991-09"}
@@ -6416,7 +6342,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1998-07", "from": "1998-07", "to": "1998-07", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "BOSNIA AND HERZEGOVINA", "numeric": "070", "text": "1998-07"}
@@ -6439,7 +6364,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1987-02", "from": "1987-02", "to": "1987-02", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "BOLIVIA", "numeric": "068", "text": "1987-02"}
@@ -6462,7 +6386,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2004-11", "from": "2004-11", "to": "2004-11", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "SWITZERLAND", "numeric": "948", "text": "2004-11"}
@@ -6485,7 +6408,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2006-10", "from": "2006-10", "to": "2006-10", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "SERBIA AND MONTENEGRO", "numeric": "891", "text": "2006-10"}
@@ -6508,7 +6430,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1995-10", "from": "1995-10", "to": "1995-10", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "GEORGIA", "numeric": "268", "text": "1995-10"}
@@ -6531,7 +6452,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2008-01", "from": "2008-01", "to": "2008-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "GHANA", "numeric": "288", "text": "2008-01"}
@@ -6554,7 +6474,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2007-06", "from": "2007-06", "to": "2007-06", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "GHANA", "numeric": "939", "text": "2007-06"}
@@ -6577,7 +6496,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1986-06", "from": "1986-06", "to": "1986-06", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "EQUATORIAL GUINEA", "numeric": "226", "text": "1986-06"}
@@ -6600,7 +6518,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1995-01", "from": "1995-01", "to": "1995-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "CROATIA", "numeric": "191", "text": "1995-01"}
@@ -6623,7 +6540,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1993-07", "from": "1993-07", "to": "1993-07", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "LITHUANIA", "numeric": "440", "text": "1993-07"}
@@ -6646,7 +6562,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1990-03", "from": "1990-03", "to": "1990-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "LUXEMBOURG", "numeric": "989", "text": "1990-03"}
@@ -6669,7 +6584,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1990-03", "from": "1990-03", "to": "1990-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "LUXEMBOURG", "numeric": "988", "text": "1990-03"}
@@ -6692,7 +6606,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1994-12", "from": "1994-12", "to": "1994-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "LATVIA", "numeric": "428", "text": "1994-12"}
@@ -6715,7 +6628,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2004-12", "from": "2004-12", "to": "2004-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "MADAGASCAR", "numeric": "450", "text": "2004-12"}
@@ -6738,7 +6650,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1984-11", "from": "1984-11", "to": "1984-11", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "MALI", "numeric": "466", "text": "1984-11"}
@@ -6761,7 +6672,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1983-06", "from": "1983-06", "to": "1983-06", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "MALTA", "numeric": "470", "text": "1983-06"}
@@ -6784,7 +6694,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1989-12", "from": "1989-12", "to": "1989-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "MALDIVES", "numeric": "462", "text": "1989-12"}
@@ -6807,7 +6716,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1978 to 1981", "from": "1978-01", "to": "1981-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "MOZAMBIQUE", "numeric": "508", "text": "1978 to 1981"}
@@ -6830,7 +6738,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2006-06", "from": "2006-06", "to": "2006-06", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "MOZAMBIQUE", "numeric": "508", "text": "2006-06"}
@@ -6853,7 +6760,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2017-12", "from": "2017-12", "to": "2017-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "MAURITANIA", "numeric": "478", "text": "2017-12"}
@@ -6876,7 +6782,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1997-01", "from": "1997-01", "to": "1997-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "POLAND", "numeric": "616", "text": "1997-01"}
@@ -6899,7 +6804,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1978 to 1981", "from": "1978-01", "to": "1981-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "SOUTHERN RHODESIA", "numeric": "716", "text": "1978 to 1981"}
@@ -6922,7 +6826,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2007-07", "from": "2007-07", "to": "2007-07", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "SUDAN", "numeric": "736", "text": "2007-07"}
@@ -6945,7 +6848,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1998-06", "from": "1998-06", "to": "1998-06", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "SUDAN", "numeric": "736", "text": "1998-06"}
@@ -6968,7 +6870,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2023-12", "from": "2023-12", "to": "2023-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "SIERRA LEONE", "numeric": "694", "text": "2023-12"}
@@ -6991,7 +6892,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2003-12", "from": "2003-12", "to": "2003-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "SURINAME", "numeric": "740", "text": "2003-12"}
@@ -7014,7 +6914,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2017-12", "from": "2017-12", "to": "2017-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "SAO TOME AND PRINCIPE", "numeric": "678", "text": "2017-12"}
@@ -7037,7 +6936,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1990-12", "from": "1990-12", "to": "1990-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "UNION OF SOVIET SOCIALIST REPUBLICS", "numeric": "810", "text": "1990-12"}
@@ -7060,7 +6958,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1996-09", "from": "1996-09", "to": "1996-09", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "UKRAINE", "numeric": "804", "text": "1996-09"}
@@ -7083,7 +6980,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1987-05", "from": "1987-05", "to": "1987-05", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "UGANDA", "numeric": "800", "text": "1987-05"}
@@ -7106,7 +7002,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1989 to 1990", "from": "1989-01", "to": "1990-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "UGANDA", "numeric": "800", "text": "1989 to 1990"}
@@ -7129,7 +7024,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1989-12", "from": "1989-12", "to": "1989-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "URUGUAY", "numeric": "858", "text": "1989-12"}
@@ -7152,7 +7046,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1993-03", "from": "1993-03", "to": "1993-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "URUGUAY", "numeric": "858", "text": "1993-03"}
@@ -7175,7 +7068,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2008-01", "from": "2008-01", "to": "2008-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "VENEZUELA", "numeric": "862", "text": "2008-01"}
@@ -7198,7 +7090,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2018-08", "from": "2018-08", "to": "2018-08", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "VENEZUELA", "numeric": "937", "text": "2011-12"},
@@ -7223,7 +7114,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1995-03", "from": "1995-03", "to": "1995-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "LESOTHO", "numeric": "991", "text": "1995-03"},
@@ -7247,7 +7137,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2003-07", "from": "2003-07", "to": "2003-07", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ANDORRA", "numeric": "020", "text": "2003-07"}
@@ -7270,7 +7159,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2003-01", "from": "2003-01", "to": "2003-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "AFGHANISTAN", "numeric": "004", "text": "2003-01"}
@@ -7293,7 +7181,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1989-12", "from": "1989-12", "to": "1989-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ALBANIA", "numeric": "008", "text": "1989-12"}
@@ -7316,7 +7203,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2005-12", "from": "2005-12", "to": "2005-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "AZERBAIJAN", "numeric": "031", "text": "2005-12"}
@@ -7339,7 +7225,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1978 to 1981", "from": "1978-01", "to": "1981-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "SPAIN", "numeric": "996", "text": "1978 to 1981"}
@@ -7362,7 +7247,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1994-12", "from": "1994-12", "to": "1994-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "SPAIN", "numeric": "995", "text": "1994-12"}
@@ -7385,7 +7269,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1978 to 1981", "from": "1978-01", "to": "1981-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ISRAEL", "numeric": "376", "text": "1978 to 1981"}
@@ -7408,7 +7291,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1989 to 1990", "from": "1989-01", "to": "1990-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ISRAEL", "numeric": "376", "text": "1989 to 1990"}
@@ -7431,7 +7313,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1989 to 1990", "from": "1989-01", "to": "1990-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ICELAND", "numeric": "352", "text": "1989 to 1990"}
@@ -7454,7 +7335,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1985-05", "from": "1985-05", "to": "1985-05", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "LESOTHO", "numeric": "426", "text": "1985-05"}
@@ -7477,7 +7357,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1989 to 1990", "from": "1989-01", "to": "1990-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ROMANIA", "numeric": "642", "text": "1989 to 1990"}
@@ -7500,7 +7379,6 @@
         "legal_tender_end": "2021-06-30",
         "legal_tender_end_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl-currency-iso-amendment-178.pdf",
         "recheck_date": null,
-        "withdrawn_date": "2021-06-30",
         "iso_withdrawn": {"text": "2021-06", "from": "2021-06", "to": "2021-06", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "CUBA", "numeric": "931", "text": "2021-06"}
@@ -7523,7 +7401,6 @@
         "legal_tender_end": "2014-03-28",
         "legal_tender_end_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf",
         "recheck_date": null,
-        "withdrawn_date": "2014-03-28",
         "iso_withdrawn": {"text": "2014-03", "from": "2014-03", "to": "2014-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "UNITED STATES", "numeric": "998", "text": "2014-03"}
@@ -7546,7 +7423,6 @@
         "legal_tender_end": "2025-06-30",
         "legal_tender_end_source": "https://www.caribbean-guilder.com/faq",
         "recheck_date": null,
-        "withdrawn_date": "2025-06-30",
         "iso_withdrawn": {"text": "2025-03", "from": "2025-03", "to": "2025-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "CURAÇAO", "numeric": "532", "text": "2025-03"},
@@ -7555,7 +7431,7 @@
         ],
         "replaced_by": "XCG",
         "conversion_rate": 1.0,
-        "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2025-03 for CURAÇAO and for SINT MAARTEN (DUTCH PART); an earlier entry for NETHERLANDS ANTILLES reads 2010-10. Replaced by the Caribbean Guilder (XCG), legal tender as of 31 March 2025. Centrale Bank van Curaçao en Sint Maarten: \"The two currencies will co-circulate for 3 months as of March 31, 2025.\" \"This means that you can make cash payments in NAf until June 30, 2025.\" \"The exchange rate between the Netherlands-Antillean guilder and the Caribbean guilder is 1:1.\" withdrawn_date is that last day of cash payment; List Three's month is the introduction of XCG. ANG can still be exchanged at the CBCS until 31 March 2055."
+        "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2025-03 for CURAÇAO and for SINT MAARTEN (DUTCH PART); an earlier entry for NETHERLANDS ANTILLES reads 2010-10. Replaced by the Caribbean Guilder (XCG), legal tender as of 31 March 2025. Centrale Bank van Curaçao en Sint Maarten: \"The two currencies will co-circulate for 3 months as of March 31, 2025.\" \"This means that you can make cash payments in NAf until June 30, 2025.\" \"The exchange rate between the Netherlands-Antillean guilder and the Caribbean guilder is 1:1.\" legal_tender_end is that last day of cash payment; List Three's month is the introduction of XCG. ANG can still be exchanged at the CBCS until 31 March 2055."
       },
       {
         "code": "XEU",
@@ -7571,7 +7447,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1999-01", "from": "1999-01", "to": "1999-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "EUROPEAN MONETARY CO-OPERATION FUND (EMCF)", "numeric": "954", "text": "1999-01"}
@@ -7595,7 +7470,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2006-10", "from": "2006-10", "to": "2006-10", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ZZ01_Gold-Franc", "numeric": null, "text": "2006-10"}
@@ -7619,7 +7493,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2013-11", "from": "2013-11", "to": "2013-11", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ZZ05_UIC-Franc", "numeric": null, "text": "2013-11"}
@@ -7643,7 +7516,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "1999-11", "from": "1999-11", "to": "1999-11", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ZZ02_RINET Funds Code", "numeric": null, "text": "1999-11"}
@@ -7666,7 +7538,6 @@
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
-        "withdrawn_date": null,
         "iso_withdrawn": {"text": "2005-10", "from": "2005-10", "to": "2005-10", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "AZERBAIJAN", "numeric": "945", "text": "2005-10"}
@@ -7693,7 +7564,6 @@
     "legal_tender_end": null,
     "legal_tender_end_source": null,
     "recheck_date": "2027-06-30",
-    "withdrawn_date": null,
     "replaced_by": "EUR",
     "conversion_rate": 6.55957,
     "note": "Irrevocably fixed conversion rate to EUR per ECB Council Regulation (EC) No 2866/98. Pegged 1:1 to FRF."
@@ -7713,7 +7583,6 @@
     "legal_tender_end": null,
     "legal_tender_end_source": null,
     "recheck_date": "2027-06-30",
-    "withdrawn_date": null,
     "replaced_by": "ARP",
     "conversion_rate": 10000.0,
     "note": "Revalued at 10000:1 into the Peso Argentino (ARP) on 1983-06-01. Part of the Argentine currency chain: ARL → ARP → ARA → ARS."
@@ -7733,7 +7602,6 @@
     "legal_tender_end": null,
     "legal_tender_end_source": null,
     "recheck_date": "2027-06-30",
-    "withdrawn_date": null,
     "replaced_by": "ARL",
     "conversion_rate": 100.0,
     "note": "Revalued at 100:1 into the Peso Ley (ARL) on 1970-01-01. Predecessor of the Argentine currency chain: ARM → ARL → ARP → ARA → ARS."
@@ -7753,7 +7621,6 @@
     "legal_tender_end": null,
     "legal_tender_end_source": null,
     "recheck_date": "2027-06-30",
-    "withdrawn_date": null,
     "replaced_by": "MKD",
     "conversion_rate": 100.0,
     "note": "Replaced at 100:1 by the Macedonian Denar (MKD) on 1993-05-05."
@@ -7773,7 +7640,6 @@
     "legal_tender_end": null,
     "legal_tender_end_source": null,
     "recheck_date": "2027-06-30",
-    "withdrawn_date": null,
     "replaced_by": null,
     "conversion_rate": null,
     "note": "Revalued at 1000000:1 into the October Dinar on 1993-10-01. The October Dinar's code, YUO, was removed in v1.10.0 (no source for its existence), so replaced_by is null and conversion_rate is null."
@@ -7793,7 +7659,6 @@
     "legal_tender_end": null,
     "legal_tender_end_source": null,
     "recheck_date": "2027-06-30",
-    "withdrawn_date": null,
     "replaced_by": "MXN",
     "conversion_rate": 1000,
     "note": "The code MXN was reintroduced; this entry refers to the pre-1993 peso. Numeric code 484 was reused by MXN after the 1993 revaluation. Do not use numeric code as a unique key across active + withdrawn."

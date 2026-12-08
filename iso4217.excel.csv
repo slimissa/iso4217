@@ -180,7 +180,7 @@ ZWG,924,Zimbabwe Gold,2,ZiG,Zimbabwe,active,true,,,,,,,,,,,,,,Zimbabwe Gold
 ADP,020,Andorran Peseta,0,Pts,Andorra,withdrawn,false,,,,2003-07,2003-07,2003-07,,,2027-06-30,,2003-07,EUR,166.386,Andorran Peseta
 AFA,004,Afghan Afghani (old),2,؋,Afghanistan,withdrawn,false,,,,2003-01,2003-01,2003-01,,,2027-06-30,,2003-01,AFN,1000.0,Afghani
 ALK,008,Albanian Lek (old),0,L,Albania,withdrawn,false,,,,1989-12,1989-12,1989-12,,,2027-06-30,,1989-12,ALL,,Old Lek
-ANG,532,Netherlands Antillean Guilder,2,ƒ,Curaçao and Sint Maarten,withdrawn,false,,,,2025-03,2025-03,2025-03,2025-06-30,https://www.caribbean-guilder.com/faq,,2025-06-30,2025-03,XCG,1.0,Netherlands Antillean Guilder
+ANG,532,Netherlands Antillean Guilder,2,ƒ,Curaçao and Sint Maarten,withdrawn,false,,,,2025-03,2025-03,2025-03,2025-06-30,https://www.caribbean-guilder.com/faq,,,2025-03,XCG,1.0,Netherlands Antillean Guilder
 AOK,024,Angolan Kwanza (1977),0,Kz,Angola,withdrawn,false,,,,1991-03,1991-03,1991-03,,,2027-06-30,,1991-03,AON,,Kwanza
 AON,024,Angolan Novo Kwanza,0,Kz,Angola,withdrawn,false,,,,2000-02,2000-02,2000-02,,,2027-06-30,,2000-02,AOR,1000.0,New Kwanza
 AOR,982,Angolan Kwanza Reajustado,0,Kz,Angola,withdrawn,false,,,,2000-02,2000-02,2000-02,,,2027-06-30,,2000-02,AOA,1000000.0,Kwanza Reajustado
@@ -211,7 +211,7 @@ CHC,948,WIR Franc (electronic),2,CHC,Switzerland,withdrawn,false,,,,2004-11,2004
 CSD,891,Serbian Dinar (2003),2,CSD,Yugoslavia,withdrawn,false,,,,2006-10,2006-10,2006-10,,,2027-06-30,,2006-10,RSD,,Serbian Dinar
 CSJ,203,Czechoslovak Koruna (1993),2,Kčs,Czechoslovakia,withdrawn,false,,,,1989 to 1990,1989-01,1990-12,,,2027-06-30,,1990-12,CZK,,Krona A/53
 CSK,200,Czechoslovak Koruna,2,Kčs,Czechoslovakia,withdrawn,false,,,,1993-03,1993-03,1993-03,,,2027-06-30,,1993-03,CZK,,Koruna
-CUC,931,Cuban Convertible Peso,2,CUC$,Cuba,withdrawn,false,,,,2021-06,2021-06,2021-06,2021-06-30,https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl-currency-iso-amendment-178.pdf,,2021-06-30,2021-06,CUP,0.041666666666666664,Peso Convertible
+CUC,931,Cuban Convertible Peso,2,CUC$,Cuba,withdrawn,false,,,,2021-06,2021-06,2021-06,2021-06-30,https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl-currency-iso-amendment-178.pdf,,,2021-06,CUP,0.041666666666666664,Peso Convertible
 CYP,196,Cypriot Pound,2,£,Cyprus,withdrawn,false,,,,2008-01,2008-01,2008-01,,,2027-06-30,,2008-01,EUR,0.585274,Cyprus Pound
 DDM,278,East German Mark,0,M,German Democratic Republic,withdrawn,false,,,,1990-07 to 1990-09,1990-07,1990-09,,,2027-06-30,,1990-09,DEM,,Mark der DDR
 DEM,276,German Mark,2,DM,Germany,withdrawn,false,,,,2002-03,2002-03,2002-03,,,2027-06-30,,2002-03,EUR,1.95583,Deutsche Mark
@@ -283,7 +283,7 @@ TRL,792,Turkish Lira (old),0,TL,Turkey,withdrawn,false,,,,2005-12,2005-12,2005-1
 UAK,804,Ukrainian Karbovanets,2,UAK,Ukraine,withdrawn,false,,,,1996-09,1996-09,1996-09,,,2027-06-30,,1996-09,UAH,100000.0,Karbovanet
 UGS,800,Ugandan Shilling (old),0,UGS,Uganda,withdrawn,false,,,,1987-05,1987-05,1987-05,,,2027-06-30,,1987-05,UGX,100.0,Uganda Shilling
 UGW,800,"Ugandan Shilling (old, alternative)",0,UGW,Uganda,withdrawn,false,,,,1989 to 1990,1989-01,1990-12,,,2027-06-30,,1990-12,UGX,100.0,Old Shilling
-USS,998,US Dollar (same day),2,USS,United States,withdrawn,false,,,,2014-03,2014-03,2014-03,2014-03-28,https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf,,2014-03-28,2014-03,USD,1.0,US Dollar (Same day)
+USS,998,US Dollar (same day),2,USS,United States,withdrawn,false,,,,2014-03,2014-03,2014-03,2014-03-28,https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf,,,2014-03,USD,1.0,US Dollar (Same day)
 UYN,858,Uruguayan Peso (old),2,UYN,Uruguay,withdrawn,false,,,,1989-12,1989-12,1989-12,,,2027-06-30,,1989-12,UYP,1000.0,Old Uruguay Peso
 UYP,858,Uruguayan New Peso,0,UYP,Uruguay,withdrawn,false,,,,1993-03,1993-03,1993-03,,,2027-06-30,,1993-03,UYU,1000.0,Uruguayan Peso
 VEB,862,Venezuelan Bolívar (old),2,Bs,Venezuela,withdrawn,false,,,,2008-01,2008-01,2008-01,,,2027-06-30,,2008-01,VEF,1000.0,Bolivar

@@ -134,8 +134,9 @@ class TestHistoricalNonIso:
     @pytest.mark.parametrize("code", sorted(HISTORICAL))
     def test_no_day_without_an_issuer_source(self, code):
         rec = HISTORICAL[code]
-        assert (rec["legal_tender_end"], rec["legal_tender_end_source"], rec["withdrawn_date"], rec["recheck_date"]) == (
-            None, None, None, "2027-06-30")
+        assert (rec["legal_tender_end"], rec["legal_tender_end_source"], rec["recheck_date"]) == (
+            None, None, "2027-06-30")
+        assert "withdrawn_date" not in rec  # removed in 2.0.0
 
     @pytest.mark.parametrize("code", sorted(HISTORICAL))
     def test_each_carries_no_iso_claim(self, code):
@@ -187,8 +188,7 @@ class TestAYM:
 
     def test_what_list_three_does_not_give_is_null(self):
         aym = WITHDRAWN["AYM"]
-        for field in ("minor_units", "replaced_by", "conversion_rate", "legal_tender_end", "legal_tender_end_source",
-                      "withdrawn_date"):
+        for field in ("minor_units", "replaced_by", "conversion_rate", "legal_tender_end", "legal_tender_end_source"):
             assert aym[field] is None, field
         assert aym["recheck_date"] == "2027-06-30"
         assert "no minor unit and no replacement" in aym["note"]

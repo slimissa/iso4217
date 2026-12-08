@@ -10,7 +10,8 @@ or a SIX amendment, per ADR 0018's source table):
   ANG 2025-06-30  Centrale Bank van Curaçao en Sint Maarten: "you can make cash payments in NAf until June 30, 2025."
 
 Every other withdrawn record: legal_tender_end null, legal_tender_end_source null, recheck_date 2027-06-30 (the sourcing
-batches' deadline). withdrawn_date is the deprecated alias of legal_tender_end.
+batches' deadline). withdrawn_date, its deprecated alias, is removed in 2.0.0 (owner decision O2): consumers read
+legal_tender_end.
 """
 from __future__ import annotations
 
@@ -35,7 +36,6 @@ def test_a_sourced_day_is_kept_with_its_source(code):
     rec = WITHDRAWN[code]
     day, source = SOURCED[code]
     assert (rec["legal_tender_end"], rec["legal_tender_end_source"], rec["recheck_date"]) == (day, source, None)
-    assert rec["withdrawn_date"] == day
 
 
 def test_cucs_day_cites_amendment_178_and_its_rate_the_gaceta():
@@ -53,11 +53,12 @@ def test_no_other_record_has_a_day():
 def test_an_unsourced_day_is_null_with_a_recheck_date(code):
     rec = WITHDRAWN[code]
     assert (rec["legal_tender_end"], rec["legal_tender_end_source"], rec["recheck_date"]) == (None, None, RECHECK)
-    assert rec["withdrawn_date"] is None
 
 
-def test_withdrawn_date_is_the_alias_everywhere():
-    assert all(r["withdrawn_date"] == r["legal_tender_end"] for r in WITHDRAWN.values())
+def test_the_alias_withdrawn_date_is_gone():
+    # 2.0.0 C0 (owner decision O2): removed in the release that introduces legal_tender_end, not one release later.
+    assert [c for c, r in WITHDRAWN.items() if "withdrawn_date" in r] == []
+    assert [r["code"] for r in REGISTRY["historical_non_iso"] if "withdrawn_date" in r] == []
 
 
 def test_every_record_has_the_three_keys():

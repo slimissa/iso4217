@@ -31,7 +31,7 @@ current code: EUR, IDR, ...) are not touched; tests/test_six_list_three_parity.p
 `code_lifetime.from` is never touched.
 
 Nothing else changes. The file is not re-serialised: the two fields are written as text right after each record's
-`withdrawn_date` line, in the file's own style (`iso_withdrawn` on one line, like `code_lifetime`; one line per entry), and
+`recheck_date` line (until 2.0.0 the `withdrawn_date` line that followed it), in the file's own style (`iso_withdrawn` on one line, like `code_lifetime`; one line per entry), and
 any earlier copy of them is replaced. `--check` builds the same text and compares it byte for byte, so a hand edit of either
 field, or of the fixture without a re-fill, fails.
 
@@ -112,7 +112,7 @@ def _dump(value) -> str:
 
 
 def render_fields(fields: dict) -> str:
-    """The lines inserted after `withdrawn_date`, each ending in ',\\n' (withdrawn_date is never a record's last key)."""
+    """The lines inserted after `recheck_date`, each ending in ',\\n' (recheck_date is never a record's last key)."""
     entries = ",\n".join("          " + _dump(e) for e in fields["iso_entries"])
     return (f'        "iso_withdrawn": {_dump(fields["iso_withdrawn"])},\n'
             f'        "iso_entries": [\n{entries}\n        ],\n')
@@ -134,9 +134,10 @@ def fill(text: str, derived: dict[str, dict]) -> str:
         registry_codes.add(code)
         if code not in derived:
             return block
-        anchor = re.search(r'        "withdrawn_date": (?:"[^"\n]*"|null),\n', block)
+        # 2.0.0 C0: after recheck_date, the line withdrawn_date (removed in 2.0.0) used to follow.
+        anchor = re.search(r'        "recheck_date": (?:"[^"\n]*"|null),\n', block)
         if anchor is None:
-            raise Fatal(f"{code}: no '\"withdrawn_date\": \"...\",' line to write after")
+            raise Fatal(f"{code}: no '\"recheck_date\": \"...\",' line to write after")
         block = block[:anchor.end()] + render_fields(derived[code]) + block[anchor.end():]
         return _set_lifetime_to(block, code, derived[code]["iso_withdrawn"]["to"], "        ")
 

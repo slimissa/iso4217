@@ -106,15 +106,16 @@ class TestTheCommittedData:
 
     def test_the_fill_never_sets_a_day(self):
         # The fill writes ISO's month beside the other fields and never a day: A1 changed none of them, and since A2
-        # (ADR 0018) FRF's withdrawn_date is null, as no issuer source states the day. Since A3 (ADR 0006 amended) the
+        # (ADR 0018) FRF's legal_tender_end is null, as no issuer source states the day. Since A3 (ADR 0006 amended) the
         # fill also writes code_lifetime.to, and it is ISO's month too.
         frf = WITHDRAWN["FRF"]
-        assert (frf["withdrawn_date"], frf["legal_tender_end"], frf["code_lifetime"]["to"], frf["conversion_rate"]) == (
-            None, None, "2002-03", 6.55957)
+        assert (frf["legal_tender_end"], frf["code_lifetime"]["to"], frf["conversion_rate"]) == (
+            None, "2002-03", 6.55957)
 
-    def test_the_fields_sit_right_after_withdrawn_date_in_the_files_style(self):
-        # A null withdrawn_date (ADR 0018) is an anchor too.
-        assert ('        "withdrawn_date": null,\n        "iso_withdrawn": {"text": "2002-03", "from": "2002-03", '
+    def test_the_fields_sit_right_after_recheck_date_in_the_files_style(self):
+        # 2.0.0: after recheck_date, the line withdrawn_date (removed) used to follow; a null recheck_date (CUC, USS,
+        # ANG) is an anchor too.
+        assert ('        "recheck_date": "2027-06-30",\n        "iso_withdrawn": {"text": "2002-03", "from": "2002-03", '
                 '"to": "2002-03", "list_published": "2026-01-01"},\n        "iso_entries": [\n'
                 '          {"entity": "ANDORRA", "numeric": "250", "text": "2002-03"},\n') in REGISTRY_TEXT
 

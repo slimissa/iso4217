@@ -1,6 +1,7 @@
 """ADR 0018 (Accepted 2026-11-29), additive half (v1.10.0 session A1): schema 1.5.0 adds the withdrawn record's new fields
 as optional, and defines the empty `historical_non_iso` section. A2 (v1.10.0): nullable withdrawn_date and
-conversion_rate, and `historical_non_iso` at the top level.
+conversion_rate, and `historical_non_iso` at the top level. 2.0.0 C0: withdrawn_date is removed (owner decision O2, ADR 0018
+decision 3 as amended); a record that still carries it is refused.
 
 Every new field is checked both ways: a well-formed value validates, and each malformed one is refused. tools/validate.py
 runs jsonschema's Draft7Validator without a format checker, so every date here also carries a pattern.
@@ -20,7 +21,7 @@ REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
 VALIDATOR = jsonschema.Draft7Validator(SCHEMA)  # as tools/validate.py builds it
 WITHDRAWN_PROPS = SCHEMA["definitions"]["withdrawnCurrency"]["properties"]
 NEW_FIELDS = ("iso_withdrawn", "iso_entries", "legal_tender_end", "legal_tender_end_source", "recheck_date")
-OLD_FIELDS = ("withdrawn_date", "conversion_rate", "code_lifetime")
+OLD_FIELDS = ("conversion_rate", "code_lifetime")
 
 
 def _with_record(**fields) -> dict:
@@ -68,17 +69,39 @@ class TestTheNewFieldsAreRequired:
     def test_the_old_fields_are_untouched_and_still_required(self, field):
         assert field in SCHEMA["definitions"]["withdrawnCurrency"]["required"]
 
-    # A1 pinned the old definitions unchanged; A2 (v1.10.0) makes both nullable, as ADR 0018 says.
-    @pytest.mark.parametrize("field, value", [("withdrawn_date", None), ("conversion_rate", None),
-                                              ("withdrawn_date", "2002-02-28"), ("conversion_rate", 6.55957)])
-    def test_withdrawn_date_and_conversion_rate_take_a_value_or_null(self, field, value):
+    # A1 pinned the old definitions unchanged; A2 (v1.10.0) made withdrawn_date and conversion_rate nullable, as ADR
+    # 0018 says; 2.0.0 C0 removes withdrawn_date (below).
+    @pytest.mark.parametrize("field, value", [("conversion_rate", None), ("conversion_rate", 6.55957)])
+    def test_conversion_rate_can_take_a_value_or_null(self, field, value):
         assert _errors(_with_record(**{field: value})) == []
 
-    @pytest.mark.parametrize("field, value", [("withdrawn_date", "2002-02"), ("withdrawn_date", ""),
-                                              ("conversion_rate", 0), ("conversion_rate", -1.0),
+    @pytest.mark.parametrize("field, value", [("conversion_rate", 0), ("conversion_rate", -1.0),
                                               ("conversion_rate", "1.0")])
     def test_a_null_is_not_a_licence_for_anything_else(self, field, value):
         assert _errors(_with_record(**{field: value}))
+
+
+class TestWithdrawnDateIsRemoved:
+    """2.0.0 C0 (owner decision O2): the deprecated alias of legal_tender_end is gone, in one breaking release."""
+
+    @pytest.mark.parametrize("definition", ["withdrawnCurrency", "historicalNonIsoCurrency"])
+    def test_it_is_no_property_and_not_required(self, definition):
+        d = SCHEMA["definitions"][definition]
+        assert "withdrawn_date" not in d["properties"] and "withdrawn_date" not in d["required"]
+        assert d.get("additionalProperties") is False
+
+    @pytest.mark.parametrize("value", [None, "2002-02-28"])
+    def test_a_withdrawn_record_still_carrying_it_is_refused(self, value):
+        assert any("withdrawn_date" in m for m in _errors(_with_record(withdrawn_date=value)))
+
+    def test_a_historical_record_still_carrying_it_is_refused(self):
+        doc = copy.deepcopy(REGISTRY)
+        doc["historical_non_iso"][0]["withdrawn_date"] = None
+        assert any("withdrawn_date" in m for m in _errors(doc))
+
+    def test_no_record_carries_it(self):
+        recs = REGISTRY["currencies"]["withdrawn"] + REGISTRY["historical_non_iso"]
+        assert [r["code"] for r in recs if "withdrawn_date" in r] == []
 
 
 class TestIsoWithdrawn:
@@ -147,7 +170,7 @@ class TestHistoricalNonIso:
             "entity": "Mexico", "synthetic": True, "iso_equivalent": "MXP",
             "origin": {"text": "synthetic identifier (ADR 0001)", "source": "https://example.org/adr-0001"},
             "legal_tender_end": None, "legal_tender_end_source": None, "recheck_date": "2027-06-30",
-            "withdrawn_date": None, "replaced_by": "MXN", "conversion_rate": 1000,
+            "replaced_by": "MXN", "conversion_rate": 1000,
             "code_lifetime": {"from": None, "to": "1993-01-01"}}
 
     def _doc(self, *records):

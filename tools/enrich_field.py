@@ -8,7 +8,7 @@ Four modes, each adding one field to the appropriate entries:
                    ADR 0003 Amendment 1) + default "circulating".
   numeric_reused   Derived: true if numeric also on a withdrawn entry.
   source_url       Derived: URL from note, or ISO OBP default.
-  code_lifetime    Derived: to = withdrawn_date, from = null unless known.
+  code_lifetime    Derived: to = iso_withdrawn.to (List Three's month), from = null unless known.
 
 Every mode is idempotent: running twice produces no diff. Formatting is
 preserved via targeted string insertion, not json.dump. This matters

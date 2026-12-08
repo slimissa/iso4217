@@ -1803,7 +1803,7 @@
           "minor_units": 2,
           "replaced_by": "CUP",
           "conversion_rate": 0.041666666666666664,
-          "withdrawn_date": "2021-06-30",
+          "withdrawn_date": null,
           "legal_tender_end": "2021-06-30",
           "legal_tender_end_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl-currency-iso-amendment-178.pdf",
           "recheck_date": null,

@@ -548,7 +548,9 @@ def apply_changes(registry: Dict, report: UpdateReport, interactive: bool = True
             for i, c in enumerate(active):
                 if c["code"] == change.code:
                     moved = active.pop(i)
-                    moved["withdrawn_date"] = str(datetime.now(timezone.utc).date())  # UTC, matching the freshness checks and release.sh
+                    # 2.0.0: no withdrawn_date (removed). The amendment's date is not the last legal-tender day, and
+                    # ADR 0018 forbids a placeholder: legal_tender_end stays null until an issuer source gives it.
+                    moved["legal_tender_end"] = None
                     moved["replaced_by"] = ""
                     moved["conversion_rate"] = 0
                     moved["note"] = f"Withdrawn per ISO 4217 amendment. {change.note}"

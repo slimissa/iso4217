@@ -79,8 +79,8 @@ PROV = "tools/check_provenance.py"
 ENFORCE_T = "tests/test_adr0018_enforcement.py"
 ADR18 = "docs/decisions/withdrawal-dates.md"
 A178 = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl-currency-iso-amendment-178.pdf"
-FRF_LTE = '        "entity": "France",\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,\n        "recheck_date": "2027-06-30",\n        "withdrawn_date": null,\n        "iso_withdrawn": {"text": "2002-03"'
-ATS_LTE = '        "entity": "Austria",\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,\n        "recheck_date": "2027-06-30",\n        "withdrawn_date": null,'
+FRF_LTE = '        "entity": "France",\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,\n        "recheck_date": "2027-06-30",\n        "iso_withdrawn": {"text": "2002-03"'
+ATS_LTE = '        "entity": "Austria",\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,\n        "recheck_date": "2027-06-30",\n'
 RATE_NULL = '        "conversion_rate": {\n          "oneOf": [\n            {"type": "null"},\n'
 MKD_REUSED = '"code": "MKD",\n        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:MKD",\n        "numeric_reused": false,'
 
@@ -246,11 +246,11 @@ MUTANTS = [
       [(VALIDATE, '        for claim in ("iso_withdrawn", "iso_entries", "source_url"):', "        for claim in ():")],
       LOADERS_T, "each_rule"),
     M("B08-day-derived-from-the-month", "b03", "FRF gets 2002-03-31, the last day of ISO's month, with no source",
-      [(REG, FRF_LTE, FRF_LTE.replace('"legal_tender_end": null,', '"legal_tender_end": "2002-03-31",')
-                             .replace('"withdrawn_date": null,', '"withdrawn_date": "2002-03-31",'))],
+      [(REG, FRF_LTE, FRF_LTE.replace('"legal_tender_end": null,', '"legal_tender_end": "2002-03-31",'))],
       ENFORCE_T, "no_day_is_derived"),
-    M("B09-alias-out-of-step", "b03", "ATS keeps its old withdrawn_date while legal_tender_end is null",
-      [(REG, ATS_LTE, ATS_LTE.replace('"withdrawn_date": null,', '"withdrawn_date": "1999-01-01",'))],
+    # Since 2.0.0 C0 the alias is gone (owner decision O2); the mutant brings it back, with its old day.
+    M("B09-alias-out-of-step", "b03", "ATS carries the removed withdrawn_date again, with its old day",
+      [(REG, ATS_LTE, ATS_LTE + '        "withdrawn_date": "1999-01-01",\n')],
       LTE_T, "alias"),
     M("B10-cuc-day-cites-the-gaceta", "b03", "CUC's day cites the Gaceta, which states no day",
       [(REG, '"legal_tender_end_source": "' + A178 + '"', '"legal_tender_end_source": "https://www.gacetaoficial.gob.cu/"')],

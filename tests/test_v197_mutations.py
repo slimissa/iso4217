@@ -146,8 +146,9 @@ MUTANTS = [
     M("Y01-cuc-rate-stored-the-wrong-way-round", "b01", "conversion_rate is 24 (CUP per CUC), against the field's direction",
       [(REG, '"conversion_rate": 0.041666666666666664,', '"conversion_rate": 24.0,')],
       DATA_T, "TestCUC"),
-    M("Y02-cuc-day-derived-from-the-month", "b01", "withdrawn_date is List Three's month, made a day (2021-06-01)",
-      [(REG, '"withdrawn_date": "2021-06-30",', '"withdrawn_date": "2021-06-01",')],
+    # Y02, Z01, Z05: on legal_tender_end since 2.0.0 removed its alias withdrawn_date.
+    M("Y02-cuc-day-derived-from-the-month", "b01", "legal_tender_end is List Three's month, made a day (2021-06-01)",
+      [(REG, '"legal_tender_end": "2021-06-30",', '"legal_tender_end": "2021-06-01",')],
       DATA_T, "TestCUC"),
     M("Y03-cuc-stale-note-kept", "b01", "the moved record still says it is ISO-listed as active",
       [(REG, CUC_NOTE_START, '"note": "Still ISO-listed as active. ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2021-06. ISO 4217 amendment 178')],
@@ -169,8 +170,8 @@ MUTANTS = [
       [(PARSE, '    "CRC", "CUP", "CVE", "CZK",', '    "CRC", "CVE", "CZK",')],
       DATA_T, "TestTheCuratedActiveSet"),
     # -- the third v1.9.7 bundle: USS (c01), CW/SX in the allow-list and ANG -> XCG (c03), the source metadata (c04) --------
-    M("Z01-uss-day-derived-from-the-month", "c01", "USS withdrawn_date is List Three's month, made a day (2014-03-01)",
-      [(REG, '"withdrawn_date": "2014-03-28",', '"withdrawn_date": "2014-03-01",')],
+    M("Z01-uss-day-derived-from-the-month", "c01", "USS legal_tender_end is List Three's month, made a day (2014-03-01)",
+      [(REG, '"legal_tender_end": "2014-03-28",', '"legal_tender_end": "2014-03-01",')],
       DATA_T, "TestUSS"),
     M("Z02-uss-replaced-by-the-next-day-code", "c01", "USS is said to be replaced by USN, not USD",
       [(REG, '"replaced_by": "USD",\n        "conversion_rate": 1.0,\n        "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2014-03.',
@@ -186,11 +187,12 @@ MUTANTS = [
         '      "category": "allow-list-with-reason",\n      "reason": "funds code",\n      "source": "registry USS"\n    },\n'
         '    {\n      "country": "UY",\n      "currency": "UYI",')],
       "python3 tools/check_country_codes.py --membership", kind="shell"),
-    M("Z05-ang-day-derived-from-the-month", "c03", "ANG withdrawn_date is List Three's month, made a day (2025-03-31)",
-      [(REG, '"withdrawn_date": "2025-06-30",', '"withdrawn_date": "2025-03-31",')],
+    M("Z05-ang-day-derived-from-the-month", "c03", "ANG legal_tender_end is List Three's month, made a day (2025-03-31)",
+      [(REG, '"legal_tender_end": "2025-06-30",', '"legal_tender_end": "2025-03-31",')],
       DATA_T, "TestANG"),
     M("Z06-ang-stale-note-kept", "c03", "the moved ANG record still says XCG is not yet active",
-      # Anchored on replaced_by since v1.10.0, when iso_withdrawn and iso_entries came to sit after withdrawn_date.
+      # Anchored on replaced_by since v1.10.0, when iso_withdrawn and iso_entries came to sit after withdrawn_date (after
+      # recheck_date since 2.0.0).
       [(REG, '"replaced_by": "XCG",\n        "conversion_rate": 1.0,\n        "note": "',
         '"replaced_by": "XCG",\n        "conversion_rate": 1.0,\n        "note": "To be replaced by the Caribbean Guilder (XCG) — not yet active. ')],
       DATA_T, "TestANG"),

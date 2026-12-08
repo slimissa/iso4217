@@ -468,7 +468,6 @@
         "minor_units_source",
         "symbol",
         "entity",
-        "withdrawn_date",
         "replaced_by",
         "conversion_rate",
         "source_url",
@@ -526,13 +525,6 @@
           "type": "string",
           "minLength": 2
         },
-        "withdrawn_date": {
-          "oneOf": [
-            {"type": "null"},
-            {"type": "string", "format": "date", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"}
-          ],
-          "description": "Deprecated alias of legal_tender_end (ADR 0018): the same day, or null where that is null. Removed in v2.0.0."
-        },
         "replaced_by": {
           "oneOf": [
             {"type": "null"},
@@ -573,7 +565,7 @@
                 {"type": "string", "format": "date", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"},
                 {"type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"}
               ],
-              "description": "End of the code's lifetime: a date (YYYY-MM-DD) or, since v1.10.0, a month (YYYY-MM) as ISO's List Three gives it. Equals withdrawn_date where withdrawn_date is set and `to` is a date (validate.py); ADR 0006 as amended in v1.10.0 decides its value."
+              "description": "End of the code's lifetime: a date (YYYY-MM-DD) or, since v1.10.0, a month (YYYY-MM) as ISO's List Three gives it. Equals legal_tender_end where that is set and `to` is a date (validate.py; until 2.0.0 its alias withdrawn_date); ADR 0006 as amended in v1.10.0 decides its value."
             }
           },
           "description": "The code's full valid range. from may be null. Required."
@@ -663,7 +655,7 @@
       "type": "object",
       "description": "ADR 0018: a code ISO never listed in List Three. Carries no iso_withdrawn and no iso.org source. Defined in schema 1.5.0; v1.10.0 moves the records here.",
       "required": ["code", "numeric", "name", "minor_units", "minor_units_source", "symbol", "entity", "synthetic", "iso_equivalent", "origin",
-                   "legal_tender_end", "legal_tender_end_source", "recheck_date", "withdrawn_date", "replaced_by",
+                   "legal_tender_end", "legal_tender_end_source", "recheck_date", "replaced_by",
                    "conversion_rate", "code_lifetime"],
       "additionalProperties": false,
       "properties": {
@@ -703,13 +695,6 @@
             }
           ],
           "description": "Where the code comes from (ADR 0018). Since v1.10.0 every record has one: a code Unicode CLDR lists cites CLDR at a pinned release tag; MXN_OLD cites ADR 0001; a code with no source for its existence was removed (owner decision O3)."
-        },
-        "withdrawn_date": {
-          "oneOf": [
-            {"type": "null"},
-            {"type": "string", "format": "date", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"}
-          ],
-          "description": "Deprecated alias of legal_tender_end, as on withdrawn records."
         },
         "code_lifetime": {
           "type": "object",

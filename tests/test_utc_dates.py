@@ -139,7 +139,7 @@ class TestSourceGuards:
     def test_every_utc_write_in_update_from_iso_says_why(self):
         lines = (TOOLS / "update_from_iso.py").read_text(encoding="utf-8").splitlines()
         writes = [l for l in lines if "datetime.now(timezone.utc)" in l]
-        assert len(writes) == 5            # meta.updated x2, last_verified, withdrawn_date, source_date
+        assert len(writes) == 4            # meta.updated x2, last_verified, source_date (withdrawn_date: removed in 2.0.0)
         for line in writes:
             assert "# UTC, matching the freshness checks and release.sh" in line
 

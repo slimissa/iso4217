@@ -619,7 +619,7 @@ def validate_withdrawn_currencies(withdrawn: List[Dict]) -> List[ValidationError
         prefix = f"currencies.withdrawn[{i}] ({code})"
 
         # Required fields
-        for field in ["code", "numeric", "name", "minor_units", "withdrawn_date", "replaced_by", "conversion_rate"]:
+        for field in ["code", "numeric", "name", "minor_units", "replaced_by", "conversion_rate"]:
             if field not in currency:
                 errors.append(ValidationError(
                     severity="error",
@@ -642,26 +642,27 @@ def validate_withdrawn_currencies(withdrawn: List[Dict]) -> List[ValidationError
                     suggestion="Conversion rate is units of this currency per 1 unit of replacement."
                 ))
 
-        # Withdrawn date is in the past
-        wd_date = currency.get("withdrawn_date", "")
-        if wd_date:
+        # The last legal-tender day is in the past (2.0.0: checked on legal_tender_end itself; its alias withdrawn_date,
+        # which this check read until then, is removed)
+        lte = currency.get("legal_tender_end") or ""
+        if lte:
             try:
-                wd = date.fromisoformat(wd_date)
-                if wd > datetime.now(timezone.utc).date():  # UTC, matching the freshness checks
+                end_day = date.fromisoformat(lte)
+                if end_day > datetime.now(timezone.utc).date():  # UTC, matching the freshness checks
                     errors.append(ValidationError(
                         severity="warning",
                         category="integrity",
-                        field=f"{prefix}.withdrawn_date",
+                        field=f"{prefix}.legal_tender_end",
                         code="FUTURE_WITHDRAWAL_DATE",
-                        message=f"Withdrawal date '{wd_date}' for {code} is in the future."
+                        message=f"Last legal-tender day '{lte}' for {code} is in the future."
                     ))
             except ValueError:
                 errors.append(ValidationError(
                     severity="error",
                     category="integrity",
-                    field=f"{prefix}.withdrawn_date",
+                    field=f"{prefix}.legal_tender_end",
                     code="INVALID_DATE",
-                    message=f"Withdrawal date '{wd_date}' for {code} is not valid ISO 8601."
+                    message=f"Last legal-tender day '{lte}' for {code} is not valid ISO 8601."
                 ))
 
         # Code format
@@ -1263,7 +1264,7 @@ def validate_v160_fields(registry: Dict) -> List[ValidationError]:
                         ))
 
             # 'to' must be a valid ISO date, or (since v1.10.0, ADR 0006 amended) a YYYY-MM month as List Three gives
-            # it; a date must equal withdrawn_date where that is set
+            # it; a date must equal legal_tender_end where that is set (until 2.0.0 its alias withdrawn_date)
             to = lifetime.get("to")
             if not isinstance(to, str):
                 errors.append(ValidationError(
@@ -1290,7 +1291,7 @@ def validate_v160_fields(registry: Dict) -> List[ValidationError]:
                         )
                     ))
                 else:
-                    wd = c.get("withdrawn_date")
+                    wd = c.get("legal_tender_end")
                     if isinstance(wd, str) and to != wd:
                         errors.append(ValidationError(
                             severity="error",
@@ -1299,7 +1300,7 @@ def validate_v160_fields(registry: Dict) -> List[ValidationError]:
                             code="CODE_LIFETIME_TO_MISMATCH",
                             message=(
                                 f"{code} code_lifetime.to='{to}' does not match "
-                                f"withdrawn_date='{wd}'."
+                                f"legal_tender_end='{wd}'."
                             )
                         ))
 
