@@ -16,12 +16,14 @@ name: Version and Hygiene
 #   - every push to main
 #   - every tag push (so a release tag is validated by the same rules)
 #   - every pull request
+#   - a manual run (workflow_dispatch), as validate.yml allows: on 2026-12-07 a failed run could not be re-run by hand
 
 on:
   push:
     branches: [main]
     tags: ['v*']
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read

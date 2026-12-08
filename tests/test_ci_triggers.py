@@ -39,3 +39,18 @@ class TestTriggersStillExist:
         assert re.search(r"(?m)^  push:\n    branches: \[main\]", ON_BLOCK)
         assert re.search(r"(?m)^  pull_request:\n    branches: \[main\]", ON_BLOCK)
         assert re.search(r"(?m)^  workflow_dispatch:", ON_BLOCK)
+
+    def test_version_and_hygiene_can_be_run_by_hand_too(self):
+        # 2026-12-07: a failed Version and Hygiene run could not be re-run by hand (2.0.0 C0, D8).
+        text = (WORKFLOWS / "version-and-hygiene.yml").read_text(encoding="utf-8")
+        on_block = text.split("\non:\n", 1)[1].split("\njobs:\n", 1)[0]
+        assert re.search(r"(?m)^  push:\n    branches: \[main\]\n    tags: \['v\*'\]", on_block)
+        assert re.search(r"(?m)^  pull_request:", on_block)
+        assert re.search(r"(?m)^  workflow_dispatch:", on_block)
+
+    def test_every_push_workflow_can_be_run_by_hand(self):
+        # A workflow that a push runs is one the release polls; each must be re-runnable without a new commit.
+        for path in WORKFLOWS.glob("*.yml"):
+            on_block = path.read_text(encoding="utf-8").split("\non:\n", 1)[1].split("\njobs:\n", 1)[0]
+            if re.search(r"(?m)^  push:", on_block):
+                assert re.search(r"(?m)^  workflow_dispatch:", on_block), path.name
