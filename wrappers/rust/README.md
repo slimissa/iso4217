@@ -208,7 +208,7 @@ println!("{} active currencies", all.len());
 let dem = registry.withdrawn("DEM").expect("DEM should exist");
 
 assert_eq!(dem.name, "German Mark");
-assert_eq!(dem.withdrawn_date, None); // no issuer document states the day yet (ADR 0018)
+assert_eq!(dem.legal_tender_end, None); // no issuer document states the day yet (ADR 0018)
 assert_eq!(dem.iso_withdrawn.as_ref().unwrap().to, "2002-03"); // what ISO's List Three says
 assert_eq!(dem.replaced_by.as_deref(), Some("EUR"));
 assert_eq!(dem.conversion_rate, Some(1.95583));
@@ -301,7 +301,6 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With `o
 | `.is_independent` | `Option<bool>` | Floats independently; `None` on List One's X-codes (v1.10.0), `Some(false)` where the entry has no field |
 | `.note` | `Option<String>` | Special case note |
 | `.countries` | `Vec<Country>` | Country references |
-| `.withdrawn_date` | `Option<String>` | Deprecated alias of `legal_tender_end` (v1.10.0) |
 | `.legal_tender_end` | `Option<String>` | Last legal-tender day an issuer source states, or `None` |
 | `.legal_tender_end_source` | `Option<String>` | URL of that issuer document |
 | `.recheck_date` | `Option<String>` | When a `None` `legal_tender_end` is looked at again |

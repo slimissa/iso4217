@@ -97,7 +97,7 @@ class RegistryDataError extends Error {
 }
 
 const STRING_FIELDS = ['numeric', 'symbol', 'entity', 'central_bank', 'pegged_to', 'peg_type', 'pegged_since', 'note',
-  'withdrawn_date', 'replaced_by', 'type', 'peg_mechanism', 'classification', 'source_url',
+  'replaced_by', 'type', 'peg_mechanism', 'classification', 'source_url',
   'legal_tender_end', 'legal_tender_end_source', 'recheck_date', 'iso_equivalent'];
 const NUMBER_FIELDS = ['peg_rate', 'peg_band_pct', 'conversion_rate'];
 const INTEGER_FIELDS = ['market_cap_rank'];
@@ -486,15 +486,6 @@ class Currency {
   }
 
   // -- Withdrawn properties -----------------------------------------------
-
-  /**
-   * Deprecated alias of legalTenderEnd (ADR 0018, v1.10.0): a sourced YYYY-MM-DD day, or null where no issuer document
-   * states the day, and for active currencies.
-   * @returns {string|null}
-   */
-  get withdrawnDate() {
-    return this._data.withdrawn_date || null;
-  }
 
   /** @returns {string|null} Replacement currency code, or null (active currencies; AYM, which List Three gives none) */
   get replacedBy() {

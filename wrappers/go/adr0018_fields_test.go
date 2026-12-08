@@ -43,7 +43,7 @@ func str(p *string) interface{} {
 func goFields(c *Currency) map[string]interface{} {
 	out := map[string]interface{}{
 		"minor_units": nil, "replaced_by": str(c.ReplacedBy), "conversion_rate": nil,
-		"withdrawn_date": str(c.WithdrawnDate), "legal_tender_end": str(c.LegalTenderEnd),
+		"legal_tender_end":        str(c.LegalTenderEnd),
 		"legal_tender_end_source": str(c.LegalTenderEndSource), "recheck_date": str(c.RecheckDate),
 		"iso_withdrawn_text": nil, "iso_withdrawn_to": nil, "code_lifetime_to": nil, "synthetic": nil,
 		"iso_equivalent": str(c.IsoEquivalent), "origin_text": nil, "origin_source": nil,

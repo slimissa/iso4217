@@ -51,7 +51,7 @@ from typing import (
 MAX_MINOR_UNITS = 36
 
 _STRING_FIELDS = ("numeric", "symbol", "entity", "central_bank", "pegged_to", "peg_type", "pegged_since", "note",
-                  "withdrawn_date", "replaced_by", "type", "peg_mechanism", "classification", "source_url",
+                  "replaced_by", "type", "peg_mechanism", "classification", "source_url",
                   "legal_tender_end", "legal_tender_end_source", "recheck_date", "iso_equivalent")
 _NUMBER_FIELDS = ("peg_rate", "peg_band_pct", "conversion_rate")
 _INTEGER_FIELDS = ("market_cap_rank",)
@@ -291,7 +291,7 @@ class Currency:
         is_independent: True if currency floats independently.
         note: Optional note for special cases.
         countries: List of country references with code, name, and relationship.
-        withdrawn_date: Withdrawal date for withdrawn currencies, or None.
+        legal_tender_end: Last legal-tender day, issuer-sourced, or None (withdrawn_date, its alias, removed in 2.0.0).
         replaced_by: Replacement currency code for withdrawn currencies, or None.
         conversion_rate: Official conversion rate for withdrawn currencies, or None.
         market_cap_rank: Market cap rank for crypto/stablecoins, or None.
@@ -482,14 +482,6 @@ class Currency:
         return [c for c in self.countries if c.get("relationship") == "adopting"]
 
     # -- Withdrawn properties -----------------------------------------------
-
-    @property
-    def withdrawn_date(self) -> Optional[str]:
-        """
-        Deprecated alias of legal_tender_end (ADR 0018, v1.10.0): a sourced YYYY-MM-DD day, or None where no issuer
-        document states the day, and for active currencies.
-        """
-        return self._data.get("withdrawn_date")
 
     @property
     def replaced_by(self) -> Optional[str]:

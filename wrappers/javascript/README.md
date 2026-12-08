@@ -193,7 +193,7 @@ const dem = registry.withdrawn('DEM');
 
 dem.code;              // "DEM"
 dem.name;              // "German Mark"
-dem.withdrawnDate;     // null: no issuer document states the day yet (ADR 0018)
+dem.legalTenderEnd;    // null: no issuer document states the day yet (ADR 0018)
 dem.isoWithdrawn.to;   // "2002-03": what ISO's List Three says
 dem.replacedBy;        // "EUR"
 dem.conversionRate;    // 1.95583
@@ -282,7 +282,6 @@ If you install via npm, the JSON is bundled with the package and found automatic
 | `.isPegged` | `boolean` | Convenience: `peggedTo !== null` |
 | `.note` | `string \| null` | Special case note |
 | `.countries` | `Array` | Country references |
-| `.withdrawnDate` | `string \| null` | Deprecated alias of `legalTenderEnd` (v1.10.0) |
 | `.legalTenderEnd` | `string \| null` | Last legal-tender day an issuer source states, or `null` |
 | `.legalTenderEndSource` | `string \| null` | URL of that issuer document |
 | `.recheckDate` | `string \| null` | When a `null` `legalTenderEnd` is looked at again |

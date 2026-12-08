@@ -102,8 +102,7 @@ type rawCurrency struct {
 	IsIndependent optBool      `json:"is_independent"`
 	Note          *string      `json:"note"`
 	Countries     []rawCountry `json:"countries"`
-	// Withdrawn fields
-	WithdrawnDate  *string  `json:"withdrawn_date"`
+	// Withdrawn fields (2.0.0: withdrawn_date removed; read LegalTenderEnd)
 	ReplacedBy     *string  `json:"replaced_by"`
 	ConversionRate *float64 `json:"conversion_rate"`
 	// Non-ISO fields
@@ -207,9 +206,6 @@ type Currency struct {
 	Note *string `json:"note"`
 	// Countries and territories where this currency is primary legal tender.
 	Countries []Country `json:"countries"`
-	// Deprecated alias of LegalTenderEnd (ADR 0018, v1.10.0): a sourced YYYY-MM-DD day, or nil where no issuer
-	// document states the day, and for active currencies.
-	WithdrawnDate *string `json:"withdrawn_date,omitempty"`
 	// Replacement currency code, or nil (active currencies; AYM, which List Three gives none).
 	ReplacedBy *string `json:"replaced_by,omitempty"`
 	// Official conversion rate, or nil where no source states one (ADR 0018: never a placeholder).
@@ -612,7 +608,7 @@ var ErrMalformedRegistry = errors.New("malformed registry data")
 const maxMinorUnits = 36
 
 var (
-	stringFields  = []string{"numeric", "symbol", "entity", "central_bank", "pegged_to", "peg_type", "pegged_since", "note", "withdrawn_date", "replaced_by", "type", "peg_mechanism", "classification", "source_url", "legal_tender_end", "legal_tender_end_source", "recheck_date", "iso_equivalent"}
+	stringFields  = []string{"numeric", "symbol", "entity", "central_bank", "pegged_to", "peg_type", "pegged_since", "note", "replaced_by", "type", "peg_mechanism", "classification", "source_url", "legal_tender_end", "legal_tender_end_source", "recheck_date", "iso_equivalent"}
 	numberFields  = []string{"peg_rate", "peg_band_pct", "conversion_rate"}
 	integerFields = []string{"market_cap_rank"}
 	booleanFields = []string{"is_independent", "numeric_reused", "synthetic"}
@@ -1073,7 +1069,6 @@ func newCurrency(raw rawCurrency) *Currency {
 		IsIndependent:        raw.IsIndependent.orDefault(false),
 		Note:                 raw.Note,
 		Countries:            convertCountries(raw.Countries),
-		WithdrawnDate:        raw.WithdrawnDate,
 		ReplacedBy:           raw.ReplacedBy,
 		ConversionRate:       raw.ConversionRate,
 		Type:                 raw.Type,

@@ -193,7 +193,7 @@ for units, count := range summary.MinorUnitsDistribution {
 dem := registry.Withdrawn("DEM")
 
 fmt.Println(dem.Name)                  // "German Mark"
-fmt.Println(dem.WithdrawnDate == nil)  // true: no issuer document states the day yet (ADR 0018)
+fmt.Println(dem.LegalTenderEnd == nil) // true: no issuer document states the day yet (ADR 0018)
 fmt.Println(dem.IsoWithdrawn.To)       // "2002-03": what ISO's List Three says
 fmt.Println(*dem.ReplacedBy)           // "EUR"
 fmt.Println(*dem.ConversionRate)       // 1.95583
@@ -316,7 +316,6 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With Go
 | `.IsIndependent` | `*bool` | Floats independently; nil on List One's X-codes (v1.10.0), false where the entry has no field |
 | `.Note` | `*string` | Special case note, or nil |
 | `.Countries` | `[]Country` | Country references |
-| `.WithdrawnDate` | `*string` | Deprecated alias of `LegalTenderEnd` (v1.10.0) |
 | `.LegalTenderEnd` | `*string` | Last legal-tender day an issuer source states, or nil |
 | `.LegalTenderEndSource` | `*string` | URL of that issuer document |
 | `.RecheckDate` | `*string` | When a nil `LegalTenderEnd` is looked at again |

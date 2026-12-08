@@ -107,8 +107,7 @@ struct RawCurrency {
     note: Option<String>,
     #[serde(default)]
     countries: Vec<RawCountry>,
-    // Withdrawn fields
-    withdrawn_date: Option<String>,
+    // Withdrawn fields (2.0.0: withdrawn_date removed; read legal_tender_end)
     replaced_by: Option<String>,
     conversion_rate: Option<f64>,
     // Non-ISO fields
@@ -254,9 +253,6 @@ pub struct Currency {
     pub note: Option<String>,
     /// Countries and territories where this currency is primary legal tender.
     pub countries: Vec<Country>,
-    /// Deprecated alias of `legal_tender_end` (ADR 0018, v1.10.0): a sourced YYYY-MM-DD day, or `None` where no
-    /// issuer document states the day, and for active currencies.
-    pub withdrawn_date: Option<String>,
     /// Replacement currency code, or `None` (active currencies; AYM, which List Three gives none).
     pub replaced_by: Option<String>,
     /// Official conversion rate, or `None` where no source states one (ADR 0018: never a placeholder).
@@ -642,7 +638,6 @@ impl From<RawCurrency> for Currency {
             is_independent: raw.is_independent,
             note: raw.note,
             countries: raw.countries.into_iter().map(Country::from).collect(),
-            withdrawn_date: raw.withdrawn_date,
             replaced_by: raw.replaced_by,
             conversion_rate: raw.conversion_rate,
             currency_type: raw.currency_type,
@@ -708,7 +703,7 @@ pub struct RegistrySummary {
 
 const MAX_MINOR_UNITS: i64 = 36;
 
-const STRING_FIELDS: [&str; 18] = [
+const STRING_FIELDS: [&str; 17] = [
     "numeric",
     "symbol",
     "entity",
@@ -717,7 +712,6 @@ const STRING_FIELDS: [&str; 18] = [
     "peg_type",
     "pegged_since",
     "note",
-    "withdrawn_date",
     "replaced_by",
     "type",
     "peg_mechanism",
@@ -2671,7 +2665,6 @@ mod adr0018_fields_fixture {
             "conversion_rate".into(),
             c.conversion_rate.map_or(Value::Null, |r| json!(r)),
         );
-        m.insert("withdrawn_date".into(), s(&c.withdrawn_date));
         m.insert("legal_tender_end".into(), s(&c.legal_tender_end));
         m.insert(
             "legal_tender_end_source".into(),

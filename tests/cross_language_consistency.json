@@ -1781,7 +1781,6 @@
       "minor_units",
       "replaced_by",
       "conversion_rate",
-      "withdrawn_date",
       "legal_tender_end",
       "legal_tender_end_source",
       "recheck_date",
@@ -1803,7 +1802,6 @@
           "minor_units": 2,
           "replaced_by": "CUP",
           "conversion_rate": 0.041666666666666664,
-          "withdrawn_date": null,
           "legal_tender_end": "2021-06-30",
           "legal_tender_end_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl-currency-iso-amendment-178.pdf",
           "recheck_date": null,
@@ -1825,7 +1823,6 @@
           "minor_units": null,
           "replaced_by": null,
           "conversion_rate": null,
-          "withdrawn_date": null,
           "legal_tender_end": null,
           "legal_tender_end_source": null,
           "recheck_date": "2027-06-30",
@@ -1847,7 +1844,6 @@
           "minor_units": 2,
           "replaced_by": "USD",
           "conversion_rate": null,
-          "withdrawn_date": null,
           "legal_tender_end": null,
           "legal_tender_end_source": null,
           "recheck_date": "2027-06-30",
@@ -1869,7 +1865,6 @@
           "minor_units": 2,
           "replaced_by": "MXN",
           "conversion_rate": 1000.0,
-          "withdrawn_date": null,
           "legal_tender_end": null,
           "legal_tender_end_source": null,
           "recheck_date": "2027-06-30",
@@ -1891,7 +1886,6 @@
           "minor_units": 2,
           "replaced_by": "EUR",
           "conversion_rate": 6.55957,
-          "withdrawn_date": null,
           "legal_tender_end": null,
           "legal_tender_end_source": null,
           "recheck_date": "2027-06-30",
@@ -1916,7 +1910,7 @@
       "amount": 1,
       "message": "AYM has no known minor unit"
     },
-    "vector_count": 103
+    "vector_count": 98
   },
   "x_codes": {
     "description": "List One's X-codes as active ISO codes (v1.10.0 B, ADR 0018 decision 1, ADR 0003 Amendment 1). Every record is found by currency() and active() only (non_iso() returns null for each), every field reads the registry's value (null as null; country_count is the length of countries), a currency without a symbol formats with its code in the symbol's place, and converting an amount whose minor unit List One gives as N.A. is an error. Read by the Python, JavaScript, Go and Rust suites.",

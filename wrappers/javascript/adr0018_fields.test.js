@@ -35,7 +35,6 @@ function fields(c) {
     minor_units: v(c.minorUnits),
     replaced_by: c.replacedBy,
     conversion_rate: c.conversionRate,
-    withdrawn_date: c.withdrawnDate,
     legal_tender_end: c.legalTenderEnd,
     legal_tender_end_source: c.legalTenderEndSource,
     recheck_date: c.recheckDate,

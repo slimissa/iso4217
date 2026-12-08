@@ -192,12 +192,6 @@ export declare class Currency {
 
   // -- Withdrawn properties (only present on withdrawn currencies) --------
 
-  /**
-   * Deprecated alias of `legalTenderEnd` (ADR 0018, v1.10.0): a sourced YYYY-MM-DD day, or `null` where no issuer
-   * document states the day, and for active currencies.
-   */
-  readonly withdrawnDate: string | null;
-
   /** Code of the replacement currency, or `null` (active currencies; AYM, which List Three gives none). */
   readonly replacedBy: string | null;
 

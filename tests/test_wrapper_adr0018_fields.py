@@ -31,7 +31,7 @@ def python_fields(c) -> dict:
     return {
         "minor_units": c.minor_units, "replaced_by": c.replaced_by,
         "conversion_rate": None if c.conversion_rate is None else float(c.conversion_rate),
-        "withdrawn_date": c.withdrawn_date, "legal_tender_end": c.legal_tender_end,
+        "legal_tender_end": c.legal_tender_end,
         "legal_tender_end_source": c.legal_tender_end_source, "recheck_date": c.recheck_date,
         "iso_withdrawn_text": iso.get("text"), "iso_withdrawn_to": iso.get("to"), "code_lifetime_to": life.get("to"),
         "synthetic": c.synthetic, "iso_equivalent": c.iso_equivalent,
@@ -62,7 +62,7 @@ class TestTheFixture:
         want = {
             "minor_units": source["minor_units"], "replaced_by": source.get("replaced_by"),
             "conversion_rate": None if source.get("conversion_rate") is None else float(source["conversion_rate"]),
-            "withdrawn_date": source.get("withdrawn_date"), "legal_tender_end": source.get("legal_tender_end"),
+            "legal_tender_end": source.get("legal_tender_end"),
             "legal_tender_end_source": source.get("legal_tender_end_source"),
             "recheck_date": source.get("recheck_date"), "iso_withdrawn_text": iso.get("text"),
             "iso_withdrawn_to": iso.get("to"), "code_lifetime_to": life.get("to"), "synthetic": source.get("synthetic"),
@@ -115,3 +115,30 @@ class TestEveryRunner:
     def test_the_cross_language_script_runs_the_python_and_javascript_runners(self):
         script = (ROOT / "tools" / "check_cross_language.sh").read_text(encoding="utf-8")
         assert "tests/test_wrapper_adr0018_fields.py" in script and "node adr0018_fields.test.js" in script
+
+
+class TestWithdrawnDateIsGone:
+    """2.0.0 C0 (owner decision O2): the deprecated alias of legal_tender_end leaves all four wrappers, the CLI and the
+    fixture in the release that introduces legal_tender_end. Consumers read legal_tender_end."""
+
+    ACCESSORS = {
+        "wrappers/python/iso4217.py": "def withdrawn_date",
+        "wrappers/javascript/index.js": "get withdrawnDate",
+        "wrappers/javascript/index.d.ts": "withdrawnDate",
+        "wrappers/go/iso4217.go": "WithdrawnDate",
+        "wrappers/rust/src/lib.rs": "pub withdrawn_date",
+        "wrappers/python/iso4217_cli.py": '"withdrawn_date",',
+    }
+
+    @pytest.mark.parametrize("path", sorted(ACCESSORS))
+    def test_no_wrapper_defines_it(self, path):
+        assert self.ACCESSORS[path] not in (ROOT / path).read_text(encoding="utf-8")
+
+    def test_the_python_currency_has_no_such_attribute(self):
+        cuc = CurrencyRegistry().currency("CUC")
+        assert not hasattr(cuc, "withdrawn_date")
+        assert cuc.legal_tender_end == "2021-06-30"
+
+    def test_the_fixture_has_no_such_vector(self):
+        assert "withdrawn_date" not in GROUP["fields"]
+        assert all("withdrawn_date" not in r["fields"] for r in GROUP["records"])

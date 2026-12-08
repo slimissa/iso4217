@@ -172,7 +172,7 @@ dem = registry.withdrawn("DEM")
 
 dem.code             # "DEM"
 dem.name             # "German Mark"
-dem.withdrawn_date   # None: no issuer document states the day yet (ADR 0018)
+dem.legal_tender_end # None: no issuer document states the day yet (ADR 0018)
 dem.iso_withdrawn["to"]  # "2002-03": what ISO's List Three says
 dem.replaced_by      # "EUR"
 dem.conversion_rate  # 1.95583
@@ -285,7 +285,6 @@ If you install via pip, the JSON is bundled with the package and found automatic
 | `.is_pegged` | `bool` | Convenience: `pegged_to is not None` |
 | `.note` | `str \| None` | Special case note |
 | `.countries` | `List[Dict]` | Country references |
-| `.withdrawn_date` | `str \| None` | Deprecated alias of `legal_tender_end` (v1.10.0) |
 | `.legal_tender_end` | `str \| None` | Last legal-tender day an issuer source states, or `None` |
 | `.legal_tender_end_source` | `str \| None` | URL of that issuer document |
 | `.recheck_date` | `str \| None` | When a `None` `legal_tender_end` is looked at again |
