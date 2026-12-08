@@ -21,7 +21,7 @@ This document exists because "canonical registry" is a claim, and claims about d
 | Eurozone irrevocable conversion rates | ECB Council Regulation (EC) No 2866/98 and successor regulations | Cross-checked against each member state's central bank announcement | Never (historical fact) |
 | Non-ISO cryptocurrencies | CoinGecko `/coins/markets` API endpoint | Manual review before commit | Weekly (manual, via `tools/refresh_market_caps.py`) |
 | Non-ISO stablecoins | Issuer's transparency page plus CoinGecko market-cap rank | Manual review before commit | Weekly (manual) |
-| ISO X-codes (precious metals, supranational and bond market units, XTS, XXX) | SIX ISO 4217 List One (v1.10.0: active, built from List One only; until v1.10.0 non_iso.commodities followed LBMA code conventions) | `tests/test_six_list_one_parity.py` | Each List One publication |
+| ISO X-codes (precious metals, supranational and bond market units, XTS, XXX) | SIX ISO 4217 List One (v1.10.0: active, built from List One only; until v1.10.0 non_iso.commodities followed LBMA code conventions). XAD also cites SIX ISO 4217 amendment 179 (02 May 2025, effective 12 May 2025), its `source_url`, which agrees with List One (2.0.0 C0) | `tests/test_six_list_one_parity.py`, `tests/test_xad_amendment_179.py` | Each List One publication |
 
 Every active and withdrawn currency entry traces to one of the rows above. The row that applies depends on which field is being verified — a currency's numeric code and its peg rate come from different sources and are verified independently.
 

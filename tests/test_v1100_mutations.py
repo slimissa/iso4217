@@ -422,10 +422,8 @@ MUTANTS = [
       "python3 tools/export_sql.py --check", kind="shell"),
     # d02: the classification values for the X-codes; funds follow List One's IsFund.
     M("D07-xad-not-a-fund", "d02", "XAD is classified supranational_unit though List One marks it IsFund=\"true\"",
-      [(REG, '        "code": "XAD",\n        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XAD",\n'
-             '        "numeric_reused": false,\n        "classification": "fund",',
-        '        "code": "XAD",\n        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XAD",\n'
-        '        "numeric_reused": false,\n        "classification": "supranational_unit",')],
+      [(REG, '        "numeric_reused": false,\n        "classification": "fund",\n        "numeric": "396",',
+        '        "numeric_reused": false,\n        "classification": "supranational_unit",\n        "numeric": "396",')],
       PARITY1, "fund_if_and_only_if"),
     M("D08-six-facts-loses-isfund", "d02", "six_facts.py writes is_fund false for every code",
       [(SIXF, '"is_fund": (entry.find("CcyNm").get("IsFund") if entry.find("CcyNm") is not None else None) == "true",',

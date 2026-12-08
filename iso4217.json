@@ -4459,7 +4459,7 @@
       },
       {
         "code": "XAD",
-        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XAD",
+        "source_url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl-currency-iso-amendment-179.pdf",
         "numeric_reused": false,
         "classification": "fund",
         "numeric": "396",
@@ -4472,7 +4472,7 @@
         "pegged_to": null,
         "is_independent": null,
         "countries": [],
-        "note": "ISO 4217 List One (2026-09-17) lists XAD as \"Arab Accounting Dinar\", numeric 396, minor units 2, under the entity \"ARAB MONETARY FUND\" and marks it IsFund=\"true\". Only List One's facts are recorded: it states no symbol, central bank, independence or country, so those are null or empty (ADR 0018 decision 1)."
+        "note": "ISO 4217 List One (2026-09-17) lists XAD as \"Arab Accounting Dinar\", numeric 396, minor units 2, under the entity \"ARAB MONETARY FUND\" and marks it IsFund=\"true\". Only List One's facts are recorded: it states no symbol, central bank, independence or country, so those are null or empty (ADR 0018 decision 1). SIX ISO 4217 amendment 179, dated 02 May 2025, added it effective 12 May 2025 to List One and to List Two (\"Fund Codes Registered with Agency\") as a fund currency code of the Arab Monetary Fund: \"Arab Monetary Fund  Arab Accounting Dinar  XAD  396  2\". The amendment and List One agree."
       },
       {
         "code": "XAG",
