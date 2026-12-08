@@ -1,6 +1,7 @@
 """
-v2.0.0 mutation sweep, sessions A1, A2, A3 (ADR 0018) and B (List One's X-codes): each fix has at least one mutant, and
-every mutant is killed by the guard named for it.
+2.0.0 mutation sweep, sessions A1, A2, A3 (ADR 0018), B (List One's X-codes) and C0 (one breaking release): each fix has at
+least one mutant, and every mutant is killed by the guard named for it. Until C0 this file was test_v1100_mutations.py, named
+for the release then planned (v1.10.0); the owner made it 2.0.0 on 2026-12-07.
 
 Items: a01 the ISO 3166 schema 1.1.0 detector, a02 the v1.14.1 re-vendor, a03 the schema's new optional fields, a04 the List
 Three facts, a05 the iso_withdrawn fill, a06 the List Three parity test. A2 items: b00 claims at the tag, b01 the nullable
@@ -10,7 +11,10 @@ A3 items ("nothing the registry knows is lost on the way out"): c01 the nullable
 CLDR origins and removals, c04 code_lifetime.to, c05 the exports, c06 the wrappers' ADR 0018 fields and historical_non_iso,
 c07 the provenance checks, c08 the docs. B items ("if ISO lists it, the registry lists it as ISO"): d01 the nullable symbol
 and format(), d02 the classification values and IsFund, d03 the eight X-codes moved to active, d04 the six added, d05 the
-x_codes fixture group, d06 the exact List One parity, d07 iso_name, d08 verified_against, d09 the docs.
+x_codes fixture group, d06 the exact List One parity, d07 iso_name, d08 verified_against, d09 the docs. C0 items ("one
+breaking release, said once, done once"): e01 manual runs of Version and Hygiene, e02 the offline checks, e03
+minor_units_source and the central-bank claim, e04 XFU's numeric and numeric_source, e05 XAD's amendment 179, e06 the
+removal of withdrawn_date from schema, data and tools, e07 from the exports, e08 from the wrappers, e09 the docs.
 
 Kinds: "pytest" (a test file, optionally -k), "shell" (a command run from the copy's root), "go" (go test -run in
 wrappers/go) and "cargo" (cargo test --lib with a name filter in wrappers/rust). The machinery is the v1.9.6
@@ -33,7 +37,7 @@ import pytest
 from test_gate_mutations import pristine, tree  # noqa: F401  (fixtures)
 
 PY = [sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider"]
-_CARGO_TARGET = Path(tempfile.gettempdir()) / "iso4217-v1100-mutation-cargo-target"
+_CARGO_TARGET = Path(tempfile.gettempdir()) / "iso4217-v200-mutation-cargo-target"
 
 
 @dataclass(frozen=True)
@@ -509,6 +513,120 @@ MUTANTS = [
       ENFORCE_T, "b_counts"),
 ]
 
+# Session C0 (e01 to e09)
+CI_TRIG_T = "tests/test_ci_triggers.py"
+V197_T = "tests/test_v197_mutations.py"
+OFFLINE_T = "tests/test_offline_runs.py"
+MUS_T = "tests/test_minor_units_source.py"
+NUMSRC_T = "tests/test_numeric_sources.py"
+XAD_T = "tests/test_xad_amendment_179.py"
+UTC_T = "tests/test_utc_dates.py"
+DOCS_T = "tests/test_v200_docs.py"
+A157 = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_157.pdf"
+A179 = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl-currency-iso-amendment-179.pdf"
+
+MUTANTS += [
+    # e01: Version and Hygiene can be re-run by hand.
+    M("E01-hygiene-not-runnable-by-hand", "e01", "version-and-hygiene.yml loses workflow_dispatch",
+      [(HYGIENE, "  pull_request:\n  workflow_dispatch:\n", "  pull_request:\n")],
+      CI_TRIG_T, "by_hand"),
+    # e02: no test needs the network.
+    M("E02-x03-control-networked-again", "e02", "X03's control runs the snapshot check without --offline, so it needs the network",
+      # The replacement is split so that this line is not itself a networked --check for the scan to find.
+      [(V197_T, 'vendor_iso3166.py --check --offline", kind="shell"', 'vendor_iso3166.py ' + '--check", kind="shell"')],
+      VENDOR_T, "networked"),
+    M("E03-offline-check-still-fetches", "e02", "--check --offline goes on to fetch the tag",
+      [(VENDOR, "    if args.offline:\n        print(f\"  offline: not compared", "    if False:\n        print(f\"  offline: not compared")],
+      VENDOR_T, "offline_check_passes"),
+    M("E04-offline-run-leaves-cargo-online", "e02", "ISO4217_OFFLINE=1 no longer sets CARGO_NET_OFFLINE",
+      [("tests/conftest.py", '    "CARGO_NET_OFFLINE": "true",\n', "")],
+      OFFLINE_T, "settings or subprocess"),
+    # e03: minor units answer to a source of their own; the central-bank claim is gone.
+    M("E05-central-bank-claimed-again", "e03", "verified_against names the central-bank websites again",
+      [(REG, '      "SIX ISO 4217 List One (published 2026-09-17)",',
+        '      "Central bank official websites for minor unit verification",\n      "SIX ISO 4217 List One (published 2026-09-17)",')],
+      MUS_T, "central_bank_claim"),
+    M("E06-iso-org-accepted-as-a-minor-unit-source", "e03", "check_provenance.py accepts an iso.org minor_units_source",
+      [(PROV, '    if "iso.org" in src:\n        return [f"{kind} {code}: minor_units_source points',
+        '    if False:\n        return [f"{kind} {code}: minor_units_source points')],
+      MUS_T, "bad_source"),
+    M("E07-a-withdrawn-record-without-minor-units-source", "e03", "ATS has no minor_units_source key",
+      [(REG, '"name": "Austrian Schilling",\n        "iso_name": "Schilling",\n        "minor_units": 2,\n        "minor_units_source": null,\n',
+        '"name": "Austrian Schilling",\n        "iso_name": "Schilling",\n        "minor_units": 2,\n')],
+      "python3 tools/validate.py", kind="shell"),
+    # e04: XFU has no ISO numeric (amendment 157); XFO and XRE are marked; numeric_reused follows the tool.
+    M("E08-xfu-numeric-back", "e04", "XFU carries 956 again, citing amendment 157",
+      [(REG, '        "numeric": null,\n        "numeric_source": "' + A157 + '",',
+        '        "numeric": "956",\n        "numeric_source": "' + A157 + '",')],
+      NUMSRC_T, "xfu"),
+    M("E09-xbb-still-reused", "e04", "XBB keeps numeric_reused true after XFU gave up 956",
+      [(REG, '        "code": "XBB",\n        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XBB",\n        "numeric_reused": false,',
+        '        "code": "XBB",\n        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XBB",\n        "numeric_reused": true,')],
+      "python3 tools/enrich_field.py --field numeric_reused --check", kind="shell"),
+    M("E10-enrich-cannot-correct-a-set-value", "e04", "enrich_field.py's write path leaves a wrong value already set",
+      [(ENRICH, '            if entry["numeric_reused"] != reused:\n                text = rewrite_active_field(',
+        '            if False:\n                text = rewrite_active_field(')],
+      NUMSRC_T, "write_path"),
+    M("E11-sql-writes-an-empty-numeric", "e04", "export_sql.py writes '' for XFU's null numeric",
+      [(ESQL, '        f"{text(row.numeric_code)}, "', '        f"\'{esc(row.numeric_code or \'\')}\', "')],
+      "python3 tools/export_sql.py --check", kind="shell"),
+    M("E12-null-numeric-needs-no-source", "e04", "the schema accepts a null numeric with no numeric_source",
+      [(SCHEMA, '"then": {"required": ["numeric_source"], "properties": {"numeric_source": {"type": "string"}}}', '"then": {}')],
+      NUMSRC_T, "requires_a_source"),
+    # e05: XAD cites amendment 179.
+    M("E13-xad-cites-iso-org-again", "e05", "XAD's source_url is the iso.org page again",
+      [(REG, '        "code": "XAD",\n        "source_url": "' + A179 + '",',
+        '        "code": "XAD",\n        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XAD",')],
+      XAD_T, "source_url"),
+    # e06: withdrawn_date is gone from the schema, the data and the tools.
+    M("E14-schema-takes-withdrawn-date-back", "e06", "withdrawnCurrency defines withdrawn_date again",
+      [(SCHEMA, '"entity": {\n          "type": "string",\n          "minLength": 2\n        },\n        "replaced_by": {',
+        '"entity": {\n          "type": "string",\n          "minLength": 2\n        },\n        "withdrawn_date": {"type": ["string", "null"]},\n        "replaced_by": {')],
+      SCHEMA_T, "WithdrawnDateIsRemoved"),
+    M("E15-fill-anchors-on-the-removed-field", "e06", "fill_iso_withdrawn.py writes after a withdrawn_date line again",
+      [(FILL, """anchor = re.search(r'        "recheck_date": """, """anchor = re.search(r'        "withdrawn_date": """)],
+      "python3 tools/fill_iso_withdrawn.py --check", kind="shell"),
+    M("E16-update-tool-writes-a-placeholder-day", "e06", "update_from_iso.py dates a moved code with today again",
+      [("tools/update_from_iso.py", '                    moved["legal_tender_end"] = None\n',
+        '                    moved["withdrawn_date"] = str(datetime.now(timezone.utc).date())  # UTC, matching the freshness checks and release.sh\n')],
+      UTC_T, "update_from_iso"),
+    # e07: the exports drop the column.
+    M("E17-dialect-check-expects-the-column", "e07", "check_sql_dialects.py expects withdrawn_date again",
+      [(DIALECTS, '"legal_tender_end_source", "recheck_date", "code_lifetime_to", "replaced_by", "conversion_rate")',
+        '"legal_tender_end_source", "recheck_date", "withdrawn_date", "code_lifetime_to", "replaced_by", "conversion_rate")')],
+      "python3 tools/check_sql_dialects.py", kind="shell"),
+    M("E18-parquet-keeps-the-column", "e07", "export_parquet.py's schema still declares withdrawn_date",
+      [(EPQ, '        pa.field("recheck_date", pa.date32(), nullable=True),\n',
+        '        pa.field("recheck_date", pa.date32(), nullable=True),\n        pa.field("withdrawn_date", pa.date32(), nullable=True),\n')],
+      "python3 tools/export_parquet.py --check", kind="shell"),
+    # e08: the wrappers drop it.
+    M("E19-python-alias-back", "e08", "the Python Currency has withdrawn_date again",
+      [(PYW, "    @property\n    def legal_tender_end(self)",
+        "    @property\n    def withdrawn_date(self) -> Optional[str]:\n        return self._data.get(\"legal_tender_end\")\n\n"
+        "    @property\n    def legal_tender_end(self)")],
+      FIELDS_T, "WithdrawnDateIsGone"),
+    M("E20-go-alias-back", "e08", "the Go Currency has WithdrawnDate again",
+      [(GOW, '	ReplacedBy *string `json:"replaced_by,omitempty"`', '	WithdrawnDate *string `json:"withdrawn_date,omitempty"`\n	ReplacedBy    *string `json:"replaced_by,omitempty"`')],
+      FIELDS_T, "WithdrawnDateIsGone"),
+    M("E21-fixture-count-not-moved", "e08", "the adr0018_fields group still declares 103 vectors",
+      [(FIXTURE, '    "vector_count": 98', '    "vector_count": 103')],
+      FIELDS_T, "vector_count"),
+    # e09: the docs name 2.0.0 and amend ADR 0018 decision 3.
+    M("E22-adr-0018-amendment-missing", "e09", "ADR 0018 has no dated amendment of decision 3",
+      [(ADR18, "## Amendment (2026-12-07): decision 3, and the release number", "## Notes on decision 3")],
+      DOCS_T, "Adr0018Amendment"),
+    M("E23-planned-release-unmarked", "e09", "ADR 0018 still says its target is v1.10.0, unmarked",
+      [(ADR18, "Target release: v1.10.0 (minor; changes the schema), as planned at the time; to ship as 2.0.0, a major "
+               "release, under the amendment of 2026-12-07 below.", "Target release: v1.10.0 (minor; changes the schema).")],
+      DOCS_T, "Adr0018Amendment"),
+    M("E24-contributors-sent-to-swift", "e09", "CONTRIBUTING.md asks for the SWIFT table again",
+      [("CONTRIBUTING.md", "  - SIX ISO 4217 List One (active codes", "  - SWIFT ISO 4217 public table\n  - SIX ISO 4217 List One (active codes")],
+      DOCS_T, "contributors"),
+    M("E25-readme-columns-stale", "e09", "the README says the SQL table has eighteen columns",
+      [("README.md", "one `currencies` table with seventeen columns", "one `currencies` table with eighteen columns")],
+      DOCS_T, "export_shape"),
+]
+
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
 A07_ID = "A07-region-export-not-regenerated"
 
@@ -588,7 +706,8 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     a2 = {"b00", "b01", "b02", "b03", "b04", "b06", "b08", "b11", "b12"}  # b05, b07, b09 and b10 changed nothing
     a3 = {f"c{n:02d}" for n in range(1, 9)}  # patches 01 to 08 of session A3
     b = {f"d{n:02d}" for n in range(1, 10)}  # patches 01 to 09 of session B
-    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b, "every A1, A2, A3 and B item that changed something needs a mutant"
+    c0 = {f"e{n:02d}" for n in range(1, 10)}  # patches 01 to 09 of session C0
+    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0, "every A1, A2, A3, B and C0 item that changed something needs a mutant"
 
 
 def test_every_target_file_exists():
