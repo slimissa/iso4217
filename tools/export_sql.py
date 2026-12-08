@@ -37,10 +37,10 @@ One table, `currencies`, with seventeen columns:
     entity        Issuing entity (may be empty)
     status        'active', 'withdrawn' or (v1.10.0) 'historical_non_iso'
 
-then ADR 0018's ten (v1.10.0; see ADR0018_COLUMNS and ADR 0018 "Exports"),
+then ADR 0018's nine (v1.10.0, less withdrawn_date, removed in 2.0.0; see ADR0018_COLUMNS and ADR 0018 "Exports"),
 NULL on every active row and wherever the registry has null:
 iso_withdrawn_text, iso_withdrawn_from, iso_withdrawn_to, legal_tender_end,
-legal_tender_end_source, recheck_date, withdrawn_date, code_lifetime_to,
+legal_tender_end_source, recheck_date, code_lifetime_to,
 replaced_by, conversion_rate; then (v1.10.0 B) iso_name, ISO's name (List
 One's / List Three's CcyNm), NULL on historical_non_iso rows.
 
@@ -127,12 +127,12 @@ EXIT_MISSING: int = 3
 # SQL identifiers used in every dialect
 TABLE_NAME: str = "currencies"
 
-# Columns of every INSERT, in table order: the seven v1.9 columns, then ADR 0018's ten (v1.10.0), then iso_name (v1.10.0
+# Columns of every INSERT, in table order: the seven v1.9 columns, then ADR 0018's nine (v1.10.0; 2.0.0 removed withdrawn_date), then iso_name (v1.10.0
 # B, last so no earlier column moves).
 INSERT_COLUMNS: tuple[str, ...] = (
     "code", "numeric_code", "name", "minor_units", "symbol", "entity", "status",
     "iso_withdrawn_text", "iso_withdrawn_from", "iso_withdrawn_to", "legal_tender_end", "legal_tender_end_source",
-    "recheck_date", "withdrawn_date", "code_lifetime_to", "replaced_by", "conversion_rate", "iso_name",
+    "recheck_date", "code_lifetime_to", "replaced_by", "conversion_rate", "iso_name",
 )
 INDEX_NAME: str = "idx_currencies_status"
 
@@ -163,7 +163,6 @@ class CurrencyRow:
     legal_tender_end: Optional[str] = None
     legal_tender_end_source: Optional[str] = None
     recheck_date: Optional[str] = None
-    withdrawn_date: Optional[str] = None
     code_lifetime_to: Optional[str] = None
     replaced_by: Optional[str] = None
     conversion_rate: Optional[float] = None
@@ -212,7 +211,7 @@ def _fatal(msg: str) -> None:
 # ---------------------------------------------------------------------------
 # ADR 0018 columns (v1.10.0)
 # ---------------------------------------------------------------------------
-# The same ten columns, in the same order, in every export: SQL, CSV/TSV and Parquet. This function is duplicated in
+# The same nine columns, in the same order, in every export: SQL, CSV/TSV and Parquet. This function is duplicated in
 # tools/export_sql.py, tools/export_csv.py and tools/export_parquet.py on purpose (the exporters share no code; see
 # load_registry), and tests/test_exports_cross_format.py proves the three agree on every row, nulls included.
 # Values are native here: None is the null (SQL NULL, an empty CSV field, a Parquet null).
@@ -224,7 +223,6 @@ ADR0018_COLUMNS: tuple[str, ...] = (
     "legal_tender_end",
     "legal_tender_end_source",
     "recheck_date",
-    "withdrawn_date",
     "code_lifetime_to",
     "replaced_by",
     "conversion_rate",
@@ -253,7 +251,7 @@ def _iso_name(entry: dict, status: str, code: str) -> Optional[str]:
 
 
 def _adr0018_values(entry: dict, status: str, code: str) -> dict:
-    """The ten ADR 0018 values of one entry. All None for an active row; never a placeholder."""
+    """The nine ADR 0018 values of one entry. All None for an active row; never a placeholder."""
     out = dict.fromkeys(ADR0018_COLUMNS)
     if status == "active":
         return out
@@ -280,7 +278,6 @@ def _adr0018_values(entry: dict, status: str, code: str) -> dict:
         _fatal(f"Invalid 'legal_tender_end_source' for {code}: {source!r}")
     out["legal_tender_end_source"] = source
     out["recheck_date"] = day("recheck_date")
-    out["withdrawn_date"] = day("withdrawn_date")
     lifetime = entry.get("code_lifetime")
     to = lifetime.get("to") if isinstance(lifetime, dict) else None
     if to is not None and not (isinstance(to, str) and (_DAY.fullmatch(to) or _MONTH.fullmatch(to))):
@@ -590,7 +587,6 @@ def render_ansi(registry: Registry) -> str:
         "  legal_tender_end         DATE              NULL,",
         "  legal_tender_end_source  VARCHAR(500)      NULL,",
         "  recheck_date             DATE              NULL,",
-        "  withdrawn_date           DATE              NULL,",
         "  code_lifetime_to         VARCHAR(10)       NULL,",
         "  replaced_by              VARCHAR(7)        NULL,",
         "  conversion_rate          DOUBLE PRECISION  NULL,",
@@ -639,7 +635,6 @@ def render_postgresql(registry: Registry) -> str:
         "  legal_tender_end         DATE              NULL,",
         "  legal_tender_end_source  VARCHAR(500)      NULL,",
         "  recheck_date             DATE              NULL,",
-        "  withdrawn_date           DATE              NULL,",
         "  code_lifetime_to         VARCHAR(10)       NULL,",
         "  replaced_by              VARCHAR(7)        NULL,",
         "  conversion_rate          DOUBLE PRECISION  NULL,",
@@ -689,7 +684,6 @@ def render_mysql(registry: Registry) -> str:
         "  legal_tender_end         DATE          NULL,",
         "  legal_tender_end_source  VARCHAR(500)  NULL,",
         "  recheck_date             DATE          NULL,",
-        "  withdrawn_date           DATE          NULL,",
         "  code_lifetime_to         VARCHAR(10)   NULL,",
         "  replaced_by              VARCHAR(7)    NULL,",
         "  conversion_rate          DOUBLE        NULL,",
@@ -736,7 +730,6 @@ def render_sqlite(registry: Registry) -> str:
         "  legal_tender_end         TEXT  NULL,  -- YYYY-MM-DD",
         "  legal_tender_end_source  TEXT  NULL,",
         "  recheck_date             TEXT  NULL,  -- YYYY-MM-DD",
-        "  withdrawn_date           TEXT  NULL,  -- YYYY-MM-DD",
         "  code_lifetime_to         TEXT  NULL,  -- YYYY-MM or YYYY-MM-DD",
         "  replaced_by              TEXT  NULL,",
         "  conversion_rate          REAL  NULL,",

@@ -259,7 +259,7 @@ class TestConstants:
 
     def test_columns_has_twenty_two(self):
         # v1.10.0: the eleven v1.9 columns, then ADR 0018's ten, appended (ADR 0018 "Exports"); B: iso_name, last.
-        assert len(COLUMNS) == 22
+        assert len(COLUMNS) == 21  # 2.0.0: withdrawn_date removed
 
     def test_columns_first_seven_match_sql_export(self):
         """The first seven columns must be identical to the SQL export's,
@@ -278,8 +278,9 @@ class TestConstants:
     def test_columns_eight_to_eleven_are_peg_metadata(self):
         assert COLUMNS[7:11] == ("is_independent", "pegged_to", "peg_type", "peg_rate")
 
-    def test_the_next_ten_are_adr_0018s_in_the_sql_order_then_iso_name(self):
-        assert COLUMNS[11:] == ("iso_withdrawn_text", "iso_withdrawn_from", "iso_withdrawn_to", "legal_tender_end", "legal_tender_end_source", "recheck_date", "withdrawn_date", "code_lifetime_to", "replaced_by", "conversion_rate", "iso_name")
+    def test_the_next_nine_are_adr_0018s_in_the_sql_order_then_iso_name(self):
+        # 2.0.0: nine, withdrawn_date (the deprecated alias of legal_tender_end) removed.
+        assert COLUMNS[11:] == ("iso_withdrawn_text", "iso_withdrawn_from", "iso_withdrawn_to", "legal_tender_end", "legal_tender_end_source", "recheck_date", "code_lifetime_to", "replaced_by", "conversion_rate", "iso_name")
 
     def test_bom_only_on_excel_dialect(self):
         for name, has_bom in DIALECT_BOM.items():
@@ -318,7 +319,7 @@ class TestCurrencyRow:
         assert a != b
 
     def test_as_tuple_has_twenty_two_fields(self):
-        assert len(_build_row().as_tuple()) == 22
+        assert len(_build_row().as_tuple()) == 21
 
     def test_as_tuple_order_matches_columns(self):
         row = _build_row(
@@ -346,7 +347,7 @@ class TestCurrencyRow:
             "P",
             "single",
             "1.0",
-            "", "", "", "", "", "", "", "", "", "",  # the ADR 0018 columns default to null (v1.10.0)
+            "", "", "", "", "", "", "", "", "",  # the nine ADR 0018 columns default to null (v1.10.0; 2.0.0: nine)
             "",  # iso_name defaults to null (v1.10.0 B)
         )
 
@@ -1791,7 +1792,7 @@ class TestRealProjectFullComparison:
                 "iso_withdrawn_text": iso.get("text"), "iso_withdrawn_from": iso.get("from"),
                 "iso_withdrawn_to": iso.get("to"), "legal_tender_end": src.get("legal_tender_end"),
                 "legal_tender_end_source": src.get("legal_tender_end_source"),
-                "recheck_date": src.get("recheck_date"), "withdrawn_date": src.get("withdrawn_date"),
+                "recheck_date": src.get("recheck_date"),
                 "code_lifetime_to": (src.get("code_lifetime") or {}).get("to") if expected_status != "active" else None,
                 "replaced_by": src.get("replaced_by"),
                 "conversion_rate": None if src.get("conversion_rate") is None else repr(float(src["conversion_rate"])),

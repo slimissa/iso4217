@@ -226,7 +226,7 @@ def project_root_in_tmp(
 class TestConstants:
     def test_columns_has_twenty_two(self):
         # v1.10.0: eleven, then ADR 0018's ten (ADR 0002 Amendment 1).
-        assert len(COLUMNS) == 22  # v1.10.0 B: iso_name, last
+        assert len(COLUMNS) == 21  # v1.10.0 B: iso_name, last; 2.0.0: withdrawn_date removed
 
     def test_columns_names_match_csv_export(self):
         """The Parquet columns must be identical to the CSV columns.
@@ -236,7 +236,7 @@ class TestConstants:
             "entity", "status", "is_independent", "pegged_to",
             "peg_type", "peg_rate",
             "iso_withdrawn_text", "iso_withdrawn_from", "iso_withdrawn_to", "legal_tender_end", "legal_tender_end_source",
-            "recheck_date", "withdrawn_date", "code_lifetime_to", "replaced_by", "conversion_rate", "iso_name",
+            "recheck_date", "code_lifetime_to", "replaced_by", "conversion_rate", "iso_name",
         )
 
     def test_schema_field_names_match_columns(self):
@@ -345,7 +345,7 @@ class TestCurrencyRow:
         assert _build_row() != _build_row(code="EUR", numeric_code="978")
 
     def test_as_dict_has_twenty_two_fields(self):
-        assert len(_build_row().as_dict()) == 22
+        assert len(_build_row().as_dict()) == 21
 
     def test_as_dict_keys_match_columns(self):
         assert tuple(_build_row().as_dict().keys()) == COLUMNS
@@ -689,7 +689,7 @@ class TestRenderParquet:
         content = render_parquet(minimal_registry)
         table = pq.read_table(io.BytesIO(content))
         assert table.num_rows == minimal_registry.total_count
-        assert table.num_columns == 22  # v1.10.0 (ADR 0002 Amendment 1); B: iso_name
+        assert table.num_columns == 21  # v1.10.0 (ADR 0002 Amendment 1); B: iso_name; 2.0.0: no withdrawn_date
 
     def test_metadata_present_in_file(self, minimal_registry: Registry):
         content = render_parquet(minimal_registry)
@@ -714,7 +714,7 @@ class TestRenderParquet:
         content = render_parquet(reg)
         table = pq.read_table(io.BytesIO(content))
         assert table.num_rows == 0
-        assert table.num_columns == 22  # v1.10.0 (ADR 0002 Amendment 1); B: iso_name
+        assert table.num_columns == 21  # v1.10.0 (ADR 0002 Amendment 1); B: iso_name; 2.0.0: no withdrawn_date
 
 
 # ===========================================================================
@@ -1353,7 +1353,7 @@ class TestPandasRead:
         if not path.exists():
             pytest.skip("iso4217.parquet not present")
         df = pd.read_parquet(path)
-        assert df.shape == (313, 22), df.shape  # 178 active + 129 withdrawn + 6 historical_non_iso; 22 columns (v1.10.0)
+        assert df.shape == (313, 21), df.shape  # 178 active + 129 withdrawn + 6 historical_non_iso; 21 columns (2.0.0)
 
     def test_column_names_match(self):
         pd = pytest.importorskip("pandas")

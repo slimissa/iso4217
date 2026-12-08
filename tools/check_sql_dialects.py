@@ -42,9 +42,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EXIT_OK, EXIT_FAIL, EXIT_UNREACHABLE = 0, 1, 2
 
+# ADR 0018's export columns; withdrawn_date, the deprecated alias, was removed in 2.0.0 (owner decision O2).
 ADR0018 = ("iso_withdrawn_text", "iso_withdrawn_from", "iso_withdrawn_to", "legal_tender_end",
-           "legal_tender_end_source", "recheck_date", "withdrawn_date", "code_lifetime_to", "replaced_by",
-           "conversion_rate")
+           "legal_tender_end_source", "recheck_date", "code_lifetime_to", "replaced_by", "conversion_rate")
 SAMPLES = ("CUC", "AYM", "MXN_OLD")
 SAMPLE_COLUMNS = ("code", "minor_units", "status") + ADR0018
 
@@ -66,7 +66,7 @@ def expected(root: Path) -> dict:
         out = {"code": rec["code"], "minor_units": rec["minor_units"], "status": status,
                "iso_withdrawn_text": iso.get("text"), "iso_withdrawn_from": iso.get("from"),
                "iso_withdrawn_to": iso.get("to"), "code_lifetime_to": lifetime.get("to")}
-        for c in ("legal_tender_end", "legal_tender_end_source", "recheck_date", "withdrawn_date", "replaced_by"):
+        for c in ("legal_tender_end", "legal_tender_end_source", "recheck_date", "replaced_by"):
             out[c] = rec.get(c)
         rate = rec.get("conversion_rate")
         out["conversion_rate"] = None if rate is None else float(rate)
@@ -85,7 +85,7 @@ def _normalise(row: dict) -> dict:
     """Database values as the registry's JSON types: days as YYYY-MM-DD text, numbers as int/float."""
     out = {}
     for k, v in row.items():
-        if v is not None and k in ("legal_tender_end", "recheck_date", "withdrawn_date"):
+        if v is not None and k in ("legal_tender_end", "recheck_date"):
             v = str(v)[:10]
         elif v is not None and k == "minor_units":
             v = int(v)

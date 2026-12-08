@@ -58,8 +58,9 @@ Slower than a byte comparison, but correct.
 Schema
 ------
 Twenty-one columns, declared once in PARQUET_SCHEMA below: the eleven of
-v1.9, then the ten ADR 0018 columns of v1.10.0 (null on active rows and
-wherever the registry has no value). Rows: active, withdrawn, then
+v1.9, then the nine ADR 0018 columns of v1.10.0 less withdrawn_date (removed
+in 2.0.0), null on active rows and wherever the registry has no value, then
+iso_name. Rows: active, withdrawn, then
 historical_non_iso, each sorted by code. The full rationale
 is in docs/decisions/parquet-schema.md.
 
@@ -139,7 +140,6 @@ COLUMNS: tuple[str, ...] = (
     "legal_tender_end",
     "legal_tender_end_source",
     "recheck_date",
-    "withdrawn_date",
     "code_lifetime_to",
     "replaced_by",
     "conversion_rate",
@@ -168,7 +168,6 @@ PARQUET_SCHEMA: pa.Schema = pa.schema(
         pa.field("legal_tender_end", pa.date32(), nullable=True),
         pa.field("legal_tender_end_source", pa.string(), nullable=True),
         pa.field("recheck_date", pa.date32(), nullable=True),
-        pa.field("withdrawn_date", pa.date32(), nullable=True),
         pa.field("code_lifetime_to", pa.string(), nullable=True),
         pa.field("replaced_by", pa.string(), nullable=True),
         pa.field("conversion_rate", pa.float64(), nullable=True),
@@ -222,7 +221,6 @@ class CurrencyRow:
     legal_tender_end: Optional[datetime.date] = None
     legal_tender_end_source: Optional[str] = None
     recheck_date: Optional[datetime.date] = None
-    withdrawn_date: Optional[datetime.date] = None
     code_lifetime_to: Optional[str] = None
     replaced_by: Optional[str] = None
     conversion_rate: Optional[float] = None
@@ -285,7 +283,7 @@ def _fatal(msg: str) -> None:
 # ---------------------------------------------------------------------------
 # ADR 0018 columns (v1.10.0)
 # ---------------------------------------------------------------------------
-# The same ten columns, in the same order, in every export: SQL, CSV/TSV and Parquet. This function is duplicated in
+# The same nine columns, in the same order, in every export: SQL, CSV/TSV and Parquet. This function is duplicated in
 # tools/export_sql.py, tools/export_csv.py and tools/export_parquet.py on purpose (the exporters share no code; see
 # load_registry), and tests/test_exports_cross_format.py proves the three agree on every row, nulls included.
 # Values are native here: None is the null (SQL NULL, an empty CSV field, a Parquet null).
@@ -297,7 +295,6 @@ ADR0018_COLUMNS: tuple[str, ...] = (
     "legal_tender_end",
     "legal_tender_end_source",
     "recheck_date",
-    "withdrawn_date",
     "code_lifetime_to",
     "replaced_by",
     "conversion_rate",
@@ -325,7 +322,7 @@ def _iso_name(entry: dict, status: str, code: str) -> Optional[str]:
 
 
 def _adr0018_values(entry: dict, status: str, code: str) -> dict:
-    """The ten ADR 0018 values of one entry. All None for an active row; never a placeholder."""
+    """The nine ADR 0018 values of one entry. All None for an active row; never a placeholder."""
     out = dict.fromkeys(ADR0018_COLUMNS)
     if status == "active":
         return out
@@ -352,7 +349,6 @@ def _adr0018_values(entry: dict, status: str, code: str) -> dict:
         _fatal(f"Invalid 'legal_tender_end_source' for {code}: {source!r}")
     out["legal_tender_end_source"] = source
     out["recheck_date"] = day("recheck_date")
-    out["withdrawn_date"] = day("withdrawn_date")
     lifetime = entry.get("code_lifetime")
     to = lifetime.get("to") if isinstance(lifetime, dict) else None
     if to is not None and not (isinstance(to, str) and (_DAY.fullmatch(to) or _MONTH.fullmatch(to))):
@@ -532,7 +528,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
 
 
 # The ADR 0018 columns stored as Parquet date32 (full days); the others are strings or float64.
-DATE_COLUMNS: frozenset[str] = frozenset({"legal_tender_end", "recheck_date", "withdrawn_date"})
+DATE_COLUMNS: frozenset[str] = frozenset({"legal_tender_end", "recheck_date"})
 
 
 # ---------------------------------------------------------------------------

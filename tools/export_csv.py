@@ -58,7 +58,7 @@ Twenty-one columns, all dialects, same names, same order. The first eleven
     peg_type        'single', 'basket', 'undisclosed', or empty
     peg_rate        Anchor rate, or empty for basket/undisclosed pegs
 
-Then the ten ADR 0018 columns (v1.10.0), empty (null) on active rows and
+Then the nine ADR 0018 columns (v1.10.0; withdrawn_date, the tenth, removed in 2.0.0), empty (null) on active rows and
 wherever the registry has no value; never a placeholder:
 
     iso_withdrawn_text       List Three's WthdrwlDt, exactly (withdrawn rows)
@@ -67,7 +67,6 @@ wherever the registry has no value; never a placeholder:
     legal_tender_end         Last legal-tender day, YYYY-MM-DD, issuer-sourced
     legal_tender_end_source  The issuer document's URL
     recheck_date             When a null legal_tender_end is looked at again
-    withdrawn_date           Deprecated alias of legal_tender_end
     code_lifetime_to         End of the code's lifetime (ADR 0006): YYYY-MM
     replaced_by              Code of the replacement currency
     conversion_rate          Units of this currency per unit of replaced_by
@@ -84,7 +83,7 @@ null; an empty `entity` is "", and every empty ADR 0018 field is null.
 The first seven columns have the same names as the SQL export's columns, so
 a join between the two exports is a straight comparison on `code`. The CSV
 export adds the four peg columns SQL deliberately omits; both carry the
-same ten ADR 0018 columns (v1.10.0).
+same nine ADR 0018 columns (v1.10.0; 2.0.0 removed withdrawn_date).
 
 Deliberately excluded: countries, central banks, notes, iso_entries,
 historical_non_iso's origin, and non-ISO instruments.
@@ -204,11 +203,10 @@ COLUMNS: tuple[str, ...] = (
     "legal_tender_end",
     "legal_tender_end_source",
     "recheck_date",
-    "withdrawn_date",
     "code_lifetime_to",
     "replaced_by",
     "conversion_rate",
-    # v1.10.0 B: ISO's name, appended so positional readers of the first twenty-one keep working.
+    # v1.10.0 B: ISO's name, appended so positional readers of the first twenty-one (twenty since 2.0.0) keep working.
     "iso_name",
 )
 
@@ -256,7 +254,6 @@ class CurrencyRow:
     legal_tender_end: str = ""
     legal_tender_end_source: str = ""
     recheck_date: str = ""
-    withdrawn_date: str = ""
     code_lifetime_to: str = ""
     replaced_by: str = ""
     conversion_rate: str = ""
@@ -322,7 +319,7 @@ def _fatal(msg: str) -> None:
 # ---------------------------------------------------------------------------
 # ADR 0018 columns (v1.10.0)
 # ---------------------------------------------------------------------------
-# The same ten columns, in the same order, in every export: SQL, CSV/TSV and Parquet. This function is duplicated in
+# The same nine columns, in the same order, in every export: SQL, CSV/TSV and Parquet. This function is duplicated in
 # tools/export_sql.py, tools/export_csv.py and tools/export_parquet.py on purpose (the exporters share no code; see
 # load_registry), and tests/test_exports_cross_format.py proves the three agree on every row, nulls included.
 # Values are native here: None is the null (SQL NULL, an empty CSV field, a Parquet null).
@@ -334,7 +331,6 @@ ADR0018_COLUMNS: tuple[str, ...] = (
     "legal_tender_end",
     "legal_tender_end_source",
     "recheck_date",
-    "withdrawn_date",
     "code_lifetime_to",
     "replaced_by",
     "conversion_rate",
@@ -362,7 +358,7 @@ def _iso_name(entry: dict, status: str, code: str) -> Optional[str]:
 
 
 def _adr0018_values(entry: dict, status: str, code: str) -> dict:
-    """The ten ADR 0018 values of one entry. All None for an active row; never a placeholder."""
+    """The nine ADR 0018 values of one entry. All None for an active row; never a placeholder."""
     out = dict.fromkeys(ADR0018_COLUMNS)
     if status == "active":
         return out
@@ -389,7 +385,6 @@ def _adr0018_values(entry: dict, status: str, code: str) -> dict:
         _fatal(f"Invalid 'legal_tender_end_source' for {code}: {source!r}")
     out["legal_tender_end_source"] = source
     out["recheck_date"] = day("recheck_date")
-    out["withdrawn_date"] = day("withdrawn_date")
     lifetime = entry.get("code_lifetime")
     to = lifetime.get("to") if isinstance(lifetime, dict) else None
     if to is not None and not (isinstance(to, str) and (_DAY.fullmatch(to) or _MONTH.fullmatch(to))):

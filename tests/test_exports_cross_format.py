@@ -26,9 +26,9 @@ ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
 SQL_COLUMNS = ("code", "numeric_code", "name", "minor_units", "symbol", "entity", "status",
                "iso_withdrawn_text", "iso_withdrawn_from", "iso_withdrawn_to", "legal_tender_end",
-               "legal_tender_end_source", "recheck_date", "withdrawn_date", "code_lifetime_to", "replaced_by",
+               "legal_tender_end_source", "recheck_date", "code_lifetime_to", "replaced_by",
                "conversion_rate", "iso_name")
-ADR0018 = SQL_COLUMNS[7:17]
+ADR0018 = SQL_COLUMNS[7:16]  # 2.0.0: nine; withdrawn_date (the alias) removed
 # symbol: v1.10.0 B (schema 1.8.0), null where no source states one; iso_name: B, null on historical_non_iso rows
 NULLABLE = set(ADR0018) | {"minor_units", "symbol", "iso_name", "numeric_code"}  # numeric_code: 2.0.0 C0, XFU
 CSV_FILES = {"iso4217.csv": ",", "iso4217.excel.csv": ",", "iso4217.european.csv": ";", "iso4217.tsv": "\t"}
@@ -122,8 +122,7 @@ class TestTheNullCases:
     def test_aym_carries_list_threes_facts_and_nulls(self, fmt):
         aym = BY_CODE[fmt]["AYM"]
         assert (aym["status"], aym["iso_withdrawn_text"], aym["code_lifetime_to"]) == ("withdrawn", "2005-10", "2005-10")
-        for c in ("minor_units", "replaced_by", "conversion_rate", "legal_tender_end", "legal_tender_end_source",
-                  "withdrawn_date"):
+        for c in ("minor_units", "replaced_by", "conversion_rate", "legal_tender_end", "legal_tender_end_source"):
             assert aym[c] is None, (fmt, c)
 
     @pytest.mark.parametrize("fmt", sorted(ALL))
@@ -152,7 +151,7 @@ class TestTheNullCases:
     def test_a_sourced_day_and_its_rate_survive(self, fmt):
         cuc = BY_CODE[fmt]["CUC"]
         assert (cuc["legal_tender_end"], cuc["recheck_date"]) == ("2021-06-30", None)
-        assert cuc["withdrawn_date"] is None  # 2.0.0: the registry has no withdrawn_date; patch 07 drops the column
+        assert "withdrawn_date" not in cuc  # 2.0.0: the column is gone from every format; read legal_tender_end
         assert cuc["legal_tender_end_source"].endswith("dl-currency-iso-amendment-178.pdf")
         assert cuc["conversion_rate"] == 1 / 24  # bit-exact: repr() in text formats, float64 in Parquet
 

@@ -128,6 +128,13 @@ Parquet shape. All three carry the same ten columns, in the same order, after th
 - **v1.10.0 B: `iso_name`.** Every export appends one more column after the ten: `iso_name`, ISO's name for the code
   (List One's CcyNm for an active row, the latest List Three row's for a withdrawn one; null on `historical_non_iso`
   rows). SQL has 18 columns, CSV and Parquet 22. It is last so that no earlier column moves.
+- **2.0.0 (session C0, 2026-12-07; owner decisions O1, O2).** The `withdrawn_date` column is removed from every export,
+  in the release that removes the field (decision 3 as amended below). The ADR 0018 columns are nine, in the order above
+  without it; SQL has 17 columns, CSV and Parquet 21, and `iso_name` is still last. A consumer reads
+  `legal_tender_end`: the same day, or null where it was null.
+  - In the same release `numeric_code` becomes nullable: SQL `NULL` (the DDL drops `NOT NULL`), an empty CSV field, a
+    nullable Parquet string. Only XFU's row has none, after SIX amendment 157 showed the UIC-Franc had no numeric code;
+    an active row always has one.
 - **Proof.**
   - `tests/test_exports_cross_format.py` holds every format to the same rows, order and values, nulls included.
   - `tools/check_sql_dialects.py` loads the SQL into real databases and reads it back:

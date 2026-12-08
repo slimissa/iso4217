@@ -105,14 +105,13 @@ LOOKUP_FIELDS: tuple[str, ...] = (
     "pegged_to",
     "peg_type",
     "peg_rate",
-    # v1.10.0 (ADR 0018), the same ten columns the exports append:
+    # v1.10.0 (ADR 0018), the same columns the exports append (nine since 2.0.0 removed withdrawn_date):
     "iso_withdrawn_text",
     "iso_withdrawn_from",
     "iso_withdrawn_to",
     "legal_tender_end",
     "legal_tender_end_source",
     "recheck_date",
-    "withdrawn_date",
     "code_lifetime_to",
     "replaced_by",
     "conversion_rate",

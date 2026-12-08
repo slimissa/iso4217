@@ -230,3 +230,16 @@ separate one: the A2 design, which no later finding contradicted. A `historical_
 
 **Proof.** `tests/test_exports_cross_format.py` reads every format (SQL through SQLite, the four CSV/TSV dialects,
 Parquet) and requires the same rows, the same order and the same value, nulls included, in every shared column.
+
+## Amendment 2 (2.0.0, session C0, 2026-12-07): `withdrawn_date` removed, `numeric_code` nullable
+
+**Status:** Proposed, with the 2.0.0 release (owner decisions O1, O2, O4 of 2026-12-07).
+
+- **`withdrawn_date` is removed** from the Parquet file, as from the SQL and CSV exports (ADR 0018 "Exports"): the
+  release that introduces `legal_tender_end` removes its deprecated alias instead of carrying it through a v1.10.x line.
+  Twenty-one columns: the eleven of the table above, the nine ADR 0018 columns of Amendment 1 less `withdrawn_date`, then
+  `iso_name`. No other column moves.
+- **`numeric_code` becomes nullable** (it was "no" in the table above). XFU's row is null: SIX ISO 4217 amendment 157
+  (7 November 2013) shows the UIC-Franc with no numeric code. An active row always has one; the exporter refuses a null
+  there.
+
