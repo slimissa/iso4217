@@ -270,10 +270,11 @@ class TestParquetSchema:
         assert f.type == pa.string()
         assert f.nullable is False
 
-    def test_numeric_code_is_non_nullable_string(self):
+    def test_numeric_code_is_a_nullable_string(self):
+        # 2.0.0 C0: nullable since XFU has no numeric (SIX amendment 157); null on that row only, never on an active row.
         f = PARQUET_SCHEMA.field("numeric_code")
         assert f.type == pa.string()
-        assert f.nullable is False
+        assert f.nullable is True
 
     def test_name_is_non_nullable_string(self):
         f = PARQUET_SCHEMA.field("name")
@@ -1189,7 +1190,7 @@ class TestCrossCheckWithCSV:
         for pq_row, csv_row in zip(pq_rows, csv_rows):
             code = pq_row["code"]
             assert pq_row["code"] == csv_row["code"], code
-            assert pq_row["numeric_code"] == csv_row["numeric_code"], code
+            assert pq_row["numeric_code"] == (csv_row["numeric_code"] or None), code  # 2.0.0 C0: CSV's empty is null
             assert pq_row["name"] == csv_row["name"], code
             assert pq_row["minor_units"] == (None if csv_row["minor_units"] == "" else int(csv_row["minor_units"])), code
             assert pq_row["symbol"] == (csv_row["symbol"] or None), code  # v1.10.0 B: CSV's empty symbol is null

@@ -46,7 +46,8 @@ Twenty-one columns, all dialects, same names, same order. The first eleven
 (v1.9):
 
     code            ISO 4217 alphabetic code (e.g. USD)
-    numeric_code    ISO 4217 numeric code as text (preserves leading zeros)
+    numeric_code    ISO 4217 numeric code as text (preserves leading zeros); empty (null) where a primary source
+                    shows the code had none (2.0.0 C0: XFU)
     name            English name
     minor_units     Decimal places, 0..18
     symbol          Display symbol; empty where no source states one (null)
@@ -509,7 +510,11 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
         _fatal(f"Invalid or missing 'code' in {status} entry: {entry!r}")
 
     numeric = entry.get("numeric")
-    if not isinstance(numeric, str) or len(numeric) != 3 or not numeric.isdigit():
+    # 2.0.0 C0: a withdrawn or historical code may have no numeric where a primary source shows none (XFU, SIX
+    # amendment 157). An active code always has one: List One gives it.
+    if numeric is None and status != "active":
+        pass
+    elif not isinstance(numeric, str) or len(numeric) != 3 or not numeric.isdigit():
         _fatal(f"Invalid or missing 'numeric' for {code}: {numeric!r}")
 
     name = entry.get("name")
@@ -559,7 +564,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
 
     return CurrencyRow(
         code=code,
-        numeric_code=numeric,
+        numeric_code=numeric if numeric is not None else "",  # 2.0.0 C0: an empty field where the code had none (XFU)
         name=name,
         minor_units="" if minor_units is None else str(minor_units),
         symbol=symbol,

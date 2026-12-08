@@ -4613,7 +4613,7 @@
       {
         "code": "XBB",
         "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XBB",
-        "numeric_reused": true,
+        "numeric_reused": false,
         "classification": "bond_market_unit",
         "numeric": "956",
         "name": "Bond Markets Unit European Monetary Unit (E.M.U.-6)",
@@ -7585,6 +7585,7 @@
         "code_lifetime": {"from": null, "to": "2006-10"},
         "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XFO",
         "numeric": "955",
+        "numeric_source": null,
         "name": "Gold Franc",
         "iso_name": "Gold-Franc",
         "minor_units": 0,
@@ -7601,13 +7602,14 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": null,
-        "note": "Special settlement currency used by the BIS for international rail transport liabilities. Withdrawn from ISO 4217 in 2003. Withdrawn without a direct currency successor. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
+        "note": "Special settlement currency used by the BIS for international rail transport liabilities. Withdrawn from ISO 4217 in 2003. Withdrawn without a direct currency successor. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Numeric 955 is not in List Three; unsourced; candidate question to the ISO 4217 Maintenance Agency."
       },
       {
         "code": "XFU",
         "code_lifetime": {"from": null, "to": "2013-11"},
         "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XFU",
-        "numeric": "956",
+        "numeric": null,
+        "numeric_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_157.pdf",
         "name": "UIC Franc",
         "iso_name": "UIC-Franc",
         "minor_units": 0,
@@ -7624,13 +7626,14 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": null,
-        "note": "Special settlement currency used by the International Union of Railways (UIC) for cross-border rail tariffs. Withdrawn from ISO 4217 in 2013. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
+        "note": "Special settlement currency used by the International Union of Railways (UIC) for cross-border rail tariffs. Withdrawn from ISO 4217 in 2013. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). No numeric code: SIX ISO 4217 amendment 157 (7 November 2013) withdraws the UIC-Franc from Table A.1 with immediate effect, and its row reads \"ZZ05_UIC-Franc  UIC-Franc  ---  ---\" (no alphabetic code, numeric code \"---\", minor unit \"---\"); List Three gives none either. The 956 the registry carried until 2.0.0 had no source."
       },
       {
         "code": "XRE",
         "code_lifetime": {"from": null, "to": "1999-11"},
         "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:XRE",
         "numeric": "957",
+        "numeric_source": null,
         "name": "RINET Funds Code",
         "iso_name": "RINET Funds Code",
         "minor_units": 0,
@@ -7647,7 +7650,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": null,
-        "note": "Reinsurance and insurance network settlement currency. Withdrawn from ISO 4217. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
+        "note": "Reinsurance and insurance network settlement currency. Withdrawn from ISO 4217. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Numeric 957 is not in List Three; unsourced; candidate question to the ISO 4217 Maintenance Agency."
       },
       {
         "code": "AYM",

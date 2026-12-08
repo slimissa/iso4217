@@ -487,9 +487,18 @@
           "description": "ISO 4217 alphabetic code, or suffixed code for revaluations (e.g., MXN_OLD)."
         },
         "numeric": {
-          "type": "string",
-          "pattern": "^\\d{3}$",
-          "description": "ISO 4217 numeric code."
+          "oneOf": [
+            {"type": "null"},
+            {"type": "string", "pattern": "^\\d{3}$"}
+          ],
+          "description": "ISO 4217 numeric code, or null where a primary source shows the code had none (2.0.0 C0: XFU, SIX amendment 157). A null numeric names that source in numeric_source."
+        },
+        "numeric_source": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "string", "format": "uri", "pattern": "^https?://", "minLength": 1}
+          ],
+          "description": "Present only where List Three gives no numeric for the code (2.0.0 C0, owner decision O4): the URL of the primary source that settles it, or null while the value is unsourced (XFO 955, XRE 957: kept until a source settles them; the note says so). Required, and not null, when numeric is null."
         },
         "name": {
           "type": "string",
@@ -642,6 +651,12 @@
       "then": {
         "required": ["legal_tender_end_source"],
         "properties": {"legal_tender_end_source": {"type": "string"}}
+      },
+      "dependencies": {
+        "numeric": {
+          "if": {"properties": {"numeric": {"type": "null"}}},
+          "then": {"required": ["numeric_source"], "properties": {"numeric_source": {"type": "string"}}}
+        }
       }
     },
     "historicalNonIsoCurrency": {

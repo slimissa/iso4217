@@ -1455,7 +1455,7 @@ class TestCrossCheckWithSQL:
             return [
                 (
                     r["code"],
-                    r["numeric_code"],
+                    r["numeric_code"] or None,  # 2.0.0 C0: an empty numeric field is null (XFU); SQL NULL
                     r["name"],
                     None if r["minor_units"] == "" else int(r["minor_units"]),  # v1.10.0: AYM's null
                     r["symbol"] or None,  # v1.10.0 B: an empty symbol field is null (SQL NULL); no symbol is ""
@@ -1654,7 +1654,14 @@ class TestRealProjectDataIntegrity:
             return list(csv_module.DictReader(f))
 
     def test_all_numeric_codes_are_three_digits(self):
+        # 2.0.0 C0: empty only where a primary source shows the code had none (XFU, SIX amendment 157); never on an
+        # active row.
+        empty = [r["code"] for r in self._all_rows() if r["numeric_code"] == ""]
+        assert empty == ["XFU"]
         for r in self._all_rows():
+            if r["code"] in empty:
+                assert r["status"] == "withdrawn", r["code"]
+                continue
             assert len(r["numeric_code"]) == 3, r["code"]
             assert r["numeric_code"].isdigit(), r["code"]
 
@@ -1755,7 +1762,7 @@ class TestRealProjectFullComparison:
             assert code in source, f"{code} in CSV but not JSON"
             src, expected_status = source[code]
 
-            assert r["numeric_code"] == src["numeric"], code
+            assert r["numeric_code"] == (src["numeric"] if src["numeric"] is not None else ""), code  # 2.0.0 C0: XFU
             assert r["name"] == src["name"], code
             assert r["minor_units"] == ("" if src["minor_units"] is None else str(src["minor_units"])), code
             assert r["symbol"] == (src["symbol"] if src["symbol"] is not None else ""), code  # v1.10.0 B: null -> ""

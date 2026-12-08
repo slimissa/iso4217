@@ -29,7 +29,8 @@ Schema
 One table, `currencies`, with seventeen columns:
 
     code          ISO 4217 alphabetic code (primary key)
-    numeric_code  ISO 4217 numeric code as text (preserves leading zeros)
+    numeric_code  ISO 4217 numeric code as text (preserves leading zeros); NULL where a primary source shows the
+                  code had none (2.0.0 C0: XFU)
     name          English name
     minor_units   Decimal places, 0..18; NULL where no source gives it (AYM)
     symbol        Display symbol; NULL where no source states one (v1.10.0)
@@ -149,7 +150,7 @@ class CurrencyRow:
     `status` is "active", "withdrawn" or (v1.10.0) "historical_non_iso".
     """
     code: str
-    numeric_code: str
+    numeric_code: Optional[str]
     name: str
     minor_units: Optional[int]
     symbol: Optional[str]
@@ -384,7 +385,11 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
         _fatal(f"Invalid or missing 'code' in {status} entry: {entry!r}")
 
     numeric = entry.get("numeric")
-    if not isinstance(numeric, str) or len(numeric) != 3 or not numeric.isdigit():
+    # 2.0.0 C0: a withdrawn or historical code may have no numeric where a primary source shows none (XFU, SIX
+    # amendment 157). An active code always has one: List One gives it.
+    if numeric is None and status != "active":
+        pass
+    elif not isinstance(numeric, str) or len(numeric) != 3 or not numeric.isdigit():
         _fatal(f"Invalid or missing 'numeric' for {code}: {numeric!r}")
 
     name = entry.get("name")
@@ -474,7 +479,7 @@ def _row_to_insert(row: CurrencyRow, dialect: str = "standard") -> str:
         f"({', '.join(INSERT_COLUMNS)}) "
         f"VALUES ("
         f"'{esc(row.code)}', "
-        f"'{esc(row.numeric_code)}', "
+        f"{text(row.numeric_code)}, "
         f"'{esc(row.name)}', "
         f"{number(row.minor_units)}, "
         f"{text(row.symbol)}, "
@@ -573,7 +578,7 @@ def render_ansi(registry: Registry) -> str:
         "",
         "CREATE TABLE currencies (",
         "  code          VARCHAR(7)    NOT NULL,",
-        "  numeric_code  CHAR(3)       NOT NULL,",
+        "  numeric_code  CHAR(3)           NULL,",
         "  name          VARCHAR(100)  NOT NULL,",
         "  minor_units   SMALLINT,",
         "  symbol        VARCHAR(20)   NULL,",
@@ -622,7 +627,7 @@ def render_postgresql(registry: Registry) -> str:
         "",
         "CREATE TABLE currencies (",
         "  code          VARCHAR(7)    NOT NULL,",
-        "  numeric_code  CHAR(3)       NOT NULL,",
+        "  numeric_code  CHAR(3)           NULL,",
         "  name          VARCHAR(100)  NOT NULL,",
         "  minor_units   SMALLINT,",
         "  symbol        VARCHAR(20)   NULL,",
@@ -672,7 +677,7 @@ def render_mysql(registry: Registry) -> str:
         "",
         "CREATE TABLE currencies (",
         "  code          VARCHAR(7)       NOT NULL,",
-        "  numeric_code  CHAR(3)          NOT NULL,",
+        "  numeric_code  CHAR(3)              NULL,",
         "  name          VARCHAR(100)     NOT NULL,",
         "  minor_units   TINYINT UNSIGNED,",
         "  symbol        VARCHAR(20)      NULL,",
@@ -719,7 +724,7 @@ def render_sqlite(registry: Registry) -> str:
         "",
         "CREATE TABLE currencies (",
         "  code          TEXT     NOT NULL,  -- active and withdrawn: 3 chars; historical_non_iso: up to 7",
-        "  numeric_code  TEXT     NOT NULL,",
+        "  numeric_code  TEXT         NULL,",
         "  name          TEXT     NOT NULL,",
         "  minor_units   INTEGER,",
         "  symbol        TEXT     NULL,",

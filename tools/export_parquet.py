@@ -151,7 +151,7 @@ COLUMNS: tuple[str, ...] = (
 PARQUET_SCHEMA: pa.Schema = pa.schema(
     [
         pa.field("code", pa.string(), nullable=False),
-        pa.field("numeric_code", pa.string(), nullable=False),
+        pa.field("numeric_code", pa.string(), nullable=True),  # 2.0.0 C0: null where the code had none (XFU)
         pa.field("name", pa.string(), nullable=False),
         pa.field("minor_units", pa.int8(), nullable=True),
         pa.field("symbol", pa.string(), nullable=True),
@@ -205,7 +205,7 @@ class CurrencyRow:
     """
 
     code: str
-    numeric_code: str
+    numeric_code: Optional[str]
     name: str
     minor_units: Optional[int]
     symbol: Optional[str]
@@ -459,7 +459,11 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
         _fatal(f"Invalid or missing 'code' in {status} entry: {entry!r}")
 
     numeric = entry.get("numeric")
-    if not isinstance(numeric, str) or len(numeric) != 3 or not numeric.isdigit():
+    # 2.0.0 C0: a withdrawn or historical code may have no numeric where a primary source shows none (XFU, SIX
+    # amendment 157). An active code always has one: List One gives it.
+    if numeric is None and status != "active":
+        pass
+    elif not isinstance(numeric, str) or len(numeric) != 3 or not numeric.isdigit():
         _fatal(f"Invalid or missing 'numeric' for {code}: {numeric!r}")
 
     name = entry.get("name")

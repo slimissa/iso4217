@@ -30,7 +30,7 @@ SQL_COLUMNS = ("code", "numeric_code", "name", "minor_units", "symbol", "entity"
                "conversion_rate", "iso_name")
 ADR0018 = SQL_COLUMNS[7:17]
 # symbol: v1.10.0 B (schema 1.8.0), null where no source states one; iso_name: B, null on historical_non_iso rows
-NULLABLE = set(ADR0018) | {"minor_units", "symbol", "iso_name"}
+NULLABLE = set(ADR0018) | {"minor_units", "symbol", "iso_name", "numeric_code"}  # numeric_code: 2.0.0 C0, XFU
 CSV_FILES = {"iso4217.csv": ",", "iso4217.excel.csv": ",", "iso4217.european.csv": ";", "iso4217.tsv": "\t"}
 STATUS_COUNTS = {
     "active": len(REGISTRY["currencies"]["active"]),

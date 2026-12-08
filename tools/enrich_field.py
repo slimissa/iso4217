@@ -245,12 +245,45 @@ def transform_classification(data: dict, text: str) -> str:
     return new_text
 
 
+def rewrite_active_field(text: str, code: str, field_name: str, field_value: str) -> str:
+    """
+    Rewrite the one-line value of `field_name` in the active entry `code`, leaving every other byte alone. The entry
+    runs from its `"code"` line to the next `"code"` line at the same indent, inside `"active": [`. Fails (ValueError)
+    unless the field is there exactly once, on a line of its own.
+    """
+    lines = text.split("\n")
+    start = next(i for i, line in enumerate(lines) if line.strip() == '"active": [')
+    end = next(i for i, line in enumerate(lines) if line.strip() == '"withdrawn": [')
+    head = None
+    for i in range(start, end):
+        m = CODE_LINE_PATTERN.match(lines[i])
+        if m and m.group(2) == code:
+            head, indent = i, m.group(1)
+            break
+    if head is None:
+        raise ValueError(f"{code} is not an active entry")
+    stop = next((i for i in range(head + 1, end) if (m := CODE_LINE_PATTERN.match(lines[i])) and m.group(1) == indent),
+                end)
+    field = re.compile(r'^(' + re.escape(indent) + r'"' + re.escape(field_name) + r'": )([^,]*)(,?)$')
+    hits = [i for i in range(head, stop) if field.match(lines[i])]
+    if len(hits) != 1:
+        raise ValueError(f"{code}: {field_name} found {len(hits)} times on a line of its own, not once")
+    m = field.match(lines[hits[0]])
+    lines[hits[0]] = f"{m.group(1)}{field_value}{m.group(3)}"
+    return "\n".join(lines)
+
+
 def transform_numeric_reused(data: dict, text: str) -> str:
+    # 2.0.0 C0: a value already set is re-derived and rewritten too. Until then the write path only inserted a missing
+    # field, so it said "NO CHANGES" while --check said WRONG (XBB, once XFU's numeric became null), and the only way to
+    # correct the value was by hand.
     insertions: dict[str, list[tuple[str, str]]] = {}
     for entry in data["currencies"]["active"]:
-        if "numeric_reused" in entry:
-            continue
         reused = derive_numeric_reused(entry, data)
+        if "numeric_reused" in entry:
+            if entry["numeric_reused"] != reused:
+                text = rewrite_active_field(text, entry["code"], "numeric_reused", json.dumps(reused))
+            continue
         insertions[entry["code"]] = [("numeric_reused", json.dumps(reused))]
 
     if not insertions:
@@ -379,9 +412,17 @@ def print_change_summary(field_name: str, before: dict, after: dict) -> None:
     after_with, _ = count_entries_with_field(after, field_name)
     added = after_with - before_with
 
+    corrected = sorted(
+        e["code"] for e in before["currencies"]["active"] + before["currencies"]["withdrawn"]
+        if field_name in e
+        and any(a.get("code") == e["code"] and field_name in a and a[field_name] != e[field_name]
+                for a in after["currencies"]["active"] + after["currencies"]["withdrawn"]))
+
     print(f"Field:  {field_name}")
     print(f"Before: {before_with}/{total} entries have the field")
     print(f"After:  {after_with}/{total} entries have the field")
+    if corrected:
+        print(f"Corrected: {len(corrected)} value(s) already set: {', '.join(corrected)}")
     if added > 0:
         print(f"Added:  {added} entries")
     else:
