@@ -42,9 +42,10 @@ class TestTheSchemaVersion:
     def test_the_bump_is_minor_and_every_site_follows(self):
         # 1.5.0 in A1 (fields added as optional); 1.6.0 in A2 (nullable alias and rate, required fields); 1.7.0 in A3
         # (nullable minor_units and replaced_by, month-precision code_lifetime.to); 1.8.0 in B (nullable symbol, the
-        # X-codes in active, iso_name).
-        assert SCHEMA["$id"].endswith("/v1.8.0/schema.json")
-        assert REGISTRY["meta"]["schema_version"] == "1.8.0"
+        # X-codes in active, iso_name); 2.0.0 in C0, with the release (minor_units_source required; withdrawn_date
+        # removed, which is breaking).
+        assert SCHEMA["$id"].endswith("/v2.0.0/schema.json")
+        assert REGISTRY["meta"]["schema_version"] == "2.0.0"
 
     def test_the_registry_still_validates(self):
         assert _errors(REGISTRY) == []
@@ -141,7 +142,8 @@ class TestLegalTenderEnd:
 
 
 class TestHistoricalNonIso:
-    GOOD = {"code": "MXN_OLD", "numeric": None, "name": "Mexican Peso (old)", "minor_units": 2, "symbol": "$",
+    GOOD = {"code": "MXN_OLD", "numeric": None, "name": "Mexican Peso (old)", "minor_units": 2,
+            "minor_units_source": None, "symbol": "$",
             "entity": "Mexico", "synthetic": True, "iso_equivalent": "MXP",
             "origin": {"text": "synthetic identifier (ADR 0001)", "source": "https://example.org/adr-0001"},
             "legal_tender_end": None, "legal_tender_end_source": None, "recheck_date": "2027-06-30",

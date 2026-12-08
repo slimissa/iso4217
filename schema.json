@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://raw.githubusercontent.com/slimissa/iso4217/v1.8.0/schema.json",
+  "$id": "https://raw.githubusercontent.com/slimissa/iso4217/v2.0.0/schema.json",
   "title": "ISO 4217 Currency Registry Schema",
   "description": "JSON Schema for the canonical ISO 4217 currency registry. Validates structure, types, patterns, and constraints for active ISO currencies, withdrawn currencies, and non-ISO financial instruments.",
   "type": "object",
@@ -465,6 +465,7 @@
         "name",
         "iso_name",
         "minor_units",
+        "minor_units_source",
         "symbol",
         "entity",
         "withdrawn_date",
@@ -507,6 +508,7 @@
           ],
           "description": "Decimal places of the minor unit, or null when no source gives it (v1.10.0: AYM, which List Three lists without one). Never a placeholder."
         },
+        "minor_units_source": {"oneOf": [{"type": "null"}, {"type": "string", "format": "uri", "pattern": "^https?://", "minLength": 1}], "description": "Public URL of the document that states minor_units, or null: not yet sourced (2.0.0 C0, owner decision O3). Sessions C source withdrawn and historical minor units with each legal-tender day; until then every value is null. Never iso.org (tools/check_provenance.py). Active records have no such field: List One gives their minor units, pinned by tests/test_six_list_one_parity.py."},
         "symbol": {
           "oneOf": [{"type": "null"}, {"type": "string", "minLength": 1}],
           "description": "Display symbol, or null when no source states one (since schema 1.8.0, never the empty string)."
@@ -645,7 +647,7 @@
     "historicalNonIsoCurrency": {
       "type": "object",
       "description": "ADR 0018: a code ISO never listed in List Three. Carries no iso_withdrawn and no iso.org source. Defined in schema 1.5.0; v1.10.0 moves the records here.",
-      "required": ["code", "numeric", "name", "minor_units", "symbol", "entity", "synthetic", "iso_equivalent", "origin",
+      "required": ["code", "numeric", "name", "minor_units", "minor_units_source", "symbol", "entity", "synthetic", "iso_equivalent", "origin",
                    "legal_tender_end", "legal_tender_end_source", "recheck_date", "withdrawn_date", "replaced_by",
                    "conversion_rate", "code_lifetime"],
       "additionalProperties": false,
@@ -654,6 +656,7 @@
         "numeric": {"oneOf": [{"type": "null"}, {"type": "string", "pattern": "^\\d{3}$"}]},
         "name": {"type": "string", "minLength": 3},
         "minor_units": {"oneOf": [{"type": "null"}, {"type": "integer", "minimum": 0, "maximum": 18}]},
+        "minor_units_source": {"oneOf": [{"type": "null"}, {"type": "string", "format": "uri", "pattern": "^https?://", "minLength": 1}], "description": "Public URL of the document that states minor_units, or null: not yet sourced (2.0.0 C0, owner decision O3). Sessions C source withdrawn and historical minor units with each legal-tender day; until then every value is null. Never iso.org (tools/check_provenance.py). Active records have no such field: List One gives their minor units, pinned by tests/test_six_list_one_parity.py."},
         "symbol": {"oneOf": [{"type": "null"}, {"type": "string", "minLength": 1}]},
         "entity": {"type": "string", "minLength": 2},
         "synthetic": {"type": "boolean", "description": "True for an identifier this registry made up (ADR 0001)."},

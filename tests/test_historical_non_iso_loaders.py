@@ -23,7 +23,7 @@ from tools import enrich_field as ef  # noqa: E402
 REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
 SCHEMA = json.loads((ROOT / "schema.json").read_text(encoding="utf-8"))
 
-RECORD = {"code": "ZZQ", "numeric": None, "name": "Test Historical Unit", "minor_units": 2, "symbol": "Z",
+RECORD = {"code": "ZZQ", "numeric": None, "name": "Test Historical Unit", "minor_units": 2, "minor_units_source": None, "symbol": "Z",
           "entity": "Nowhere", "synthetic": False, "iso_equivalent": None,
           "origin": {"text": "a test record", "source": "https://example.org/zzq"},
           "legal_tender_end": None, "legal_tender_end_source": None, "recheck_date": "2027-06-30",

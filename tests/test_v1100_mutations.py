@@ -124,7 +124,7 @@ XAU_HEAD = ('        "code": "XAU",\n        "source_url": "https://www.iso.org/
 FRF_ISO = '"iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},\n        "iso_entries": [\n          {"entity": "ANDORRA", "numeric": "250"'
 # Since A2 patch 04 the codes ISO never listed are in the top-level historical_non_iso list (4-space indent). A3 removed
 # ADF (no source for its existence); these mutants use MCF, which CLDR lists.
-ADF_DATE = '    "name": "Monégasque Franc",\n    "minor_units": 2,\n    "symbol": "F",\n    "entity": "France",\n    "synthetic": false,\n'
+ADF_DATE = '    "name": "Monégasque Franc",\n    "minor_units": 2,\n    "minor_units_source": null,\n    "symbol": "F",\n    "entity": "France",\n    "synthetic": false,\n'
 MONTH = '"pattern": "^\\\\d{4}-(0[1-9]|1[0-2])$",\n              "description": "First month'
 
 MUTANTS = [
@@ -169,8 +169,8 @@ MUTANTS = [
       [(SCHEMA, '                   "conversion_rate", "code_lifetime"],\n      "additionalProperties": false,',
         '                   "conversion_rate", "code_lifetime"],\n      "additionalProperties": true,')],
       SCHEMA_T, "HistoricalNonIso"),
-    M("A12-schema-bumped-but-meta-not", "a03", "schema.json says 1.8.0 while iso4217.json's meta.schema_version says 1.7.0",
-      [(REG, '    "schema_version": "1.8.0",', '    "schema_version": "1.7.0",')],
+    M("A12-schema-bumped-but-meta-not", "a03", "schema.json says 2.0.0 while iso4217.json's meta.schema_version says 1.8.0",
+      [(REG, '    "schema_version": "2.0.0",', '    "schema_version": "1.8.0",')],
       "python3 tools/check_version_consistency.py", kind="shell"),
     # -- a04: the List Three facts ----------------------------------------------------------------------------------------
     M("A13-trailing-whitespace-kept", "a04", "List Three text is not trimmed (BURMA keeps its no-break space)",
@@ -400,8 +400,8 @@ MUTANTS = [
     # -- session B: d01 to d09 ----------------------------------------------------------------------------------------------
     # d01: symbol may be null (never ""), and format() prints the code in its place, the same in all four wrappers.
     M("D01-aym-symbol-empty-again", "d01", "AYM's symbol is \"\" again instead of null",
-      [(REG, '        "iso_name": "Azerbaijan Manat",\n        "minor_units": null,\n        "symbol": null,',
-        '        "iso_name": "Azerbaijan Manat",\n        "minor_units": null,\n        "symbol": "",')],
+      [(REG, '        "minor_units": null,\n        "minor_units_source": null,\n        "symbol": null,\n        "entity": "Azerbaijan",',
+        '        "minor_units": null,\n        "minor_units_source": null,\n        "symbol": "",\n        "entity": "Azerbaijan",')],
       "python3 tools/validate.py", kind="shell"),
     M("D02-python-format-without-the-code", "d01", "the Python wrapper prints nothing where a symbol is missing",
       [(PYW, "        return self.code if s is None else s", '        return "" if s is None else s')],
@@ -497,8 +497,8 @@ MUTANTS = [
       "python3 tools/check_audit_table.py", kind="shell"),
     # d08: verified_against names only what the repository shows was checked.
     M("D26-swift-claimed-again", "d08", "verified_against names the SWIFT table again",
-      [(REG, '      "Central bank official websites for minor unit verification",',
-        '      "SWIFT ISO 4217 public table",\n      "Central bank official websites for minor unit verification",')],
+      [(REG, '      "SIX ISO 4217 List One (published 2026-09-17)",',
+        '      "SWIFT ISO 4217 public table",\n      "SIX ISO 4217 List One (published 2026-09-17)",')],
       ENFORCE_T, "VerifiedAgainst"),
     # d09: the docs state B's counts.
     M("D27-readme-metals-count-stale", "d09", "the README says 5 precious metals",

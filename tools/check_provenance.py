@@ -88,7 +88,7 @@ def data_fields(registry: dict) -> dict[str, set[str]]:
 
 def adr_0018_findings(registry: dict) -> list[str]:
     """ADR 0018's source rules (v1.10.0): a legal-tender day names its issuer source, never iso.org; a code ISO never
-    listed cites no iso.org page at all."""
+    listed cites no iso.org page at all. 2.0.0 C0: minor_units_source is a URL that is not iso.org, or null."""
     out: list[str] = []
     records = [("withdrawn", e) for e in (registry.get("currencies") or {}).get("withdrawn") or []]
     records += [("historical_non_iso", e) for e in registry.get("historical_non_iso") or []]
@@ -99,11 +99,25 @@ def adr_0018_findings(registry: dict) -> list[str]:
             out.append(f"{kind} {code}: legal_tender_end {day} has no legal_tender_end_source (ADR 0018)")
         if src and "iso.org" in src:
             out.append(f"{kind} {code}: legal_tender_end_source points at iso.org, which is not the issuer (ADR 0018)")
+        out.extend(_minor_units_source_findings(kind, code, rec))
         if kind == "historical_non_iso" and "iso.org" in json.dumps(rec):
             out.append(f"historical_non_iso {code}: cites iso.org, which does not list the code (ADR 0018)")
         if kind == "historical_non_iso":
             out.extend(_origin_findings(rec, registry))
     return out
+
+
+def _minor_units_source_findings(kind: str, code: str, rec: dict) -> list[str]:
+    """2.0.0 C0 (owner decision O3): a withdrawn or historical minor unit names the document that states it, or is null
+    (not yet sourced). Not iso.org: its pages show today's lists, not what a withdrawn currency's minor unit was."""
+    src = rec.get("minor_units_source")  # the key itself is required by schema.json
+    if src is None:
+        return []
+    if not isinstance(src, str) or not re.match(r"https?://", src):
+        return [f"{kind} {code}: minor_units_source {src!r} is not a URL"]
+    if "iso.org" in src:
+        return [f"{kind} {code}: minor_units_source points at iso.org, which does not state a withdrawn minor unit"]
+    return []
 
 
 # v1.10.0 (A3, owner decision O3; brief D3): a code ISO never listed stays only with a source for its existence.

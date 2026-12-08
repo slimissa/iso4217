@@ -7,7 +7,7 @@ One JSON file is the source of truth. Everything else — SQL, CSV, Parquet, fou
 [![Validate](https://github.com/slimissa/iso4217/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/slimissa/iso4217/actions/workflows/validate.yml)
 [![Version and Hygiene](https://github.com/slimissa/iso4217/actions/workflows/version-and-hygiene.yml/badge.svg?branch=main)](https://github.com/slimissa/iso4217/actions/workflows/version-and-hygiene.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Schema Version](https://img.shields.io/badge/schema-1.8.0-green.svg)](./schema.json)
+[![Schema Version](https://img.shields.io/badge/schema-2.0.0-green.svg)](./schema.json)
 [![Registry Version](https://img.shields.io/badge/registry-1.9.7-orange.svg)](./iso4217.json)
 
 ---

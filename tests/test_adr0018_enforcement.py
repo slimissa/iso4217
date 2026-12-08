@@ -190,18 +190,19 @@ class TestVerifiedAgainstNamesOnlyWhatWasChecked:
     (tests/fixtures/six_list_*_facts.json) and parity tests. The SWIFT table and SIX's amendment summaries had neither:
     tools/update_from_iso.py can fetch them by hand, but nothing it fetched is kept (tools/sources/ is git-ignored), and
     tools/check_amendments.py reads only the latest amendment number. They are removed. "Central bank official websites
-    for minor unit verification" has no evidence either; it stays for the owner to decide (SPEC.md, finding F1)."""
+    for minor unit verification" had no evidence either; 2.0.0 C0 removes it (owner decision O3). Minor units now answer
+    to List One (active) or to each record's minor_units_source (withdrawn, historical_non_iso)."""
 
     def test_the_list_is_exactly_what_remains(self):
         assert REGISTRY["source"]["verified_against"] == [
-            "Central bank official websites for minor unit verification",
             "SIX ISO 4217 List One (published 2026-09-17)",
             "SIX ISO 4217 List Three (published 2026-01-01)",
         ]
 
-    def test_the_two_unverified_sources_are_gone(self):
+    def test_the_unverified_sources_are_gone(self):
         named = " | ".join(REGISTRY["source"]["verified_against"])
         assert "SWIFT" not in named and "amendment summar" not in named.lower()
+        assert "central bank" not in named.lower()
 
     def test_each_six_list_named_has_its_fixture(self):
         for which in ("one", "three"):
