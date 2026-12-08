@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import re
 import subprocess
 import sys
 import urllib.error
@@ -412,3 +413,69 @@ def test_the_committed_snapshot_matches_its_recorded_sha256():
     snap = (PROJECT_ROOT / "tools" / "iso3166_snapshot.json").read_bytes()
     meta = json.loads((PROJECT_ROOT / "tools" / "iso3166_snapshot.meta.json").read_text(encoding="utf-8"))
     assert meta["snapshot_sha256"] == hashlib.sha256(snap).hexdigest()
+
+
+# ---------------------------------------------------------------------------
+# --check --offline (2.0.0 C0, D7): the snapshot_sha256 half of --check, with no network
+# ---------------------------------------------------------------------------
+
+def _refuse_network(monkeypatch):
+    def refuse(*a, **k):
+        raise AssertionError("--check --offline must not touch the network")
+
+    monkeypatch.setattr(v.urllib.request, "urlopen", refuse)
+    monkeypatch.setattr(v, "fetch_source", refuse)
+
+
+def test_offline_check_passes_on_an_unchanged_snapshot_without_fetching(tmp_path, monkeypatch, capsys):
+    root, _src, _data = _vendored(tmp_path)
+    _refuse_network(monkeypatch)
+    assert v.main(["--check", "--offline"], root=root) == 0
+    out = capsys.readouterr().out
+    assert "snapshot_sha256 matches" in out and "offline: not compared with ISO 3166 v9.9.9" in out
+
+
+def test_offline_check_fails_on_a_hand_edited_snapshot(tmp_path, monkeypatch, capsys):
+    root, _src, data = _vendored(tmp_path)
+    (root / "tools" / "iso3166_snapshot.json").write_bytes(data.replace(b"AD", b"AE", 1))
+    _refuse_network(monkeypatch)
+    assert v.main(["--check", "--offline"], root=root) == 1
+    assert "MISMATCH" in capsys.readouterr().err
+
+
+def test_offline_check_fails_on_a_hand_edited_meta_hash(tmp_path, monkeypatch):
+    root, _src, _data = _vendored(tmp_path)
+    meta_path = root / "tools" / "iso3166_snapshot.meta.json"
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    meta["snapshot_sha256"] = ("0" if meta["snapshot_sha256"][0] != "0" else "1") + meta["snapshot_sha256"][1:]
+    meta_path.write_bytes(v.serialize_meta(meta))
+    _refuse_network(monkeypatch)
+    assert v.main(["--check", "--offline"], root=root) == 1
+
+
+@pytest.mark.parametrize("args", [["--offline"], ["--check", "--offline", "--source", "x.json"],
+                                  ["--check-upstream", "--offline"],
+                                  ["--version", "9.9.9", "--vendored-at", "2026-02-02", "--offline"]])
+def test_offline_is_only_a_check_flag(tmp_path, args):
+    root, _src, _data = _vendored(tmp_path)
+    r = _run(root, *args)
+    assert r.returncode == 2, r.stdout + r.stderr
+
+
+def test_the_committed_snapshot_passes_the_offline_check():
+    r = subprocess.run([sys.executable, str(TOOL), "--check", "--offline"], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_no_test_or_mutant_control_runs_the_networked_check():
+    # A test that needs DNS failed on the maintainer's machine during an outage (2026-12-07). CI and the gate run the
+    # full --check; every test runs --check --offline.
+    pattern = re.compile(r"vendor_iso3166\.py --check(?![-\w])(?! --offline)")
+    offenders = []
+    for path in sorted((PROJECT_ROOT / "tests").glob("*.py")):
+        if path.name == Path(__file__).name:
+            continue
+        for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if pattern.search(line) and "run_gate_step" not in line and ".yml" not in line:
+                offenders.append(f"{path.name}:{n}: {line.strip()}")
+    assert offenders == [], offenders

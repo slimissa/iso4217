@@ -85,7 +85,7 @@ MUTANTS = [
       PARITY, "every_list_one_code_is_active"),
     M("X03-snapshot-cw-edited-by-hand", "03", "the ISO 3166 snapshot's CW currency is edited by hand (never by hand: re-vendor)",
       [(SNAP, CW_SNAPSHOT, CW_SNAPSHOT.replace('"XCG"', '"ANG"'))],
-      "python3 tools/vendor_iso3166.py --check", kind="shell"),
+      "python3 tools/vendor_iso3166.py --check --offline", kind="shell"),
     # X04 to X06 since the third v1.9.7 bundle: ANG and XCG landed, so the mutants attack the landed state.
     M("X04-xcg-with-a-wrong-numeric", "04", "XCG is active with a numeric List One does not give",
       [(REG, '"code": "XCG",\n        "source_url": "https://www.caribbean-guilder.com/faq",\n        "numeric_reused": true,\n'

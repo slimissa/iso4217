@@ -19,13 +19,16 @@ serialize_meta() and nowhere else.
 Modes:
     python3 tools/vendor_iso3166.py --version 1.6.9 --vendored-at YYYY-MM-DD [--source PATH]
     python3 tools/vendor_iso3166.py --check [--source PATH]
+    python3 tools/vendor_iso3166.py --check --offline
     python3 tools/vendor_iso3166.py --check-upstream [--upstream-url URL]
 
 The source is the ISO 3166 tag vX.Y.Z (tags are immutable), fetched from GitHub
 with three attempts. --source reads a local iso3166.json instead.
 
 --check first checks the stored snapshot_sha256 against the snapshot file, with no network, so a hand-edited
-snapshot fails before the tag is fetched. Then it calls the same build_vendored() the write path calls. There is no
+snapshot fails before the tag is fetched. --check --offline stops there: it proves the snapshot is the one the meta file
+recorded, and says that it did not compare it with the tag (2.0.0 C0: a test needing DNS failed during an outage). Every
+test and mutant control uses it; CI and the release gate run the full --check. Then it calls the same build_vendored() the write path calls. There is no
 separate comparison logic: every branch the write path takes, including the one
 that preserves hand-set metadata, runs on every invocation. It compares
   1. tools/iso3166_snapshot.json against the snapshot bytes build_vendored() produces
@@ -43,11 +46,13 @@ alpha-2 is also active), so the shape checked here is the same for both; only th
 schema needs an entry in SCHEMAS and a fixture in tests/test_vendor_iso3166.py; a test fails until both exist.
 
 Exit codes:
-    0  wrote the snapshot, --check matched, or --check-upstream found the vendored release current
+    0  wrote the snapshot, --check matched (--check --offline: the snapshot_sha256 matched), or --check-upstream found the
+       vendored release current
     1  --check found a mismatch (snapshot_sha256, snapshot bytes, or source_version), or --check-upstream found the
        vendored release behind the latest upstream tag (or not an upstream tag at all)
     2  usage or fatal error (unreadable file, invalid JSON, unknown source schema,
        no such tag, version mismatch on write, --check with no valid snapshot_sha256 in the meta file,
+       --offline without --check or with --source,
        --check-upstream with no stable tags upstream or combined with another mode)
     3  could not run: the source could not be fetched after three attempts, or the upstream tag list could not be
        read after three attempts (or git is not installed)
@@ -332,6 +337,9 @@ def _run_check(args: argparse.Namespace, root: Path) -> int:
         print(f"  Re-vendor with: python3 tools/vendor_iso3166.py --version {version}", file=sys.stderr)
         return EXIT_MISMATCH
     print(f"  snapshot_sha256 matches ({actual[:12]}...)")
+    if args.offline:
+        print(f"  offline: not compared with ISO 3166 v{version} (run --check online, or with --source, for that)")
+        return EXIT_OK
     source_bytes = _source_bytes(args, version)
     try:
         snapshot_bytes, _meta = build_vendored(source_bytes, version, existing_meta, existing_meta.get("vendored_at"))
@@ -440,6 +448,8 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     ap.add_argument("--version", help="ISO 3166 release to vendor, for example 1.6.9 (write mode)")
     ap.add_argument("--vendored-at", help="date to record, YYYY-MM-DD (required in write mode; the tool never reads the clock)")
     ap.add_argument("--source", help="read iso3166.json from this path instead of fetching the tag")
+    ap.add_argument("--offline", action="store_true",
+                    help="with --check: check snapshot_sha256 against the meta file only, with no network")
     ap.add_argument("--check-upstream", action="store_true", help="compare source_version with the latest ISO 3166 tag upstream (network)")
     ap.add_argument("--upstream-url", help="git URL for --check-upstream (default: the ISO 3166 repository on GitHub)")
     ap.add_argument("--root", help=argparse.SUPPRESS)
@@ -447,11 +457,15 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     base = Path(args.root) if args.root else (root or PROJECT_ROOT)
     try:
         if args.check_upstream:
-            if args.check or args.version or args.vendored_at or args.source:
-                raise Fatal("--check-upstream does not combine with --check, --version, --vendored-at or --source")
+            if args.check or args.version or args.vendored_at or args.source or args.offline:
+                raise Fatal("--check-upstream does not combine with --check, --version, --vendored-at, --source or --offline")
             return _run_check_upstream(args, base)
         if args.upstream_url:
             raise Fatal("--upstream-url is only meaningful with --check-upstream")
+        if args.offline and not args.check:
+            raise Fatal("--offline is only meaningful with --check")
+        if args.offline and args.source:
+            raise Fatal("--offline skips the source comparison; --source makes it local. Use one or the other")
         if args.check:
             if args.version or args.vendored_at:
                 raise Fatal("--check reads the version from the meta file; --version and --vendored-at are write-mode flags")

@@ -171,6 +171,7 @@ Every derived artifact must be regenerated in the same commit. CI rejects PRs wh
    python3 -m pytest tests/ wrappers/python/tests/ -q --fail-on-skip
    ```
    Every test must pass and none may be skipped (a skipped test verified nothing). The suite's size is not written here: pytest prints it, and a number in a document goes stale with the next test (this one said 768 from v1.5.0 to v1.9.6).
+   No test needs the network. Without it, prefix the run with `ISO4217_OFFLINE=1`: cargo, go and npm then use their local caches (`tests/conftest.py`). The Rust mutants need crates already fetched once (`cargo fetch --manifest-path wrappers/rust/Cargo.toml`); with a cold cache they fail with cargo's own message. CI runs online.
 5. Confirm the CLI resolves against the updated registry:
    ```bash
    pytest wrappers/python/tests/test_cli.py -q
