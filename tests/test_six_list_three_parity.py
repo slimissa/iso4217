@@ -1,17 +1,17 @@
 """
-ISO 4217 List Three parity (v1.10.0, ADR 0018): the withdrawn section says what SIX's List Three says.
+ISO 4217 List Three parity (v2.0.0, ADR 0018): the withdrawn section says what SIX's List Three says.
 
 tests/fixtures/six_list_three_facts.json holds every List Three row (code, numeric, entity, WthdrwlDt as text) and the list's
 publication date, derived from SIX's XML by `tools/six_facts.py --list three` (the XML is not committed). This test derives
 `iso_withdrawn` and `iso_entries` from that fixture on its own, without tools/fill_iso_withdrawn.py, and requires:
 
   1. every withdrawn record whose code List Three lists carries exactly those two values;
-  2. no withdrawn record's code is outside List Three: since v1.10.0 (A2) those codes are in the top-level
+  2. no withdrawn record's code is outside List Three: since v2.0.0 (A2) those codes are in the top-level
      historical_non_iso list, which makes no ISO claim;
   3. every List Three code is withdrawn, active (List Three records an old denomination or entity of a current code), or a
      named, dated exception.
 
-An exception that is no longer needed, or has expired, fails, so the list shrinks as v1.10.0's later sessions land.
+An exception that is no longer needed, or has expired, fails, so the list shrinks as v2.0.0's later sessions land.
 """
 from __future__ import annotations
 
@@ -38,8 +38,8 @@ MOVES_IN_A2 = "moves in A2 per ADR 0018"
 # code -> (kind, reason, expiry)
 EXCEPTIONS = {
     # The 11 codes in `withdrawn` that List Three does not list (ADF, MCF, SML, VAL, ARL, ARM, MKN, YUG, YUO, YUR, MXN_OLD)
-    # moved to `historical_non_iso` in v1.10.0 (A2), as ADR 0018 says; their exceptions went with them.
-    # AYM (945, WthdrwlDt 2005-10) joined `withdrawn` in v1.10.0 (A3, owner decision O1); its exception is gone.
+    # moved to `historical_non_iso` in v2.0.0 (A2), as ADR 0018 says; their exceptions went with them.
+    # AYM (945, WthdrwlDt 2005-10) joined `withdrawn` in v2.0.0 (A3, owner decision O1); its exception is gone.
 }
 
 # List Three codes that are active in the registry: List Three records an old denomination or an old entity of a code that
@@ -80,7 +80,7 @@ class TestEveryWithdrawnRecord:
 
     @pytest.mark.parametrize("code", FILLED)
     def test_iso_name_is_the_latest_rows_name(self, code):
-        # v1.10.0 B (brief D4): the CcyNm of the code's latest List Three row, written independently of
+        # v2.0.0 B (brief D4): the CcyNm of the code's latest List Three row, written independently of
         # tools/fill_iso_name.py. Every latest row of a code gives the same name (else the tool refuses to pick).
         latest_to = max(months(r["text"])[1] for r in ROWS[code])
         names = {r["name"] for r in ROWS[code] if months(r["text"])[1] == latest_to}
@@ -93,7 +93,7 @@ class TestEveryWithdrawnRecord:
         assert not unexplained, f"withdrawn but not in List Three, with no exception: {unexplained}"
 
     def test_no_withdrawn_code_is_outside_list_three(self):
-        # Since v1.10.0 (A2) the exception list has no "not_in_list_three" entry: every such code moved out.
+        # Since v2.0.0 (A2) the exception list has no "not_in_list_three" entry: every such code moved out.
         assert set(WITHDRAWN) <= set(ROWS)
 
 
@@ -175,7 +175,7 @@ class TestTheExceptions:
                 assert code in ROWS and code not in WITHDRAWN and code not in ACTIVE, f"{code}: no longer missing"
 
     def test_there_are_none_left(self):
-        assert EXCEPTIONS == {}, "every List Three code is withdrawn or active since v1.10.0 (A3)"
+        assert EXCEPTIONS == {}, "every List Three code is withdrawn or active since v2.0.0 (A3)"
 
 
 class TestAYM:

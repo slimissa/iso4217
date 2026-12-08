@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * The `adr0018_fields` group of tests/cross_language_consistency.json (v1.10.0; ADR 0018, ADR 0015 Amendment 2): every
+ * The `adr0018_fields` group of tests/cross_language_consistency.json (v2.0.0; ADR 0018, ADR 0015 Amendment 2): every
  * record is found where the fixture says, every field reads the value given (null as null), and converting an amount
  * whose minor unit is unknown throws. The same file is read by the Python, Go and Rust suites. Zero dependencies; exits
  * 0 on success, 1 on any failure.

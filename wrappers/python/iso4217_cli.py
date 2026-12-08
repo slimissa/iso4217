@@ -105,7 +105,7 @@ LOOKUP_FIELDS: tuple[str, ...] = (
     "pegged_to",
     "peg_type",
     "peg_rate",
-    # v1.10.0 (ADR 0018), the same columns the exports append (nine since 2.0.0 removed withdrawn_date):
+    # v2.0.0 (ADR 0018), the same columns the exports append (nine since 2.0.0 removed withdrawn_date):
     "iso_withdrawn_text",
     "iso_withdrawn_from",
     "iso_withdrawn_to",
@@ -115,7 +115,7 @@ LOOKUP_FIELDS: tuple[str, ...] = (
     "code_lifetime_to",
     "replaced_by",
     "conversion_rate",
-    # v1.10.0 B: ISO's name, the exports' last column.
+    # v2.0.0 B: ISO's name, the exports' last column.
     "iso_name",
 )
 
@@ -258,7 +258,7 @@ def _field_value(c: Currency, field: str, registry: CurrencyRegistry) -> Any:
     if field == "code":
         return c.code
     if field == "iso_name":
-        return c.iso_name  # v1.10.0 B: None (an empty text cell) for historical_non_iso, as in the exports
+        return c.iso_name  # v2.0.0 B: None (an empty text cell) for historical_non_iso, as in the exports
     if field == "numeric_code":
         return c.numeric
     if field == "name":
@@ -272,10 +272,10 @@ def _field_value(c: Currency, field: str, registry: CurrencyRegistry) -> Any:
     if field == "status":
         if registry.withdrawn(c.code):
             return "withdrawn"
-        # v1.10.0: a code ISO never listed (ADR 0018), the exports' status value.
+        # v2.0.0: a code ISO never listed (ADR 0018), the exports' status value.
         return "historical_non_iso" if registry.historical_non_iso(c.code) else "active"
     if field == "is_independent":
-        # v1.10.0 B: None (List One's X-codes: not applicable, not stated) stays None, '' in text, as in the exports.
+        # v2.0.0 B: None (List One's X-codes: not applicable, not stated) stays None, '' in text, as in the exports.
         return None if c.is_independent is None else bool(c.is_independent)
     if field == "pegged_to":
         return c.pegged_to or ""

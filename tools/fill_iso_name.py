@@ -2,7 +2,7 @@
 """
 tools/fill_iso_name.py
 
-Write `iso_name`, ISO's own name for a code, into iso4217.json (v1.10.0 B, brief D4).
+Write `iso_name`, ISO's own name for a code, into iso4217.json (v2.0.0 B, brief D4).
 
   - active records: List One's CcyNm for the code (tests/fixtures/six_list_one_facts.json, `name`);
   - withdrawn records: the CcyNm of the code's latest List Three row (tests/fixtures/six_list_three_facts.json): the row

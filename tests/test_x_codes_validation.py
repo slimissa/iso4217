@@ -1,4 +1,4 @@
-"""validate.py and schema.json on List One's X-codes (v1.10.0 B, ADR 0018 decision 1, ADR 0003 Amendment 1).
+"""validate.py and schema.json on List One's X-codes (v2.0.0 B, ADR 0018 decision 1, ADR 0003 Amendment 1).
 
 An X-code may have no country and a null minor unit, central bank and independence flag, because List One states none of
 them. A currency of a country (circulating, indexation, settlement) may not: the schema's if/then and validate.py's

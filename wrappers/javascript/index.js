@@ -102,7 +102,7 @@ const STRING_FIELDS = ['numeric', 'symbol', 'entity', 'central_bank', 'pegged_to
 const NUMBER_FIELDS = ['peg_rate', 'peg_band_pct', 'conversion_rate'];
 const INTEGER_FIELDS = ['market_cap_rank'];
 const BOOLEAN_FIELDS = ['is_independent', 'numeric_reused', 'synthetic'];
-// v1.10.0 (ADR 0018): objects whose members are strings when present and not null (item 8 of docs/WRAPPER_VALIDATION.md).
+// v2.0.0 (ADR 0018): objects whose members are strings when present and not null (item 8 of docs/WRAPPER_VALIDATION.md).
 const OBJECT_FIELDS = [
   ['iso_withdrawn', ['text', 'from', 'to', 'list_published']],
   ['origin', ['text', 'source']],
@@ -147,7 +147,7 @@ function checkOptional(obj, key, kind, path) {
   if (has(obj, key) && obj[key] !== null) checkKind(obj[key], kind, `${path}.${key}`);
 }
 
-// v1.10.0 B (item 4 of docs/WRAPPER_VALIDATION.md): an active entry may have minor_units null only when it carries a
+// v2.0.0 B (item 4 of docs/WRAPPER_VALIDATION.md): an active entry may have minor_units null only when it carries a
 // classification other than these, i.e. one of List One's X-codes (List One gives "N.A."). No classification: not null.
 const CURRENCY_CLASSIFICATIONS = ['circulating', 'indexation', 'settlement'];
 
@@ -160,7 +160,7 @@ function validateEntry(entry, path, minorUnitsNullable = false, lifetimeToNullab
   checkKind(entry, 'object', path);
   for (const [key, kind] of [['code', 'string'], ['name', 'string'], ['minor_units', 'integer']]) {
     if (!has(entry, key)) malformed(`${path}.${key}`, 'required field is missing');
-    // A withdrawn record whose minor unit no source gives (v1.10.0, AYM) has minor_units null.
+    // A withdrawn record whose minor unit no source gives (v2.0.0, AYM) has minor_units null.
     if (key === 'minor_units' && minorUnitsNullable && entry[key] === null) continue;
     checkKind(entry[key], kind, `${path}.${key}`);
   }
@@ -195,7 +195,7 @@ function validateEntry(entry, path, minorUnitsNullable = false, lifetimeToNullab
   if (entry.code_lifetime) {
     const lpath = `${path}.code_lifetime`;
     if (!has(entry.code_lifetime, 'to')) malformed(`${lpath}.to`, 'required field is missing');
-    // null in historical_non_iso: a code ISO never listed has no ISO list to end (v1.10.0).
+    // null in historical_non_iso: a code ISO never listed has no ISO list to end (v2.0.0).
     if (!(lifetimeToNullable && entry.code_lifetime.to === null)) {
       checkKind(entry.code_lifetime.to, 'string', `${lpath}.to`);
     }
@@ -227,7 +227,7 @@ function validateRegistryData(data) {
         validateEntry(entry, `$.${section}.${key}[${i}]`, key === 'withdrawn' || (key === 'active' && isXCode(entry))));
     }
   }
-  // v1.10.0 (ADR 0018): the codes ISO never listed, a top-level array; minor_units and code_lifetime.to may be null.
+  // v2.0.0 (ADR 0018): the codes ISO never listed, a top-level array; minor_units and code_lifetime.to may be null.
   if (has(data, 'historical_non_iso')) {
     checkKind(data.historical_non_iso, 'array', '$.historical_non_iso');
     data.historical_non_iso.forEach((entry, i) => validateEntry(entry, `$.historical_non_iso[${i}]`, true, true));
@@ -323,7 +323,7 @@ class Currency {
   }
 
   /**
-   * @returns {string|null} ISO's name for the code (v1.10.0): List One's CcyNm for an active code, the latest List
+   * @returns {string|null} ISO's name for the code (v2.0.0): List One's CcyNm for an active code, the latest List
    *   Three row's for a withdrawn one (e.g. "Yen"). null for non-ISO and historical_non_iso entries.
    */
   get isoName() {
@@ -338,7 +338,7 @@ class Currency {
    * 3 = dinar subdivisions (KWD, BHD, OMR, JOD, TND, LYD, IQD).
    * 8 = Bitcoin.
    * 18 = Ethereum.
-   * null = unknown: a withdrawn code whose minor unit no source gives (since v1.10.0, AYM). toMinor, fromMinor and
+   * null = unknown: a withdrawn code whose minor unit no source gives (since v2.0.0, AYM). toMinor, fromMinor and
    * format throw for it.
    *
    * @returns {number|null}
@@ -361,7 +361,7 @@ class Currency {
   }
 
   /**
-   * @returns {string|null} Primary display symbol, or null when no source states one (since v1.10.0; never ''). format()
+   * @returns {string|null} Primary display symbol, or null when no source states one (since v2.0.0; never ''). format()
    *   prints the code in its place.
    */
   get symbol() {
@@ -374,7 +374,7 @@ class Currency {
   }
 
   /**
-   * @returns {string|null} Official name of the central bank. null where the registry states none (since v1.10.0,
+   * @returns {string|null} Official name of the central bank. null where the registry states none (since v2.0.0,
    *   List One's X-codes); an entry without the field (withdrawn, non-ISO) gives '' as before.
    */
   get centralBank() {
@@ -437,7 +437,7 @@ class Currency {
   /**
    * True if the currency floats independently or is a managed float
    * without a fixed anchor. False if hard-pegged or currency board. null
-   * where it does not apply and no source states it (since v1.10.0, List
+   * where it does not apply and no source states it (since v2.0.0, List
    * One's X-codes); an entry without the field gives false as before.
    * @returns {boolean|null}
    */
@@ -497,7 +497,7 @@ class Currency {
     return this._data.conversion_rate != null ? this._data.conversion_rate : null;
   }
 
-  // -- ADR 0018 properties (v1.10.0) ---------------------------------------
+  // -- ADR 0018 properties (v2.0.0) ---------------------------------------
 
   /**
    * What ISO's List Three says: `{ text, from, to, list_published }` (months as YYYY-MM). `null` for active, non-ISO and
@@ -567,7 +567,7 @@ class Currency {
 
   /**
    * Classification of an active currency: "circulating", "fund",
-   * "settlement", "indexation", or (v1.10.0, ADR 0003 Amendment 1) one of
+   * "settlement", "indexation", or (v2.0.0, ADR 0003 Amendment 1) one of
    * List One's X-code values: "precious_metal", "supranational_unit",
    * "bond_market_unit", "testing", "no_currency". `null` for withdrawn and non-ISO
    * entries, and for v1.5.x registries that predate this field.
@@ -599,7 +599,7 @@ class Currency {
 
   /**
    * Withdrawn code's full valid range: `{ from: string|null, to: string|null }`. `null` for active and non-ISO entries.
-   * Since v1.10.0 (ADR 0006 Amendment 1) `to` is ISO's month (YYYY-MM) for a withdrawn code, and the source's end or
+   * Since v2.0.0 (ADR 0006 Amendment 1) `to` is ISO's month (YYYY-MM) for a withdrawn code, and the source's end or
    * null for a historical_non_iso code.
    * @returns {object|null}
    */
@@ -673,7 +673,7 @@ class Currency {
    * runtime's locale data. It never throws for a number: NaN is "nan", infinity (or an amount whose scaled value
    * overflows) is "inf" or "-inf" after the symbol. Fractional currencies get comma thousands separators; 0-decimal
    * currencies print ungrouped (ADR 0013, D5 and D6). A currency without a symbol (symbol is null) prints its code in
-   * the symbol's place, with no space: XAD 1000 is "XAD1,000.00" (v1.10.0; the same in all four wrappers).
+   * the symbol's place, with no space: XAD 1000 is "XAD1,000.00" (v2.0.0; the same in all four wrappers).
    *
    * @param {number} majorAmount - Amount in major units
    * @returns {string} Formatted string like "$100.50" or "¥500"
@@ -824,7 +824,7 @@ class CurrencyRegistry {
       }
     }
 
-    // Codes ISO never listed (ADR 0018, v1.10.0): a top-level list, beside non_iso.
+    // Codes ISO never listed (ADR 0018, v2.0.0): a top-level list, beside non_iso.
     for (const c of (this._data.historical_non_iso || [])) {
       this._historicalNonIso.set(c.code, new Currency(c));
     }
@@ -867,7 +867,7 @@ class CurrencyRegistry {
    * Look up any currency by code (case-insensitive).
    * Searches active, withdrawn, non-ISO and historical_non_iso currencies. A code in more than one section resolves to the
    * first of: active, withdrawn, non-ISO, historical_non_iso. Within one section a repeated code keeps its last entry. A
-   * code that left `withdrawn` for historical_non_iso in v1.10.0 (MXN_OLD, MCF, ...) is still found here (ADR 0018).
+   * code that left `withdrawn` for historical_non_iso in v2.0.0 (MXN_OLD, MCF, ...) is still found here (ADR 0018).
    *
    * @throws {TypeError} if `code` is not a string (null and undefined included)
    *
@@ -909,7 +909,7 @@ class CurrencyRegistry {
   }
 
   /**
-   * Look up a code ISO never listed (ADR 0018, v1.10.0), case-insensitive: MXN_OLD and the codes Unicode CLDR lists.
+   * Look up a code ISO never listed (ADR 0018, v2.0.0), case-insensitive: MXN_OLD and the codes Unicode CLDR lists.
    *
    * @param {string} code - Currency code (e.g., "MXN_OLD", "mcf")
    * @returns {Currency|null}
@@ -945,7 +945,7 @@ class CurrencyRegistry {
   }
 
   /**
-   * Return the codes ISO never listed (ADR 0018, v1.10.0), in file order.
+   * Return the codes ISO never listed (ADR 0018, v2.0.0), in file order.
    * @returns {Currency[]}
    */
   allHistoricalNonIso() {
@@ -1133,7 +1133,7 @@ class CurrencyRegistry {
     const muDist = {};
     for (const c of this._active.values()) {
       const mu = c.minorUnits;
-      if (mu === null) continue; // v1.10.0 B: an X-code List One gives "N.A." for; not counted (as in Go and Rust)
+      if (mu === null) continue; // v2.0.0 B: an X-code List One gives "N.A." for; not counted (as in Go and Rust)
       muDist[mu] = (muDist[mu] || 0) + 1;
     }
 

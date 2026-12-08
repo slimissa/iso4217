@@ -59,7 +59,7 @@ type rawRegistry struct {
 	Source     *rawSource     `json:"source"`
 	Currencies *rawCurrencies `json:"currencies"`
 	NonISO     *rawNonISO     `json:"non_iso"`
-	// v1.10.0 (ADR 0018): the codes ISO never listed, a top-level list beside non_iso.
+	// v2.0.0 (ADR 0018): the codes ISO never listed, a top-level list beside non_iso.
 	HistoricalNonISO []rawCurrency `json:"historical_non_iso"`
 }
 
@@ -114,7 +114,7 @@ type rawCurrency struct {
 	NumericReused  *bool            `json:"numeric_reused"`
 	SourceURL      *string          `json:"source_url"`
 	CodeLifetime   *RawCodeLifetime `json:"code_lifetime"`
-	// v1.10.0 fields (ADR 0018)
+	// v2.0.0 fields (ADR 0018)
 	IsoWithdrawn         *IsoWithdrawn `json:"iso_withdrawn"`
 	IsoEntries           []IsoEntry    `json:"iso_entries"`
 	LegalTenderEnd       *string       `json:"legal_tender_end"`
@@ -162,7 +162,7 @@ type Currency struct {
 	Numeric string `json:"numeric"`
 	// The registry's common English name of the currency (e.g., "Japanese Yen"); ISO's own name is IsoName.
 	Name string `json:"name"`
-	// ISO's name for the code (v1.10.0): List One's CcyNm for an active code, the latest List Three row's for a
+	// ISO's name for the code (v2.0.0): List One's CcyNm for an active code, the latest List Three row's for a
 	// withdrawn one (e.g. "Yen"). Nil for non-ISO and historical_non_iso entries, which ISO does not name.
 	IsoName *string `json:"iso_name"`
 	// Number of decimal places for the minor currency unit.
@@ -172,15 +172,15 @@ type Currency struct {
 	// 3 = dinar subdivisions (KWD, BHD, OMR, JOD, TND, LYD, IQD).
 	// 8 = Bitcoin. 18 = Ethereum.
 	//
-	// nil = unknown: a withdrawn code whose minor unit no source gives (since v1.10.0, AYM). ToMinorChecked,
+	// nil = unknown: a withdrawn code whose minor unit no source gives (since v2.0.0, AYM). ToMinorChecked,
 	// FromMinorChecked and FormatChecked return ErrUnknownMinorUnits for it; ToMinor, FromMinor and Format panic.
 	MinorUnits *int `json:"minor_units"`
-	// Primary display symbol, or nil when no source states one (since v1.10.0; never ""). Format prints the code in
+	// Primary display symbol, or nil when no source states one (since v2.0.0; never ""). Format prints the code in
 	// its place.
 	Symbol *string `json:"symbol"`
 	// Issuing entity or monetary authority.
 	Entity string `json:"entity"`
-	// Official name of the central bank. Nil where the registry states none (since v1.10.0, List One's X-codes); an
+	// Official name of the central bank. Nil where the registry states none (since v2.0.0, List One's X-codes); an
 	// entry without the field (withdrawn, non-ISO) has "" as before.
 	CentralBank *string `json:"central_bank"`
 	// The currency or basket this currency is pegged to, or nil if floating.
@@ -200,7 +200,7 @@ type Currency struct {
 	// Allowed deviation from the peg as a percentage. 0.0 = fixed peg.
 	PegBandPct *float64 `json:"peg_band_pct"`
 	// True if the currency floats independently; false if hard-pegged. Nil where it does not apply and no source states
-	// it (since v1.10.0, List One's X-codes); an entry without the field (withdrawn, non-ISO) has false as before.
+	// it (since v2.0.0, List One's X-codes); an entry without the field (withdrawn, non-ISO) has false as before.
 	IsIndependent *bool `json:"is_independent"`
 	// Optional note for special cases or market conventions.
 	Note *string `json:"note"`
@@ -210,16 +210,16 @@ type Currency struct {
 	ReplacedBy *string `json:"replaced_by,omitempty"`
 	// Official conversion rate, or nil where no source states one (ADR 0018: never a placeholder).
 	ConversionRate *float64 `json:"conversion_rate,omitempty"`
-	// IsoWithdrawn is what ISO's List Three says (ADR 0018, v1.10.0); nil for active, non-ISO and historical_non_iso
+	// IsoWithdrawn is what ISO's List Three says (ADR 0018, v2.0.0); nil for active, non-ISO and historical_non_iso
 	// entries. Not a legal-tender date.
 	IsoWithdrawn *IsoWithdrawn `json:"iso_withdrawn,omitempty"`
 	// IsoEntries is every List Three entry for the code, in List Three's order; nil where List Three does not list it.
 	IsoEntries []IsoEntry `json:"iso_entries,omitempty"`
-	// LegalTenderEnd is the last legal-tender day (YYYY-MM-DD) an issuer source states, or nil (v1.10.0).
+	// LegalTenderEnd is the last legal-tender day (YYYY-MM-DD) an issuer source states, or nil (v2.0.0).
 	LegalTenderEnd *string `json:"legal_tender_end,omitempty"`
-	// LegalTenderEndSource is the URL of the issuer document that states LegalTenderEnd, or nil (v1.10.0).
+	// LegalTenderEndSource is the URL of the issuer document that states LegalTenderEnd, or nil (v2.0.0).
 	LegalTenderEndSource *string `json:"legal_tender_end_source,omitempty"`
-	// RecheckDate is the day a nil LegalTenderEnd is looked at again (YYYY-MM-DD), or nil (v1.10.0).
+	// RecheckDate is the day a nil LegalTenderEnd is looked at again (YYYY-MM-DD), or nil (v2.0.0).
 	RecheckDate *string `json:"recheck_date,omitempty"`
 	// Synthetic is true for an identifier this registry made up (MXN_OLD, ADR 0001); historical_non_iso only.
 	Synthetic *bool `json:"synthetic,omitempty"`
@@ -234,7 +234,7 @@ type Currency struct {
 	// Peg mechanism for stablecoins (e.g., "Fiat-collateralized").
 	PegMechanism *string `json:"peg_mechanism,omitempty"`
 	// Classification of active currencies: "circulating", "fund",
-	// "settlement", "indexation", or (v1.10.0, ADR 0003 Amendment 1) one of
+	// "settlement", "indexation", or (v2.0.0, ADR 0003 Amendment 1) one of
 	// List One's X-code values: "precious_metal", "supranational_unit",
 	// "bond_market_unit", "testing", "no_currency". Nil for withdrawn entries.
 	Classification *string `json:"classification,omitempty"`
@@ -251,12 +251,12 @@ type Currency struct {
 type CodeLifetime struct {
 	// From is the ISO assignment date, or nil when undocumented.
 	From *string `json:"from"`
-	// To is the end of the code's lifetime (ADR 0006 Amendment 1, v1.10.0): ISO's month (YYYY-MM) for a withdrawn code;
+	// To is the end of the code's lifetime (ADR 0006 Amendment 1, v2.0.0): ISO's month (YYYY-MM) for a withdrawn code;
 	// the source's end, or nil, for a historical_non_iso code.
 	To *string `json:"to"`
 }
 
-// IsoWithdrawn is what ISO's List Three says about a withdrawn code (ADR 0018, v1.10.0). Months are YYYY-MM.
+// IsoWithdrawn is what ISO's List Three says about a withdrawn code (ADR 0018, v2.0.0). Months are YYYY-MM.
 type IsoWithdrawn struct {
 	Text          string `json:"text"`
 	From          string `json:"from"`
@@ -264,21 +264,21 @@ type IsoWithdrawn struct {
 	ListPublished string `json:"list_published"`
 }
 
-// IsoEntry is one List Three entry for a code (ADR 0018, v1.10.0). Numeric is nil where List Three gives none.
+// IsoEntry is one List Three entry for a code (ADR 0018, v2.0.0). Numeric is nil where List Three gives none.
 type IsoEntry struct {
 	Entity  string  `json:"entity"`
 	Numeric *string `json:"numeric"`
 	Text    string  `json:"text"`
 }
 
-// Origin is where a historical_non_iso code comes from (ADR 0018, v1.10.0). Cldr is set for a code Unicode CLDR lists.
+// Origin is where a historical_non_iso code comes from (ADR 0018, v2.0.0). Cldr is set for a code Unicode CLDR lists.
 type Origin struct {
 	Text   string      `json:"text"`
 	Source string      `json:"source"`
 	Cldr   *OriginCldr `json:"cldr,omitempty"`
 }
 
-// OriginCldr is what Unicode CLDR says of a code it lists, at a pinned release tag (v1.10.0).
+// OriginCldr is what Unicode CLDR says of a code it lists, at a pinned release tag (v2.0.0).
 type OriginCldr struct {
 	Description string  `json:"description"`
 	Region      string  `json:"region"`
@@ -323,7 +323,7 @@ var (
 	// ErrOverflow is returned when the amount, scaled to minor units and rounded, does not fit in an int64
 	// (|result| >= 2^63), or when scaling it overflows float64. The message says "amount too large".
 	ErrOverflow = errors.New("amount too large for int64 minor units")
-	// ErrUnknownMinorUnits is returned when the currency's minor unit is unknown (MinorUnits is nil, since v1.10.0).
+	// ErrUnknownMinorUnits is returned when the currency's minor unit is unknown (MinorUnits is nil, since v2.0.0).
 	// The message says "<CODE> has no known minor unit".
 	ErrUnknownMinorUnits = errors.New("no known minor unit")
 )
@@ -426,7 +426,7 @@ func (c *Currency) FromMinor(minorAmount int64) float64 {
 }
 
 // FromMinorChecked converts minor units to a major currency amount, or returns an error wrapping
-// ErrUnknownMinorUnits when the minor unit is unknown (since v1.10.0).
+// ErrUnknownMinorUnits when the minor unit is unknown (since v2.0.0).
 func (c *Currency) FromMinorChecked(minorAmount int64) (float64, error) {
 	n, err := c.knownMinorUnits()
 	if err != nil {
@@ -442,7 +442,7 @@ func (c *Currency) FromMinorChecked(minorAmount int64) (float64, error) {
 // rounded value, so Format and ToMinor cannot disagree. It never panics: NaN is "nan", infinity (or an amount whose
 // scaled value overflows float64) is "inf" or "-inf" after the symbol. 2-decimal and other fractional currencies get
 // comma thousands separators; 0-decimal currencies print ungrouped (ADR 0013, D5, D6). A currency without a symbol
-// (Symbol is nil) prints its code in the symbol's place, with no space: XAD 1000 is "XAD1,000.00" (v1.10.0; the same
+// (Symbol is nil) prints its code in the symbol's place, with no space: XAD 1000 is "XAD1,000.00" (v2.0.0; the same
 // in all four wrappers).
 //
 // Examples:
@@ -463,7 +463,7 @@ func (c *Currency) Format(majorAmount float64) string {
 }
 
 // FormatChecked is Format, but returns an error wrapping ErrUnknownMinorUnits when the minor unit is unknown (since
-// v1.10.0) instead of panicking. For a known minor unit it returns exactly what Format returns and a nil error.
+// v2.0.0) instead of panicking. For a known minor unit it returns exactly what Format returns and a nil error.
 func (c *Currency) FormatChecked(majorAmount float64) (string, error) {
 	n, err := c.knownMinorUnits()
 	if err != nil {
@@ -546,7 +546,7 @@ type RegistrySummary struct {
 	PeggedCurrencies int `json:"pegged_currencies"`
 	// Number of active currencies that float independently.
 	IndependentCurrencies int `json:"independent_currencies"`
-	// Distribution of minor_units values across active currencies. A code whose minor unit is unknown (since v1.10.0,
+	// Distribution of minor_units values across active currencies. A code whose minor unit is unknown (since v2.0.0,
 	// the X-codes List One gives "N.A." for) is not counted, in all four wrappers.
 	MinorUnitsDistribution map[int]int `json:"minor_units_distribution"`
 }
@@ -612,7 +612,7 @@ var (
 	numberFields  = []string{"peg_rate", "peg_band_pct", "conversion_rate"}
 	integerFields = []string{"market_cap_rank"}
 	booleanFields = []string{"is_independent", "numeric_reused", "synthetic"}
-	// v1.10.0 (ADR 0018): objects whose members are strings when present and not null (item 8 of docs/WRAPPER_VALIDATION.md).
+	// v2.0.0 (ADR 0018): objects whose members are strings when present and not null (item 8 of docs/WRAPPER_VALIDATION.md).
 	objectFields = []struct {
 		key     string
 		members []string
@@ -695,7 +695,7 @@ func checkOptionalAll(obj map[string]interface{}, keys []string, kind, path stri
 }
 
 // isXCode is true for an entry with a classification other than circulating, indexation or settlement: one of List
-// One's X-codes, whose active entry may have minor_units null (v1.10.0 B, item 4 of docs/WRAPPER_VALIDATION.md). An
+// One's X-codes, whose active entry may have minor_units null (v2.0.0 B, item 4 of docs/WRAPPER_VALIDATION.md). An
 // entry with no classification is not one.
 func isXCode(v interface{}) bool {
 	entry, ok := v.(map[string]interface{})
@@ -707,7 +707,7 @@ func isXCode(v interface{}) bool {
 }
 
 // validateEntry checks one entry. minorUnitsNullable is true for currencies.withdrawn and historical_non_iso, where a null
-// minor_units means that no source gives the minor unit (v1.10.0, AYM); lifetimeToNullable is true for historical_non_iso,
+// minor_units means that no source gives the minor unit (v2.0.0, AYM); lifetimeToNullable is true for historical_non_iso,
 // where code_lifetime.to is null when the record's source states no end.
 func validateEntry(v interface{}, path string, minorUnitsNullable, lifetimeToNullable bool) error {
 	if err := checkKind(v, "object", path); err != nil {
@@ -850,7 +850,7 @@ func validateRegistryData(v interface{}) error {
 			}
 		}
 	}
-	// v1.10.0 (ADR 0018): the codes ISO never listed, a top-level array.
+	// v2.0.0 (ADR 0018): the codes ISO never listed, a top-level array.
 	if val, ok := root["historical_non_iso"]; ok {
 		if err := checkKind(val, "array", "$.historical_non_iso"); err != nil {
 			return err
@@ -970,7 +970,7 @@ func loadRegistryFrom(data []byte) (*CurrencyRegistry, error) {
 		addNonISO(raw.NonISO.SpecialPurpose)
 	}
 
-	// Codes ISO never listed (ADR 0018, v1.10.0): a top-level list, beside non_iso.
+	// Codes ISO never listed (ADR 0018, v2.0.0): a top-level list, beside non_iso.
 	for _, c := range raw.HistoricalNonISO {
 		currency := newCurrency(c)
 		insertInOrder(r.historical, &r.historicalOrder, strings.ToUpper(currency.Code), currency)
@@ -997,7 +997,7 @@ func loadRegistryFrom(data []byte) (*CurrencyRegistry, error) {
 	return r, nil
 }
 
-// optBool and optString tell a field that is absent from one that is null (v1.10.0 B). encoding/json calls
+// optBool and optString tell a field that is absent from one that is null (v2.0.0 B). encoding/json calls
 // UnmarshalJSON only for a field that is present, null included, so `set` is false exactly when the field is absent.
 type optBool struct {
 	set bool
@@ -1035,7 +1035,7 @@ func (o *optString) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// orDefault keeps an explicit null as nil (List One's X-codes, v1.10.0 B) and gives an absent field its old default.
+// orDefault keeps an explicit null as nil (List One's X-codes, v2.0.0 B) and gives an absent field its old default.
 func (o optBool) orDefault(d bool) *bool {
 	if !o.set {
 		return &d
@@ -1142,7 +1142,7 @@ func (r *CurrencyRegistry) AmendmentDate() string {
 // Currency looks up any currency by code (case-insensitive).
 // Searches active, withdrawn, non-ISO and historical_non_iso currencies. A code in more than one section resolves to the
 // first of: active, withdrawn, non-ISO, historical_non_iso. Within one section a repeated code keeps its last entry. A
-// code that left withdrawn for historical_non_iso in v1.10.0 (MXN_OLD, MCF, ...) is still found here (ADR 0018).
+// code that left withdrawn for historical_non_iso in v2.0.0 (MXN_OLD, MCF, ...) is still found here (ADR 0018).
 func (r *CurrencyRegistry) Currency(code string) *Currency {
 	return r.all[strings.ToUpper(code)]
 }
@@ -1162,7 +1162,7 @@ func (r *CurrencyRegistry) NonISO(code string) *Currency {
 	return r.nonISO[strings.ToUpper(code)]
 }
 
-// HistoricalNonISO looks up a code ISO never listed (ADR 0018, v1.10.0), case-insensitive: MXN_OLD and the codes Unicode
+// HistoricalNonISO looks up a code ISO never listed (ADR 0018, v2.0.0), case-insensitive: MXN_OLD and the codes Unicode
 // CLDR lists. Currency() finds these codes too, after every other section.
 func (r *CurrencyRegistry) HistoricalNonISO(code string) *Currency {
 	return r.historical[strings.ToUpper(code)]
@@ -1199,7 +1199,7 @@ func (r *CurrencyRegistry) AllNonISO() []*Currency {
 	return inOrder(r.nonISO, r.nonISOOrder)
 }
 
-// AllHistoricalNonISO returns the codes ISO never listed (ADR 0018, v1.10.0), in file order.
+// AllHistoricalNonISO returns the codes ISO never listed (ADR 0018, v2.0.0), in file order.
 func (r *CurrencyRegistry) AllHistoricalNonISO() []*Currency {
 	return inOrder(r.historical, r.historicalOrder)
 }

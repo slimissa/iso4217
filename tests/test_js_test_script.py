@@ -21,7 +21,7 @@ SUITES = sorted(p.name for p in JS.glob("*.js") if p.name == "test.js" or p.name
 
 
 def test_there_are_six_suites():
-    # v1.10.0: adr0018_fields.test.js (ADR 0018, ADR 0015 Amendment 2); B: x_codes.test.js (ADR 0018 decision 1).
+    # v2.0.0: adr0018_fields.test.js (ADR 0018, ADR 0015 Amendment 2); B: x_codes.test.js (ADR 0018 decision 1).
     assert SUITES == ["adr0018_fields.test.js", "collection_order.test.js", "lookup_contract.test.js",
                       "numeric_contract.test.js", "test.js", "x_codes.test.js"]
 

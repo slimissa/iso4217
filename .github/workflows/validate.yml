@@ -87,7 +87,7 @@ jobs:
             exit 1
           }
 
-  # --- Job 2a: SQL exports load into real databases (v1.10.0) -----------
+  # --- Job 2a: SQL exports load into real databases (v2.0.0) -----------
   # export_sql.py --check proves the files are what the registry gives; this
   # proves PostgreSQL 16 and MySQL 8 accept them and read every NULL and row
   # back as iso4217.json has it (tools/check_sql_dialects.py). --require makes
@@ -260,7 +260,7 @@ jobs:
     needs: [check-sql-export, check-csv-export, check-parquet-export, check-cli]
 
     steps:
-      # fetch-depth 0: tests/test_check_release_claims.py checks the released v1.9.7 claims at their tag (v1.10.0).
+      # fetch-depth 0: tests/test_check_release_claims.py checks the released v1.9.7 claims at their tag (v2.0.0).
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

@@ -409,12 +409,12 @@ def real_outputs(tmp_path_factory) -> Path:
 
 
 class TestTheVendoredSnapshot:
-    """ISO 3166 v1.14.1 (schema 1.1.0, re-vendored in v1.10.0): five alpha-2 codes are both active and withdrawn, and two
+    """ISO 3166 v1.14.1 (schema 1.1.0, re-vendored in v2.0.0): five alpha-2 codes are both active and withdrawn, and two
     exist only as withdrawn entries. The join must resolve the five to the live countries and refuse the two."""
 
     SNAPSHOT_PATH = PROJECT_ROOT / "tools" / "iso3166_snapshot.json"
 
-    # A class-scoped fixture must not be an instance method (PytestRemovedIn10Warning): a classmethod, since v1.10.0.
+    # A class-scoped fixture must not be an instance method (PytestRemovedIn10Warning): a classmethod, since v2.0.0.
     @pytest.fixture(scope="class")
     @classmethod
     def snap(cls):
@@ -513,7 +513,7 @@ class TestPegsSummaryRealData:
         return real_outputs
 
     def test_the_docstring_states_the_single_peg_count(self, real):
-        # v1.10.0: the pegs paragraph said "all 44 have one" since before v1.9.7; the count is now pinned here.
+        # v2.0.0: the pegs paragraph said "all 44 have one" since before v1.9.7; the count is now pinned here.
         rows = pq.read_table(real / PEGS_FILE).to_pylist()
         assert f"all {sum(r['currency_count'] for r in rows)}\nsingle pegs have one" in agg.__doc__
 

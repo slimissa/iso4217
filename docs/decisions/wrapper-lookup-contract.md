@@ -104,12 +104,12 @@ shipped registry and a synthetic registry with repeated and overlapping codes), 
 `wrappers/javascript/collection_order.test.js`, `wrappers/go/collection_order_test.go` and the `collection_order_fixture` module
 of `wrappers/rust/src/lib.rs`; mutants W01 to W12 of `tests/test_v196_mutations.py`.
 
-## Amendment 2 (v1.10.0): historical_non_iso, the last section
+## Amendment 2 (v2.0.0): historical_non_iso, the last section
 
-**Status:** Proposed (owner decision D2 of the v1.10.0 A3 brief, 2026-11-30).
+**Status:** Proposed (owner decision D2 of the v2.0.0 A3 brief, 2026-11-30).
 
 **Context:** ADR 0018 moved the codes ISO never listed out of `currencies.withdrawn` into a top-level list,
-`historical_non_iso`, and promised that "a lookup by code still finds them". v1.10.0's third session removed the five that
+`historical_non_iso`, and promised that "a lookup by code still finds them". v2.0.0's third session removed the five that
 no source shows (ADF, SML, VAL, YUG, YUO). The six left are MXN_OLD and the five Unicode CLDR lists (MCF, ARL, ARM, MKN,
 YUR).
 

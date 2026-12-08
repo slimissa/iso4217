@@ -1,4 +1,4 @@
-"""The `adr0018_fields` group of tests/cross_language_consistency.json (v1.10.0; ADR 0018, ADR 0015 Amendment 2).
+"""The `adr0018_fields` group of tests/cross_language_consistency.json (v2.0.0; ADR 0018, ADR 0015 Amendment 2).
 
 The same vectors are read by the JavaScript (adr0018_fields.test.js), Go (adr0018_fields_test.go) and Rust
 (`adr0018_fields_fixture` in src/lib.rs) suites. This file runs the Python wrapper and the JavaScript suite directly, and
@@ -36,7 +36,7 @@ def python_fields(c) -> dict:
         "iso_withdrawn_text": iso.get("text"), "iso_withdrawn_to": iso.get("to"), "code_lifetime_to": life.get("to"),
         "synthetic": c.synthetic, "iso_equivalent": c.iso_equivalent,
         "origin_text": origin.get("text"), "origin_source": origin.get("source"),
-        "iso_name": c.iso_name,  # v1.10.0 B: List Three's name for a withdrawn code; None for historical_non_iso
+        "iso_name": c.iso_name,  # v2.0.0 B: List Three's name for a withdrawn code; None for historical_non_iso
     }
 
 

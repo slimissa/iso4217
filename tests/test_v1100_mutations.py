@@ -1,5 +1,5 @@
 """
-v1.10.0 mutation sweep, sessions A1, A2, A3 (ADR 0018) and B (List One's X-codes): each fix has at least one mutant, and
+v2.0.0 mutation sweep, sessions A1, A2, A3 (ADR 0018) and B (List One's X-codes): each fix has at least one mutant, and
 every mutant is killed by the guard named for it.
 
 Items: a01 the ISO 3166 schema 1.1.0 detector, a02 the v1.14.1 re-vendor, a03 the schema's new optional fields, a04 the List
@@ -101,7 +101,7 @@ ORDER_T = "tests/test_wrapper_collection_order.py"
 CLI_T = "wrappers/python/tests/test_cli.py"
 ADR6 = "docs/decisions/code-lifetime.md"
 MU_NULL = '"minor_units": {\n          "oneOf": [\n            {"type": "null"},\n            {"type": "integer", "minimum": 0, "maximum": 18}\n          ],'
-AYM_MU = '        "iso_name": "Azerbaijan Manat",\n        "minor_units": null,'  # v1.10.0 B: iso_name follows name
+AYM_MU = '        "iso_name": "Azerbaijan Manat",\n        "minor_units": null,'  # v2.0.0 B: iso_name follows name
 MCF_HEAD = '  {\n    "code": "MCF",\n    "code_lifetime": {"from": null, "to": "2002-02-17"},\n'
 MCF_SRC = "https://github.com/unicode-org/cldr/blob/release-49/common/bcp47/currency.xml#L176"
 FRF_LIFE = '        "code": "FRF",\n        "code_lifetime": {"from": null, "to": "2002-03"},'
@@ -395,7 +395,7 @@ MUTANTS = [
       [("README.md", "historical_non_iso[]    6 entries", "historical_non_iso[]    7 entries")],
       ENFORCE_T, "a3_counts"),
     M("C30-adr-0006-not-amended", "c08", "ADR 0006's Amendment 1 heading is gone",
-      [(ADR6, "## Amendment 1 (v1.10.0): `to` is a fact of ISO's lists", "## Notes")],
+      [(ADR6, "## Amendment 1 (v2.0.0): `to` is a fact of ISO's lists", "## Notes")],
       ENFORCE_T, "a3_counts"),
     # -- session B: d01 to d09 ----------------------------------------------------------------------------------------------
     # d01: symbol may be null (never ""), and format() prints the code in its place, the same in all four wrappers.
@@ -449,7 +449,7 @@ MUTANTS = [
         "func (o optBool) orDefault(d bool) *bool {\n\tif !o.set {\n\t\treturn nil\n\t}")],
       "TestCrossLanguageConsistency|TestIsIndependent|TestXAUIsActiveNotNonISO", kind="go"),
     M("D14-csv-writes-false-for-unknown", "d03", "export_csv.py writes false for an X-code's null is_independent",
-      [(ECSV, '        is_independent = ""  # v1.10.0 B: an explicit null', '        is_independent = "false"  # v1.10.0 B: an explicit null')],
+      [(ECSV, '        is_independent = ""  # v2.0.0 B: an explicit null', '        is_independent = "false"  # v2.0.0 B: an explicit null')],
       "python3 tools/export_csv.py --check", kind="shell"),
     # d04: the six X-codes that were absent.
     M("D15-xts-classified-no-currency", "d04", "enrich_field.py classifies XTS as no_currency",

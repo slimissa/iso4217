@@ -87,7 +87,7 @@ def data_fields(registry: dict) -> dict[str, set[str]]:
 
 
 def adr_0018_findings(registry: dict) -> list[str]:
-    """ADR 0018's source rules (v1.10.0): a legal-tender day names its issuer source, never iso.org; a code ISO never
+    """ADR 0018's source rules (v2.0.0): a legal-tender day names its issuer source, never iso.org; a code ISO never
     listed cites no iso.org page at all. 2.0.0 C0: minor_units_source is a URL that is not iso.org, or null."""
     out: list[str] = []
     records = [("withdrawn", e) for e in (registry.get("currencies") or {}).get("withdrawn") or []]
@@ -120,7 +120,7 @@ def _minor_units_source_findings(kind: str, code: str, rec: dict) -> list[str]:
     return []
 
 
-# v1.10.0 (A3, owner decision O3; brief D3): a code ISO never listed stays only with a source for its existence.
+# v2.0.0 (A3, owner decision O3; brief D3): a code ISO never listed stays only with a source for its existence.
 CLDR_SOURCE = re.compile(r"https://github\.com/unicode-org/cldr/blob/release-[0-9][0-9.-]*/common/")
 
 

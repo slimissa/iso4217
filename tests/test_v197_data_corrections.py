@@ -41,7 +41,7 @@ class TestCUC:
     def test_the_day_is_the_one_amendment_178_states(self):
         cuc = WITHDRAWN["CUC"]
         assert cuc["legal_tender_end"] == "2021-06-30"  # withdrawn_date until 2.0.0, which removed the alias
-        assert cuc["code_lifetime"] == {"from": None, "to": "2021-06"}  # ISO's month (ADR 0006 amended, v1.10.0)
+        assert cuc["code_lifetime"] == {"from": None, "to": "2021-06"}  # ISO's month (ADR 0006 amended, v2.0.0)
 
     def test_replaced_by_cup_at_the_rate_of_resolucion_177(self):
         cuc = WITHDRAWN["CUC"]
@@ -72,7 +72,7 @@ class TestUSS:
     def test_the_day_is_the_date_of_amendment_158_with_immediate_effect(self):
         uss = WITHDRAWN["USS"]
         assert uss["legal_tender_end"] == "2014-03-28"  # withdrawn_date until 2.0.0, which removed the alias
-        assert uss["code_lifetime"] == {"from": None, "to": "2014-03"}  # ISO's month (ADR 0006 amended, v1.10.0)
+        assert uss["code_lifetime"] == {"from": None, "to": "2014-03"}  # ISO's month (ADR 0006 amended, v2.0.0)
 
     def test_replaced_by_usd_one_for_one_as_a_funds_code(self):
         uss = WITHDRAWN["USS"]
@@ -109,7 +109,7 @@ class TestANG:
     def test_the_day_is_the_last_day_of_cash_payment_in_naf(self):
         ang = WITHDRAWN["ANG"]
         assert ang["legal_tender_end"] == "2025-06-30"  # withdrawn_date until 2.0.0, which removed the alias
-        assert ang["code_lifetime"] == {"from": None, "to": "2025-03"}  # ISO's month (ADR 0006 amended, v1.10.0)
+        assert ang["code_lifetime"] == {"from": None, "to": "2025-03"}  # ISO's month (ADR 0006 amended, v2.0.0)
 
     def test_replaced_by_xcg_one_for_one(self):
         ang = WITHDRAWN["ANG"]
@@ -186,14 +186,14 @@ class TestReadmeCounts:
             f"| **Withdrawn ISO 4217 currencies** | {w} —",
             f"active[]    {a} entries",
             f"withdrawn[] {w} entries",
-            # v1.10.0 B (ADR 0003 Amendment 1): every classification present is counted, in the enum's order.
+            # v2.0.0 B (ADR 0003 Amendment 1): every classification present is counted, in the enum's order.
             f"| Active ISO currencies | {a} | " + ", ".join(
                 f"{cls.count(v)} {v}" for v in ("circulating", "fund", "indexation", "settlement", "precious_metal",
                                                  "supranational_unit", "bond_market_unit", "testing", "no_currency")
                 if cls.count(v)) + " |",
             f"| Withdrawn ISO currencies | {w} |",
             f"| Pegged active currencies | {len(pegged)} | {len(single)} single-anchor",
-            # v1.10.0 (A3): the Parquet file carries historical_non_iso rows again.
+            # v2.0.0 (A3): the Parquet file carries historical_non_iso rows again.
             f"{a + w + len(REGISTRY['historical_non_iso'])} rows: {a} active, {w} withdrawn and "
             f"{len(REGISTRY['historical_non_iso'])} `historical_non_iso`.",
             f"is null for all {w} withdrawn entries.",

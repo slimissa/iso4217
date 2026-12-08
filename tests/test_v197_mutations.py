@@ -67,14 +67,14 @@ CU_ALLOW = ('    {\n      "country": "CU",\n      "currency": "CUC",\n      "sid
             '      "category": "out-of-scope-historical",\n      "reason": "CUC was demonetized in January 2021.",\n'
             '      "source": "registry CUC note",\n      "date": "2021-01"\n    },\n')
 
-# Since v1.10.0 the snapshot is ISO 3166 v1.14.1, which lists XCG for CW; the hand edit puts ANG back.
+# Since v2.0.0 the snapshot is ISO 3166 v1.14.1, which lists XCG for CW; the hand edit puts ANG back.
 CW_SNAPSHOT = ('        "alpha_2": "CW",\n        "alpha_3": "CUW",\n        "borders": [],\n        "calling_codes": [\n'
                '          "599"\n        ],\n        "currency_codes": [\n          "XCG"\n        ],')
 
 MUTANTS = [
     # -- 01, 02, 04: the stopped data corrections; the parity guard holds each code's state ---------------------------
     # X01 since the second v1.9.7 bundle: CUC landed, so its exception is gone; putting it back must fail as stale.
-    # X01, X02, X05, X06, X07, X09 and X10 since v1.10.0 B: the List One parity check takes no exceptions (brief D6), so
+    # X01, X02, X05, X06, X07, X09 and X10 since v2.0.0 B: the List One parity check takes no exceptions (brief D6), so
     # "an exception put back" is no longer a defect that can be written. Each mutant puts back what an exception used to
     # excuse, or the exception machinery itself, and the exact check must fail.
     M("X01-cuc-blocked-exception-put-back", "01", "CUC, which List One no longer lists, is active again (XCG renamed)",
@@ -191,7 +191,7 @@ MUTANTS = [
       [(REG, '"legal_tender_end": "2025-06-30",', '"legal_tender_end": "2025-03-31",')],
       DATA_T, "TestANG"),
     M("Z06-ang-stale-note-kept", "c03", "the moved ANG record still says XCG is not yet active",
-      # Anchored on replaced_by since v1.10.0, when iso_withdrawn and iso_entries came to sit after withdrawn_date (after
+      # Anchored on replaced_by since v2.0.0, when iso_withdrawn and iso_entries came to sit after withdrawn_date (after
       # recheck_date since 2.0.0).
       [(REG, '"replaced_by": "XCG",\n        "conversion_rate": 1.0,\n        "note": "',
         '"replaced_by": "XCG",\n        "conversion_rate": 1.0,\n        "note": "To be replaced by the Caribbean Guilder (XCG) — not yet active. ')],
@@ -203,12 +203,12 @@ MUTANTS = [
       [(REG, '"code": "XCG",\n        "source_url": "https://www.caribbean-guilder.com/faq",\n        "numeric_reused": true,',
         '"code": "XCG",\n        "source_url": "https://www.caribbean-guilder.com/faq",\n        "numeric_reused": false,')],
       # Not `enrich_field.py --field numeric_reused --check`: it inserts a missing field and never re-derives one that is
-      # present, so this defect passes it (finding recorded for v1.10.0).
+      # present, so this defect passes it (finding recorded for v2.0.0).
       DATA_T, "TestXCG"),
     M("Z09-xcg-symbol-carried-from-ang", "c03", "XCG keeps ANG's symbol instead of Cg",
       [(REG, '"symbol": "Cg",', '"symbol": "ƒ",')],
       DATA_T, "TestXCG"),
-    # Z10 since v1.10.0: ISO 3166 v1.14.1 lists XCG for CW, so the v1.9.7 lag entry is gone; putting it back must fail as stale.
+    # Z10 since v2.0.0: ISO 3166 v1.14.1 lists XCG for CW, so the v1.9.7 lag entry is gone; putting it back must fail as stale.
     M("Z10-cw-lag-entry-outlives-the-3166-fix", "c03", "the CW/XCG lag entry is kept after ISO 3166 lists XCG",
       [(ALLOW, '    {\n      "country": "FK",',
         '    {\n      "country": "CW",\n      "currency": "XCG",\n      "side": "4217-only",\n      "category": "fix-in-3166",\n'
@@ -217,7 +217,7 @@ MUTANTS = [
     M("Z11-ang-back-in-the-curated-set", "c03", "ACTIVE_ISO_CODES still lists ANG",
       [(PARSE, '"AED", "AFN", "ALL", "AMD", "AOA",', '"AED", "AFN", "ALL", "AMD", "ANG", "AOA",')],
       DATA_T, "TestTheCuratedActiveSet"),
-    # Z12 since v1.10.0: the count moved to 128 when 11 codes left for historical_non_iso (A2), then 129 with AYM (A3).
+    # Z12 since v2.0.0: the count moved to 128 when 11 codes left for historical_non_iso (A2), then 129 with AYM (A3).
     M("Z12-readme-withdrawn-count-not-updated", "c03", "README still says 128 withdrawn after AYM joined",
       [("README.md", "| **Withdrawn ISO 4217 currencies** | 129 —", "| **Withdrawn ISO 4217 currencies** | 128 —")],
       DATA_T, "TestReadmeCounts"),

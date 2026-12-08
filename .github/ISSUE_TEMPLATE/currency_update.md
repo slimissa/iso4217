@@ -29,10 +29,9 @@ assignees: ''
 
 <!-- REQUIRED. Link to an authoritative source. -->
 
-- [ ] [SIX Group amendment summary](https://www.currency-iso.org/en/home/amendments.html)
-- [ ] Central bank official website: <!-- URL -->
-- [ ] SWIFT ISO 4217 public table
-- [ ] Official government publication: <!-- URL -->
+- [ ] SIX ISO 4217 List One (active codes) or List Three (withdrawn codes): <!-- publication date -->
+- [ ] The SIX ISO 4217 amendment that made the change: <!-- number and PDF URL -->
+- [ ] For a last legal-tender day or a withdrawn minor unit: the issuer's document (central bank, official gazette; not iso.org): <!-- URL -->
 - [ ] CoinMarketCap or equivalent (for crypto/stablecoins): <!-- URL -->
 - [ ] Other: <!-- describe -->
 

@@ -42,7 +42,7 @@ def methods_for(lang: str) -> list[str]:
 
 def invalid_count_for(lang: str) -> int:
     return len(methods_for(lang)) * len(INVALID.get("values", []))
-# v1.10.0: historical_non_iso is the last section (ADR 0015 Amendment 2).
+# v2.0.0: historical_non_iso is the last section (ADR 0015 Amendment 2).
 SENTENCE = "A code in more than one section resolves to the first of: active, withdrawn, non-ISO, historical_non_iso."
 
 

@@ -213,7 +213,7 @@ fmt.Println(btc.ToMinor(0.5))  // 50000000
 eth := registry.Currency("ETH")
 fmt.Println(eth.MinorUnits)    // 18
 
-// Since v1.10.0, XAU and the other ISO X-codes are active ISO codes, not non-ISO
+// Since v2.0.0, XAU and the other ISO X-codes are active ISO codes, not non-ISO
 fmt.Println(registry.NonISO("XAU") == nil)           // true
 fmt.Println(*registry.Active("XAU").Classification)  // "precious_metal"
 ```
@@ -281,11 +281,11 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With Go
 | `.Active(code)` | `*Currency` | Look up an active ISO 4217 currency |
 | `.Withdrawn(code)` | `*Currency` | Look up a withdrawn ISO 4217 currency |
 | `.NonISO(code)` | `*Currency` | Look up a non-ISO currency |
-| `.HistoricalNonISO(code)` | `*Currency` | Look up a code ISO never listed (MXN_OLD, MCF, ...; v1.10.0) |
+| `.HistoricalNonISO(code)` | `*Currency` | Look up a code ISO never listed (MXN_OLD, MCF, ...; v2.0.0) |
 | `.AllActive()` | `[]*Currency` | All active ISO currencies |
 | `.AllWithdrawn()` | `[]*Currency` | All withdrawn ISO currencies |
 | `.AllNonISO()` | `[]*Currency` | All non-ISO currencies |
-| `.AllHistoricalNonISO()` | `[]*Currency` | The codes ISO never listed, in file order (v1.10.0) |
+| `.AllHistoricalNonISO()` | `[]*Currency` | The codes ISO never listed, in file order (v2.0.0) |
 | `.AllCurrencies()` | `[]*Currency` | All currencies across all categories |
 | `.PeggedTo(anchor)` | `[]*Currency` | Currencies pegged to a specific anchor |
 | `.Independent()` | `[]*Currency` | Independently floating currencies |
@@ -304,16 +304,16 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With Go
 | `.Code` | `string` | ISO 4217 alphabetic code |
 | `.Numeric` | `string` | ISO 4217 numeric code (3 digits) |
 | `.Name` | `string` | The registry's common English name (`Japanese Yen`) |
-| `.IsoName` | `*string` | ISO's name: List One's / List Three's CcyNm (`Yen`); nil for non-ISO entries (v1.10.0) |
-| `.MinorUnits` | `*int` | Decimal places (0, 2, 3, 8, 18); nil where no source gives it (AYM): the Checked conversions return `ErrUnknownMinorUnits` (v1.10.0) |
+| `.IsoName` | `*string` | ISO's name: List One's / List Three's CcyNm (`Yen`); nil for non-ISO entries (v2.0.0) |
+| `.MinorUnits` | `*int` | Decimal places (0, 2, 3, 8, 18); nil where no source gives it (AYM): the Checked conversions return `ErrUnknownMinorUnits` (v2.0.0) |
 | `.Symbol` | `*string` | Display symbol; nil when no source states one (`Format` prints the code) |
 | `.Entity` | `string` | Issuing entity |
-| `.CentralBank` | `*string` | Central bank name; nil on List One's X-codes (v1.10.0), "" where the entry has no field |
+| `.CentralBank` | `*string` | Central bank name; nil on List One's X-codes (v2.0.0), "" where the entry has no field |
 | `.PeggedTo` | `*string` | Anchor currency or basket, or nil |
 | `.PeggedSince` | `*string` | Peg establishment date, or nil |
 | `.PegRate` | `*float64` | Official peg rate, or nil |
 | `.PegBandPct` | `*float64` | Peg band percentage, or nil |
-| `.IsIndependent` | `*bool` | Floats independently; nil on List One's X-codes (v1.10.0), false where the entry has no field |
+| `.IsIndependent` | `*bool` | Floats independently; nil on List One's X-codes (v2.0.0), false where the entry has no field |
 | `.Note` | `*string` | Special case note, or nil |
 | `.Countries` | `[]Country` | Country references |
 | `.LegalTenderEnd` | `*string` | Last legal-tender day an issuer source states, or nil |
@@ -322,7 +322,7 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With Go
 | `.IsoWithdrawn` | `*IsoWithdrawn` | What ISO's List Three says: `Text`, `From`, `To` (months), `ListPublished` |
 | `.IsoEntries` | `[]IsoEntry` | Every List Three entry for the code |
 | `.Synthetic`, `.IsoEquivalent`, `.Origin` | `*bool`/`*string`/`*Origin` | historical_non_iso only (ADR 0018) |
-| `.CodeLifetime.To` | `*string` | ISO's month for a withdrawn code; nil possible in historical_non_iso (v1.10.0) |
+| `.CodeLifetime.To` | `*string` | ISO's month for a withdrawn code; nil possible in historical_non_iso (v2.0.0) |
 | `.ReplacedBy` | `*string` | Replacement code (withdrawn only) |
 | `.ConversionRate` | `*float64` | Conversion rate (withdrawn only) |
 | `.Type` | `*string` | Type for non-ISO currencies |

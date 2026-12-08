@@ -28,7 +28,7 @@ import iso4217  # noqa: E402
 
 FIXTURE = PROJECT_ROOT / "tests" / "cross_language_consistency.json"
 CO = json.loads(FIXTURE.read_text(encoding="utf-8")).get("collection_order", {})
-# v1.10.0: all_historical_non_iso (ADR 0018), last in all_currencies (ADR 0015 Amendment 2).
+# v2.0.0: all_historical_non_iso (ADR 0018), last in all_currencies (ADR 0015 Amendment 2).
 COLLECTIONS = ["all_active", "all_withdrawn", "all_non_iso", "all_historical_non_iso", "all_currencies"]
 CATEGORIES = ["cryptocurrencies", "stablecoins", "commodities", "special_purpose"]
 # The audit's three anchors, at least (the v1.9.6 brief); more may be added, none removed.

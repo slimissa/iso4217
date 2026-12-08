@@ -1,4 +1,4 @@
-"""ADR 0018's enforcement table, v1.10.0 (A2 patch 11). Each rule fails on its own defect.
+"""ADR 0018's enforcement table, v2.0.0 (A2 patch 11). Each rule fails on its own defect.
 
   No month-derived days          here: a day on the first or last of ISO's month needs an issuer source
   Source required, not iso.org   tools/check_provenance.py
@@ -99,7 +99,7 @@ def test_enrich_field_rechecks_a_value_already_set(tmp_path):
 
 
 def test_enrich_field_rechecks_code_lifetime_to(tmp_path):
-    # v1.10.0 A3 (ADR 0006 Amendment 1): a hand edit of code_lifetime.to fails --check, not only a missing value.
+    # v2.0.0 A3 (ADR 0006 Amendment 1): a hand edit of code_lifetime.to fails --check, not only a missing value.
     old = '        "code": "FRF",\n        "code_lifetime": {"from": null, "to": "2002-03"},'
     assert TEXT.count(old) == 1
     reg = tmp_path / "iso4217.json"
@@ -122,7 +122,7 @@ def test_recheck_dates_hold_until_the_deadline_and_fail_the_day_after():
 
 
 def test_adr_0018_states_the_corrected_facts():
-    # v1.10.0 (A2 patch 12): facts corrected in the ADR, nothing else changed.
+    # v2.0.0 (A2 patch 12): facts corrected in the ADR, nothing else changed.
     adr = (ROOT / "docs" / "decisions" / "withdrawal-dates.md").read_text(encoding="utf-8")
     assert "FRF under twelve entities" in adr and "FRF under ten entities" not in adr
     assert "CUC 2021-06-30 (SIX amendment 178, which states the day;" in adr
@@ -131,7 +131,7 @@ def test_adr_0018_states_the_corrected_facts():
     assert len(frf) == 12
 
 
-# --- v1.10.0 A3 (brief D3) -----------------------------------------------------------------------------------------
+# --- v2.0.0 A3 (brief D3) -----------------------------------------------------------------------------------------
 
 def test_code_lifetime_to_is_iso_withdrawn_to_for_every_withdrawn_record():
     # ADR 0006 Amendment 1 (owner decision O2): a code's lifetime is a fact of ISO's lists.
@@ -171,7 +171,7 @@ def test_mxn_old_is_the_exception_it_is_synthetic_and_links_mxp():
 
 
 def test_the_docs_state_the_a3_counts():
-    # v1.10.0 A3: the README and ADR 0018 say 6 historical_non_iso codes and name the five removed; ADR 0006 is amended.
+    # v2.0.0 A3: the README and ADR 0018 say 6 historical_non_iso codes and name the five removed; ADR 0006 is amended.
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     adr = (ROOT / "docs" / "decisions" / "withdrawal-dates.md").read_text(encoding="utf-8")
     adr6 = (ROOT / "docs" / "decisions" / "code-lifetime.md").read_text(encoding="utf-8")
@@ -181,11 +181,11 @@ def test_the_docs_state_the_a3_counts():
     assert f"({n} codes it never listed, MXN_OLD and five Unicode CLDR lists, are in `historical_non_iso`)" in readme
     assert "CLDR does not list ADF, SML, VAL, YUG or YUO" in adr
     assert f"`historical_non_iso` holds {n} after five removals" in adr
-    assert "## Amendment 1 (v1.10.0): `to` is a fact of ISO's lists" in adr6
+    assert "## Amendment 1 (v2.0.0): `to` is a fact of ISO's lists" in adr6
 
 
 class TestVerifiedAgainstNamesOnlyWhatWasChecked:
-    """ADR 0018 decision 5, brief D5 (v1.10.0 B). `verified_against` names a source only where the repository holds evidence
+    """ADR 0018 decision 5, brief D5 (v2.0.0 B). `verified_against` names a source only where the repository holds evidence
     that the data was checked against it: a script, a fixture or a report. SIX's List One and List Three have fixtures
     (tests/fixtures/six_list_*_facts.json) and parity tests. The SWIFT table and SIX's amendment summaries had neither:
     tools/update_from_iso.py can fetch them by hand, but nothing it fetched is kept (tools/sources/ is git-ignored), and
@@ -211,17 +211,17 @@ class TestVerifiedAgainstNamesOnlyWhatWasChecked:
 
 
 def test_the_docs_state_the_b_counts():
-    # v1.10.0 B: the README's counts and the decisions it rests on.
+    # v2.0.0 B: the README's counts and the decisions it rests on.
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     for line in ("currencies  active[]    178 entries",
-                 "| **Active ISO 4217 currencies** | 178 — every code SIX's List One lists, the 14 X-codes included (v1.10.0) |",
+                 "| **Active ISO 4217 currencies** | 178 — every code SIX's List One lists, the 14 X-codes included (v2.0.0) |",
                  "| `precious_metal` | XAU, XAG, XPT, XPD (List One \"N.A.\" minor units, no country). | 4 |",
                  "| Special purpose | 1 | CNH, the offshore renminbi",
                  "313 rows: 178 active, 129 withdrawn and 6 `historical_non_iso`.",
                  "3. **Runs a 33-check gate:**"):
         assert line in readme, line
     adr3 = (ROOT / "docs" / "decisions" / "classification-enum.md").read_text(encoding="utf-8")
-    assert "## Amendment 1 (v1.10.0): List One's X-codes" in adr3 and "Amendment 1 (v1.10.0, List One's X-codes) Proposed" in adr3
+    assert "## Amendment 1 (v2.0.0): List One's X-codes" in adr3 and "Amendment 1 (v2.0.0, List One's X-codes) Proposed" in adr3
     schema = json.loads((ROOT / "schema.json").read_text(encoding="utf-8"))
     for d in ("activeCurrency", "withdrawnCurrency"):
         assert "common English name" in schema["definitions"][d]["properties"]["name"]["description"]

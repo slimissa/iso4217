@@ -124,7 +124,7 @@ test('contains("USD") returns true', () => {
   assert(registry.has('USD') === true, `expected true, got ${registry.has('USD')}`);
 });
 
-// QQQ, not XXX: XXX is an active ISO code since v1.10.0 (ADR 0018 decision 1).
+// QQQ, not XXX: XXX is an active ISO code since v2.0.0 (ADR 0018 decision 1).
 test('contains("QQQ") returns false', () => {
   assert(registry.has('QQQ') === false, `expected false, got ${registry.has('QQQ')}`);
 });
@@ -497,7 +497,7 @@ for (const c of MALFORMED_FIXTURE.valid) {
   });
 }
 
-// v1.10.0: a withdrawn record may have minor_units null (no source gives it, AYM). The value reads null, and
+// v2.0.0: a withdrawn record may have minor_units null (no source gives it, AYM). The value reads null, and
 // toMinor, fromMinor and format throw instead of guessing a scale.
 test('a withdrawn null minor unit reads null and every conversion throws', () => {
   const reg = new CurrencyRegistry(registryFileFor({ currencies: { withdrawn: [{ code: 'ZZZ', name: 'Z', minor_units: null }] } }));

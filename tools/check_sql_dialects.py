@@ -2,7 +2,7 @@
 """
 tools/check_sql_dialects.py
 
-Load the committed SQL exports into real databases and check what comes out (v1.10.0, ADR 0018 "Exports").
+Load the committed SQL exports into real databases and check what comes out (v2.0.0, ADR 0018 "Exports").
 
 `export_sql.py --check` proves the files are what the registry gives; it does not prove a database accepts them. This
 tool does: it runs each file through the database's own client, then reads the table back and compares it with

@@ -345,7 +345,7 @@ class TestRowFromEntry:
         assert row.status == "withdrawn"
 
     def test_a_null_symbol_stays_null(self):
-        # v1.10.0 B (schema 1.8.0): no source states a symbol -> None -> SQL NULL (was "" before v1.10.0).
+        # v2.0.0 B (schema 1.8.0): no source states a symbol -> None -> SQL NULL (was "" before v2.0.0).
         row = _row_from_entry(self._entry(symbol=None), "active")
         assert row.symbol is None
         assert "VALUES ('USD', '840', 'US Dollar', 2, NULL, " in export_sql._row_to_insert(row, "postgresql")
@@ -499,7 +499,7 @@ class TestRowToInsert:
 
     def test_column_list_fixed(self, sample_row):
         stmt = _row_to_insert(sample_row)
-        # v1.10.0: the seven v1.9 columns, then ADR 0018's columns (ADR 0018 "Exports"; nine since 2.0.0 removed
+        # v2.0.0: the seven v1.9 columns, then ADR 0018's columns (ADR 0018 "Exports"; nine since 2.0.0 removed
         # withdrawn_date), then (B) iso_name.
         expected_cols = "(code, numeric_code, name, minor_units, symbol, entity, status, iso_withdrawn_text, iso_withdrawn_from, iso_withdrawn_to, legal_tender_end, legal_tender_end_source, recheck_date, code_lifetime_to, replaced_by, conversion_rate, iso_name)"
         assert expected_cols in stmt
@@ -1061,7 +1061,7 @@ class TestRealProject:
         expected = (
             len(registry["currencies"]["active"])
             + len(registry["currencies"]["withdrawn"])
-            + len(registry["historical_non_iso"])  # v1.10.0: back in the export (ADR 0018 "Exports")
+            + len(registry["historical_non_iso"])  # v2.0.0: back in the export (ADR 0018 "Exports")
         )
         sql = (PROJECT_ROOT / "iso4217.sql").read_text(encoding="utf-8")
         actual = sql.count("INSERT INTO currencies")
@@ -1071,7 +1071,7 @@ class TestRealProject:
         )
 
     def test_ansi_file_has_mxn_old(self):
-        # v1.10.0: MXN_OLD left `withdrawn` for the top-level historical_non_iso list (ADR 0018). A3 brings that list
+        # v2.0.0: MXN_OLD left `withdrawn` for the top-level historical_non_iso list (ADR 0018). A3 brings that list
         # back into the same table, status historical_non_iso; MXP stays a withdrawn row.
         sql = (PROJECT_ROOT / "iso4217.sql").read_text(encoding="utf-8")
         assert "VALUES ('MXN_OLD', '484', 'Mexican Peso (pre-1993)', 2, 'MXP', 'Mexico', 'historical_non_iso'," in sql

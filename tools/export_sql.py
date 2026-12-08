@@ -13,7 +13,7 @@ Design invariants
 - **Every INSERT is sorted by currency code, ascending.** Determinism is
   required so that CI diffing (--check mode) has no false positives.
 - **Non-ISO instruments are excluded.** Active + withdrawn ISO 4217, and
-  (v1.10.0) the historical_non_iso codes ISO never listed, in the same
+  (v2.0.0) the historical_non_iso codes ISO never listed, in the same
   table. Crypto, stablecoins, commodities, and special-purpose codes belong
   in a future `non_iso_instruments` table, not in this seed.
 - **Generated files are committed.** Regeneration is manual (or run under
@@ -33,15 +33,15 @@ One table, `currencies`, with seventeen columns:
                   code had none (2.0.0 C0: XFU)
     name          English name
     minor_units   Decimal places, 0..18; NULL where no source gives it (AYM)
-    symbol        Display symbol; NULL where no source states one (v1.10.0)
+    symbol        Display symbol; NULL where no source states one (v2.0.0)
     entity        Issuing entity (may be empty)
-    status        'active', 'withdrawn' or (v1.10.0) 'historical_non_iso'
+    status        'active', 'withdrawn' or (v2.0.0) 'historical_non_iso'
 
-then ADR 0018's nine (v1.10.0, less withdrawn_date, removed in 2.0.0; see ADR0018_COLUMNS and ADR 0018 "Exports"),
+then ADR 0018's nine (v2.0.0, less withdrawn_date, removed in 2.0.0; see ADR0018_COLUMNS and ADR 0018 "Exports"),
 NULL on every active row and wherever the registry has null:
 iso_withdrawn_text, iso_withdrawn_from, iso_withdrawn_to, legal_tender_end,
 legal_tender_end_source, recheck_date, code_lifetime_to,
-replaced_by, conversion_rate; then (v1.10.0 B) iso_name, ISO's name (List
+replaced_by, conversion_rate; then (v2.0.0 B) iso_name, ISO's name (List
 One's / List Three's CcyNm), NULL on historical_non_iso rows.
 
 The PostgreSQL, MySQL and SQLite files wrap the INSERTs in one transaction.
@@ -127,7 +127,7 @@ EXIT_MISSING: int = 3
 # SQL identifiers used in every dialect
 TABLE_NAME: str = "currencies"
 
-# Columns of every INSERT, in table order: the seven v1.9 columns, then ADR 0018's nine (v1.10.0; 2.0.0 removed withdrawn_date), then iso_name (v1.10.0
+# Columns of every INSERT, in table order: the seven v1.9 columns, then ADR 0018's nine (v2.0.0; 2.0.0 removed withdrawn_date), then iso_name (v2.0.0
 # B, last so no earlier column moves).
 INSERT_COLUMNS: tuple[str, ...] = (
     "code", "numeric_code", "name", "minor_units", "symbol", "entity", "status",
@@ -147,7 +147,7 @@ class CurrencyRow:
     A single currency as it will appear in the SQL table.
 
     Frozen so rows can be put in sets or dicts without surprises.
-    `status` is "active", "withdrawn" or (v1.10.0) "historical_non_iso".
+    `status` is "active", "withdrawn" or (v2.0.0) "historical_non_iso".
     """
     code: str
     numeric_code: Optional[str]
@@ -156,7 +156,7 @@ class CurrencyRow:
     symbol: Optional[str]
     entity: str
     status: str
-    # ADR 0018 (v1.10.0), in ADR0018_COLUMNS order; None is SQL NULL.
+    # ADR 0018 (v2.0.0), in ADR0018_COLUMNS order; None is SQL NULL.
     iso_withdrawn_text: Optional[str] = None
     iso_withdrawn_from: Optional[str] = None
     iso_withdrawn_to: Optional[str] = None
@@ -166,7 +166,7 @@ class CurrencyRow:
     code_lifetime_to: Optional[str] = None
     replaced_by: Optional[str] = None
     conversion_rate: Optional[float] = None
-    # v1.10.0 B: ISO's name (List One / List Three CcyNm); NULL on historical_non_iso rows, which ISO does not name.
+    # v2.0.0 B: ISO's name (List One / List Three CcyNm); NULL on historical_non_iso rows, which ISO does not name.
     iso_name: Optional[str] = None
 
 
@@ -209,7 +209,7 @@ def _fatal(msg: str) -> None:
 
 
 # ---------------------------------------------------------------------------
-# ADR 0018 columns (v1.10.0)
+# ADR 0018 columns (v2.0.0)
 # ---------------------------------------------------------------------------
 # The same nine columns, in the same order, in every export: SQL, CSV/TSV and Parquet. This function is duplicated in
 # tools/export_sql.py, tools/export_csv.py and tools/export_parquet.py on purpose (the exporters share no code; see
@@ -240,7 +240,7 @@ _MONTH = re.compile(r"\d{4}-(0[1-9]|1[0-2])")
 
 
 def _iso_name(entry: dict, status: str, code: str) -> Optional[str]:
-    """v1.10.0 B: ISO's name, required on active and withdrawn entries (tools/fill_iso_name.py writes it); a
+    """v2.0.0 B: ISO's name, required on active and withdrawn entries (tools/fill_iso_name.py writes it); a
     historical_non_iso entry has none. An absent field is None, so an older registry still exports."""
     value = entry.get("iso_name")
     if value is not None and not (isinstance(value, str) and value):
@@ -347,7 +347,7 @@ def load_registry(path: Path) -> Registry:
     # groups are already separated by the loop above; sorting the combined
     # list keeps active rows before withdrawn rows only if code order
     # happens to align, so we sort within each group and concatenate.
-    # v1.10.0: historical_non_iso rows follow, in the same table, sorted by code too.
+    # v2.0.0: historical_non_iso rows follow, in the same table, sorted by code too.
     active_rows = sorted((r for r in rows if r.status == "active"), key=lambda r: r.code)
     withdrawn_rows = sorted((r for r in rows if r.status == "withdrawn"), key=lambda r: r.code)
     historical_rows = sorted((r for r in rows if r.status == "historical_non_iso"), key=lambda r: r.code)
@@ -394,8 +394,8 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
         _fatal(f"Invalid or missing 'name' for {code}")
 
     minor_units = entry.get("minor_units")
-    # v1.10.0: a withdrawn record may have minor_units null (no source gives it, AYM); it exports as a null.
-    # v1.10.0 B: also an active X-code, for which List One gives "N.A." (ADR 0018 decision 1); never a currency of a country.
+    # v2.0.0: a withdrawn record may have minor_units null (no source gives it, AYM); it exports as a null.
+    # v2.0.0 B: also an active X-code, for which List One gives "N.A." (ADR 0018 decision 1); never a currency of a country.
     if minor_units is None and "minor_units" in entry and (
             status != "active" or (isinstance(entry.get("classification"), str)
                                    and entry["classification"] not in ("circulating", "indexation", "settlement"))):
@@ -403,7 +403,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
     elif not isinstance(minor_units, int) or minor_units < 0 or minor_units > 18:
         _fatal(f"Invalid or missing 'minor_units' for {code}: {minor_units!r}")
 
-    symbol = entry.get("symbol")  # v1.10.0 (schema 1.8.0): None where no source states one; exported as NULL
+    symbol = entry.get("symbol")  # v2.0.0 (schema 1.8.0): None where no source states one; exported as NULL
     entity = entry.get("entity") or ""
 
     return CurrencyRow(
@@ -536,7 +536,7 @@ def _render_footer(registry: Registry) -> str:
 # Dialect renderers
 # ---------------------------------------------------------------------------
 
-# The statements that open and close the INSERT block, per dialect (v1.10.0): every row loads, or none does. ANSI has
+# The statements that open and close the INSERT block, per dialect (v2.0.0): every row loads, or none does. ANSI has
 # none: the files it targets disagree on the syntax (BEGIN, START TRANSACTION, BEGIN TRANSACTION, implicit in Oracle),
 # so a portable file leaves the transaction to the client.
 TRANSACTIONS: dict[str, tuple[str, str]] = {

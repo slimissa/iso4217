@@ -4,7 +4,7 @@ Enrich ISO 4217 entries with the v1.6.0 fields.
 
 Four modes, each adding one field to the appropriate entries:
 
-  classification   Static tables (11 fund and indexation codes; v1.10.0 B: XAD and the 13 other X-codes of
+  classification   Static tables (11 fund and indexation codes; v2.0.0 B: XAD and the 13 other X-codes of
                    ADR 0003 Amendment 1) + default "circulating".
   numeric_reused   Derived: true if numeric also on a withdrawn entry.
   source_url       Derived: URL from note, or ISO OBP default.
@@ -52,10 +52,10 @@ EXIT_FATAL = 2
 # Active currencies that are fund units, not circulating currency.
 FUND_CODES: frozenset[str] = frozenset({
     "BOV", "CHE", "CHW", "CLF", "COU", "MXV", "USN", "USS", "UYI", "UYW",
-    "XAD",  # v1.10.0 B: List One IsFund="true" (ADR 0003 Amendment 1)
+    "XAD",  # v2.0.0 B: List One IsFund="true" (ADR 0003 Amendment 1)
 })
 
-# v1.10.0 B (ADR 0003 Amendment 1): List One's X-codes other than XAD, by the group List One files them under.
+# v2.0.0 B (ADR 0003 Amendment 1): List One's X-codes other than XAD, by the group List One files them under.
 X_CODE_CLASSIFICATIONS: dict[str, str] = {
     "XAU": "precious_metal", "XAG": "precious_metal", "XPT": "precious_metal", "XPD": "precious_metal",
     "XDR": "supranational_unit", "XUA": "supranational_unit", "XSU": "supranational_unit",
@@ -124,7 +124,7 @@ def derive_source_url(entry: dict, data: dict) -> str:
 
 def derive_code_lifetime(entry: dict, data: dict) -> dict:
     """
-    { from, to }. `to` is the end of ISO's listing, iso_withdrawn.to (a YYYY-MM month; ADR 0006 as amended in v1.10.0),
+    { from, to }. `to` is the end of ISO's listing, iso_withdrawn.to (a YYYY-MM month; ADR 0006 as amended in v2.0.0),
     or null where the record has no iso_withdrawn. tools/fill_iso_withdrawn.py writes it; this is the same rule.
     `from` is null unless a primary source documents the assignment date — the registry does not have that table, so
     every value is null for now.
@@ -335,7 +335,7 @@ def transform_code_lifetime(data: dict, text: str) -> str:
     return new_text
 
 
-# v1.10.0 (ADR 0018, the v1.9.7 numeric_reused gap): `--check` also re-derives values that are already set. A transform
+# v2.0.0 (ADR 0018, the v1.9.7 numeric_reused gap): `--check` also re-derives values that are already set. A transform
 # only inserts a missing field, so before this a wrong value passed (an XCG numeric_reused of false passed in v1.9.7).
 
 def recheck_classification(data: dict) -> list[str]:
@@ -352,7 +352,7 @@ def recheck_numeric_reused(data: dict) -> list[str]:
 
 def recheck_code_lifetime(data: dict) -> list[str]:
     # `from` stays null until a primary source documents an assignment date (ADR 0006). `to` equals iso_withdrawn.to, a
-    # month (ADR 0006 as amended in v1.10.0); tools/fill_iso_withdrawn.py writes it, and this re-check catches a hand edit
+    # month (ADR 0006 as amended in v2.0.0); tools/fill_iso_withdrawn.py writes it, and this re-check catches a hand edit
     # in the --check run of this tool too.
     out = []
     for e in data["currencies"]["withdrawn"]:

@@ -18,7 +18,7 @@ clearly-missed cycle without being noisy on a healthy schedule.
 The threshold is a suggestion, not a fact. Override it with
 --threshold when a stricter or looser policy is warranted.
 
-v1.10.0 (ADR 0018): it also reads every `recheck_date` (withdrawn and historical_non_iso records whose legal-tender day
+v2.0.0 (ADR 0018): it also reads every `recheck_date` (withdrawn and historical_non_iso records whose legal-tender day
 has no issuer source yet) and fails the day after one has passed, so a sourcing deadline cannot lapse silently.
 
 Exit codes:
@@ -256,7 +256,7 @@ def main(argv: Optional[list[str]] = None) -> int:
 
 
 def overdue_rechecks(root: Path, today: date) -> list[tuple[str, str]]:
-    """(code, recheck_date) for every record whose recheck_date is before `today` (v1.10.0, ADR 0018)."""
+    """(code, recheck_date) for every record whose recheck_date is before `today` (v2.0.0, ADR 0018)."""
     data = json.loads((root / "iso4217.json").read_text(encoding="utf-8"))
     records = list(data.get("currencies", {}).get("withdrawn", [])) + list(data.get("historical_non_iso", []))
     out = []

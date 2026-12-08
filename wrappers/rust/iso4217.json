@@ -5357,7 +5357,7 @@
         ],
         "replaced_by": "YUN",
         "conversion_rate": 10000.0,
-        "note": "Revalued at 10000:1 into the Convertible Dinar (YUN) on 1990-01-01. Part of the Yugoslav currency chain: YUD → YUN → YUR → (October and January Dinars) → YUM → CSD → RSD; the codes YUO and YUG were removed in v1.10.0 (no source for their existence)."
+        "note": "Revalued at 10000:1 into the Convertible Dinar (YUN) on 1990-01-01. Part of the Yugoslav currency chain: YUD → YUN → YUR → (October and January Dinars) → YUM → CSD → RSD; the codes YUO and YUG were removed in v2.0.0 (no source for their existence)."
       },
       {
         "code": "YUN",
@@ -7642,7 +7642,7 @@
     "recheck_date": "2027-06-30",
     "replaced_by": null,
     "conversion_rate": null,
-    "note": "Revalued at 1000000:1 into the October Dinar on 1993-10-01. The October Dinar's code, YUO, was removed in v1.10.0 (no source for its existence), so replaced_by is null and conversion_rate is null."
+    "note": "Revalued at 1000000:1 into the October Dinar on 1993-10-01. The October Dinar's code, YUO, was removed in v2.0.0 (no source for its existence), so replaced_by is null and conversion_rate is null."
   },
   {
     "code": "MXN_OLD",

@@ -70,8 +70,8 @@ re-run afterwards.
 
 Category C tools are manual and network-dependent. `update_from_iso.py` and `refresh_market_caps.py` are excluded from CI
 and the gate by design, not by omission. `enrich_field.py` is the exception within the category: it runs in both, and so
-does `fill_iso_withdrawn.py` (v1.10.0), which writes `iso_withdrawn` and `iso_entries` from the committed List Three facts
-fixture, needs no network, and per ADR 0018 must fail the gate on any hand edit; and so does `fill_iso_name.py` (v1.10.0 B),
+does `fill_iso_withdrawn.py` (v2.0.0), which writes `iso_withdrawn` and `iso_entries` from the committed List Three facts
+fixture, needs no network, and per ADR 0018 must fail the gate on any hand edit; and so does `fill_iso_name.py` (v2.0.0 B),
 which writes `iso_name` from the committed List One and List Three facts fixtures on the same terms.
 
 ## Outside the three categories
@@ -96,10 +96,10 @@ Producers and enrichment tools missing from CI or the gate (rule 8 scope):
 Validators missing from CI or the gate:
 
 - `check_amendments.py`: not in the gate
-- `check_sql_dialects.py`: not in the gate (v1.10.0): it needs PostgreSQL and MySQL servers, which the `check-sql-dialects`
+- `check_sql_dialects.py`: not in the gate (v2.0.0): it needs PostgreSQL and MySQL servers, which the `check-sql-dialects`
   job of validate.yml starts; its SQLite leg runs in the gate through `tests/test_exports_cross_format.py`
 - `check_cross_language.sh`: not in CI (in CI since v1.9.7: the `cross-language` job of validate.yml)
-- `check_release_claims.py`: in CI (the Windows job of version-and-hygiene.yml); since v1.10.0 a released version's claims
+- `check_release_claims.py`: in CI (the Windows job of version-and-hygiene.yml); since v2.0.0 a released version's claims
   are checked at its tag, so later trees do not turn that job red
 
 Tools outside the three categories missing from CI or the gate:

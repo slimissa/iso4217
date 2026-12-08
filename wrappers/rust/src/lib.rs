@@ -57,7 +57,7 @@ struct RawRegistry {
     source: Option<RawSource>,
     currencies: Option<RawCurrencies>,
     non_iso: Option<RawNonIso>,
-    /// v1.10.0 (ADR 0018): the codes ISO never listed, a top-level list beside `non_iso`.
+    /// v2.0.0 (ADR 0018): the codes ISO never listed, a top-level list beside `non_iso`.
     historical_non_iso: Option<Vec<RawCurrency>>,
 }
 
@@ -91,7 +91,7 @@ struct RawCurrency {
     symbol: Option<String>,
     #[serde(default)]
     entity: String,
-    // v1.10.0 B: an explicit null (List One's X-codes) stays None; an absent field keeps its old default, "".
+    // v2.0.0 B: an explicit null (List One's X-codes) stays None; an absent field keeps its old default, "".
     #[serde(default = "some_empty_string")]
     central_bank: Option<String>,
     // Peg fields
@@ -100,7 +100,7 @@ struct RawCurrency {
     pegged_since: Option<String>,
     peg_rate: Option<f64>,
     peg_band_pct: Option<f64>,
-    // v1.10.0 B: an explicit null (List One's X-codes) stays None; an absent field keeps its old default, false.
+    // v2.0.0 B: an explicit null (List One's X-codes) stays None; an absent field keeps its old default, false.
     #[serde(default = "some_false")]
     is_independent: Option<bool>,
     // Optional fields
@@ -120,7 +120,7 @@ struct RawCurrency {
     numeric_reused: Option<bool>,
     source_url: Option<String>,
     code_lifetime: Option<RawCodeLifetime>,
-    // v1.10.0 fields (ADR 0018)
+    // v2.0.0 fields (ADR 0018)
     iso_withdrawn: Option<IsoWithdrawn>,
     iso_entries: Option<Vec<IsoEntry>>,
     legal_tender_end: Option<String>,
@@ -203,7 +203,7 @@ pub struct Currency {
     pub numeric: String,
     /// The registry's common English name of the currency (e.g., "Japanese Yen"); ISO's own name is `iso_name`.
     pub name: String,
-    /// ISO's name for the code (v1.10.0): List One's CcyNm for an active code, the latest List Three row's for a
+    /// ISO's name for the code (v2.0.0): List One's CcyNm for an active code, the latest List Three row's for a
     /// withdrawn one (e.g. "Yen"). `None` for non-ISO and historical_non_iso entries, which ISO does not name.
     pub iso_name: Option<String>,
     /// Number of decimal places for the minor currency unit.
@@ -213,16 +213,16 @@ pub struct Currency {
     /// 3 = dinar subdivisions (KWD, BHD, OMR, JOD, TND, LYD, IQD).
     /// 8 = Bitcoin. 18 = Ethereum.
     ///
-    /// `None` = unknown: a withdrawn code whose minor unit no source gives (since v1.10.0, AYM).
+    /// `None` = unknown: a withdrawn code whose minor unit no source gives (since v2.0.0, AYM).
     /// [`Currency::try_to_minor`], [`Currency::try_from_minor`] and [`Currency::try_format`] return
     /// [`MinorError::UnknownMinorUnits`] for it; `to_minor`, `from_minor` and `format` panic.
     pub minor_units: Option<u8>,
-    /// Primary display symbol, or `None` when no source states one (since v1.10.0; never the empty string).
+    /// Primary display symbol, or `None` when no source states one (since v2.0.0; never the empty string).
     /// [`Currency::format`] prints the code in its place.
     pub symbol: Option<String>,
     /// Issuing entity or monetary authority.
     pub entity: String,
-    /// Official name of the central bank. `None` where the registry states none (since v1.10.0, List One's X-codes);
+    /// Official name of the central bank. `None` where the registry states none (since v2.0.0, List One's X-codes);
     /// an entry without the field (withdrawn, non-ISO) has `Some("")` as before.
     pub central_bank: Option<String>,
     /// The currency or basket this currency is pegged to, or `None` if floating.
@@ -246,7 +246,7 @@ pub struct Currency {
     /// Allowed deviation from the peg as a percentage. 0.0 = fixed peg.
     pub peg_band_pct: Option<f64>,
     /// `Some(true)` if the currency floats independently; `Some(false)` if hard-pegged. `None` where it does not apply
-    /// and no source states it (since v1.10.0, List One's X-codes); an entry without the field (withdrawn, non-ISO) has
+    /// and no source states it (since v2.0.0, List One's X-codes); an entry without the field (withdrawn, non-ISO) has
     /// `Some(false)` as before.
     pub is_independent: Option<bool>,
     /// Optional note for special cases or market conventions.
@@ -264,7 +264,7 @@ pub struct Currency {
     /// Peg mechanism for stablecoins (e.g., "Fiat-collateralized").
     pub peg_mechanism: Option<String>,
     /// Classification of active currencies: "circulating", "fund",
-    /// "settlement", "indexation", or (v1.10.0, ADR 0003 Amendment 1) one of
+    /// "settlement", "indexation", or (v2.0.0, ADR 0003 Amendment 1) one of
     /// List One's X-code values: "precious_metal", "supranational_unit",
     /// "bond_market_unit", "testing", "no_currency". None for withdrawn entries.
     pub classification: Option<String>,
@@ -275,16 +275,16 @@ pub struct Currency {
     pub source_url: Option<String>,
     /// The withdrawn code's full valid range.
     pub code_lifetime: Option<CodeLifetime>,
-    /// What ISO's List Three says (ADR 0018, v1.10.0); `None` for active, non-ISO and historical_non_iso entries. Not a
+    /// What ISO's List Three says (ADR 0018, v2.0.0); `None` for active, non-ISO and historical_non_iso entries. Not a
     /// legal-tender date.
     pub iso_withdrawn: Option<IsoWithdrawn>,
     /// Every List Three entry for the code, in List Three's order; `None` where List Three does not list it.
     pub iso_entries: Option<Vec<IsoEntry>>,
-    /// The last legal-tender day (YYYY-MM-DD) an issuer source states, or `None` (v1.10.0).
+    /// The last legal-tender day (YYYY-MM-DD) an issuer source states, or `None` (v2.0.0).
     pub legal_tender_end: Option<String>,
-    /// URL of the issuer document that states `legal_tender_end`, or `None` (v1.10.0).
+    /// URL of the issuer document that states `legal_tender_end`, or `None` (v2.0.0).
     pub legal_tender_end_source: Option<String>,
-    /// The day a `None` `legal_tender_end` is looked at again (YYYY-MM-DD), or `None` (v1.10.0).
+    /// The day a `None` `legal_tender_end` is looked at again (YYYY-MM-DD), or `None` (v2.0.0).
     pub recheck_date: Option<String>,
     /// historical_non_iso only: `true` for an identifier this registry made up (MXN_OLD, ADR 0001).
     pub synthetic: Option<bool>,
@@ -294,7 +294,7 @@ pub struct Currency {
     pub origin: Option<Origin>,
 }
 
-/// What ISO's List Three says about a withdrawn code (ADR 0018, v1.10.0). Months are YYYY-MM.
+/// What ISO's List Three says about a withdrawn code (ADR 0018, v2.0.0). Months are YYYY-MM.
 #[derive(Debug, Clone, Deserialize, PartialEq, Eq)]
 pub struct IsoWithdrawn {
     /// WthdrwlDt as List Three writes it.
@@ -307,7 +307,7 @@ pub struct IsoWithdrawn {
     pub list_published: String,
 }
 
-/// One List Three entry for a code (ADR 0018, v1.10.0). `numeric` is `None` where List Three gives none.
+/// One List Three entry for a code (ADR 0018, v2.0.0). `numeric` is `None` where List Three gives none.
 #[derive(Debug, Clone, Deserialize, PartialEq, Eq)]
 pub struct IsoEntry {
     /// The entity, as List Three writes it.
@@ -318,7 +318,7 @@ pub struct IsoEntry {
     pub text: String,
 }
 
-/// Where a historical_non_iso code comes from (ADR 0018, v1.10.0). `cldr` is set for a code Unicode CLDR lists.
+/// Where a historical_non_iso code comes from (ADR 0018, v2.0.0). `cldr` is set for a code Unicode CLDR lists.
 #[derive(Debug, Clone, Deserialize, PartialEq, Eq)]
 pub struct Origin {
     /// One short line on where the code comes from.
@@ -329,7 +329,7 @@ pub struct Origin {
     pub cldr: Option<OriginCldr>,
 }
 
-/// What Unicode CLDR says of a code it lists (v1.10.0).
+/// What Unicode CLDR says of a code it lists (v2.0.0).
 #[derive(Debug, Clone, Deserialize, PartialEq, Eq)]
 pub struct OriginCldr {
     /// The type element's description in CLDR's common/bcp47/currency.xml.
@@ -349,7 +349,7 @@ pub struct OriginCldr {
 pub struct CodeLifetime {
     /// ISO assignment date, or None when undocumented.
     pub from: Option<String>,
-    /// End of the code's lifetime (ADR 0006 Amendment 1, v1.10.0): ISO's month (YYYY-MM) for a withdrawn code; the
+    /// End of the code's lifetime (ADR 0006 Amendment 1, v2.0.0): ISO's month (YYYY-MM) for a withdrawn code; the
     /// source's end, or `None`, for a historical_non_iso code.
     pub to: Option<String>,
 }
@@ -363,7 +363,7 @@ pub enum MinorError {
     /// The amount, scaled to minor units and rounded, does not fit in an `i64` (`|result| >= 2^63`), or scaling it
     /// overflowed `f64`. The message says "amount too large".
     Overflow,
-    /// The currency's minor unit is unknown (`minor_units` is `None`, since v1.10.0). The message says "no known
+    /// The currency's minor unit is unknown (`minor_units` is `None`, since v2.0.0). The message says "no known
     /// minor unit".
     UnknownMinorUnits,
 }
@@ -516,7 +516,7 @@ impl Currency {
     }
 
     /// Convert minor units to a major currency amount, or return [`MinorError::UnknownMinorUnits`] when the minor
-    /// unit is unknown (since v1.10.0).
+    /// unit is unknown (since v2.0.0).
     pub fn try_from_minor(&self, minor_amount: i64) -> Result<f64, MinorError> {
         let factor = 10_f64.powi(self.known_minor_units()? as i32);
         Ok(minor_amount as f64 / factor)
@@ -529,7 +529,7 @@ impl Currency {
     /// infinity (or an amount whose scaled value overflows `f64`) is `inf` or `-inf` after the symbol. Fractional
     /// currencies get comma thousands separators; 0-decimal currencies print ungrouped (ADR 0013, D5 and D6). A
     /// currency without a symbol (`symbol` is `None`) prints its code in the symbol's place, with no space: XAD 1000 is
-    /// `XAD1,000.00` (v1.10.0; the same in all four wrappers).
+    /// `XAD1,000.00` (v2.0.0; the same in all four wrappers).
     ///
     /// # Examples
     ///
@@ -556,7 +556,7 @@ impl Currency {
     }
 
     /// [`Currency::format`], but returns [`MinorError::UnknownMinorUnits`] when the minor unit is unknown (since
-    /// v1.10.0) instead of panicking. For a known minor unit it returns `Ok` of exactly what `format` returns.
+    /// v2.0.0) instead of panicking. For a known minor unit it returns `Ok` of exactly what `format` returns.
     pub fn try_format(&self, major_amount: f64) -> Result<String, MinorError> {
         let n = self.known_minor_units()? as usize;
         let symbol = self.symbol.as_deref().unwrap_or(&self.code);
@@ -725,7 +725,7 @@ const STRING_FIELDS: [&str; 17] = [
 const NUMBER_FIELDS: [&str; 3] = ["peg_rate", "peg_band_pct", "conversion_rate"];
 const INTEGER_FIELDS: [&str; 1] = ["market_cap_rank"];
 const BOOLEAN_FIELDS: [&str; 3] = ["is_independent", "numeric_reused", "synthetic"];
-/// v1.10.0 (ADR 0018): objects whose members are strings when present and not null (item 8 of docs/WRAPPER_VALIDATION.md).
+/// v2.0.0 (ADR 0018): objects whose members are strings when present and not null (item 8 of docs/WRAPPER_VALIDATION.md).
 const OBJECT_FIELDS: [(&str, &[&str]); 2] = [
     ("iso_withdrawn", &["text", "from", "to", "list_published"]),
     ("origin", &["text", "source"]),
@@ -789,7 +789,7 @@ fn require<'a>(
 }
 
 /// `minor_units_nullable` is true for `currencies.withdrawn` and `historical_non_iso`, where a null `minor_units` means
-/// that no source gives the minor unit (v1.10.0, AYM); `lifetime_to_nullable` is true for `historical_non_iso`, where
+/// that no source gives the minor unit (v2.0.0, AYM); `lifetime_to_nullable` is true for `historical_non_iso`, where
 /// `code_lifetime.to` is null when the record's source states no end.
 fn some_false() -> Option<bool> {
     Some(false)
@@ -800,7 +800,7 @@ fn some_empty_string() -> Option<String> {
 }
 
 /// True for an entry with a classification other than circulating, indexation or settlement: one of List One's X-codes,
-/// whose active entry may have `minor_units` null (v1.10.0 B, item 4 of docs/WRAPPER_VALIDATION.md). An entry with no
+/// whose active entry may have `minor_units` null (v2.0.0 B, item 4 of docs/WRAPPER_VALIDATION.md). An entry with no
 /// classification is not one.
 fn is_x_code(entry: &serde_json::Value) -> bool {
     matches!(entry.get("classification").and_then(|c| c.as_str()),
@@ -893,7 +893,7 @@ fn validate_entry(
     Ok(())
 }
 
-/// Entry fields whose explicit null is kept through `drop_null_fields` (v1.10.0 B): for these, null (List One's X-codes:
+/// Entry fields whose explicit null is kept through `drop_null_fields` (v2.0.0 B): for these, null (List One's X-codes:
 /// not stated) and absent (withdrawn and non-ISO entries: the old default, "" or false) mean different things.
 const NULL_IS_NOT_ABSENT: [&str; 2] = ["central_bank", "is_independent"];
 
@@ -994,7 +994,7 @@ fn validate_registry_data(root: &serde_json::Value) -> Result<(), String> {
             }
         }
     }
-    // v1.10.0 (ADR 0018): the codes ISO never listed, a top-level array.
+    // v2.0.0 (ADR 0018): the codes ISO never listed, a top-level array.
     if let Some(list) = obj.get("historical_non_iso") {
         check_kind(list, "array", "$.historical_non_iso")?;
         for (i, entry) in list.as_array().expect("checked above").iter().enumerate() {
@@ -1129,7 +1129,7 @@ impl CurrencyRegistry {
             }
         }
 
-        // Codes ISO never listed (ADR 0018, v1.10.0): a top-level list, beside non_iso.
+        // Codes ISO never listed (ADR 0018, v2.0.0): a top-level list, beside non_iso.
         if let Some(ref list) = raw.historical_non_iso {
             for c in list {
                 let code = c.code.clone();
@@ -1232,7 +1232,7 @@ impl CurrencyRegistry {
     ///
     /// Searches active, withdrawn, non-ISO and historical_non_iso currencies in that order. A code in more than one section
     /// resolves to the first of: active, withdrawn, non-ISO, historical_non_iso. Within one section a repeated code keeps
-    /// its last entry. A code that left `withdrawn` for historical_non_iso in v1.10.0 (MXN_OLD, MCF, ...) is still
+    /// its last entry. A code that left `withdrawn` for historical_non_iso in v2.0.0 (MXN_OLD, MCF, ...) is still
     /// found here (ADR 0018).
     pub fn currency(&self, code: &str) -> Option<&Currency> {
         self.all.get(&code.to_uppercase())
@@ -1253,7 +1253,7 @@ impl CurrencyRegistry {
         self.non_iso.get(&code.to_uppercase())
     }
 
-    /// Look up a code ISO never listed (ADR 0018, v1.10.0), case-insensitive: MXN_OLD and the codes Unicode CLDR lists.
+    /// Look up a code ISO never listed (ADR 0018, v2.0.0), case-insensitive: MXN_OLD and the codes Unicode CLDR lists.
     pub fn historical_non_iso(&self, code: &str) -> Option<&Currency> {
         self.historical_non_iso.get(&code.to_uppercase())
     }
@@ -1289,7 +1289,7 @@ impl CurrencyRegistry {
             .collect()
     }
 
-    /// Return the codes ISO never listed (ADR 0018, v1.10.0), in file order.
+    /// Return the codes ISO never listed (ADR 0018, v2.0.0), in file order.
     pub fn all_historical_non_iso(&self) -> Vec<&Currency> {
         self.historical_non_iso_order
             .iter()
@@ -1541,7 +1541,7 @@ mod tests {
         }
     }
 
-    // v1.10.0: a withdrawn record may have minor_units null (no source gives it, AYM). The value is None, the try_
+    // v2.0.0: a withdrawn record may have minor_units null (no source gives it, AYM). The value is None, the try_
     // conversions return MinorError::UnknownMinorUnits, and the plain ones panic instead of guessing a scale.
     fn unknown_minor_units_registry() -> CurrencyRegistry {
         CurrencyRegistry::load_from_str(
@@ -1763,7 +1763,7 @@ mod tests {
         let reg = registry();
         assert!(reg.contains("USD"));
         assert!(reg.contains("usd"));
-        assert!(!reg.contains("QQQ")); // XXX is an active ISO code since v1.10.0
+        assert!(!reg.contains("QQQ")); // XXX is an active ISO code since v2.0.0
     }
 
     #[test]
@@ -2491,7 +2491,7 @@ mod collection_order {
         first_seen(codes(&json()["historical_non_iso"]))
     }
 
-    /// v1.10.0: historical_non_iso comes last (ADR 0015 Amendment 2).
+    /// v2.0.0: historical_non_iso comes last (ADR 0015 Amendment 2).
     fn expected_all() -> Vec<String> {
         let mut all = expected_active();
         all.extend(expected_withdrawn());
@@ -2639,7 +2639,7 @@ mod collection_order {
     }
 }
 
-// The `adr0018_fields` group of tests/cross_language_consistency.json (v1.10.0; ADR 0018, ADR 0015 Amendment 2): every
+// The `adr0018_fields` group of tests/cross_language_consistency.json (v2.0.0; ADR 0018, ADR 0015 Amendment 2): every
 // record is found where the fixture says, every field reads the value given (null as None), and converting an amount whose
 // minor unit is unknown returns MinorError::UnknownMinorUnits. The same file is read by the Python, JavaScript and Go
 // suites.
@@ -2783,7 +2783,7 @@ mod adr0018_fields_fixture {
     }
 }
 
-// List One's X-codes as active ISO codes (v1.10.0 B; ADR 0018 decision 1, ADR 0003 Amendment 1): the `x_codes` group of
+// List One's X-codes as active ISO codes (v2.0.0 B; ADR 0018 decision 1, ADR 0003 Amendment 1): the `x_codes` group of
 // tests/cross_language_consistency.json. Every record is found by currency() and active() only, every field reads the value
 // given (null as None), a currency without a symbol formats with its code, and converting an amount whose minor unit is
 // unknown is an error. The same group is read by the Python, JavaScript and Go suites.

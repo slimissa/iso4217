@@ -385,7 +385,7 @@ def test_summary_counts_are_consistent():
         f"independent_count={registry.independent_count}"
     )
 
-    # Minor units distribution must sum to the active codes with a known minor unit. v1.10.0 B: the 13 X-codes List
+    # Minor units distribution must sum to the active codes with a known minor unit. v2.0.0 B: the 13 X-codes List
     # One gives "N.A." for (null) are not counted, in all four wrappers; every other active code is.
     known = sum(1 for c in registry.all_active() if c.minor_units is not None)
     total = sum(summary["minor_units_distribution"].values())
@@ -563,7 +563,7 @@ if __name__ == "__main__":
     import pytest
     sys.exit(pytest.main([__file__, "-v"]))
 
-# v1.10.0: a withdrawn record may have minor_units null (no source gives it, AYM). The value reads None, and
+# v2.0.0: a withdrawn record may have minor_units null (no source gives it, AYM). The value reads None, and
 # to_minor, from_minor and format raise ValueError instead of guessing a scale.
 def test_a_withdrawn_null_minor_unit_reads_none_and_every_conversion_raises(tmp_path):
     reg = CurrencyRegistry(_write_registry(tmp_path, {"currencies": {"withdrawn": [

@@ -1,6 +1,6 @@
 package iso4217
 
-// The `adr0018_fields` group of tests/cross_language_consistency.json (v1.10.0; ADR 0018, ADR 0015 Amendment 2): every
+// The `adr0018_fields` group of tests/cross_language_consistency.json (v2.0.0; ADR 0018, ADR 0015 Amendment 2): every
 // record is found where the fixture says, every field reads the value given (null as nil), and converting an amount whose
 // minor unit is unknown returns ErrUnknownMinorUnits. The same file is read by the Python, JavaScript and Rust suites.
 

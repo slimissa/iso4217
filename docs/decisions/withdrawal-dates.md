@@ -1,8 +1,8 @@
 # ADR 0018 - Meaning of withdrawal dates
 
-**Status:** Accepted 2026-11-29 by the CTO. Target release: v1.10.0 (minor; changes the schema). Owner: LASS.
+**Status:** Accepted 2026-11-29 by the CTO. Target release: v1.10.0 (minor; changes the schema), as planned at the time; to ship as 2.0.0, a major release, under the amendment of 2026-12-07 below. Owner: LASS.
 
-**Relation to earlier ADRs:** amends ADR 0001 (Withdrawn currency codes and synthetic identifiers) on where synthetic identifiers live; amends ADR 0006 (`code_lifetime`) only if its end date is derived from `withdrawn_date`, to be checked when this ADR is implemented. Amended 2026-11-29 after approval: the `MXN_OLD` rule follows ADR 0001 instead of dropping the code. Corrected 2026-11-30 (v1.10.0, facts only): FRF has twelve List Three entries, not ten; CUC's day is stated by SIX amendment 178, not by the Gaceta. Implemented in v1.10.0's third session (owner decisions O1 to O4, 2026-11-30): AYM added with null minor_units and replaced_by; ADR 0006 amended (`code_lifetime.to` is ISO's month); the codes ISO never listed checked against Unicode CLDR, five kept and five removed; the exports' shape recorded below ("Exports"). Decisions 1 and 5 implemented in v1.10.0 B: List One's fourteen X-codes are active (eight moved from `non_iso`, six added; ADR 0003 Amendment 1 classifies them), `symbol` may be null, `iso_name` carries ISO's name, and `verified_against` lost the two sources with no evidence behind them.
+**Relation to earlier ADRs:** amends ADR 0001 (Withdrawn currency codes and synthetic identifiers) on where synthetic identifiers live; amends ADR 0006 (`code_lifetime`) only if its end date is derived from `withdrawn_date`, to be checked when this ADR is implemented. Amended 2026-11-29 after approval: the `MXN_OLD` rule follows ADR 0001 instead of dropping the code. Corrected 2026-11-30 (v2.0.0 work, then labelled v1.10.0; facts only): FRF has twelve List Three entries, not ten; CUC's day is stated by SIX amendment 178, not by the Gaceta. Implemented in 2.0.0's third session (A3) (owner decisions O1 to O4, 2026-11-30): AYM added with null minor_units and replaced_by; ADR 0006 amended (`code_lifetime.to` is ISO's month); the codes ISO never listed checked against Unicode CLDR, five kept and five removed; the exports' shape recorded below ("Exports"). Decisions 1 and 5 implemented in 2.0.0 B: List One's fourteen X-codes are active (eight moved from `non_iso`, six added; ADR 0003 Amendment 1 classifies them), `symbol` may be null, `iso_name` carries ISO's name, and `verified_against` lost the two sources with no evidence behind them.
 
 ## Decision in three lines
 
@@ -41,7 +41,7 @@ Rules:
 1. `iso_withdrawn` is never edited by hand. A gate check derives it from List Three and fails on any difference.
 2. `legal_tender_end` is never derived from `iso_withdrawn`. A month is not a day; when the issuer's day is unknown the value is null, with a `recheck_date`.
 3. A code that List Three lists more than once (FRF under twelve entities, VEF three times, HRK twice) gets the latest `WthdrwlDt` for the code; the per-entity entries go in an `iso_entries` list with entity, numeric and `WthdrwlDt`.
-4. `withdrawn_date` stays as a deprecated alias equal to `legal_tender_end` through the v1.10.x line, and is removed in v2.0.0.
+4. `withdrawn_date` stays as a deprecated alias equal to `legal_tender_end` through the v1.10.x line, and is removed in v2.0.0. (As planned at the time. Amended 2026-12-07: removed in 2.0.0, the release that introduces `legal_tender_end`; see below.)
 
 The three records moved in v1.9.7 already meet this rule: CUC 2021-06-30 (SIX amendment 178, which states the day; the Gaceta Oficial No. 73 Extraordinaria, Resolución 177/2020, gives a 180-day period and no day, and is the source of the rate), USS 2014-03-28 (SIX amendment 158), ANG 2025-06-30 (CBCS). BGN does not yet: it is dated 2026-01-01, the euro changeover day, while [Likely] the lev stayed legal tender during a dual-circulation month; its day needs the Bulgarian National Bank's source.
 
@@ -52,7 +52,7 @@ The three records moved in v1.9.7 already meet this rule: CUC 2021-06-30 (SIX am
 - `MXN_OLD` stays, as ADR 0001 (Accepted 2026-09-15) allows: a synthetic identifier for the pre-1993 peso, which ISO lists as `MXP`. It moves to `historical_non_iso`, marked synthetic, linked to `MXP` instead of an iso.org URL. This ADR supersedes ADR 0001 only where ADR 0001 places synthetic identifiers in `withdrawn`.
 - Each code's origin is recorded (for example, a pre-ISO national code or a library convention), with a source. A code with no source for its existence is removed and listed in the CHANGELOG.
 - AYM is added to `withdrawn` with `iso_withdrawn` 2005-10 and `legal_tender_end` null, because it never circulated.
-- **Outcome (v1.10.0, owner decision O3):**
+- **Outcome (2.0.0, owner decision O3):**
   - Unicode CLDR (release-49) lists MCF, ARL, ARM, MKN and YUR. They cite CLDR's `common/bcp47/currency.xml` and `supplementalData.xml` at that tag.
   - CLDR does not list ADF, SML, VAL, YUG or YUO; four of them appear only inside XML comments. They are removed, with no source for their existence.
   - YUR's successor was YUO, so YUR's `replaced_by` and `conversion_rate` are null.
@@ -65,9 +65,9 @@ The three records moved in v1.9.7 already meet this rule: CUC 2021-06-30 (SIX am
 
 ## Consumer impact and migration
 
-v1.10.0 adds fields and keeps the old ones, so existing consumers keep working; v2.0.0 removes the deprecated ones.
+As planned on 2026-11-29: v1.10.0 adds fields and keeps the old ones, so existing consumers keep working; v2.0.0 removes the deprecated ones. The amendment of 2026-12-07 (below) folds both columns into one release, 2.0.0: the fields are added and `withdrawn_date` is removed together.
 
-| Change | v1.10.0 | v2.0.0 |
+| Change | v1.10.0 (planned) | v2.0.0 (planned) |
 | --- | --- | --- |
 | `iso_withdrawn`, `legal_tender_end`, `legal_tender_end_source` | Added to every `withdrawn` record | Kept |
 | `withdrawn_date` | Kept, equal to `legal_tender_end`; null where that is null | Removed |
@@ -81,7 +81,7 @@ What a consumer sees change:
 - **Null where there used to be a number**: `withdrawn_date` and `conversion_rate` can be null. All four wrappers, SQL (nullable columns), CSV (empty field) and Parquet (nullable type) must handle it; the cross-language fixture gains null cases.
 - **Counts change**: `withdrawn` loses 11 codes and gains AYM (139 → 129); `historical_non_iso` holds 6 after five removals (owner decision O3).
 
-Semver [Likely]: values that were wrong are corrected and fields are added, so v1.10.0 is a minor release. The null values are the edge case: a strict consumer that assumed a number may break. That is why the CHANGELOG names it under "Changed" with the list of affected records, and why the field removal waits for v2.0.0.
+Semver [Likely], as reasoned on 2026-11-29: values that were wrong are corrected and fields are added, so v1.10.0 is a minor release. The null values are the edge case: a strict consumer that assumed a number may break. That is why the CHANGELOG names it under "Changed" with the list of affected records, and why the field removal waits for v2.0.0. (Superseded 2026-12-07: session B broke the data contract anyway, so the release is 2.0.0 and the removal comes with it.)
 
 ## Enforcement
 
@@ -99,9 +99,9 @@ Every rule above is checked by a test or a gate step; none relies on a reviewer 
 
 The SIX XML files are not committed; only facts derived from them are (code, numeric, dates). SIX publishes no reuse terms for the files themselves; a request was sent on 2026-11-29.
 
-## Exports (amendment, v1.10.0)
+## Exports (amendment, v2.0.0)
 
-**Status:** Proposed (v1.10.0, third session). It records the SQL and CSV shape; ADR 0002 Amendment 1 records the
+**Status:** Proposed (v2.0.0, third session; planned then as v1.10.0). It records the SQL and CSV shape; ADR 0002 Amendment 1 records the
 Parquet shape. All three carry the same ten columns, in the same order, after the columns they already had:
 
 `iso_withdrawn_text`, `iso_withdrawn_from`, `iso_withdrawn_to`, `legal_tender_end`, `legal_tender_end_source`,
@@ -125,7 +125,7 @@ Parquet shape. All three carry the same ten columns, in the same order, after th
   - Active rows have null in all ten columns.
   - A `historical_non_iso` row has null `iso_withdrawn_*`.
   - Not exported: `origin`, `synthetic`, `iso_equivalent`, `iso_entries` and notes. They are in the JSON.
-- **v1.10.0 B: `iso_name`.** Every export appends one more column after the ten: `iso_name`, ISO's name for the code
+- **v2.0.0 B: `iso_name`.** Every export appends one more column after the ten: `iso_name`, ISO's name for the code
   (List One's CcyNm for an active row, the latest List Three row's for a withdrawn one; null on `historical_non_iso`
   rows). SQL has 18 columns, CSV and Parquet 22. It is last so that no earlier column moves.
 - **2.0.0 (session C0, 2026-12-07; owner decisions O1, O2).** The `withdrawn_date` column is removed from every export,
@@ -150,13 +150,32 @@ Parquet shape. All three carry the same ten columns, in the same order, after th
 | Keep the 11 non-List-Three codes in `withdrawn` with a flag | `withdrawn` would still mean "ISO withdrew it" for most records but not all; consumers filter by section, not by flag |
 | Delete the 11 codes | Some have real use as historical codes; delete only those with no source for their existence |
 | Commit the SIX XML files | SIX publishes no reuse terms for them; facts derived from them are enough for every check |
-| Do it all in v2.0.0 at once | The wrong dates stay wrong until then; v1.10.0 fixes the values now and keeps the old field |
+| Do it all in v2.0.0 at once | The wrong dates stay wrong until then; v1.10.0 fixes the values now and keeps the old field (reasoned on 2026-11-29; on 2026-12-07 the release itself became 2.0.0, so the values and the removal ship together) |
 
 ## Decisions on the open questions (approved 2026-11-29)
 
-1. **Scope of v1.10.0:** v1.10.0 also carries the X-codes (8 ISO codes out of `non_iso`; XBA to XBD, XTS, XXX added) and `iso_name`, before the List One parity test's 2027-03-31 expiry.
+1. **Scope of v1.10.0 (to ship as 2.0.0):** v1.10.0 also carries the X-codes (8 ISO codes out of `non_iso`; XBA to XBD, XTS, XXX added) and `iso_name`, before the List One parity test's 2027-03-31 expiry.
 2. **Sourcing legal-tender days:** where no issuer document is found, `legal_tender_end` is null with a `recheck_date`; the current unsourced value is not kept.
-3. **Deprecation:** `withdrawn_date` stays as an alias through the v1.10.x line and is removed in v2.0.0.
+3. **Deprecation:** `withdrawn_date` stays as an alias through the v1.10.x line and is removed in v2.0.0. (As decided on 2026-11-29. Amended 2026-12-07, below: removed in 2.0.0, the release that introduces `legal_tender_end`.)
 4. **SIX reuse terms:** a request was sent to SIX on 2026-11-29. Until an answer, only derived facts are committed.
-5. **`verified_against`:** "SWIFT ISO 4217 public table" and "SIX Group amendment summaries" are removed in v1.10.0 unless evidence is added. (Done in v1.10.0 B: no script, fixture or report showed either was checked. "Central bank official websites for minor unit verification" has no evidence either and is left for the owner to decide.)
-6. **ISO 3166 dependency:** done. iso3166 v1.14.1 (2026-11-29) lists CW and SX with XCG; iso4217 v1.10.0 re-vendors it and removes the v1.9.7 allowlist entries.
+5. **`verified_against`:** "SWIFT ISO 4217 public table" and "SIX Group amendment summaries" are removed in v1.10.0 (as decided on 2026-11-29) unless evidence is added. (Done in 2.0.0 B: no script, fixture or report showed either was checked. "Central bank official websites for minor unit verification" had no evidence either; the owner removed it on 2026-12-07 (decision O3), done in 2.0.0 C0, and withdrawn and historical minor units now name their source in `minor_units_source`.)
+6. **ISO 3166 dependency:** done. iso3166 v1.14.1 (2026-11-29) lists CW and SX with XCG; iso4217 2.0.0 re-vendors it and removes the v1.9.7 allowlist entries.
+
+## Amendment (2026-12-07): decision 3, and the release number
+
+**Status:** decided by the owner on 2026-12-07 (decisions O1 and O2); written in 2.0.0, session C0. It amends decision 3
+above ("stays as an alias through the v1.10.x line and is removed in v2.0.0") and item 4 of "Decision: two dates, two
+sources"; the text of both is kept as it was approved, marked as planned at the time.
+
+1. **The release is 2.0.0, not 1.10.0 (O1).** Session B broke the data contract: `non_iso.commodities` is gone,
+   `symbol`, `central_bank` and `is_independent` are nullable (with Go and Rust type changes), and fourteen active codes
+   have no country. A minor number would hide that.
+2. **`withdrawn_date` is removed in 2.0.0 (O2),** the release that introduces `legal_tender_end`, instead of being kept
+   as its alias through a v1.10.x line. One breaking release, said once, done once. It leaves the schema, the data, the
+   tools, every export (see "Exports" above, and ADR 0002 Amendment 2) and all four wrappers.
+3. **Migration.** Read `legal_tender_end`: it holds the same day, or null where the alias was null. There were three
+   days (CUC 2021-06-30, USS 2014-03-28, ANG 2025-06-30); every other record was null in both. Where a null day needs
+   checking again, `recheck_date` says when.
+
+The "Consumer impact and migration" table above is the plan of 2026-11-29; under this amendment both of its columns
+happen in 2.0.0.

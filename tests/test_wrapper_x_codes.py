@@ -1,4 +1,4 @@
-"""The `x_codes` group of tests/cross_language_consistency.json (v1.10.0 B; ADR 0018 decision 1, ADR 0003 Amendment 1).
+"""The `x_codes` group of tests/cross_language_consistency.json (v2.0.0 B; ADR 0018 decision 1, ADR 0003 Amendment 1).
 
 List One's X-codes are active ISO codes. The same vectors are read by the JavaScript (x_codes.test.js), Go
 (x_codes_test.go) and Rust (`x_codes_fixture` in src/lib.rs) suites. This file runs the Python wrapper and the JavaScript

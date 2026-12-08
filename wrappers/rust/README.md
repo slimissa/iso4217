@@ -228,7 +228,7 @@ assert_eq!(btc.to_minor(0.5), 50_000_000);
 let eth = registry.currency("ETH").unwrap();
 assert_eq!(eth.minor_units, 18);
 
-// Since v1.10.0, XAU and the other ISO X-codes are active ISO codes, not non-ISO
+// Since v2.0.0, XAU and the other ISO X-codes are active ISO codes, not non-ISO
 assert!(registry.non_iso("XAU").is_none());
 assert_eq!(registry.active("XAU").unwrap().classification.as_deref(), Some("precious_metal"));
 ```
@@ -265,11 +265,11 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With `o
 | `.active(code)` | `Option<&Currency>` | Look up an active ISO 4217 currency |
 | `.withdrawn(code)` | `Option<&Currency>` | Look up a withdrawn ISO 4217 currency |
 | `.non_iso(code)` | `Option<&Currency>` | Look up a non-ISO currency |
-| `.historical_non_iso(code)` | `Option<&Currency>` | Look up a code ISO never listed (MXN_OLD, MCF, ...; v1.10.0) |
+| `.historical_non_iso(code)` | `Option<&Currency>` | Look up a code ISO never listed (MXN_OLD, MCF, ...; v2.0.0) |
 | `.all_active()` | `Vec<&Currency>` | All active ISO currencies |
 | `.all_withdrawn()` | `Vec<&Currency>` | All withdrawn ISO currencies |
 | `.all_non_iso()` | `Vec<&Currency>` | All non-ISO currencies |
-| `.all_historical_non_iso()` | `Vec<&Currency>` | The codes ISO never listed, in file order (v1.10.0) |
+| `.all_historical_non_iso()` | `Vec<&Currency>` | The codes ISO never listed, in file order (v2.0.0) |
 | `.all_currencies()` | `Vec<&Currency>` | All currencies across all categories |
 | `.pegged_to(anchor)` | `Vec<&Currency>` | Currencies pegged to a specific anchor |
 | `.independent()` | `Vec<&Currency>` | Independently floating currencies |
@@ -289,16 +289,16 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With `o
 | `.code` | `String` | ISO 4217 alphabetic code |
 | `.numeric` | `String` | ISO 4217 numeric code (3 digits) |
 | `.name` | `String` | The registry's common English name (`Japanese Yen`) |
-| `.iso_name` | `Option<String>` | ISO's name: List One's / List Three's CcyNm (`Yen`); `None` for non-ISO entries (v1.10.0) |
-| `.minor_units` | `Option<u8>` | Decimal places (0, 2, 3, 8, 18); `None` where no source gives it (AYM): the `try_` conversions return `MinorError::UnknownMinorUnits` (v1.10.0) |
+| `.iso_name` | `Option<String>` | ISO's name: List One's / List Three's CcyNm (`Yen`); `None` for non-ISO entries (v2.0.0) |
+| `.minor_units` | `Option<u8>` | Decimal places (0, 2, 3, 8, 18); `None` where no source gives it (AYM): the `try_` conversions return `MinorError::UnknownMinorUnits` (v2.0.0) |
 | `.symbol` | `Option<String>` | Display symbol; `None` when no source states one (`format` prints the code) |
 | `.entity` | `String` | Issuing entity |
-| `.central_bank` | `Option<String>` | Central bank name; `None` on List One's X-codes (v1.10.0), `Some("")` where the entry has no field |
+| `.central_bank` | `Option<String>` | Central bank name; `None` on List One's X-codes (v2.0.0), `Some("")` where the entry has no field |
 | `.pegged_to` | `Option<String>` | Anchor currency or basket |
 | `.pegged_since` | `Option<String>` | Peg establishment date |
 | `.peg_rate` | `Option<f64>` | Official peg rate |
 | `.peg_band_pct` | `Option<f64>` | Peg band percentage |
-| `.is_independent` | `Option<bool>` | Floats independently; `None` on List One's X-codes (v1.10.0), `Some(false)` where the entry has no field |
+| `.is_independent` | `Option<bool>` | Floats independently; `None` on List One's X-codes (v2.0.0), `Some(false)` where the entry has no field |
 | `.note` | `Option<String>` | Special case note |
 | `.countries` | `Vec<Country>` | Country references |
 | `.legal_tender_end` | `Option<String>` | Last legal-tender day an issuer source states, or `None` |
@@ -307,7 +307,7 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With `o
 | `.iso_withdrawn` | `Option<IsoWithdrawn>` | What ISO's List Three says: `text`, `from`, `to` (months), `list_published` |
 | `.iso_entries` | `Option<Vec<IsoEntry>>` | Every List Three entry for the code |
 | `.synthetic`, `.iso_equivalent`, `.origin` | `Option<bool>`/`Option<String>`/`Option<Origin>` | historical_non_iso only (ADR 0018) |
-| `.code_lifetime.to` | `Option<String>` | ISO's month for a withdrawn code; `None` possible in historical_non_iso (v1.10.0) |
+| `.code_lifetime.to` | `Option<String>` | ISO's month for a withdrawn code; `None` possible in historical_non_iso (v2.0.0) |
 | `.replaced_by` | `Option<String>` | Replacement code (withdrawn only) |
 | `.conversion_rate` | `Option<f64>` | Conversion rate (withdrawn only) |
 | `.currency_type` | `Option<String>` | Type for non-ISO currencies |

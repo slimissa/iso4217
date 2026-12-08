@@ -258,7 +258,7 @@ class TestConstants:
         assert DIALECT_FILES["tsv"] == "iso4217.tsv"
 
     def test_columns_has_twenty_two(self):
-        # v1.10.0: the eleven v1.9 columns, then ADR 0018's ten, appended (ADR 0018 "Exports"); B: iso_name, last.
+        # v2.0.0: the eleven v1.9 columns, then ADR 0018's ten, appended (ADR 0018 "Exports"); B: iso_name, last.
         assert len(COLUMNS) == 21  # 2.0.0: withdrawn_date removed
 
     def test_columns_first_seven_match_sql_export(self):
@@ -347,8 +347,8 @@ class TestCurrencyRow:
             "P",
             "single",
             "1.0",
-            "", "", "", "", "", "", "", "", "",  # the nine ADR 0018 columns default to null (v1.10.0; 2.0.0: nine)
-            "",  # iso_name defaults to null (v1.10.0 B)
+            "", "", "", "", "", "", "", "", "",  # the nine ADR 0018 columns default to null (v2.0.0; 2.0.0: nine)
+            "",  # iso_name defaults to null (v2.0.0 B)
         )
 
 
@@ -602,7 +602,7 @@ class TestRowFromEntry:
     # -- optional text fields ----------------------------------------------
 
     def test_a_null_symbol_is_an_empty_field(self):
-        # v1.10.0 B (schema 1.8.0): null where no source states a symbol; CSV writes null as an empty field.
+        # v2.0.0 B (schema 1.8.0): null where no source states a symbol; CSV writes null as an empty field.
         assert _row_from_entry(self._entry(symbol=None), "active").symbol == ""
 
     def test_missing_entity_defaults_empty(self):
@@ -1337,7 +1337,7 @@ class TestRealProject:
         expected = (
             len(registry["currencies"]["active"])
             + len(registry["currencies"]["withdrawn"])
-            + len(registry["historical_non_iso"])  # v1.10.0: back in the export
+            + len(registry["historical_non_iso"])  # v2.0.0: back in the export
         )
         path = PROJECT_ROOT / DIALECT_FILES[dialect]
         content = path.read_text(encoding="utf-8").lstrip("\ufeff")
@@ -1458,8 +1458,8 @@ class TestCrossCheckWithSQL:
                     r["code"],
                     r["numeric_code"] or None,  # 2.0.0 C0: an empty numeric field is null (XFU); SQL NULL
                     r["name"],
-                    None if r["minor_units"] == "" else int(r["minor_units"]),  # v1.10.0: AYM's null
-                    r["symbol"] or None,  # v1.10.0 B: an empty symbol field is null (SQL NULL); no symbol is ""
+                    None if r["minor_units"] == "" else int(r["minor_units"]),  # v2.0.0: AYM's null
+                    r["symbol"] or None,  # v2.0.0 B: an empty symbol field is null (SQL NULL); no symbol is ""
                     r["entity"],
                     r["status"],
                 )
@@ -1635,7 +1635,7 @@ class TestRendererExcelGaps:
         )
 
 
-# v1.10.0 B (ADR 0018 decision 1): List One's X-codes in `active`. List One gives "N.A." minor units for all but XAD
+# v2.0.0 B (ADR 0018 decision 1): List One's X-codes in `active`. List One gives "N.A." minor units for all but XAD
 # (2), and states no independence for any of them.
 X_CODES_NA_MINOR_UNITS = {"XAG", "XAU", "XDR", "XPD", "XPT", "XSU", "XUA", "XBA", "XBB", "XBC", "XBD", "XTS", "XXX"}
 X_CODES_NO_INDEPENDENCE = X_CODES_NA_MINOR_UNITS | {"XAD"}
@@ -1674,12 +1674,12 @@ class TestRealProjectDataIntegrity:
                 )
 
     def test_all_statuses_are_active_withdrawn_or_historical(self):
-        # v1.10.0: historical_non_iso rows are back, in the same table (ADR 0018 "Exports").
+        # v2.0.0: historical_non_iso rows are back, in the same table (ADR 0018 "Exports").
         for r in self._all_rows():
             assert r["status"] in ("active", "withdrawn", "historical_non_iso"), r["code"]
 
     def test_all_is_independent_values_are_lowercase_boolean(self):
-        # v1.10.0 B: empty (null) only on List One's X-codes, which state no independence (ADR 0018 decision 1).
+        # v2.0.0 B: empty (null) only on List One's X-codes, which state no independence (ADR 0018 decision 1).
         for r in self._all_rows():
             if r["code"] in X_CODES_NO_INDEPENDENCE:
                 assert r["is_independent"] == "", r["code"]
@@ -1687,7 +1687,7 @@ class TestRealProjectDataIntegrity:
                 assert r["is_independent"] in ("true", "false"), r["code"]
 
     def test_all_minor_units_are_in_range(self):
-        # v1.10.0: empty (a null) only on a withdrawn row whose minor unit no source gives (AYM), and (B) on an active
+        # v2.0.0: empty (a null) only on a withdrawn row whose minor unit no source gives (AYM), and (B) on an active
         # X-code List One gives "N.A." for.
         for r in self._all_rows():
             if r["minor_units"] == "":
@@ -1746,7 +1746,7 @@ class TestRealProjectFullComparison:
         for status_key in ("active", "withdrawn"):
             for c in registry["currencies"][status_key]:
                 source[c["code"]] = (c, status_key)
-        for c in registry["historical_non_iso"]:  # v1.10.0
+        for c in registry["historical_non_iso"]:  # v2.0.0
             source[c["code"]] = (c, "historical_non_iso")
 
         with open(
@@ -1766,13 +1766,13 @@ class TestRealProjectFullComparison:
             assert r["numeric_code"] == (src["numeric"] if src["numeric"] is not None else ""), code  # 2.0.0 C0: XFU
             assert r["name"] == src["name"], code
             assert r["minor_units"] == ("" if src["minor_units"] is None else str(src["minor_units"])), code
-            assert r["symbol"] == (src["symbol"] if src["symbol"] is not None else ""), code  # v1.10.0 B: null -> ""
+            assert r["symbol"] == (src["symbol"] if src["symbol"] is not None else ""), code  # v2.0.0 B: null -> ""
             assert r["entity"] == src.get("entity", ""), code
             assert r["status"] == expected_status, code
 
             src_ind = src.get("is_independent")
             if src_ind is None and "is_independent" in src:
-                expected_ind = ""  # v1.10.0 B: an explicit null (List One's X-codes) is an empty field
+                expected_ind = ""  # v2.0.0 B: an explicit null (List One's X-codes) is an empty field
             elif src_ind is None:
                 expected_ind = "false"
             else:
@@ -1786,7 +1786,7 @@ class TestRealProjectFullComparison:
             expected_rate = "" if src_rate is None else repr(float(src_rate))
             assert r["peg_rate"] == expected_rate, code
 
-            # v1.10.0, ADR 0018: empty is the null, and an active row has none of these fields.
+            # v2.0.0, ADR 0018: empty is the null, and an active row has none of these fields.
             iso = src.get("iso_withdrawn") or {}
             want = {
                 "iso_withdrawn_text": iso.get("text"), "iso_withdrawn_from": iso.get("from"),
@@ -1808,7 +1808,7 @@ class TestRealProjectFullComparison:
         for status_key in ("active", "withdrawn"):
             for c in registry["currencies"][status_key]:
                 all_json_codes.add(c["code"])
-        all_json_codes |= {c["code"] for c in registry["historical_non_iso"]}  # v1.10.0
+        all_json_codes |= {c["code"] for c in registry["historical_non_iso"]}  # v2.0.0
         with open(
             PROJECT_ROOT / "iso4217.csv", encoding="utf-8", newline=""
         ) as f:

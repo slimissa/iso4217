@@ -1,4 +1,4 @@
-"""v1.10.0 (schema 1.7.0): a withdrawn record may have minor_units null, when no source gives it (AYM).
+"""v2.0.0 (schema 1.7.0): a withdrawn record may have minor_units null, when no source gives it (AYM).
 
 Every export carries that null as a null: SQL NULL (the column is nullable in all four dialects), an empty CSV field and
 a Parquet null. A null on an active row, or a missing key on any row, is still fatal.

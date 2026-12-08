@@ -90,7 +90,7 @@ VALID_NON_ISO_TYPES = {"cryptocurrency", "stablecoin", "commodity", "basket", "o
 MAX_MINOR_UNITS = 18
 
 # v1.6.0 — classification and code_lifetime enums
-# v1.10.0 B (ADR 0003 Amendment 1): five values for List One's X-codes.
+# v2.0.0 B (ADR 0003 Amendment 1): five values for List One's X-codes.
 VALID_CLASSIFICATIONS = {"circulating", "fund", "settlement", "indexation", "precious_metal", "supranational_unit",
                          "bond_market_unit", "testing", "no_currency"}
 # The classifications of a currency of some country: never countryless, never a null minor unit, central bank or
@@ -330,7 +330,7 @@ def validate_active_currencies(active: List[Dict]) -> List[ValidationError]:
     for i, currency in enumerate(active):
         code = currency.get("code", f"[index {i}]")
         prefix = f"currencies.active[{i}] ({code})"
-        # v1.10.0 B (ADR 0018 decision 1, ADR 0003 Amendment 1): List One's X-codes are active but belong to no country,
+        # v2.0.0 B (ADR 0018 decision 1, ADR 0003 Amendment 1): List One's X-codes are active but belong to no country,
         # and List One states no minor unit (but XAD's), central bank or independence for them: those are [] or null.
         # A circulating, indexation or settlement code (a currency of some country) may not have any of them missing.
         countryless = currency.get("classification") not in CURRENCY_CLASSIFICATIONS
@@ -572,7 +572,7 @@ def validate_active_currencies(active: List[Dict]) -> List[ValidationError]:
                     message=f"Country name is empty for code '{country_code}'."
                 ))
 
-        # Symbol: null where no source states one (v1.10.0 B, ADR 0018); "" is refused by the schema. A currency of some
+        # Symbol: null where no source states one (v2.0.0 B, ADR 0018); "" is refused by the schema. A currency of some
         # country without one is worth a look; an X-code without one is expected.
         symbol = currency.get("symbol")
         if symbol is None and not countryless:
@@ -680,7 +680,7 @@ def validate_withdrawn_currencies(withdrawn: List[Dict]) -> List[ValidationError
 
 
 def validate_historical_non_iso(historical: List[Dict]) -> List[ValidationError]:
-    """v1.10.0 (ADR 0018): the top-level historical_non_iso list, codes ISO never listed in List Three.
+    """v2.0.0 (ADR 0018): the top-level historical_non_iso list, codes ISO never listed in List Three.
 
     The schema checks each record's shape. This checks what JSON Schema cannot: a unique code, no ISO claim (no
     iso_withdrawn, no source_url, no iso.org URL anywhere in the record), and `synthetic` iff `iso_equivalent`.
@@ -1027,7 +1027,7 @@ def validate_cross_references(registry: Dict) -> List[ValidationError]:
                     suggestion="Peg targets must be active ISO 4217 codes. Add the currency or fix the reference."
                 ))
 
-    # v1.10.0: a historical_non_iso code is in no other section (ADR 0018 moves it out of withdrawn).
+    # v2.0.0: a historical_non_iso code is in no other section (ADR 0018 moves it out of withdrawn).
     historical_codes = {h.get("code", "") for h in historical}
     for code in sorted(historical_codes & (set(active_codes) | set(withdrawn_codes) | set(non_iso_codes))):
         errors.append(ValidationError(
@@ -1039,7 +1039,7 @@ def validate_cross_references(registry: Dict) -> List[ValidationError]:
             suggestion="A code is either in ISO's lists (currencies), in non_iso, or in historical_non_iso."
         ))
 
-    # Validate replaced_by targets exist (in active, withdrawn or, since v1.10.0, historical_non_iso)
+    # Validate replaced_by targets exist (in active, withdrawn or, since v2.0.0, historical_non_iso)
     for c in list(withdrawn) + list(historical):
         replaced_by = c.get("replaced_by", "")
         if replaced_by:
@@ -1076,7 +1076,7 @@ _MONTH = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 
 
 def _is_month(value: str) -> bool:
-    """True for a YYYY-MM month (code_lifetime.to since v1.10.0, ADR 0006 as amended)."""
+    """True for a YYYY-MM month (code_lifetime.to since v2.0.0, ADR 0006 as amended)."""
     return bool(_MONTH.match(value))
 
 
@@ -1263,7 +1263,7 @@ def validate_v160_fields(registry: Dict) -> List[ValidationError]:
                             )
                         ))
 
-            # 'to' must be a valid ISO date, or (since v1.10.0, ADR 0006 amended) a YYYY-MM month as List Three gives
+            # 'to' must be a valid ISO date, or (since v2.0.0, ADR 0006 amended) a YYYY-MM month as List Three gives
             # it; a date must equal legal_tender_end where that is set (until 2.0.0 its alias withdrawn_date)
             to = lifetime.get("to")
             if not isinstance(to, str):
@@ -1623,7 +1623,7 @@ def validate(registry_path: Path, schema_path: Optional[Path] = None, allow_part
     if non_iso:
         result.errors.extend(validate_non_iso(non_iso))
 
-    # 5b. v1.10.0 (ADR 0018): codes ISO never listed
+    # 5b. v2.0.0 (ADR 0018): codes ISO never listed
     result.errors.extend(validate_historical_non_iso(registry.get("historical_non_iso", [])))
 
     # 6. Cross-reference validation

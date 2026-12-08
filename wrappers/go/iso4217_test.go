@@ -118,7 +118,7 @@ func TestActiveCaseInsensitive(t *testing.T) {
 func TestActiveNotFound(t *testing.T) {
 	r := testRegistry(t)
 
-	if c := r.Active("QQQ"); c != nil { // QQQ, not XXX: XXX is an active ISO code since v1.10.0
+	if c := r.Active("QQQ"); c != nil { // QQQ, not XXX: XXX is an active ISO code since v2.0.0
 		t.Errorf("Expected nil for 'QQQ', got %v", c)
 	}
 }
@@ -169,7 +169,7 @@ func TestContains(t *testing.T) {
 		{"usd", true},
 		{"DEM", true},
 		{"BTC", true},
-		{"QQQ", false}, // XXX is an active ISO code since v1.10.0
+		{"QQQ", false}, // XXX is an active ISO code since v2.0.0
 		{"", false},
 	}
 
@@ -238,7 +238,7 @@ func TestBGNWithdrawn(t *testing.T) {
 	if bgn.ConversionRate == nil || *bgn.ConversionRate != 1.95583 {
 		t.Errorf("BGN ConversionRate = %v, want 1.95583", bgn.ConversionRate)
 	}
-	// v1.10.0 (ADR 0018): legal_tender_end is null until the Bulgarian National Bank's document gives the lev's last
+	// v2.0.0 (ADR 0018): legal_tender_end is null until the Bulgarian National Bank's document gives the lev's last
 	// legal-tender day; 2026-01-01 was the changeover day. (2.0.0 removed its alias WithdrawnDate.)
 	if bgn.LegalTenderEnd != nil {
 		t.Errorf("BGN LegalTenderEnd = %q, want nil (no issuer source yet)", *bgn.LegalTenderEnd)
@@ -727,11 +727,11 @@ func TestNonISOETH(t *testing.T) {
 	}
 }
 
-// v1.10.0 B (ADR 0018 decision 1): XAU is an active ISO code from List One, no longer non-ISO.
+// v2.0.0 B (ADR 0018 decision 1): XAU is an active ISO code from List One, no longer non-ISO.
 func TestXAUIsActiveNotNonISO(t *testing.T) {
 	r := testRegistry(t)
 	if r.NonISO("XAU") != nil {
-		t.Fatal("NonISO(\"XAU\") should be nil: XAU is active since v1.10.0")
+		t.Fatal("NonISO(\"XAU\") should be nil: XAU is active since v2.0.0")
 	}
 	xau := r.Active("XAU")
 	if xau == nil {
@@ -907,7 +907,7 @@ func TestAllCurrencies(t *testing.T) {
 	r := testRegistry(t)
 	all := r.AllCurrencies()
 
-	// v1.10.0: historical_non_iso comes last (ADR 0015 Amendment 2).
+	// v2.0.0: historical_non_iso comes last (ADR 0015 Amendment 2).
 	expected := r.ActiveCount() + r.WithdrawnCount() + r.NonISOCount() + len(r.AllHistoricalNonISO())
 	if len(all) != expected {
 		t.Errorf("AllCurrencies() len = %d, want %d", len(all), expected)
@@ -1583,7 +1583,7 @@ func TestTheEmbeddedRegistryPassesTheStrictPass(t *testing.T) {
 	}
 }
 
-// mu reads a known minor unit; a nil MinorUnits (v1.10.0: AYM) reads as -1, which no expected value equals.
+// mu reads a known minor unit; a nil MinorUnits (v2.0.0: AYM) reads as -1, which no expected value equals.
 func mu(c *Currency) int {
 	if c.MinorUnits == nil {
 		return -1

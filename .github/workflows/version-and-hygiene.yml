@@ -129,7 +129,7 @@ jobs:
     steps:
       - name: Turn on core.autocrlf before checkout
         run: git config --global core.autocrlf true
-      # v1.10.0: a released version's claims are checked at its tag (check_release_claims.py), so the tags and their
+      # v2.0.0: a released version's claims are checked at its tag (check_release_claims.py), so the tags and their
       # commits must be here; the default shallow checkout has neither.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

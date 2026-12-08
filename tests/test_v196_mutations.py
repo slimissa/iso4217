@@ -104,12 +104,12 @@ MUTANTS = [
       GO_ORDER_TESTS, kind="go"),
     # -- 02: the collection_order group, read by every runner ---------------------------------------------------------
     M("W07-the-javascript-runner-skips-the-group", "02", "check_cross_language.sh does not run the JS order suite",
-      # v1.10.0: adr0018_fields.test.js (A3) and x_codes.test.js (B) follow it in the chain.
+      # v2.0.0: adr0018_fields.test.js (A3) and x_codes.test.js (B) follow it in the chain.
       [(XL, " && node collection_order.test.js && node adr0018_fields.test.js && node x_codes.test.js'",
         " && node adr0018_fields.test.js && node x_codes.test.js'")],
       T_CO, "every_suite_that_reads_the_group"),
     M("W08-the-python-runner-skips-the-group", "02", "check_cross_language.sh does not run the Python order tests",
-      # v1.10.0: test_wrapper_adr0018_fields.py (A3) and test_wrapper_x_codes.py (B) follow it.
+      # v2.0.0: test_wrapper_adr0018_fields.py (A3) and test_wrapper_x_codes.py (B) follow it.
       [(XL, " tests/test_wrapper_collection_order.py tests/test_wrapper_adr0018_fields.py tests/test_wrapper_x_codes.py -q",
         " tests/test_wrapper_adr0018_fields.py tests/test_wrapper_x_codes.py -q")],
       T_CO, "every_suite_that_reads_the_group"),

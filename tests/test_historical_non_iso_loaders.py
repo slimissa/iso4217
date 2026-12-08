@@ -1,4 +1,4 @@
-"""v1.10.0 (ADR 0018), patch 02: the tools that walk the registry's sections know the top-level historical_non_iso list.
+"""v2.0.0 (ADR 0018), patch 02: the tools that walk the registry's sections know the top-level historical_non_iso list.
 
 Before any record moves there, a registry that carries one must validate, and each rule only historical_non_iso has must
 fail on its own. tools/enrich_field.py leaves the section alone (its fields are ISO derivations), and tools/sync_wrappers.py

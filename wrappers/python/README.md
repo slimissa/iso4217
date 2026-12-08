@@ -192,7 +192,7 @@ btc.to_minor(0.5)  # 50000000
 eth = registry.currency("ETH")
 eth.minor_units    # 18
 
-# Since v1.10.0, XAU and the other ISO X-codes are active ISO codes, not non-ISO
+# Since v2.0.0, XAU and the other ISO X-codes are active ISO codes, not non-ISO
 registry.non_iso("XAU")           # None
 registry.active("XAU").classification  # "precious_metal"
 ```
@@ -248,11 +248,11 @@ If you install via pip, the JSON is bundled with the package and found automatic
 | `.active(code)` | `Currency \| None` | Look up an active ISO 4217 currency |
 | `.withdrawn(code)` | `Currency \| None` | Look up a withdrawn ISO 4217 currency |
 | `.non_iso(code)` | `Currency \| None` | Look up a non-ISO currency |
-| `.historical_non_iso(code)` | `Currency \| None` | Look up a code ISO never listed (MXN_OLD, MCF, ...; v1.10.0) |
+| `.historical_non_iso(code)` | `Currency \| None` | Look up a code ISO never listed (MXN_OLD, MCF, ...; v2.0.0) |
 | `.all_active()` | `List[Currency]` | All active ISO currencies |
 | `.all_withdrawn()` | `List[Currency]` | All withdrawn ISO currencies |
 | `.all_non_iso()` | `List[Currency]` | All non-ISO currencies |
-| `.all_historical_non_iso()` | `List[Currency]` | The codes ISO never listed, in file order (v1.10.0) |
+| `.all_historical_non_iso()` | `List[Currency]` | The codes ISO never listed, in file order (v2.0.0) |
 | `.all_currencies()` | `List[Currency]` | All currencies across all categories |
 | `.pegged_to(anchor)` | `List[Currency]` | Currencies pegged to a specific anchor |
 | `.independent()` | `List[Currency]` | Independently floating currencies |
@@ -272,16 +272,16 @@ If you install via pip, the JSON is bundled with the package and found automatic
 | `.code` | `str` | ISO 4217 alphabetic code |
 | `.numeric` | `str` | ISO 4217 numeric code (3 digits) |
 | `.name` | `str` | The registry's common English name (`Japanese Yen`) |
-| `.iso_name` | `str \| None` | ISO's name: List One's / List Three's CcyNm (`Yen`); `None` for non-ISO entries (v1.10.0) |
-| `.minor_units` | `int \| None` | Decimal places (0, 2, 3, 8, 18); `None` where no source gives it (AYM): converting then raises `ValueError` (v1.10.0) |
+| `.iso_name` | `str \| None` | ISO's name: List One's / List Three's CcyNm (`Yen`); `None` for non-ISO entries (v2.0.0) |
+| `.minor_units` | `int \| None` | Decimal places (0, 2, 3, 8, 18); `None` where no source gives it (AYM): converting then raises `ValueError` (v2.0.0) |
 | `.symbol` | `Optional[str]` | Display symbol; None when no source states one (`format` prints the code) |
 | `.entity` | `str` | Issuing entity |
-| `.central_bank` | `str \| None` | Central bank name; `None` on List One's X-codes (v1.10.0) |
+| `.central_bank` | `str \| None` | Central bank name; `None` on List One's X-codes (v2.0.0) |
 | `.pegged_to` | `str \| None` | Anchor currency or basket |
 | `.pegged_since` | `str \| None` | Peg establishment date |
 | `.peg_rate` | `float \| None` | Official peg rate |
 | `.peg_band_pct` | `float \| None` | Peg band percentage |
-| `.is_independent` | `bool \| None` | Floats independently; `None` on List One's X-codes (v1.10.0) |
+| `.is_independent` | `bool \| None` | Floats independently; `None` on List One's X-codes (v2.0.0) |
 | `.is_pegged` | `bool` | Convenience: `pegged_to is not None` |
 | `.note` | `str \| None` | Special case note |
 | `.countries` | `List[Dict]` | Country references |

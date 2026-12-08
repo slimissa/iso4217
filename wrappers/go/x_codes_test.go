@@ -1,6 +1,6 @@
 package iso4217
 
-// The `x_codes` group of tests/cross_language_consistency.json (v1.10.0 B; ADR 0018 decision 1, ADR 0003 Amendment 1):
+// The `x_codes` group of tests/cross_language_consistency.json (v2.0.0 B; ADR 0018 decision 1, ADR 0003 Amendment 1):
 // List One's X-codes are active ISO codes. Every record is found by Currency and Active only, every field reads the
 // value given (null as nil), a currency without a symbol formats with its code, and converting an amount whose minor unit
 // is unknown returns ErrUnknownMinorUnits. The same file is read by the Python, JavaScript and Rust suites.

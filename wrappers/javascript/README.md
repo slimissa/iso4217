@@ -213,7 +213,7 @@ btc.toMinor(0.5);   // 50000000
 const eth = registry.currency('ETH');
 eth.minorUnits;     // 18
 
-// Since v1.10.0, XAU and the other ISO X-codes are active ISO codes, not non-ISO
+// Since v2.0.0, XAU and the other ISO X-codes are active ISO codes, not non-ISO
 registry.nonIso('XAU');                    // null
 registry.active('XAU').classification;     // "precious_metal"
 ```
@@ -244,11 +244,11 @@ If you install via npm, the JSON is bundled with the package and found automatic
 | `.active(code)` | `Currency \| null` | Look up an active ISO 4217 currency |
 | `.withdrawn(code)` | `Currency \| null` | Look up a withdrawn ISO 4217 currency |
 | `.nonIso(code)` | `Currency \| null` | Look up a non-ISO currency |
-| `.historicalNonIso(code)` | `Currency \| null` | Look up a code ISO never listed (MXN_OLD, MCF, ...; v1.10.0) |
+| `.historicalNonIso(code)` | `Currency \| null` | Look up a code ISO never listed (MXN_OLD, MCF, ...; v2.0.0) |
 | `.allActive()` | `Currency[]` | All active ISO currencies |
 | `.allWithdrawn()` | `Currency[]` | All withdrawn ISO currencies |
 | `.allNonIso()` | `Currency[]` | All non-ISO currencies |
-| `.allHistoricalNonIso()` | `Currency[]` | The codes ISO never listed, in file order (v1.10.0) |
+| `.allHistoricalNonIso()` | `Currency[]` | The codes ISO never listed, in file order (v2.0.0) |
 | `.allCurrencies()` | `Currency[]` | All currencies across all categories |
 | `.peggedTo(anchor)` | `Currency[]` | Currencies pegged to a specific anchor |
 | `.independent()` | `Currency[]` | Independently floating currencies |
@@ -269,16 +269,16 @@ If you install via npm, the JSON is bundled with the package and found automatic
 | `.code` | `string` | ISO 4217 alphabetic code |
 | `.numeric` | `string` | ISO 4217 numeric code (3 digits) |
 | `.name` | `string` | The registry's common English name (`Japanese Yen`) |
-| `.isoName` | `string \| null` | ISO's name: List One's / List Three's CcyNm (`Yen`); `null` for non-ISO entries (v1.10.0) |
+| `.isoName` | `string \| null` | ISO's name: List One's / List Three's CcyNm (`Yen`); `null` for non-ISO entries (v2.0.0) |
 | `.minorUnits` | `number \| null` | Decimal places (0, 2, 3, 8, 18); `null` where no source gives it (AYM): converting then throws |
 | `.symbol` | `string \| null` | Display symbol; null when no source states one (`format()` prints the code) |
 | `.entity` | `string` | Issuing entity |
-| `.centralBank` | `string \| null` | Central bank name; `null` on List One's X-codes (v1.10.0) |
+| `.centralBank` | `string \| null` | Central bank name; `null` on List One's X-codes (v2.0.0) |
 | `.peggedTo` | `string \| null` | Anchor currency or basket |
 | `.peggedSince` | `string \| null` | Peg establishment date |
 | `.pegRate` | `number \| null` | Official peg rate |
 | `.pegBandPct` | `number \| null` | Peg band percentage |
-| `.isIndependent` | `boolean \| null` | Floats independently; `null` on List One's X-codes (v1.10.0) |
+| `.isIndependent` | `boolean \| null` | Floats independently; `null` on List One's X-codes (v2.0.0) |
 | `.isPegged` | `boolean` | Convenience: `peggedTo !== null` |
 | `.note` | `string \| null` | Special case note |
 | `.countries` | `Array` | Country references |

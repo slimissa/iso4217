@@ -8,9 +8,9 @@ version against the current repository state.
 It runs in the release gate, against the tree about to be tagged, and in CI (version-and-hygiene.yml, on Windows with
 core.autocrlf) for the version in VERSION.
 
-A released version's claims are a release-time snapshot (v1.10.0). Once tag v<VERSION> exists and HEAD is not that tag's
+A released version's claims are a release-time snapshot (v2.0.0). Once tag v<VERSION> exists and HEAD is not that tag's
 commit, the version's claims are checked against the tagged tree, in a temporary `git worktree` of the tag, not against
-HEAD: later work may legitimately change a file a released claim pins (v1.10.0's A1 changed six of v1.9.7's), and that is
+HEAD: later work may legitimately change a file a released claim pins (v2.0.0's A1 changed six of v1.9.7's), and that is
 not a failure of the release. With no such tag (an unreleased version: the release gate runs before the tag exists) or with
 HEAD at the tag, the working tree is checked, as before. `--head` forces the working tree. The "doc-facts" list is always
 checked against the working tree: it must hold for every tree. The output names the tree checked.

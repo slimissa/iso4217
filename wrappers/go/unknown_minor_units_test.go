@@ -1,6 +1,6 @@
 package iso4217
 
-// v1.10.0: a withdrawn record may have minor_units null (no source gives it, AYM). MinorUnits is nil, the Checked
+// v2.0.0: a withdrawn record may have minor_units null (no source gives it, AYM). MinorUnits is nil, the Checked
 // conversions return ErrUnknownMinorUnits, and the plain ones panic instead of guessing a scale.
 
 import (

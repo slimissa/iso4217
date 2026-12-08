@@ -25,7 +25,7 @@ Design invariants
 
 - **Deterministic row order.** Active currencies first, sorted by `code`
   ascending; withdrawn currencies after, sorted by `code` ascending; then
-  (v1.10.0) historical_non_iso, sorted by `code`.
+  (v2.0.0) historical_non_iso, sorted by `code`.
   Identical to the SQL and CSV exports. This is what makes the row-for-row
   cross-check in tests/test_export_parquet.py a straight comparison.
 
@@ -58,7 +58,7 @@ Slower than a byte comparison, but correct.
 Schema
 ------
 Twenty-one columns, declared once in PARQUET_SCHEMA below: the eleven of
-v1.9, then the nine ADR 0018 columns of v1.10.0 less withdrawn_date (removed
+v1.9, then the nine ADR 0018 columns of v2.0.0 less withdrawn_date (removed
 in 2.0.0), null on active rows and wherever the registry has no value, then
 iso_name. Rows: active, withdrawn, then
 historical_non_iso, each sorted by code. The full rationale
@@ -133,7 +133,7 @@ COLUMNS: tuple[str, ...] = (
     "pegged_to",
     "peg_type",
     "peg_rate",
-    # v1.10.0 (ADR 0018; ADR 0002 Amendment 1), appended after the eleven v1.9 columns:
+    # v2.0.0 (ADR 0018; ADR 0002 Amendment 1), appended after the eleven v1.9 columns:
     "iso_withdrawn_text",
     "iso_withdrawn_from",
     "iso_withdrawn_to",
@@ -143,7 +143,7 @@ COLUMNS: tuple[str, ...] = (
     "code_lifetime_to",
     "replaced_by",
     "conversion_rate",
-    "iso_name",  # v1.10.0 B: ISO's name, appended last
+    "iso_name",  # v2.0.0 B: ISO's name, appended last
 )
 
 # The Parquet schema. Declared once, used by both the renderer and the
@@ -157,11 +157,11 @@ PARQUET_SCHEMA: pa.Schema = pa.schema(
         pa.field("symbol", pa.string(), nullable=True),
         pa.field("entity", pa.string(), nullable=True),
         pa.field("status", pa.string(), nullable=False),
-        pa.field("is_independent", pa.bool_(), nullable=True),  # v1.10.0 B: null on List One's X-codes
+        pa.field("is_independent", pa.bool_(), nullable=True),  # v2.0.0 B: null on List One's X-codes
         pa.field("pegged_to", pa.string(), nullable=True),
         pa.field("peg_type", pa.string(), nullable=True),
         pa.field("peg_rate", pa.float64(), nullable=True),
-        # ADR 0018 (v1.10.0). Days are date32; months and List Three's text stay strings (a month is not a day).
+        # ADR 0018 (v2.0.0). Days are date32; months and List Three's text stay strings (a month is not a day).
         pa.field("iso_withdrawn_text", pa.string(), nullable=True),
         pa.field("iso_withdrawn_from", pa.string(), nullable=True),
         pa.field("iso_withdrawn_to", pa.string(), nullable=True),
@@ -171,7 +171,7 @@ PARQUET_SCHEMA: pa.Schema = pa.schema(
         pa.field("code_lifetime_to", pa.string(), nullable=True),
         pa.field("replaced_by", pa.string(), nullable=True),
         pa.field("conversion_rate", pa.float64(), nullable=True),
-        pa.field("iso_name", pa.string(), nullable=True),  # v1.10.0 B: null on historical_non_iso rows
+        pa.field("iso_name", pa.string(), nullable=True),  # v2.0.0 B: null on historical_non_iso rows
     ]
 )
 
@@ -199,7 +199,7 @@ class CurrencyRow:
     comparison converts the committed table back to this shape.
 
     `entity` defaults to empty string when absent — matching the CSV
-    export. `symbol` is None where no source states one (v1.10.0). `pegged_to`, `peg_type`, and `peg_rate` are None when
+    export. `symbol` is None where no source states one (v2.0.0). `pegged_to`, `peg_type`, and `peg_rate` are None when
     not applicable — this is the substantive difference from CSV.
     """
 
@@ -214,7 +214,7 @@ class CurrencyRow:
     pegged_to: Optional[str]
     peg_type: Optional[str]
     peg_rate: Optional[float]
-    # ADR 0018 (v1.10.0), in ADR0018_COLUMNS order. Days are datetime.date (Parquet date32); None is the null.
+    # ADR 0018 (v2.0.0), in ADR0018_COLUMNS order. Days are datetime.date (Parquet date32); None is the null.
     iso_withdrawn_text: Optional[str] = None
     iso_withdrawn_from: Optional[str] = None
     iso_withdrawn_to: Optional[str] = None
@@ -224,7 +224,7 @@ class CurrencyRow:
     code_lifetime_to: Optional[str] = None
     replaced_by: Optional[str] = None
     conversion_rate: Optional[float] = None
-    iso_name: Optional[str] = None  # v1.10.0 B
+    iso_name: Optional[str] = None  # v2.0.0 B
 
     def as_dict(self) -> dict:
         """Return the row as a dict in COLUMNS order."""
@@ -281,7 +281,7 @@ def _fatal(msg: str) -> None:
 
 
 # ---------------------------------------------------------------------------
-# ADR 0018 columns (v1.10.0)
+# ADR 0018 columns (v2.0.0)
 # ---------------------------------------------------------------------------
 # The same nine columns, in the same order, in every export: SQL, CSV/TSV and Parquet. This function is duplicated in
 # tools/export_sql.py, tools/export_csv.py and tools/export_parquet.py on purpose (the exporters share no code; see
@@ -312,7 +312,7 @@ _MONTH = re.compile(r"\d{4}-(0[1-9]|1[0-2])")
 
 
 def _iso_name(entry: dict, status: str, code: str) -> Optional[str]:
-    """v1.10.0 B: ISO's name (tools/fill_iso_name.py writes it); a historical_non_iso entry has none."""
+    """v2.0.0 B: ISO's name (tools/fill_iso_name.py writes it); a historical_non_iso entry has none."""
     value = entry.get("iso_name")
     if value is not None and not (isinstance(value, str) and value):
         _fatal(f"Invalid 'iso_name' for {code}: {value!r}")
@@ -420,7 +420,7 @@ def load_registry(path: Path) -> Registry:
 
     # Deterministic ordering — active first, sorted by code; withdrawn
     # after, sorted by code. Identical to export_sql.py and export_csv.py.
-    # v1.10.0: historical_non_iso rows follow, in the same table, sorted by code too.
+    # v2.0.0: historical_non_iso rows follow, in the same table, sorted by code too.
     active_rows = sorted((r for r in rows if r.status == "active"), key=lambda r: r.code)
     withdrawn_rows = sorted((r for r in rows if r.status == "withdrawn"), key=lambda r: r.code)
     historical_rows = sorted((r for r in rows if r.status == "historical_non_iso"), key=lambda r: r.code)
@@ -467,8 +467,8 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
         _fatal(f"Invalid or missing 'name' for {code}")
 
     minor_units = entry.get("minor_units")
-    # v1.10.0: a withdrawn record may have minor_units null (no source gives it, AYM); it exports as a null.
-    # v1.10.0 B: also an active X-code, for which List One gives "N.A." (ADR 0018 decision 1); never a currency of a country.
+    # v2.0.0: a withdrawn record may have minor_units null (no source gives it, AYM); it exports as a null.
+    # v2.0.0 B: also an active X-code, for which List One gives "N.A." (ADR 0018 decision 1); never a currency of a country.
     if minor_units is None and "minor_units" in entry and (
             status != "active" or (isinstance(entry.get("classification"), str)
                                    and entry["classification"] not in ("circulating", "indexation", "settlement"))):
@@ -477,7 +477,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
         _fatal(f"Invalid or missing 'minor_units' for {code}: {minor_units!r}")
 
     # Optional text: absent becomes empty string, matching CSV.
-    symbol = entry.get("symbol")  # v1.10.0 (schema 1.8.0): None where no source states one; a Parquet null
+    symbol = entry.get("symbol")  # v2.0.0 (schema 1.8.0): None where no source states one; a Parquet null
     entity = entry.get("entity") or ""
 
     # is_independent: conservative default of False on absent field,
@@ -486,7 +486,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
     if isinstance(is_independent_raw, bool):
         is_independent = is_independent_raw
     elif is_independent_raw is None and "is_independent" in entry:
-        is_independent = None  # v1.10.0 B: an explicit null (an X-code: not applicable, not stated) stays null
+        is_independent = None  # v2.0.0 B: an explicit null (an X-code: not applicable, not stated) stays null
     elif is_independent_raw is None:
         is_independent = False
     else:
@@ -582,7 +582,7 @@ def _build_table(registry: Registry) -> pa.Table:
         pa.array(column_data["peg_type"], type=pa.string()),
         pa.array(column_data["peg_rate"], type=pa.float64()),
         *(pa.array(column_data[c], type=PARQUET_SCHEMA.field(c).type) for c in ADR0018_COLUMNS),
-        pa.array(column_data["iso_name"], type=pa.string()),  # v1.10.0 B
+        pa.array(column_data["iso_name"], type=pa.string()),  # v2.0.0 B
     ]
 
     return pa.Table.from_arrays(arrays, schema=schema_with_metadata)

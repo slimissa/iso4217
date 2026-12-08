@@ -325,8 +325,8 @@ class TestWithdrawn:
         assert bgn is not None, "BGN not found in withdrawn"
         assert bgn["replaced_by"] == "EUR"
         assert bgn["conversion_rate"] == 1.95583
-        # v1.10.0 (ADR 0018): 2026-01-01 is the changeover day; the lev's last legal-tender day needs the Bulgarian
-        # National Bank's document, so it is null until then. code_lifetime.to is ISO's month (ADR 0006 amended, v1.10.0).
+        # v2.0.0 (ADR 0018): 2026-01-01 is the changeover day; the lev's last legal-tender day needs the Bulgarian
+        # National Bank's document, so it is null until then. code_lifetime.to is ISO's month (ADR 0006 amended, v2.0.0).
         assert (bgn["legal_tender_end"], bgn["recheck_date"]) == (None, "2027-06-30")
         assert "withdrawn_date" not in bgn  # removed in 2.0.0
         assert bgn["iso_withdrawn"]["text"] == "2026-01"
@@ -361,7 +361,7 @@ class TestWithdrawn:
         for c in r["currencies"]["withdrawn"]:
             assert "replaced_by" in c, f"{c['code']} has no replaced_by key"
             if c["replaced_by"] is None:
-                # v1.10.0 (schema 1.7.0, owner decision O1): only AYM, which List Three lists without a replacement.
+                # v2.0.0 (schema 1.7.0, owner decision O1): only AYM, which List Three lists without a replacement.
                 assert c["code"] == "AYM", f"{c['code']} has replaced_by null"
                 continue
             assert c.get("replaced_by"), (
@@ -384,7 +384,7 @@ class TestWithdrawn:
 
     def test_all_withdrawn_have_a_withdrawal_date_or_a_recheck_date(self):
         """Every withdrawn currency gives the legal-tender day where an issuer document states it, otherwise a
-        recheck date (ADR 0018, v1.10.0). ISO's month is the List Three parity test's subject. 2.0.0: read from
+        recheck date (ADR 0018, v2.0.0). ISO's month is the List Three parity test's subject. 2.0.0: read from
         legal_tender_end itself, its alias withdrawn_date being removed."""
         r = _registry()
         for c in r["currencies"]["withdrawn"]:
@@ -485,7 +485,7 @@ class TestNonISO:
         assert usdc is not None, "USDC not found in stablecoins"
         assert usdc.get("pegged_to") == "USD"
 
-    # v1.10.0 B (ADR 0018 decision 1): XAU, XAG, XPT and XPD were non_iso.commodities; List One lists them, so they are
+    # v2.0.0 B (ADR 0018 decision 1): XAU, XAG, XPT and XPD were non_iso.commodities; List One lists them, so they are
     # active ISO codes, `precious_metal` (ADR 0003 Amendment 1), with List One's "N.A." minor unit as null, and
     # non_iso.commodities is gone.
     @pytest.mark.parametrize("code,numeric", [("XAU", "959"), ("XAG", "961"), ("XPT", "962"), ("XPD", "964")])

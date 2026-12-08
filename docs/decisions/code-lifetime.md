@@ -64,7 +64,7 @@ currency within a single amendment. There is no reliable mapping.
 - `iso4217.json` — the 135 withdrawn entries
 - `docs/PROVENANCE.md` — where assignment dates come from when known
 - ADR 0001 — withdrawn code conventions
-## Amendment 1 (v1.10.0): `to` is a fact of ISO's lists
+## Amendment 1 (v2.0.0): `to` is a fact of ISO's lists
 
 **Status:** Proposed (owner decision O2, 2026-11-30)
 
@@ -83,7 +83,8 @@ day. A code's lifetime is a fact of ISO's lists, so both ends now describe the c
   runs in CI and in the release gate, and `enrich_field.py --field code_lifetime --check` re-derives the same rule. No
   value is edited by hand.
 - **No longer true:** "`to` is identical to `withdrawn_date`". `withdrawn_date` is ADR 0018's deprecated alias of
-  `legal_tender_end`; it is a different fact and may differ from `to` or be null.
+  `legal_tender_end`; it is a different fact and may differ from `to` or be null. (2.0.0 C0, 2026-12-07: `withdrawn_date`
+  is removed, ADR 0018 decision 3 as amended; where this ADR names it, the fact is `legal_tender_end`.)
 
-In v1.10.0 this changed `code_lifetime.to` on 134 records: the 128 withdrawn records already there (from a day to a month)
+In v2.0.0 this changed `code_lifetime.to` on 134 records: the 128 withdrawn records already there (from a day to a month)
 and the six `historical_non_iso` records (five to CLDR's `to`, MXN_OLD to null). The CHANGELOG lists every value.

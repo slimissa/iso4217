@@ -56,7 +56,7 @@ _STRING_FIELDS = ("numeric", "symbol", "entity", "central_bank", "pegged_to", "p
 _NUMBER_FIELDS = ("peg_rate", "peg_band_pct", "conversion_rate")
 _INTEGER_FIELDS = ("market_cap_rank",)
 _BOOLEAN_FIELDS = ("is_independent", "numeric_reused", "synthetic")
-# v1.10.0 (ADR 0018): objects whose members are strings when present and not null (item 8 of docs/WRAPPER_VALIDATION.md).
+# v2.0.0 (ADR 0018): objects whose members are strings when present and not null (item 8 of docs/WRAPPER_VALIDATION.md).
 _OBJECT_FIELDS = (
     ("iso_withdrawn", ("text", "from", "to", "list_published")),
     ("origin", ("text", "source")),
@@ -113,7 +113,7 @@ def _check_optional(obj: Dict[str, Any], key: str, kind: str, path: str) -> None
         _check_kind(obj[key], kind, f"{path}.{key}")
 
 
-# v1.10.0 B (item 4 of docs/WRAPPER_VALIDATION.md): an active entry may have minor_units null only when it carries a
+# v2.0.0 B (item 4 of docs/WRAPPER_VALIDATION.md): an active entry may have minor_units null only when it carries a
 # classification other than these, i.e. one of List One's X-codes (List One gives "N.A."). No classification: not null.
 _CURRENCY_CLASSIFICATIONS = ("circulating", "indexation", "settlement")
 
@@ -129,7 +129,7 @@ def _validate_entry(entry: Any, path: str, minor_units_nullable: bool = False, l
         if key not in entry:
             _fail(f"{path}.{key}", "required field is missing")
         if key == "minor_units" and minor_units_nullable and entry[key] is None:
-            continue  # a withdrawn record whose minor unit no source gives (v1.10.0, AYM)
+            continue  # a withdrawn record whose minor unit no source gives (v2.0.0, AYM)
         _check_kind(entry[key], kind, f"{path}.{key}")
     if entry["code"] == "":
         _fail(f"{path}.code", "must not be empty")
@@ -169,7 +169,7 @@ def _validate_entry(entry: Any, path: str, minor_units_nullable: bool = False, l
         lpath = f"{path}.code_lifetime"
         if "to" not in life:
             _fail(f"{lpath}.to", "required field is missing")
-        if not (lifetime_to_nullable and life["to"] is None):  # null in historical_non_iso: no ISO list (v1.10.0)
+        if not (lifetime_to_nullable and life["to"] is None):  # null in historical_non_iso: no ISO list (v2.0.0)
             _check_kind(life["to"], "string", f"{lpath}.to")
         _check_optional(life, "from", "string", lpath)
 
@@ -194,7 +194,7 @@ def _validate_registry_data(data: Any) -> None:
             for i, entry in enumerate(group[key]):
                 _validate_entry(entry, f"$.{section}.{key}[{i}]",
                                 minor_units_nullable=(key == "withdrawn" or (key == "active" and _is_x_code(entry))))
-    # v1.10.0 (ADR 0018): the codes ISO never listed, a top-level array; minor_units may be null as in withdrawn.
+    # v2.0.0 (ADR 0018): the codes ISO never listed, a top-level array; minor_units may be null as in withdrawn.
     if "historical_non_iso" in data:
         _check_kind(data["historical_non_iso"], "array", "$.historical_non_iso")
         for i, entry in enumerate(data["historical_non_iso"]):
@@ -321,7 +321,7 @@ class Currency:
 
     @property
     def iso_name(self) -> Optional[str]:
-        """ISO's name for the code (v1.10.0): List One's CcyNm for an active code, the latest List Three row's for a
+        """ISO's name for the code (v2.0.0): List One's CcyNm for an active code, the latest List Three row's for a
         withdrawn one (e.g. "Yen"). None for non-ISO and historical_non_iso entries, which ISO does not name."""
         return self._data.get("iso_name")
 
@@ -335,7 +335,7 @@ class Currency:
         3 = dinar subdivisions (KWD, BHD, OMR, JOD, TND, LYD, IQD).
         8 = Bitcoin.
         18 = Ethereum.
-        None = unknown: a withdrawn code whose minor unit no source gives (since v1.10.0, AYM). to_minor, from_minor
+        None = unknown: a withdrawn code whose minor unit no source gives (since v2.0.0, AYM). to_minor, from_minor
         and format raise ValueError for it.
         """
         return self._data["minor_units"]
@@ -348,14 +348,14 @@ class Currency:
 
     @property
     def symbol(self) -> Optional[str]:
-        """Primary display symbol, or None when no source states one (since v1.10.0; never the empty string).
+        """Primary display symbol, or None when no source states one (since v2.0.0; never the empty string).
 
         :meth:`format` prints the code in its place (ADR 0018: unknown is null, not "")."""
         return self._data.get("symbol")
 
     @property
     def _display_symbol(self) -> str:
-        """What :meth:`format` prints before the amount: the symbol, or the code when there is none (v1.10.0)."""
+        """What :meth:`format` prints before the amount: the symbol, or the code when there is none (v2.0.0)."""
         s = self.symbol
         return self.code if s is None else s
 
@@ -366,7 +366,7 @@ class Currency:
 
     @property
     def central_bank(self) -> Optional[str]:
-        """Official name of the central bank. None where the registry states none (since v1.10.0, List One's X-codes);
+        """Official name of the central bank. None where the registry states none (since v2.0.0, List One's X-codes);
         an entry without the field (withdrawn, non-ISO) gives "" as before."""
         return self._data.get("central_bank", "")
 
@@ -435,7 +435,7 @@ class Currency:
         """
         True if the currency floats independently or is a managed float
         without a fixed anchor. False if hard-pegged or currency board.
-        None where it does not apply and no source states it (since v1.10.0,
+        None where it does not apply and no source states it (since v2.0.0,
         List One's X-codes: the field is null).
 
         Defaults to False when the field is absent — the conservative
@@ -496,7 +496,7 @@ class Currency:
         """
         return self._data.get("conversion_rate")
 
-    # -- ADR 0018 properties (v1.10.0) ---------------------------------------
+    # -- ADR 0018 properties (v2.0.0) ---------------------------------------
 
     @property
     def iso_withdrawn(self) -> Optional[Dict[str, str]]:
@@ -557,7 +557,7 @@ class Currency:
     def classification(self) -> Optional[str]:
         """
         Classification of an active currency: "circulating", "fund",
-        "settlement", "indexation", or (v1.10.0, ADR 0003 Amendment 1, List
+        "settlement", "indexation", or (v2.0.0, ADR 0003 Amendment 1, List
         One's X-codes) "precious_metal", "supranational_unit",
         "bond_market_unit", "testing", "no_currency". None for withdrawn and non-ISO
         entries, and for v1.5.x registries that predate this field.
@@ -592,7 +592,7 @@ class Currency:
         """
         The withdrawn code's full valid range: ``{"from": str | None,
         "to": str | None}``. None for active and non-ISO entries, and for
-        v1.5.x registries. Since v1.10.0 (ADR 0006 Amendment 1) ``to`` is
+        v1.5.x registries. Since v2.0.0 (ADR 0006 Amendment 1) ``to`` is
         ISO's month (YYYY-MM) for a withdrawn code, and the source's end or
         None for a historical_non_iso code.
 
@@ -703,7 +703,7 @@ class Currency:
         number: NaN is ``nan``, infinity (or a float amount whose scaled value overflows a double) is ``inf`` or
         ``-inf``, each after the symbol. Fractional currencies get comma thousands separators; 0-decimal currencies
         print ungrouped. A currency without a symbol (``symbol`` is None) prints its code in the symbol's place, with
-        no space: XAD 1000 is ``XAD1,000.00`` (v1.10.0; the same in all four wrappers).
+        no space: XAD 1000 is ``XAD1,000.00`` (v2.0.0; the same in all four wrappers).
 
         Args:
             major_amount: Amount in major units. A Decimal is formatted exactly.
@@ -881,7 +881,7 @@ class CurrencyRegistry:
                 currency = Currency(c)
                 self._non_iso[c["code"]] = currency
 
-        # Codes ISO never listed (ADR 0018, v1.10.0): a top-level list, beside non_iso.
+        # Codes ISO never listed (ADR 0018, v2.0.0): a top-level list, beside non_iso.
         for c in self._data.get("historical_non_iso", []):
             self._historical_non_iso[c["code"]] = Currency(c)
 
@@ -922,7 +922,7 @@ class CurrencyRegistry:
 
         Searches active, withdrawn, non-ISO and historical_non_iso currencies in that order. A code in more than one
         section resolves to the first of: active, withdrawn, non-ISO, historical_non_iso. Within one section a repeated
-        code keeps its last entry. A code that left `withdrawn` for historical_non_iso in v1.10.0 (MXN_OLD, MCF, ...)
+        code keeps its last entry. A code that left `withdrawn` for historical_non_iso in v2.0.0 (MXN_OLD, MCF, ...)
         is still found here (ADR 0018).
 
         Args:
@@ -974,7 +974,7 @@ class CurrencyRegistry:
 
     def historical_non_iso(self, code: str) -> Optional[Currency]:
         """
-        Look up a code ISO never listed (ADR 0018, v1.10.0), case-insensitive: MXN_OLD and the codes Unicode CLDR lists.
+        Look up a code ISO never listed (ADR 0018, v2.0.0), case-insensitive: MXN_OLD and the codes Unicode CLDR lists.
 
         Args:
             code: Currency code (e.g., "MXN_OLD", "mcf").
@@ -999,7 +999,7 @@ class CurrencyRegistry:
         return list(self._non_iso.values())
 
     def all_historical_non_iso(self) -> List[Currency]:
-        """Return the codes ISO never listed (ADR 0018, v1.10.0), in file order."""
+        """Return the codes ISO never listed (ADR 0018, v2.0.0), in file order."""
         return list(self._historical_non_iso.values())
 
     def all_currencies(self) -> List[Currency]:
@@ -1170,7 +1170,7 @@ class CurrencyRegistry:
         """
         mu_dist: Dict[int, int] = {}
         for c in self._active.values():
-            if c.minor_units is None:  # v1.10.0 B: an X-code List One gives "N.A." for; not counted (as in Go and Rust)
+            if c.minor_units is None:  # v2.0.0 B: an X-code List One gives "N.A." for; not counted (as in Go and Rust)
                 continue
             mu_dist[c.minor_units] = mu_dist.get(c.minor_units, 0) + 1
 

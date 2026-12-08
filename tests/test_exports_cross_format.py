@@ -1,4 +1,4 @@
-"""v1.10.0 (ADR 0018 "Exports"; ADR 0002 Amendment 1): every export says the same thing, nulls included.
+"""v2.0.0 (ADR 0018 "Exports"; ADR 0002 Amendment 1): every export says the same thing, nulls included.
 
 The SQL (read through SQLite), the four CSV/TSV dialects and the Parquet file hold the same rows, in the same order, with
 the same value in every shared column. A null is SQL NULL, an empty CSV field and a Parquet null, and it is a null in all
@@ -29,7 +29,7 @@ SQL_COLUMNS = ("code", "numeric_code", "name", "minor_units", "symbol", "entity"
                "legal_tender_end_source", "recheck_date", "code_lifetime_to", "replaced_by",
                "conversion_rate", "iso_name")
 ADR0018 = SQL_COLUMNS[7:16]  # 2.0.0: nine; withdrawn_date (the alias) removed
-# symbol: v1.10.0 B (schema 1.8.0), null where no source states one; iso_name: B, null on historical_non_iso rows
+# symbol: v2.0.0 B (schema 1.8.0), null where no source states one; iso_name: B, null on historical_non_iso rows
 NULLABLE = set(ADR0018) | {"minor_units", "symbol", "iso_name", "numeric_code"}  # numeric_code: 2.0.0 C0, XFU
 CSV_FILES = {"iso4217.csv": ",", "iso4217.excel.csv": ",", "iso4217.european.csv": ";", "iso4217.tsv": "\t"}
 STATUS_COUNTS = {
@@ -141,7 +141,7 @@ class TestTheNullCases:
 
     @pytest.mark.parametrize("fmt", sorted(ALL))
     def test_iso_name_is_the_registrys_and_null_only_on_historical_rows(self, fmt):
-        # v1.10.0 B (brief D4): ISO's name on every active and withdrawn row, exactly as iso4217.json holds it.
+        # v2.0.0 B (brief D4): ISO's name on every active and withdrawn row, exactly as iso4217.json holds it.
         want = {r["code"]: r["iso_name"] for s in ("active", "withdrawn") for r in REGISTRY["currencies"][s]}
         want.update({h["code"]: None for h in REGISTRY["historical_non_iso"]})
         assert {r["code"]: r["iso_name"] for r in ALL[fmt]} == want, fmt
@@ -160,7 +160,7 @@ class TestTheNullCases:
         want = {
             "legal_tender_end": STATUS_COUNTS["active"] + sum(1 for r in recs if r["legal_tender_end"] is None),
             "conversion_rate": STATUS_COUNTS["active"] + sum(1 for r in recs if r["conversion_rate"] is None),
-            # v1.10.0 B: plus the active X-codes List One gives "N.A." for
+            # v2.0.0 B: plus the active X-codes List One gives "N.A." for
             "minor_units": sum(1 for r in recs + REGISTRY["currencies"]["active"] if r["minor_units"] is None),
         }
         for fmt, rows in ALL.items():

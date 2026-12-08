@@ -1,4 +1,4 @@
-"""tools/fill_iso_name.py (v1.10.0 B, brief D4): iso_name is ISO's name, written by the tool, never by hand."""
+"""tools/fill_iso_name.py (v2.0.0 B, brief D4): iso_name is ISO's name, written by the tool, never by hand."""
 from __future__ import annotations
 
 import json

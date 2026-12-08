@@ -1,5 +1,5 @@
-"""ADR 0018 (Accepted 2026-11-29), additive half (v1.10.0 session A1): schema 1.5.0 adds the withdrawn record's new fields
-as optional, and defines the empty `historical_non_iso` section. A2 (v1.10.0): nullable withdrawn_date and
+"""ADR 0018 (Accepted 2026-11-29), additive half (v2.0.0 session A1): schema 1.5.0 adds the withdrawn record's new fields
+as optional, and defines the empty `historical_non_iso` section. A2 (v2.0.0): nullable withdrawn_date and
 conversion_rate, and `historical_non_iso` at the top level. 2.0.0 C0: withdrawn_date is removed (owner decision O2, ADR 0018
 decision 3 as amended); a record that still carries it is refused.
 
@@ -69,7 +69,7 @@ class TestTheNewFieldsAreRequired:
     def test_the_old_fields_are_untouched_and_still_required(self, field):
         assert field in SCHEMA["definitions"]["withdrawnCurrency"]["required"]
 
-    # A1 pinned the old definitions unchanged; A2 (v1.10.0) made withdrawn_date and conversion_rate nullable, as ADR
+    # A1 pinned the old definitions unchanged; A2 (v2.0.0) made withdrawn_date and conversion_rate nullable, as ADR
     # 0018 says; 2.0.0 C0 removes withdrawn_date (below).
     @pytest.mark.parametrize("field, value", [("conversion_rate", None), ("conversion_rate", 6.55957)])
     def test_conversion_rate_can_take_a_value_or_null(self, field, value):
@@ -179,7 +179,7 @@ class TestHistoricalNonIso:
         return doc
 
     def test_the_section_is_defined_at_the_top_level(self):
-        # A2 (v1.10.0): top level, beside non_iso, outside `currencies` (which holds ISO's lists).
+        # A2 (v2.0.0): top level, beside non_iso, outside `currencies` (which holds ISO's lists).
         assert "historical_non_iso" in SCHEMA["properties"]
         assert "historical_non_iso" not in SCHEMA["properties"]["currencies"]["properties"]
 

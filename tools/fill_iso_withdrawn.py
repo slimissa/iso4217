@@ -3,7 +3,7 @@
 tools/fill_iso_withdrawn.py
 
 Fill every withdrawn record's `iso_withdrawn` and `iso_entries` from SIX's ISO 4217 List Three, as ADR 0018 (Accepted
-2026-11-29) specifies, set every `code_lifetime.to` as ADR 0006 (amended in v1.10.0) specifies, and prove none of them was
+2026-11-29) specifies, set every `code_lifetime.to` as ADR 0006 (amended in v2.0.0) specifies, and prove none of them was
 edited by hand.
 
 The source is tests/fixtures/six_list_three_facts.json, written by `tools/six_facts.py --list three` from SIX's XML (the XML
@@ -20,11 +20,11 @@ is not committed). For each record in `currencies.withdrawn` whose code List Thr
                  Any other form is refused: a new form needs a rule here first. If two rows share the greatest `to` with
                  different texts, the latest row is ambiguous and the tool refuses.
 
-A record whose code List Three does not list gets neither field; since v1.10.0 such records live in the top-level
+A record whose code List Three does not list gets neither field; since v2.0.0 such records live in the top-level
 `historical_non_iso` list. Codes List Three lists that are active in the registry (old denominations or entities of a
 current code: EUR, IDR, ...) are not touched; tests/test_six_list_three_parity.py names them.
 
-`code_lifetime.to` (ADR 0006 as amended in v1.10.0: a code's lifetime is a fact of ISO's lists):
+`code_lifetime.to` (ADR 0006 as amended in v2.0.0: a code's lifetime is a fact of ISO's lists):
   currencies.withdrawn   the record's iso_withdrawn.to, a month (YYYY-MM).
   historical_non_iso     null (no ISO list), unless the record's own source states an end: a code Unicode CLDR lists takes
                          CLDR's `to` (origin.cldr.to) as CLDR writes it. MXN_OLD's source (ADR 0001) states none.

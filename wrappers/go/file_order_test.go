@@ -23,7 +23,7 @@ type orderJSON struct {
 		Withdrawn []orderEntry `json:"withdrawn"`
 	} `json:"currencies"`
 	NonISO map[string][]orderEntry `json:"non_iso"`
-	// v1.10.0 (ADR 0018): top-level, after non_iso in all_currencies().
+	// v2.0.0 (ADR 0018): top-level, after non_iso in all_currencies().
 	HistoricalNonISO []orderEntry `json:"historical_non_iso"`
 }
 

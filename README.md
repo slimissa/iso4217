@@ -44,9 +44,9 @@ One JSON file is the source of truth. Everything else — SQL, CSV, Parquet, fou
 
 | | |
 |---|---|
-| **Active ISO 4217 currencies** | 178 — every code SIX's List One lists, the 14 X-codes included (v1.10.0) |
+| **Active ISO 4217 currencies** | 178 — every code SIX's List One lists, the 14 X-codes included (v2.0.0) |
 | **Withdrawn ISO 4217 currencies** | 129 — the codes ISO's List Three lists, with replacement code, conversion rate and ISO's withdrawal month (6 codes it never listed, MXN_OLD and five Unicode CLDR lists, are in `historical_non_iso`) |
-| **Non-ISO instruments** | 14 — 7 cryptocurrencies, 6 stablecoins, 1 special-purpose (CNH); the ISO X-codes moved to `active` (v1.10.0) |
+| **Non-ISO instruments** | 14 — 7 cryptocurrencies, 6 stablecoins, 1 special-purpose (CNH); the ISO X-codes moved to `active` (v2.0.0) |
 | **ISO amendment applied** | 180 (dated 2025-09-22) |
 | **Source of truth** | [`iso4217.json`](./iso4217.json), validated against [`schema.json`](./schema.json) |
 | **Export formats** | SQL (4 dialects), CSV/TSV (4 variants), Parquet (1 flat file) |
@@ -216,7 +216,7 @@ source      standard, maintenance agency, last verification date, sources used
 currencies  active[]    178 entries
             withdrawn[] 129 entries
 historical_non_iso[]    6 entries (codes ISO never listed; ADR 0018)
-non_iso     cryptocurrencies[], stablecoins[], special_purpose[]   (commodities[] removed in v1.10.0: the metals are active)
+non_iso     cryptocurrencies[], stablecoins[], special_purpose[]   (commodities[] removed in v2.0.0: the metals are active)
 ```
 
 ### An active entry
@@ -257,12 +257,12 @@ non_iso     cryptocurrencies[], stablecoins[], special_purpose[]   (commodities[
   "numeric": "040",
   "name": "Austrian Schilling",
   "minor_units": 2,
+  "minor_units_source": null,
   "symbol": "S",
   "entity": "Austria",
   "legal_tender_end": null,
   "legal_tender_end_source": null,
   "recheck_date": "2027-06-30",
-  "withdrawn_date": null,
   "iso_withdrawn": { "text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01" },
   "iso_entries": [{ "entity": "AUSTRIA", "numeric": "040", "text": "2002-03" }],
   "replaced_by": "EUR",
@@ -294,10 +294,12 @@ Non-ISO fields vary by type; [`schema.json`](./schema.json) is the authority.
 | Field | Where | Meaning |
 |-------|-------|---------|
 | `code` | all | Three-letter alphabetic code. Primary key within its array. |
-| `numeric` | ISO entries | Three-digit numeric code, as a string (leading zeros preserved). |
-| `name`, `symbol`, `entity` | all | Display name, symbol, and issuing entity. `symbol` is null where no source states one (since v1.10.0, never an empty string); `format` then prints the code in its place, e.g. `USDC1,000.000000`. |
-| `iso_name` | active, withdrawn | ISO's own name for the code, exactly as SIX writes it (trailing spaces trimmed): List One's CcyNm for an active code, the latest List Three row's for a withdrawn one. `name` is the registry's common English name, so the two can differ (`Japanese Yen` / `Yen`). Written by `tools/fill_iso_name.py`, never by hand (v1.10.0). |
-| `minor_units` | all | Decimal places: ISO currencies use 0, 2, 3, or 4; non-ISO instruments may use more (BTC uses 8). The schema allows 0–18. Null on a withdrawn record whose minor unit no source gives (AYM, since v1.10.0); converting an amount in it is then an error in every wrapper. |
+| `numeric` | ISO entries | Three-digit numeric code, as a string (leading zeros preserved). Null on XFU only: SIX amendment 157 shows the UIC-Franc had none (since 2.0.0). |
+| `numeric_source` | XFO, XFU, XRE | Only where List Three gives no numeric: the primary source that settles it (XFU: SIX amendment 157), or null while it is unsourced (XFO 955, XRE 957; each note says so). Since 2.0.0. |
+| `name`, `symbol`, `entity` | all | Display name, symbol, and issuing entity. `symbol` is null where no source states one (since v2.0.0, never an empty string); `format` then prints the code in its place, e.g. `USDC1,000.000000`. |
+| `iso_name` | active, withdrawn | ISO's own name for the code, exactly as SIX writes it (trailing spaces trimmed): List One's CcyNm for an active code, the latest List Three row's for a withdrawn one. `name` is the registry's common English name, so the two can differ (`Japanese Yen` / `Yen`). Written by `tools/fill_iso_name.py`, never by hand (v2.0.0). |
+| `minor_units` | all | Decimal places: ISO currencies use 0, 2, 3, or 4; non-ISO instruments may use more (BTC uses 8). The schema allows 0–18. Null on a withdrawn record whose minor unit no source gives (AYM, since v2.0.0); converting an amount in it is then an error in every wrapper. Active codes' minor units are List One's (the parity test pins them). |
+| `minor_units_source` | withdrawn, historical_non_iso | The document that states `minor_units`, or null: not yet sourced (every record today; sessions C source them with each legal-tender day). Never iso.org. Since 2.0.0. |
 | `source_url` | ISO entries | Link to the entry in the ISO 4217 online browsing platform. |
 | `classification` | active | What kind of unit it is. See [Enums](#enums). |
 | `numeric_reused` | active | `true` if the entry's numeric code also appears on a withdrawn entry. Required on every active entry. See [ADR 0008](./docs/decisions/numeric-code-reuse.md). |
@@ -306,10 +308,9 @@ Non-ISO fields vary by type; [`schema.json`](./schema.json) is the authority.
 | `pegged_to`, `peg_type`, `pegged_since`, `peg_rate`, `peg_band_pct` | active | Peg description. Meaningful only when `pegged_to` is set. |
 | `countries[]` | active | Countries that use the currency, each with a `relationship`. Exactly one is `issuing`. |
 | `note` | some | Free-text provenance or caveat. |
-| `code_lifetime` | withdrawn, historical_non_iso | `{from, to}`. `to` is ISO's month, `iso_withdrawn.to` (ADR 0006 amended in v1.10.0); in `historical_non_iso` it is the record's own source's end (Unicode CLDR's `to`) or null. See [Known limitations](#known-limitations). |
+| `code_lifetime` | withdrawn, historical_non_iso | `{from, to}`. `to` is ISO's month, `iso_withdrawn.to` (ADR 0006 amended in v2.0.0); in `historical_non_iso` it is the record's own source's end (Unicode CLDR's `to`) or null. See [Known limitations](#known-limitations). |
 | `iso_withdrawn`, `iso_entries` | withdrawn | When ISO moved the code to List Three: its `WthdrwlDt`, copied exactly, with `from`/`to` months, and every List Three entry for the code. See [ADR 0018](./docs/decisions/withdrawal-dates.md). |
 | `legal_tender_end`, `legal_tender_end_source`, `recheck_date` | withdrawn, historical_non_iso | The issuer's last legal-tender day and the document that states it, or null with the date to look again. Never derived from ISO's month. |
-| `withdrawn_date` | withdrawn, historical_non_iso | Deprecated alias of `legal_tender_end` (null where that is null); removed in v2.0.0. |
 | `replaced_by`, `conversion_rate` | withdrawn, historical_non_iso | What replaced it, and units of this currency per unit of the replacement; either is null where no source gives it (AYM has neither). |
 | `synthetic`, `iso_equivalent`, `origin` | historical_non_iso | Whether the registry made the identifier up (MXN_OLD, for ISO's MXP), and where the code comes from: Unicode CLDR at a pinned release tag, or ADR 0001. |
 
@@ -322,7 +323,7 @@ Non-ISO fields vary by type; [`schema.json`](./schema.json) is the authority.
 | Withdrawn ISO currencies | 129 | Every one has `replaced_by` (null only for AYM, which List Three gives none), `iso_withdrawn`, `legal_tender_end` (a sourced day or null) and `code_lifetime.to` |
 | Cryptocurrencies | 7 | Selected from the top 10 by market cap |
 | Stablecoins | 6 | Selected from the top stablecoins by market cap |
-| Special purpose | 1 | CNH, the offshore renminbi (the IMF, AfDB, SUCRE and Arab Monetary Fund units are active ISO codes since v1.10.0) |
+| Special purpose | 1 | CNH, the offshore renminbi (the IMF, AfDB, SUCRE and Arab Monetary Fund units are active ISO codes since v2.0.0) |
 
 The non-ISO counts are inclusive: BTC and ETH are among the seven cryptocurrencies, not excluded from them. The selection rule is documented in the CHANGELOG entries for v1.4.0, which record which entries were excluded and why.
 
@@ -330,7 +331,7 @@ The non-ISO counts are inclusive: BTC and ETH are among the seven cryptocurrenci
 
 Four closed vocabularies appear in the registry. Every value is one of those listed; no other value is valid.
 
-**`classification`** — active currencies only ([ADR 0003](./docs/decisions/classification-enum.md) and its Amendment 1, v1.10.0)
+**`classification`** — active currencies only ([ADR 0003](./docs/decisions/classification-enum.md) and its Amendment 1, v2.0.0)
 
 | Value | Meaning | Count |
 |-------|---------|-------|
@@ -394,7 +395,7 @@ Four files, one per dialect, each self-contained and idempotent — safe to run 
 | [`iso4217.mysql.sql`](./iso4217.mysql.sql) | MySQL 8+ / MariaDB 10.4+ — `ENGINE=InnoDB`, `utf8mb4` |
 | [`iso4217.sqlite.sql`](./iso4217.sqlite.sql) | SQLite 3.37+ — `STRICT` tables for real type enforcement |
 
-**What is in them:** one `currencies` table with eighteen columns: seven core columns (`code`, `numeric_code`, `name`, `minor_units`, `symbol`, `entity`, `status`), then ADR 0018's ten (`iso_withdrawn_text`, `iso_withdrawn_from`, `iso_withdrawn_to`, `legal_tender_end`, `legal_tender_end_source`, `recheck_date`, `withdrawn_date`, `code_lifetime_to`, `replaced_by`, `conversion_rate`; since v1.10.0), then `iso_name` (ISO's name, NULL on `historical_non_iso` rows). One `INSERT` per active and withdrawn ISO 4217 code and per `historical_non_iso` code. `status` is `'active'`, `'withdrawn'` or `'historical_non_iso'`, enforced by a `CHECK` constraint. `NULL` means unknown or not applicable, never a placeholder; every ADR 0018 column is `NULL` on an active row. The PostgreSQL, MySQL and SQLite files load the data in one transaction. CI loads them into real PostgreSQL 16 and MySQL 8 and reads them back (`tools/check_sql_dialects.py`). `code` is the primary key. The table is foreign-key-ready: add `FOREIGN KEY (currency) REFERENCES currencies(code)` to any transaction table and start joining.
+**What is in them:** one `currencies` table with seventeen columns: seven core columns (`code`, `numeric_code`, `name`, `minor_units`, `symbol`, `entity`, `status`), then ADR 0018's nine (`iso_withdrawn_text`, `iso_withdrawn_from`, `iso_withdrawn_to`, `legal_tender_end`, `legal_tender_end_source`, `recheck_date`, `code_lifetime_to`, `replaced_by`, `conversion_rate`; since v2.0.0, which also removed the alias column `withdrawn_date`), then `iso_name` (ISO's name, NULL on `historical_non_iso` rows). `numeric_code` is NULL on XFU's row only. One `INSERT` per active and withdrawn ISO 4217 code and per `historical_non_iso` code. `status` is `'active'`, `'withdrawn'` or `'historical_non_iso'`, enforced by a `CHECK` constraint. `NULL` means unknown or not applicable, never a placeholder; every ADR 0018 column is `NULL` on an active row. The PostgreSQL, MySQL and SQLite files load the data in one transaction. CI loads them into real PostgreSQL 16 and MySQL 8 and reads them back (`tools/check_sql_dialects.py`). `code` is the primary key. The table is foreign-key-ready: add `FOREIGN KEY (currency) REFERENCES currencies(code)` to any transaction table and start joining.
 
 **What is intentionally absent:** pegs, countries, central banks, notes, `iso_entries`, `historical_non_iso`'s `origin`, and non-ISO instruments. The SQL export is a reference table for foreign keys, not a relational mirror of the JSON. If you need those fields, read the JSON, or use the CSV or Parquet.
 
@@ -409,7 +410,7 @@ Four files, one per audience. No byte-order mark except where Excel needs it; LF
 | [`iso4217.european.csv`](./iso4217.european.csv) | European Excel locales — semicolon-delimited so it opens without an import dialog |
 | [`iso4217.tsv`](./iso4217.tsv) | Terminal, clipboard, Google Sheets, SQL clients — tab-separated |
 
-Twenty-one columns: SQL's seven, four peg and independence columns (`is_independent`, `pegged_to`, `peg_type`, `peg_rate`), then the same ten ADR 0018 columns as SQL (since v1.10.0, appended so a positional reader of the first eleven keeps working). An empty field in an ADR 0018 column is a null. Rows: active, withdrawn, then `historical_non_iso`. The first seven names match the SQL export's, so joining the two is a straight comparison on `code`. There is no comment header: a leading comment block would break `pandas.read_csv` and violate RFC 4180.
+Twenty-one columns: SQL's seven, four peg and independence columns (`is_independent`, `pegged_to`, `peg_type`, `peg_rate`), then the same nine ADR 0018 columns as SQL (since v2.0.0, appended so a positional reader of the first eleven keeps working), then `iso_name`. An empty field in an ADR 0018 column is a null. Rows: active, withdrawn, then `historical_non_iso`. The first seven names match the SQL export's, so joining the two is a straight comparison on `code`. There is no comment header: a leading comment block would break `pandas.read_csv` and violate RFC 4180.
 
 ```python
 import pandas as pd
@@ -420,7 +421,7 @@ df = pd.read_csv("iso4217.csv")
 
 [`iso4217.parquet`](./iso4217.parquet) — columnar, typed, snappy-compressed, readable by pandas, Polars, DuckDB, Spark, and every warehouse loader. 313 rows: 178 active, 129 withdrawn and 6 `historical_non_iso`.
 
-Columns, in order: `code`, `numeric_code`, `name`, `minor_units`, `symbol`, `entity`, `status`, `is_independent`, `pegged_to`, `peg_type`, `peg_rate`, then ADR 0018's ten (`iso_withdrawn_text`, `iso_withdrawn_from`, `iso_withdrawn_to`, `legal_tender_end`, `legal_tender_end_source`, `recheck_date`, `withdrawn_date`, `code_lifetime_to`, `replaced_by`, `conversion_rate`), then `iso_name`. Days are `date32`; months and List Three's text are strings ([ADR 0002 Amendment 1](./docs/decisions/parquet-schema.md)).
+Columns, in order: `code`, `numeric_code`, `name`, `minor_units`, `symbol`, `entity`, `status`, `is_independent`, `pegged_to`, `peg_type`, `peg_rate`, then ADR 0018's nine (`iso_withdrawn_text`, `iso_withdrawn_from`, `iso_withdrawn_to`, `legal_tender_end`, `legal_tender_end_source`, `recheck_date`, `code_lifetime_to`, `replaced_by`, `conversion_rate`), then `iso_name`. Days are `date32`; months and List Three's text are strings ([ADR 0002 Amendment 1](./docs/decisions/parquet-schema.md)).
 
 Three differences from the CSV, because Parquet has a type system:
 
@@ -430,7 +431,7 @@ Three differences from the CSV, because Parquet has a type system:
 
 **Footer metadata.** The file carries `iso4217.version`, `iso4217.updated`, and `iso4217.amendment` in its footer, so a consumer who receives only the `.parquet` file can tell which registry version produced it.
 
-The schema rationale is in [ADR 0002](./docs/decisions/parquet-schema.md). That decision applies to this flat file (twenty-two columns since v1.10.0); it is the reason `countries[]` lives in a separate file.
+The schema rationale is in [ADR 0002](./docs/decisions/parquet-schema.md). That decision applies to this flat file (twenty-one columns since v2.0.0); it is the reason `countries[]` lives in a separate file.
 
 ### Comparison semantics
 
@@ -607,8 +608,8 @@ Each wrapper has its own README with the full API. The Python, Go, and Rust dire
 | Peg type | `.peg_type` | `.pegType` | `.peg_type` | `.PegType` |
 | Classification | `.classification` | `.classification` | `.classification` | `.Classification` |
 | Filter by classification | `.by_classification(...)` | `.byClassification(...)` | `.by_classification(...)` | `.ByClassification(...)` |
-| Look up a code ISO never listed (v1.10.0) | `.historical_non_iso("MXN_OLD")` | `.historicalNonIso("MXN_OLD")` | `.historical_non_iso("MXN_OLD")` | `.HistoricalNonISO("MXN_OLD")` |
-| Last legal-tender day (v1.10.0) | `.legal_tender_end` | `.legalTenderEnd` | `.legal_tender_end` | `.LegalTenderEnd` |
+| Look up a code ISO never listed (v2.0.0) | `.historical_non_iso("MXN_OLD")` | `.historicalNonIso("MXN_OLD")` | `.historical_non_iso("MXN_OLD")` | `.HistoricalNonISO("MXN_OLD")` |
+| Last legal-tender day (v2.0.0) | `.legal_tender_end` | `.legalTenderEnd` | `.legal_tender_end` | `.LegalTenderEnd` |
 | Convert, unknown minor unit (AYM) | raises `ValueError` | throws `Error` | `try_to_minor` → `Err(UnknownMinorUnits)` | `ToMinorChecked` → `ErrUnknownMinorUnits` |
 
 Peg-type discrimination exists because `pegged_to("USD")` once returned MAD: "USD" is a substring of MAD's basket description, "EUR+USD basket". All four wrappers now match exactly and only when `peg_type` is `single`.
@@ -775,7 +776,7 @@ iso4217/
 ├── iso4217.excel.csv             # CURATED — CSV, Excel (UTF-8 BOM)
 ├── iso4217.european.csv          # CURATED — CSV, semicolon-delimited
 ├── iso4217.tsv                   # CURATED — TSV
-├── iso4217.parquet               # CURATED — flat Parquet, 22 columns
+├── iso4217.parquet               # CURATED — flat Parquet, 21 columns
 ├── iso4217.countries.parquet     # CURATED — one row per (currency, country)
 ├── currencies_by_region.parquet  # AGGREGATED — one row per (region, currency)
 ├── pegs_summary.parquet          # AGGREGATED — one row per anchor currency

@@ -11,11 +11,11 @@ Generates four dialect-specific flat files at the repository root:
 Design invariants
 -----------------
 - **Every row is sorted by currency code, ascending.** Active rows first,
-  then withdrawn, then (v1.10.0) historical_non_iso. Determinism is required so that CI diffing (--check mode)
+  then withdrawn, then (v2.0.0) historical_non_iso. Determinism is required so that CI diffing (--check mode)
   has no false positives.
 
 - **Non-ISO instruments are excluded.** Active + withdrawn ISO 4217 and
-  (v1.10.0) the historical_non_iso codes.
+  (v2.0.0) the historical_non_iso codes.
   Crypto, stablecoins, commodities, and special-purpose codes belong in a
   future `non_iso_instruments` export (v1.6.0+), not in this seed.
 
@@ -53,12 +53,12 @@ Twenty-one columns, all dialects, same names, same order. The first eleven
     symbol          Display symbol; empty where no source states one (null)
     entity          Issuing entity (may be empty)
     status          'active' or 'withdrawn'
-    is_independent  'true' or 'false'; empty (null) on List One's X-codes, where it does not apply (v1.10.0)
+    is_independent  'true' or 'false'; empty (null) on List One's X-codes, where it does not apply (v2.0.0)
     pegged_to       Anchor currency code, basket description, or empty
     peg_type        'single', 'basket', 'undisclosed', or empty
     peg_rate        Anchor rate, or empty for basket/undisclosed pegs
 
-Then the nine ADR 0018 columns (v1.10.0; withdrawn_date, the tenth, removed in 2.0.0), empty (null) on active rows and
+Then the nine ADR 0018 columns (v2.0.0; withdrawn_date, the tenth, removed in 2.0.0), empty (null) on active rows and
 wherever the registry has no value; never a placeholder:
 
     iso_withdrawn_text       List Three's WthdrwlDt, exactly (withdrawn rows)
@@ -71,19 +71,19 @@ wherever the registry has no value; never a placeholder:
     replaced_by              Code of the replacement currency
     conversion_rate          Units of this currency per unit of replaced_by
 
-Then (v1.10.0 B) iso_name: ISO's name for the code, List One's CcyNm (active)
+Then (v2.0.0 B) iso_name: ISO's name for the code, List One's CcyNm (active)
 or the latest List Three row's (withdrawn), exactly as SIX writes it; empty
 (null) on historical_non_iso rows, which ISO does not name.
 
-Rows: active, then withdrawn, then (v1.10.0) historical_non_iso, each
-sorted by code. CSV cannot tell an empty string from a null. Since v1.10.0
+Rows: active, then withdrawn, then (v2.0.0) historical_non_iso, each
+sorted by code. CSV cannot tell an empty string from a null. Since v2.0.0
 (schema 1.8.0) the registry has no empty symbol, so an empty `symbol` field is
 null; an empty `entity` is "", and every empty ADR 0018 field is null.
 
 The first seven columns have the same names as the SQL export's columns, so
 a join between the two exports is a straight comparison on `code`. The CSV
 export adds the four peg columns SQL deliberately omits; both carry the
-same nine ADR 0018 columns (v1.10.0; 2.0.0 removed withdrawn_date).
+same nine ADR 0018 columns (v2.0.0; 2.0.0 removed withdrawn_date).
 
 Deliberately excluded: countries, central banks, notes, iso_entries,
 historical_non_iso's origin, and non-ISO instruments.
@@ -196,7 +196,7 @@ COLUMNS: tuple[str, ...] = (
     "pegged_to",
     "peg_type",
     "peg_rate",
-    # v1.10.0 (ADR 0018), appended so positional readers of the first eleven keep working:
+    # v2.0.0 (ADR 0018), appended so positional readers of the first eleven keep working:
     "iso_withdrawn_text",
     "iso_withdrawn_from",
     "iso_withdrawn_to",
@@ -206,7 +206,7 @@ COLUMNS: tuple[str, ...] = (
     "code_lifetime_to",
     "replaced_by",
     "conversion_rate",
-    # v1.10.0 B: ISO's name, appended so positional readers of the first twenty-one (twenty since 2.0.0) keep working.
+    # v2.0.0 B: ISO's name, appended so positional readers of the first twenty-one (twenty since 2.0.0) keep working.
     "iso_name",
 )
 
@@ -234,7 +234,7 @@ class CurrencyRow:
     "3.6725" stays "3.6725" and never becomes "3.6725000000000003".
 
     Frozen so rows can be put in sets or dicts without surprises.
-    `status` is "active", "withdrawn" or (v1.10.0) "historical_non_iso".
+    `status` is "active", "withdrawn" or (v2.0.0) "historical_non_iso".
     """
     code: str
     numeric_code: str
@@ -247,7 +247,7 @@ class CurrencyRow:
     pegged_to: str
     peg_type: str
     peg_rate: str
-    # ADR 0018 (v1.10.0), in ADR0018_COLUMNS order; "" is the null.
+    # ADR 0018 (v2.0.0), in ADR0018_COLUMNS order; "" is the null.
     iso_withdrawn_text: str = ""
     iso_withdrawn_from: str = ""
     iso_withdrawn_to: str = ""
@@ -257,7 +257,7 @@ class CurrencyRow:
     code_lifetime_to: str = ""
     replaced_by: str = ""
     conversion_rate: str = ""
-    iso_name: str = ""  # v1.10.0 B; empty (null) on historical_non_iso rows
+    iso_name: str = ""  # v2.0.0 B; empty (null) on historical_non_iso rows
 
     def as_tuple(self) -> tuple[str, ...]:
         """Return the row as a tuple in COLUMNS order."""
@@ -317,7 +317,7 @@ def _fatal(msg: str) -> None:
 
 
 # ---------------------------------------------------------------------------
-# ADR 0018 columns (v1.10.0)
+# ADR 0018 columns (v2.0.0)
 # ---------------------------------------------------------------------------
 # The same nine columns, in the same order, in every export: SQL, CSV/TSV and Parquet. This function is duplicated in
 # tools/export_sql.py, tools/export_csv.py and tools/export_parquet.py on purpose (the exporters share no code; see
@@ -348,7 +348,7 @@ _MONTH = re.compile(r"\d{4}-(0[1-9]|1[0-2])")
 
 
 def _iso_name(entry: dict, status: str, code: str) -> Optional[str]:
-    """v1.10.0 B: ISO's name (tools/fill_iso_name.py writes it); a historical_non_iso entry has none."""
+    """v2.0.0 B: ISO's name (tools/fill_iso_name.py writes it); a historical_non_iso entry has none."""
     value = entry.get("iso_name")
     if value is not None and not (isinstance(value, str) and value):
         _fatal(f"Invalid 'iso_name' for {code}: {value!r}")
@@ -459,7 +459,7 @@ def load_registry(path: Path) -> Registry:
     # Deterministic ordering: sort by code, ascending. Active rows first,
     # then withdrawn. Identical to tools/export_sql.py's ordering, so a
     # row-by-row join between the two exports is a straight comparison.
-    # v1.10.0: historical_non_iso rows follow, in the same table, sorted by code too.
+    # v2.0.0: historical_non_iso rows follow, in the same table, sorted by code too.
     active_rows = sorted((r for r in rows if r.status == "active"), key=lambda r: r.code)
     withdrawn_rows = sorted((r for r in rows if r.status == "withdrawn"), key=lambda r: r.code)
     historical_rows = sorted((r for r in rows if r.status == "historical_non_iso"), key=lambda r: r.code)
@@ -517,8 +517,8 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
         _fatal(f"Invalid or missing 'name' for {code}")
 
     minor_units = entry.get("minor_units")
-    # v1.10.0: a withdrawn record may have minor_units null (no source gives it, AYM); it exports as a null.
-    # v1.10.0 B: also an active X-code, for which List One gives "N.A." (ADR 0018 decision 1); never a currency of a country.
+    # v2.0.0: a withdrawn record may have minor_units null (no source gives it, AYM); it exports as a null.
+    # v2.0.0 B: also an active X-code, for which List One gives "N.A." (ADR 0018 decision 1); never a currency of a country.
     if minor_units is None and "minor_units" in entry and (
             status != "active" or (isinstance(entry.get("classification"), str)
                                    and entry["classification"] not in ("circulating", "indexation", "settlement"))):
@@ -528,7 +528,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
 
     # Optional text fields — absent and empty are equivalent, both render
     # as a zero-length field between two delimiters.
-    symbol = _csv_cell(entry.get("symbol"))  # v1.10.0: null (no source states one) is an empty field
+    symbol = _csv_cell(entry.get("symbol"))  # v2.0.0: null (no source states one) is an empty field
     entity = entry.get("entity") or ""
     pegged_to = entry.get("pegged_to") or ""
     peg_type = entry.get("peg_type") or ""
@@ -539,7 +539,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
     if isinstance(is_independent_raw, bool):
         is_independent = "true" if is_independent_raw else "false"
     elif is_independent_raw is None and "is_independent" in entry:
-        is_independent = ""  # v1.10.0 B: an explicit null (an X-code: not applicable, not stated) is an empty field
+        is_independent = ""  # v2.0.0 B: an explicit null (an X-code: not applicable, not stated) is an empty field
     elif is_independent_raw is None:
         is_independent = "false"
     else:

@@ -1,4 +1,4 @@
-"""ADR 0018, v1.10.0 (A2 patch 03): legal_tender_end comes from an issuer document that states the day, or it is null.
+"""ADR 0018, v2.0.0 (A2 patch 03): legal_tender_end comes from an issuer document that states the day, or it is null.
 
 Three records keep a day, each from a document that states that exact day (an issuer: a central bank, an official gazette,
 or a SIX amendment, per ADR 0018's source table):
@@ -71,7 +71,7 @@ def test_no_source_is_iso_org():
 
 
 def test_code_lifetime_is_isos_and_independent_of_the_legal_tender_day():
-    # ADR 0006 as amended in v1.10.0 (owner decision O2): `to` is ISO's month, iso_withdrawn.to, whatever the issuer's
+    # ADR 0006 as amended in v2.0.0 (owner decision O2): `to` is ISO's month, iso_withdrawn.to, whatever the issuer's
     # day; it no longer mirrors withdrawn_date. ANG shows the two facts differ: ISO delisted it in 2025-03, and cash
     # payments in NAf were accepted until 2025-06-30.
     for code, rec in WITHDRAWN.items():

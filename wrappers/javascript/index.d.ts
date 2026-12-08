@@ -51,7 +51,7 @@ export interface CountryReference {
  * console.log(usd.toMinor(100.50));  // 10050
  * console.log(usd.format(100.50));   // "$100.50"
  */
-/** What ISO's List Three says about a withdrawn code (ADR 0018, v1.10.0). Months are YYYY-MM. */
+/** What ISO's List Three says about a withdrawn code (ADR 0018, v2.0.0). Months are YYYY-MM. */
 export interface IsoWithdrawn {
   readonly text: string;
   readonly from: string;
@@ -59,14 +59,14 @@ export interface IsoWithdrawn {
   readonly list_published: string;
 }
 
-/** One List Three entry for a code (ADR 0018, v1.10.0). */
+/** One List Three entry for a code (ADR 0018, v2.0.0). */
 export interface IsoEntry {
   readonly entity: string;
   readonly numeric: string | null;
   readonly text: string;
 }
 
-/** What Unicode CLDR says of a code it lists, at a pinned release tag (v1.10.0). */
+/** What Unicode CLDR says of a code it lists, at a pinned release tag (v2.0.0). */
 export interface OriginCldr {
   readonly description: string;
   readonly region: string;
@@ -75,7 +75,7 @@ export interface OriginCldr {
   readonly dates_source: string;
 }
 
-/** Where a historical_non_iso code comes from (ADR 0018, v1.10.0). */
+/** Where a historical_non_iso code comes from (ADR 0018, v2.0.0). */
 export interface Origin {
   readonly text: string;
   readonly source: string;
@@ -105,7 +105,7 @@ export declare class Currency {
 
   /** The registry's common English name of the currency (e.g., "Japanese Yen"); ISO's own name is isoName. */
   readonly name: string;
-  /** ISO's name for the code (v1.10.0): List One's / List Three's CcyNm (e.g. "Yen"); null for non-ISO entries. */
+  /** ISO's name for the code (v2.0.0): List One's / List Three's CcyNm (e.g. "Yen"); null for non-ISO entries. */
   readonly isoName: string | null;
 
   /**
@@ -116,18 +116,18 @@ export declare class Currency {
    * 3 = dinar subdivisions (KWD, BHD, OMR, JOD, TND, LYD, IQD).
    * 8 = Bitcoin.
    * 18 = Ethereum.
-   * null = unknown: a withdrawn code whose minor unit no source gives (since v1.10.0, AYM);
+   * null = unknown: a withdrawn code whose minor unit no source gives (since v2.0.0, AYM);
    * toMinor, fromMinor and format throw for it.
    */
   readonly minorUnits: number | null;
 
-  /** Primary display symbol, or null when no source states one (since v1.10.0). format() prints the code instead. */
+  /** Primary display symbol, or null when no source states one (since v2.0.0). format() prints the code instead. */
   readonly symbol: string | null;
 
   /** Issuing entity or monetary authority. */
   readonly entity: string;
 
-  /** Official name of the central bank. null where the registry states none (since v1.10.0, List One's X-codes). */
+  /** Official name of the central bank. null where the registry states none (since v2.0.0, List One's X-codes). */
   readonly centralBank: string | null;
 
   // -- Peg properties -----------------------------------------------------
@@ -158,7 +158,7 @@ export declare class Currency {
   /**
    * `true` if the currency floats independently or is a managed float
    * without a fixed anchor. `false` if hard-pegged or currency board.
-   * `null` where it does not apply and no source states it (since v1.10.0,
+   * `null` where it does not apply and no source states it (since v2.0.0,
    * List One's X-codes).
    */
   readonly isIndependent: boolean | null;
@@ -198,7 +198,7 @@ export declare class Currency {
   /** Official conversion rate (units of this currency per 1 unit of replacement), or `null` where no source states one. */
   readonly conversionRate: number | null;
 
-  // -- ADR 0018 properties (v1.10.0) ---------------------------------------
+  // -- ADR 0018 properties (v2.0.0) ---------------------------------------
 
   /** What ISO's List Three says; `null` for active, non-ISO and historical_non_iso entries. Not a legal-tender date. */
   readonly isoWithdrawn: IsoWithdrawn | null;
@@ -226,7 +226,7 @@ export declare class Currency {
 
   /**
    * The code's valid range, `null` for active and non-ISO entries. `to` is ISO's month (YYYY-MM) for a withdrawn code
-   * and the source's end or `null` for a historical_non_iso code (ADR 0006 Amendment 1, v1.10.0).
+   * and the source's end or `null` for a historical_non_iso code (ADR 0006 Amendment 1, v2.0.0).
    */
   readonly codeLifetime: CodeLifetime | null;
 
@@ -346,7 +346,7 @@ export interface RegistrySummary {
 
   /**
    * Distribution of minor_units values across active currencies. A code whose
-   * minor unit is unknown (since v1.10.0, the X-codes List One gives "N.A."
+   * minor unit is unknown (since v2.0.0, the X-codes List One gives "N.A."
    * for) is not counted, in all four wrappers.
    * Keys are the minor_units value (0, 2, 3, etc.), values are counts.
    *
@@ -448,7 +448,7 @@ export declare class CurrencyRegistry {
   nonIso(code: string): Currency | null;
 
   /**
-   * Look up a code ISO never listed (ADR 0018, v1.10.0), case-insensitive: MXN_OLD and the codes Unicode CLDR lists.
+   * Look up a code ISO never listed (ADR 0018, v2.0.0), case-insensitive: MXN_OLD and the codes Unicode CLDR lists.
    * `currency()` finds these codes too, after every other section.
    *
    * @param code - Currency code (e.g., "MXN_OLD", "mcf")
@@ -467,7 +467,7 @@ export declare class CurrencyRegistry {
   /** Return all non-ISO currencies (crypto, stablecoins, commodities, special purpose). */
   allNonIso(): Currency[];
 
-  /** Return the codes ISO never listed (ADR 0018, v1.10.0), in file order. */
+  /** Return the codes ISO never listed (ADR 0018, v2.0.0), in file order. */
   allHistoricalNonIso(): Currency[];
 
   /** Return all currencies across all categories: active, withdrawn, non-ISO, then historical_non_iso. */

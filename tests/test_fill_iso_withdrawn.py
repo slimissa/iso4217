@@ -1,4 +1,4 @@
-"""tools/fill_iso_withdrawn.py (v1.10.0, ADR 0018): List Three facts -> each withdrawn record's iso_withdrawn and iso_entries.
+"""tools/fill_iso_withdrawn.py (v2.0.0, ADR 0018): List Three facts -> each withdrawn record's iso_withdrawn and iso_entries.
 
 The parsing rules, the latest-row rule, the byte-for-byte --check, and the committed data the tool wrote.
 """
@@ -21,9 +21,9 @@ REGISTRY_TEXT = (ROOT / "iso4217.json").read_text(encoding="utf-8")
 REGISTRY = json.loads(REGISTRY_TEXT)
 FACTS = json.loads((ROOT / "tests" / "fixtures" / "six_list_three_facts.json").read_text(encoding="utf-8"))
 WITHDRAWN = {c["code"]: c for c in REGISTRY["currencies"]["withdrawn"]}
-# The 11 codes List Three does not list moved to the top-level historical_non_iso list in v1.10.0 (A2, ADR 0018).
+# The 11 codes List Three does not list moved to the top-level historical_non_iso list in v2.0.0 (A2, ADR 0018).
 NOT_IN_LIST_THREE: set[str] = set()
-# v1.10.0 A3 (owner decision O3): ADF, SML, VAL, YUG and YUO were removed, no source for their existence.
+# v2.0.0 A3 (owner decision O3): ADF, SML, VAL, YUG and YUO were removed, no source for their existence.
 HISTORICAL = {"MCF", "ARL", "ARM", "MKN", "YUR", "MXN_OLD"}
 
 
@@ -154,7 +154,7 @@ RANGE_TEXT_ENDS = {
 
 
 class TestCodeLifetime:
-    """ADR 0006 as amended in v1.10.0 (owner decision O2): the fill writes code_lifetime.to; `from` is never touched."""
+    """ADR 0006 as amended in v2.0.0 (owner decision O2): the fill writes code_lifetime.to; `from` is never touched."""
 
     def test_withdrawn_to_is_iso_withdrawn_to(self):
         for code, rec in WITHDRAWN.items():

@@ -410,7 +410,7 @@ class TestEnrichFieldCheck:
 
 
 # ---------------------------------------------------------------------------
-# fill_iso_withdrawn.py --check (v1.10.0, ADR 0018): 0 ok, 1 differs, 2 fatal
+# fill_iso_withdrawn.py --check (v2.0.0, ADR 0018): 0 ok, 1 differs, 2 fatal
 # ---------------------------------------------------------------------------
 
 
@@ -442,7 +442,7 @@ class TestFillIsoWithdrawnCheck:
 
 
 # ---------------------------------------------------------------------------
-# fill_iso_name.py --check (v1.10.0 B): 0 ok, 1 differs, 2 fatal
+# fill_iso_name.py --check (v2.0.0 B): 0 ok, 1 differs, 2 fatal
 # ---------------------------------------------------------------------------
 
 

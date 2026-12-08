@@ -1,4 +1,4 @@
-"""ADR 0018, v1.10.0 (A2 patch 06): no placeholder conversion rates.
+"""ADR 0018, v2.0.0 (A2 patch 06): no placeholder conversion rates.
 
 A rate of 1.0 stays only where a source states it or where the code is a funds code of the same currency; every other 1.0
 became null, with a note saying no source states a rate. Units: this currency per 1 unit of the replacement (unchanged).
@@ -23,7 +23,7 @@ ONE_FOR_ONE = {
 NULLED = {"BRN", "YUM", "AOK", "CSK", "CSJ", "GNE", "GWE", "GNS", "ECV", "ZWL", "ZWC", "BUK", "DDM", "TPE", "VNC", "CSD",
           "MTP", "MVQ", "MZE", "RHD", "SUR", "ZAL", "ALK", "ISJ", "LSM", "XEU", "XFO", "XFU", "XRE"}
 # A2 also nulled YUG and YUO; A3 removed both records (owner decision O3, no source for their existence).
-# Null from the start, not a former placeholder: v1.10.0 (A3) adds AYM with List Three's facts only (owner decision O1).
+# Null from the start, not a former placeholder: v2.0.0 (A3) adds AYM with List Three's facts only (owner decision O1).
 NULL_FROM_THE_START = {"AYM"}
 # Null because the record it pointed to was removed in A3: YUR's successor, YUO.
 NULL_TARGET_REMOVED = {"YUR"}

@@ -23,11 +23,13 @@ If you find incorrect data — wrong minor units, missing countries, incorrect p
 
 - The exact field(s) that need changing
 - The correct value(s)
-- A link to an official source:
-  - [SIX Group amendment summary](https://www.currency-iso.org/en/home/amendments.html)
-  - Central bank official website
-  - SWIFT ISO 4217 public table
-  - Official government publication
+- A link to an official source, one the repository checks against (2.0.0: `source.verified_against` and
+  [docs/PROVENANCE.md](./docs/PROVENANCE.md) list them):
+  - SIX ISO 4217 List One (active codes: numeric, minor unit, fund status, ISO's name)
+  - SIX ISO 4217 List Three (withdrawn codes: ISO's month and name)
+  - The SIX ISO 4217 amendment (PDF) that made the change
+  - For a last legal-tender day (`legal_tender_end`) or a withdrawn minor unit (`minor_units_source`): the issuer's
+    own document, a central bank or an official gazette. Never iso.org
 
 **Adding new active currencies:**
 
@@ -36,7 +38,8 @@ Active ISO 4217 currencies must be listed in the current ISO 4217 standard. Prov
 **Adding withdrawn currencies:**
 
 Withdrawn currencies must have been valid ISO 4217 codes. Include:
-- `withdrawn_date`: When it ceased to be legal tender
+- `legal_tender_end` and `legal_tender_end_source`: the last legal-tender day and the issuer document that states it, or
+  both null with a `recheck_date` (`withdrawn_date`, its alias, was removed in 2.0.0)
 - `replaced_by`: The ISO 4217 code of the replacement
 - `conversion_rate`: The official conversion rate (units of old currency per 1 unit of replacement)
 

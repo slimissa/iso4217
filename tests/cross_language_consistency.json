@@ -334,7 +334,7 @@
     },
     {
       "code": "USDC",
-      "description": "USD Coin \u2014 non-ISO stablecoin with no symbol (v1.10.0 B): format prints the code in the symbol's place, no space",
+      "description": "USD Coin \u2014 non-ISO stablecoin with no symbol (v2.0.0 B): format prints the code in the symbol's place, no space",
       "minor_units": 6,
       "conversions": [
         {
@@ -387,7 +387,7 @@
       "expected_code": "BTC"
     },
     {
-      "description": "Nonexistent code returns null/nil/None (QQQ; XXX is an active ISO code since v1.10.0)",
+      "description": "Nonexistent code returns null/nil/None (QQQ; XXX is an active ISO code since v2.0.0)",
       "lookups": [
         "QQQ",
         "NOTACURRENCY"
@@ -1776,7 +1776,7 @@
     ]
   },
   "adr0018_fields": {
-    "description": "ADR 0018 fields and the historical_non_iso section (v1.10.0, ADR 0015 Amendment 2). For each record: currency(code) finds it; of active(), withdrawn(), non_iso() and historical_non_iso(), only the one named by `section` finds it; every field reads the value given, null as None/null/nil/None. `unknown_minor_units`: each conversion of an amount in that code is an error whose message is `message` (Python ValueError, JavaScript Error, Go ErrUnknownMinorUnits from the Checked forms, Rust MinorError::UnknownMinorUnits from the try_ forms, whose text is the part after the code). Every wrapper reads this group by name and fails if it is missing.",
+    "description": "ADR 0018 fields and the historical_non_iso section (v2.0.0, ADR 0015 Amendment 2). For each record: currency(code) finds it; of active(), withdrawn(), non_iso() and historical_non_iso(), only the one named by `section` finds it; every field reads the value given, null as None/null/nil/None. `unknown_minor_units`: each conversion of an amount in that code is an error whose message is `message` (Python ValueError, JavaScript Error, Go ErrUnknownMinorUnits from the Checked forms, Rust MinorError::UnknownMinorUnits from the try_ forms, whose text is the part after the code). Every wrapper reads this group by name and fails if it is missing.",
     "fields": [
       "minor_units",
       "replaced_by",
@@ -1913,7 +1913,7 @@
     "vector_count": 98
   },
   "x_codes": {
-    "description": "List One's X-codes as active ISO codes (v1.10.0 B, ADR 0018 decision 1, ADR 0003 Amendment 1). Every record is found by currency() and active() only (non_iso() returns null for each), every field reads the registry's value (null as null; country_count is the length of countries), a currency without a symbol formats with its code in the symbol's place, and converting an amount whose minor unit List One gives as N.A. is an error. Read by the Python, JavaScript, Go and Rust suites.",
+    "description": "List One's X-codes as active ISO codes (v2.0.0 B, ADR 0018 decision 1, ADR 0003 Amendment 1). Every record is found by currency() and active() only (non_iso() returns null for each), every field reads the registry's value (null as null; country_count is the length of countries), a currency without a symbol formats with its code in the symbol's place, and converting an amount whose minor unit List One gives as N.A. is an error. Read by the Python, JavaScript, Go and Rust suites.",
     "fields": [
       "numeric",
       "name",
@@ -1945,7 +1945,7 @@
       {
         "code": "XTS",
         "section": "active",
-        "why": "the testing code, absent before v1.10.0",
+        "why": "the testing code, absent before v2.0.0",
         "fields": {
           "numeric": "963",
           "name": "Codes specifically reserved for testing purposes",
@@ -1961,7 +1961,7 @@
       {
         "code": "XXX",
         "section": "active",
-        "why": "the no-currency code, absent before v1.10.0 (no longer a placeholder for an unknown code: QQQ is)",
+        "why": "the no-currency code, absent before v2.0.0 (no longer a placeholder for an unknown code: QQQ is)",
         "fields": {
           "numeric": "999",
           "name": "The codes assigned for transactions where no currency is involved",

@@ -219,7 +219,7 @@ def test_the_real_1_7_4_entry_checks_without_a_traceback():
         crc.check_claim(claim)
 
 
-# -- v1.10.0: a released version is checked at its tag -------------------------------------------
+# -- v2.0.0: a released version is checked at its tag -------------------------------------------
 
 import subprocess  # noqa: E402
 

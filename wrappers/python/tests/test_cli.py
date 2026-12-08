@@ -274,7 +274,7 @@ class TestListCategories:
         assert codes == {c.code for c in registry.all_non_iso()}
 
     def test_all_is_union(self, run_cli, registry):
-        # v1.10.0: --all includes the codes ISO never listed (historical_non_iso, ADR 0018).
+        # v2.0.0: --all includes the codes ISO never listed (historical_non_iso, ADR 0018).
         _, out, _ = run_cli(["list", "--all", "--raw", "code"])
         codes = set(out.strip().splitlines())
         expected = (
@@ -1075,7 +1075,7 @@ class TestCrossCheckWithExports:
         actual = list(csv.reader(io.StringIO(out), delimiter="\t"))[1:]
         actual_iso = [r for r in actual if r[0] in export_codes]
 
-        def key(r):  # v1.10.0: the historical_non_iso rows come last, as in the exports
+        def key(r):  # v2.0.0: the historical_non_iso rows come last, as in the exports
             return ({"active": 0, "withdrawn": 1, "historical_non_iso": 2}[r[6]], r[0])
 
         assert sorted(actual_iso, key=key) == sorted(export_rows, key=key)

@@ -1,5 +1,5 @@
 """
-The registry's active section against SIX's ISO 4217 List One (v1.9.7; exact since v1.10.0 B).
+The registry's active section against SIX's ISO 4217 List One (v1.9.7; exact since v2.0.0 B).
 
 v1.9.6 claimed amendment 180 while List One (published 2026-09-17) no longer listed CUC, USS or ANG and listed XCG. The
 amendment monitor (tools/check_amendments.py) compares only the amendment number, so it said "up to date". This test compares
@@ -9,7 +9,7 @@ XML, which is not committed), and
   - the `active` codes are exactly List One's codes;
   - every active code has List One's numeric code, minor units (List One's "N.A." is null) and IsFund.
 
-v1.9.7 allowed named, dated exceptions. Since v1.10.0 B (ADR 0018 decision 1: the fourteen X-codes are active) there are
+v1.9.7 allowed named, dated exceptions. Since v2.0.0 B (ADR 0018 decision 1: the fourteen X-codes are active) there are
 none, and there is no way to add one: a code that is active and not in List One, or in List One and not active, fails here.
 """
 
@@ -77,7 +77,7 @@ class TestActiveAgainstListOne:
 
 
 class TestIsoNameIsListOnes:
-    # v1.10.0 B (brief D4, D6): every active code's iso_name is List One's CcyNm, exactly, trailing spaces trimmed.
+    # v2.0.0 B (brief D4, D6): every active code's iso_name is List One's CcyNm, exactly, trailing spaces trimmed.
     def test_iso_name_equals_list_ones_ccynm_for_every_active_code(self):
         bad = {c: (ACTIVE[c].get("iso_name"), LIST_ONE[c]["name"]) for c in sorted(ACTIVE)
                if ACTIVE[c].get("iso_name") != LIST_ONE[c]["name"]}
@@ -90,7 +90,7 @@ class TestIsoNameIsListOnes:
 
 
 class TestFundsFollowListOnesIsFund:
-    # v1.10.0 B (ADR 0003 Amendment 1): an active code is `fund` exactly when List One marks it IsFund="true".
+    # v2.0.0 B (ADR 0003 Amendment 1): an active code is `fund` exactly when List One marks it IsFund="true".
     def test_fund_if_and_only_if_is_fund(self):
         bad = {c: (ACTIVE[c]["classification"], LIST_ONE[c]["is_fund"]) for c in sorted(set(ACTIVE) & set(LIST_ONE))
                if (ACTIVE[c]["classification"] == "fund") != LIST_ONE[c]["is_fund"]}
@@ -102,7 +102,7 @@ class TestFundsFollowListOnesIsFund:
 
 
 class TestNoExceptions:
-    # v1.10.0 B (brief D6): the exception list and its 2027-03-31 expiry clause are gone. This file must not grow them back:
+    # v2.0.0 B (brief D6): the exception list and its 2027-03-31 expiry clause are gone. This file must not grow them back:
     # no module-level name that holds exceptions, no helper that excuses a code, no expiry date.
     SOURCE = Path(__file__).read_text(encoding="utf-8")
 
@@ -123,7 +123,7 @@ class TestNoExceptions:
 
 class TestTheSourceMetadataClaimsNoMoreThanTheData:
     def test_verified_against_names_list_one_only_because_active_is_list_one(self):
-        # v1.9.7: `source.verified_against` and `last_verified` say the data matches what they name. Since v1.10.0 B the
+        # v1.9.7: `source.verified_against` and `last_verified` say the data matches what they name. Since v2.0.0 B the
         # active set is exactly List One (above), so naming List One is a claim the data meets.
         named = [s for s in REGISTRY["source"]["verified_against"] if "List One" in s]
         assert named, "verified_against should name SIX's List One: the active set is exactly List One's"

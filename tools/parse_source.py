@@ -57,7 +57,7 @@ ACTIVE_ISO_CODES: Set[str] = {
     "VED", "VES", "VND", "VUV",
     "WST",
     "XAF", "XCD", "XCG", "XOF", "XPF",
-    # v1.10.0 B (ADR 0018 decision 1): List One's X-codes that were non_iso are active ISO codes.
+    # v2.0.0 B (ADR 0018 decision 1): List One's X-codes that were non_iso are active ISO codes.
     "XAD", "XAG", "XAU", "XDR", "XPD", "XPT", "XSU", "XUA",
     "XBA", "XBB", "XBC", "XBD", "XTS", "XXX",
     "YER",
