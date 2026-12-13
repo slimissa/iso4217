@@ -4872,19 +4872,19 @@
         "name": "Irish Pound",
         "iso_name": "Irish Pound",
         "minor_units": 2,
-        "minor_units_source": null,
+        "minor_units_source": "https://www.irishstatutebook.ie/1969/en/act/pub/0023/sec0002.html",
         "symbol": "£",
         "entity": "Ireland",
         "legal_tender_end": "2002-02-09",
         "legal_tender_end_source": "https://centralbank.ie/docs/default-source/consumer-hub-library/the-irish-pound-from-origins-to-emu.pdf?sfvrsn=2",
-        "recheck_date": "2027-06-30",
+        "recheck_date": null,
         "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "IRELAND", "numeric": "372", "text": "2002-03"}
         ],
         "replaced_by": "EUR",
         "conversion_rate": 0.787564,
-        "note": "Legal tender (2.0.0 C1): Central Bank of Ireland: \"The Irish pound ceased to be legal tender on 9 February 2002.\" S.I. No. 313/2001 specifies 9 February 2002 as the \"earlier operative date\" until which section 9 of the Economic and Monetary Union Act, 1998 lets Irish pound notes and coins \"retain legal tender status\". Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 0,787564; conversion_rate is that rate, units of this currency per euro."
+        "note": "Legal tender (2.0.0 C1): Central Bank of Ireland: \"The Irish pound ceased to be legal tender on 9 February 2002.\" S.I. No. 313/2001 specifies 9 February 2002 as the \"earlier operative date\" until which section 9 of the Economic and Monetary Union Act, 1998 lets Irish pound notes and coins \"retain legal tender status\". Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 0,787564; conversion_rate is that rate, units of this currency per euro. Minor unit (2.0.0 C1): Decimal Currency Act, 1969, section 2(1): a unit of money \"which shall be known as the new penny and shall be one-hundredth part of an Irish pound\"; the Economic and Monetary Union Act, 1998, section 6, keeps \"The Irish pound and the penny\" as its denominations until the euro."
       },
       {
         "code": "ITL",
@@ -4940,19 +4940,19 @@
         "name": "Dutch Guilder",
         "iso_name": "Netherlands Guilder",
         "minor_units": 2,
-        "minor_units_source": null,
+        "minor_units_source": "https://zoek.officielebekendmakingen.nl/stb-1998-713.pdf",
         "symbol": "ƒ",
         "entity": "Netherlands",
         "legal_tender_end": "2002-01-27",
         "legal_tender_end_source": "https://zoek.officielebekendmakingen.nl/stb-2001-652.pdf",
-        "recheck_date": "2027-06-30",
+        "recheck_date": null,
         "iso_withdrawn": {"text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "NETHERLANDS", "numeric": "528", "text": "2002-03"}
         ],
         "replaced_by": "EUR",
         "conversion_rate": 2.20371,
-        "note": "Legal tender (2.0.0 C1): Staatsblad 2001, 652 (Besluit verwisseling en intrekking van bankbiljetten), nota van toelichting: \"met ingang van 28 januari 2002 de gulden zijn hoedanigheid van wettig betaalmiddel verliest\". The last day is 27 January 2002. Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 2,20371; conversion_rate is that rate, units of this currency per euro."
+        "note": "Legal tender (2.0.0 C1): Staatsblad 2001, 652 (Besluit verwisseling en intrekking van bankbiljetten), nota van toelichting: \"met ingang van 28 januari 2002 de gulden zijn hoedanigheid van wettig betaalmiddel verliest\". The last day is 27 January 2002. Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 2,20371; conversion_rate is that rate, units of this currency per euro. Minor unit (2.0.0 C1): Muntwet 1987, artikel 1, as amended from 1 January 1999 (Staatsblad 1998, 713): \"Naast de euro is de gulden in Nederland rekeneenheid van het geldstelsel; de gulden is verdeeld in honderd centen.\""
       },
       {
         "code": "PTE",

@@ -8,6 +8,8 @@ Each value C1 sets names the document that states it; each value it removes had 
   04  CUC, USS, ANG: a minor-unit source (USS: amendment 158's row) or a deadline (CUC, ANG: S3 and S5 state none).
   05  The 2002 euro changeover: the last legal-tender day of the twelve, each from its issuer, its gazette or the ECB.
   06  Their conversion rates: Article 1 of Council Regulation (EC) No 2866/98 (GRD: as inserted by No 1478/2000).
+  07  Their minor units: sourced for IEP (Decimal Currency Act, 1969) and NLG (Muntwet 1987 as amended); the ten others
+      keep their recheck date.
 
 recheck_date (owner decision P4): null only when legal_tender_end and minor_units_source are both sourced.
 """
@@ -213,3 +215,34 @@ class TestTheEuroConversionRates:
             assert f"fixes 1 euro at {printed};" in note, code
             assert ("Council Regulation (EC) No 1478/2000" in note) == (code == "GRD"), code
             assert "ECB Council Regulation" not in note, code
+
+
+# --- 07: the euro legacy minor units (brief, Part 2, B4) ---------------------------------------------------------------
+
+MINOR_UNIT_SOURCES = {
+    "IEP": ("https://www.irishstatutebook.ie/1969/en/act/pub/0023/sec0002.html",
+            "shall be known as the new penny and shall be one-hundredth part of an Irish pound"),
+    "NLG": ("https://zoek.officielebekendmakingen.nl/stb-1998-713.pdf", "de gulden is verdeeld in honderd centen"),
+}
+
+
+class TestTheEuroLegacyMinorUnits:
+    def test_two_are_sourced_and_their_recheck_date_clears(self):
+        for code, (url, phrase) in MINOR_UNIT_SOURCES.items():
+            r = WITHDRAWN[code]
+            assert (r["minor_units"], r["minor_units_source"], r["recheck_date"]) == (2, url, None), code
+            assert "Minor unit (2.0.0 C1): " in r["note"] and phrase in r["note"], code
+
+    def test_the_ten_others_keep_their_deadline(self):
+        others = sorted(set(CHANGEOVER) - set(MINOR_UNIT_SOURCES))
+        assert len(others) == 10
+        for code in others:
+            r = WITHDRAWN[code]
+            assert (r["minor_units_source"], r["recheck_date"]) == (None, RECHECK), code
+            assert "Minor unit (2.0.0 C1)" not in r["note"], code
+
+    def test_a_minor_unit_source_is_never_iso_org_and_matches_the_value(self):
+        # One-hundredth part: two decimal places, the registry's minor_units for both.
+        for code in MINOR_UNIT_SOURCES:
+            assert "iso.org" not in WITHDRAWN[code]["minor_units_source"]
+            assert WITHDRAWN[code]["minor_units"] == 2
