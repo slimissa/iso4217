@@ -25,9 +25,13 @@ OLD_FIELDS = ("conversion_rate", "code_lifetime")
 
 
 def _with_record(**fields) -> dict:
-    """The real registry with the first withdrawn record (ADP) carrying `fields`."""
+    """The real registry with the withdrawn record ADP carrying `fields`.
+
+    2.0.0 C1: by code. It took the list's first record, which is ATS (the docstring said ADP); once C1 sourced ATS's day,
+    "a day with no source field" kept ATS's source and was no longer refused. ADP has no legal-tender day.
+    """
     doc = copy.deepcopy(REGISTRY)
-    doc["currencies"]["withdrawn"][0].update(fields)
+    next(r for r in doc["currencies"]["withdrawn"] if r["code"] == "ADP").update(fields)
     return doc
 
 

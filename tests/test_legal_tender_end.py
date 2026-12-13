@@ -9,6 +9,9 @@ or a SIX amendment, per ADR 0018's source table):
   USS 2014-03-28  SIX ISO 4217 amendment 158, dated 28 March 2014: "With immediate effect, the following change is made".
   ANG 2025-06-30  Centrale Bank van Curaçao en Sint Maarten: "you can make cash payments in NAf until June 30, 2025."
 
+2.0.0 C1 sources twelve more, the currencies of the 2002 euro changeover, each from its issuer, its official gazette or
+the ECB (owner's brief, Part 2): ATS, BEF, DEM, ESP, FIM, FRF, GRD, IEP, ITL, LUF, NLG, PTE.
+
 Every other withdrawn record: legal_tender_end null, legal_tender_end_source null, recheck_date 2027-06-30 (the sourcing
 batches' deadline). A sourced day keeps that recheck date while its minor unit has no source (2.0.0 C1, owner decision
 P4: CUC, ANG); USS has both, so its recheck_date is null. withdrawn_date, its deprecated alias, is removed in 2.0.0
@@ -29,6 +32,23 @@ A158 = "https://www.six-group.com/dam/download/financial-information/data-center
 A178 = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl-currency-iso-amendment-178.pdf"
 CBCS = "https://www.caribbean-guilder.com/faq"
 SOURCED = {"CUC": ("2021-06-30", A178), "USS": ("2014-03-28", A158), "ANG": ("2025-06-30", CBCS)}
+# 2.0.0 C1 (B1, B2): the twelve currencies of the 2002 euro changeover; each quote is in the record's note and
+# in tests/test_c1_sources.py.
+ECB_SPEECH = "https://www.ecb.europa.eu/press/key/date/2002/html/sp020228.en.html"
+SOURCED.update({
+    "ATS": ("2002-02-28", "https://www.ris.bka.gv.at/Dokumente/BgblPdf/2000_72_1/2000_72_1.pdf"),
+    "BEF": ("2002-02-28", ECB_SPEECH),
+    "DEM": ("2001-12-31", "https://www.bundesbank.de/de/aufgaben/bargeld/haeufig-gestellte-fragen-faq-/haeufig-gestellte-fragen-zu-dm-muenzen"),
+    "ESP": ("2002-02-28", "https://www.bde.es/f/webbde/Secciones/SalaPrensa/NotasInformativas/01/Arc/Fic/pres293.pdf"),
+    "FIM": ("2002-02-28", "https://suomenpankki.fi/globalassets/bof/fi/raha-ja-maksaminen/setelit-ja-kolikot/rahojen-aiheiden-kaytto---ohje-17.11.2023.pdf"),
+    "FRF": ("2002-02-17", "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000409970"),
+    "GRD": ("2002-02-28", ECB_SPEECH),
+    "IEP": ("2002-02-09", "https://centralbank.ie/docs/default-source/consumer-hub-library/the-irish-pound-from-origins-to-emu.pdf?sfvrsn=2"),
+    "ITL": ("2002-02-28", "https://www.bancaditalia.it/servizi-cittadino/servizi/cambio-banconote/cambio-lira-euro/"),
+    "LUF": ("2002-02-28", "https://www.bcl.lu/en/publications/bulletins_bcl/Bull_2001_2/Bulletin_2001_2_chap_4.pdf"),
+    "NLG": ("2002-01-27", "https://zoek.officielebekendmakingen.nl/stb-2001-652.pdf"),
+    "PTE": ("2002-02-28", "https://www.bportugal.pt/sites/default/files/anexos/pdf-boletim/boletim_notas_e_moedas_2021_0.pdf"),
+})
 RECHECK = "2027-06-30"
 
 

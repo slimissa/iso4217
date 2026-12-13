@@ -6,6 +6,7 @@ Each value C1 sets names the document that states it; each value it removes had 
   02  XFU: no minor unit and no symbol, per SIX ISO 4217 amendment 157 (its row: "ZZ05_UIC-Franc  UIC-Franc  ---  ---").
   03  XFO: the note says what List Three states, and nothing no primary source supports.
   04  CUC, USS, ANG: a minor-unit source (USS: amendment 158's row) or a deadline (CUC, ANG: S3 and S5 state none).
+  05  The 2002 euro changeover: the last legal-tender day of the twelve, each from its issuer, its gazette or the ECB.
 
 recheck_date (owner decision P4): null only when legal_tender_end and minor_units_source are both sourced.
 """
@@ -110,3 +111,72 @@ def test_recheck_date_is_null_only_when_the_day_and_the_minor_unit_are_both_sour
         assert (r["recheck_date"] is None) == sourced, r["code"]
         if not sourced:
             assert r["recheck_date"] == RECHECK, r["code"]
+
+
+# --- 05: the last legal-tender day of the twelve (brief, Part 2, B1 and B2) --------------------------------------------
+
+ECB_SPEECH = "https://www.ecb.europa.eu/press/key/date/2002/html/sp020228.en.html"
+CHANGEOVER = {
+    # code: (legal_tender_end, legal_tender_end_source, a phrase of the quoted sentence the note carries)
+    "ATS": ("2002-02-28", "https://www.ris.bka.gv.at/Dokumente/BgblPdf/2000_72_1/2000_72_1.pdf",
+            "Mit Ablauf des 28. Februar 2002 verlieren die auf Schilling lautenden Banknoten"),
+    "BEF": ("2002-02-28", ECB_SPEECH, "along with the lira, the Belgian and Luxembourg francs"),
+    "DEM": ("2001-12-31",
+            "https://www.bundesbank.de/de/aufgaben/bargeld/haeufig-gestellte-fragen-faq-/haeufig-gestellte-fragen-zu-dm-muenzen",
+            "haben am 31. Dezember 2001 alle auf DM lautenden Zahlungsmittel"),
+    "ESP": ("2002-02-28", "https://www.bde.es/f/webbde/Secciones/SalaPrensa/NotasInformativas/01/Arc/Fic/pres293.pdf",
+            "medio de pago de curso legal (hasta el 28 de febrero)"),
+    "FIM": ("2002-02-28",
+            "https://suomenpankki.fi/globalassets/bof/fi/raha-ja-maksaminen/setelit-ja-kolikot/rahojen-aiheiden-kaytto---ohje-17.11.2023.pdf",
+            "lakkasivat olemasta voimassa laillisina maksuvälineinä 1.3.2002"),
+    "FRF": ("2002-02-17", "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000409970",
+            "cesseront d'avoir cours légal à compter du 18 février 2002"),
+    "GRD": ("2002-02-28", ECB_SPEECH, "the Finnish markka and the drachma"),
+    "IEP": ("2002-02-09",
+            "https://centralbank.ie/docs/default-source/consumer-hub-library/the-irish-pound-from-origins-to-emu.pdf?sfvrsn=2",
+            "The Irish pound ceased to be legal tender on 9 February 2002."),
+    "ITL": ("2002-02-28", "https://www.bancaditalia.it/servizi-cittadino/servizi/cambio-banconote/cambio-lira-euro/",
+            "Il 28 febbraio 2002 le banconote e le monete in lire hanno cessato di avere corso legale."),
+    "LUF": ("2002-02-28", "https://www.bcl.lu/en/publications/bulletins_bcl/Bull_2001_2/Bulletin_2001_2_chap_4.pdf",
+            "A partir du 1er mars, seuls les billets et pièces en euros auront cours légal"),
+    "NLG": ("2002-01-27", "https://zoek.officielebekendmakingen.nl/stb-2001-652.pdf",
+            "met ingang van 28 januari 2002 de gulden zijn hoedanigheid van wettig betaalmiddel verliest"),
+    "PTE": ("2002-02-28",
+            "https://www.bportugal.pt/sites/default/files/anexos/pdf-boletim/boletim_notas_e_moedas_2021_0.pdf",
+            "perderam o respetivo curso legal no dia 1 de março de 2002"),
+}
+
+
+class TestTheEuroChangeoverDays:
+    def test_the_batch_is_list_threes_2002_03(self):
+        # Every code List Three gives "2002-03" for its latest row that the registry lists as withdrawn and replaced by
+        # EUR: exactly the twelve (brief B: verify the list against S2 before starting).
+        months = {c for c, r in WITHDRAWN.items() if r["iso_withdrawn"]["text"] == "2002-03" and r["replaced_by"] == "EUR"}
+        assert months == set(CHANGEOVER)
+        for code in CHANGEOVER:
+            assert "2002-03" in {row["text"] for row in LIST_THREE["rows"] if row["code"] == code}, code
+
+    def test_each_day_and_source(self):
+        for code, (day, url, _quote) in CHANGEOVER.items():
+            r = WITHDRAWN[code]
+            assert (r["legal_tender_end"], r["legal_tender_end_source"]) == (day, url), code
+
+    def test_each_note_quotes_its_source(self):
+        for code, (_day, _url, quote) in CHANGEOVER.items():
+            note = WITHDRAWN[code]["note"]
+            assert note.startswith("Legal tender (2.0.0 C1): "), code
+            assert quote in note, code
+
+    def test_no_day_is_list_threes_month(self):
+        # ADR 0018 rule 2: a month is not a day. None of the twelve days falls in 2002-03, the month List Three gives.
+        assert [c for c, (day, _u, _q) in CHANGEOVER.items() if day.startswith("2002-03")] == []
+
+    def test_the_four_that_ended_before_the_end_of_february(self):
+        # Read carefully (brief B1): not every legacy currency lasted until 28 February 2002.
+        early = {c: d for c, (d, _u, _q) in CHANGEOVER.items() if d != "2002-02-28"}
+        assert early == {"DEM": "2001-12-31", "NLG": "2002-01-27", "IEP": "2002-02-09", "FRF": "2002-02-17"}
+
+    def test_monaco_stays_null(self):
+        # MCF (historical_non_iso): no allowed source states Monaco's day; it is not derived from the French franc's.
+        mcf = HISTORICAL["MCF"]
+        assert (mcf["legal_tender_end"], mcf["legal_tender_end_source"], mcf["recheck_date"]) == (None, None, RECHECK)

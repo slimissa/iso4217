@@ -83,8 +83,12 @@ PROV = "tools/check_provenance.py"
 ENFORCE_T = "tests/test_adr0018_enforcement.py"
 ADR18 = "docs/decisions/withdrawal-dates.md"
 A178 = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl-currency-iso-amendment-178.pdf"
-FRF_LTE = '        "entity": "France",\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,\n        "recheck_date": "2027-06-30",\n        "iso_withdrawn": {"text": "2002-03"'
-ATS_LTE = '        "entity": "Austria",\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,\n        "recheck_date": "2027-06-30",\n'
+# 2.0.0 C1 sourced FRF's and ATS's days (the French decrees, the Austrian Eurogesetz): the anchors are their new lines.
+FRF_SRC = "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000409970"
+FRF_LTE = ('        "entity": "France",\n        "legal_tender_end": "2002-02-17",\n        "legal_tender_end_source": "'
+           + FRF_SRC + '",\n        "recheck_date": "2027-06-30",\n        "iso_withdrawn": {"text": "2002-03"')
+ATS_LTE = ('        "entity": "Austria",\n        "legal_tender_end": "2002-02-28",\n        "legal_tender_end_source": '
+           '"https://www.ris.bka.gv.at/Dokumente/BgblPdf/2000_72_1/2000_72_1.pdf",\n        "recheck_date": "2027-06-30",\n')
 RATE_NULL = '        "conversion_rate": {\n          "oneOf": [\n            {"type": "null"},\n'
 MKD_REUSED = '"code": "MKD",\n        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:MKD",\n        "numeric_reused": false,'
 
@@ -250,7 +254,8 @@ MUTANTS = [
       [(VALIDATE, '        for claim in ("iso_withdrawn", "iso_entries", "source_url"):', "        for claim in ():")],
       LOADERS_T, "each_rule"),
     M("B08-day-derived-from-the-month", "b03", "FRF gets 2002-03-31, the last day of ISO's month, with no source",
-      [(REG, FRF_LTE, FRF_LTE.replace('"legal_tender_end": null,', '"legal_tender_end": "2002-03-31",'))],
+      [(REG, FRF_LTE, FRF_LTE.replace('"legal_tender_end": "2002-02-17",', '"legal_tender_end": "2002-03-31",')
+        .replace('"legal_tender_end_source": "' + FRF_SRC + '",', '"legal_tender_end_source": null,'))],
       ENFORCE_T, "no_day_is_derived"),
     # Since 2.0.0 C0 the alias is gone (owner decision O2); the mutant brings it back, with its old day.
     M("B09-alias-out-of-step", "b03", "ATS carries the removed withdrawn_date again, with its old day",

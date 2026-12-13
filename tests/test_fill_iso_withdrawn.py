@@ -105,12 +105,14 @@ class TestTheCommittedData:
         assert (iso["text"], iso["from"], iso["to"], iso["list_published"]) == (text, start, end, "2026-01-01")
 
     def test_the_fill_never_sets_a_day(self):
-        # The fill writes ISO's month beside the other fields and never a day: A1 changed none of them, and since A2
-        # (ADR 0018) FRF's legal_tender_end is null, as no issuer source states the day. Since A3 (ADR 0006 amended) the
-        # fill also writes code_lifetime.to, and it is ISO's month too.
-        frf = WITHDRAWN["FRF"]
+        # The fill writes ISO's month beside the other fields and never a day: A1 changed none of them. Since A3 (ADR 0006
+        # amended) the fill also writes code_lifetime.to, and it is ISO's month too. 2.0.0 C1: FRF's day comes from the
+        # French decrees (17 February 2002), not from List Three's 2002-03, and ADP's is still null.
+        frf, adp = WITHDRAWN["FRF"], WITHDRAWN["ADP"]
         assert (frf["legal_tender_end"], frf["code_lifetime"]["to"], frf["conversion_rate"]) == (
-            None, "2002-03", 6.55957)
+            "2002-02-17", "2002-03", 6.55957)
+        assert frf["legal_tender_end_source"].startswith("https://www.legifrance.gouv.fr/")
+        assert (adp["legal_tender_end"], adp["code_lifetime"]["to"]) == (None, "2003-07")
 
     def test_the_fields_sit_right_after_recheck_date_in_the_files_style(self):
         # 2.0.0: after recheck_date, the line withdrawn_date (removed) used to follow; a null recheck_date (CUC, USS,
