@@ -1387,7 +1387,9 @@ class TestPandasRead:
         assert pq.read_schema(path).field("minor_units").type == pa.int8()
         df = pd.read_parquet(path, dtype_backend="numpy_nullable")
         assert "int" in str(df["minor_units"].dtype).lower()
-        assert df["minor_units"].isna().sum() == 1 + 13  # AYM; v2.0.0 B: the 13 X-codes List One gives "N.A." for
+        # AYM and (2.0.0 C1) XFU, whose minor unit SIX amendment 157 gives as "---"; v2.0.0 B: the 13 X-codes List One
+        # gives "N.A." for.
+        assert df["minor_units"].isna().sum() == 2 + 13
 
     def test_null_counts_match_registry(self):
         pd = pytest.importorskip("pandas")

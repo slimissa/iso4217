@@ -1908,9 +1908,9 @@
       {
         "code": "XFU",
         "section": "withdrawn",
-        "why": "a null numeric: SIX ISO 4217 amendment 157 shows the UIC-Franc had none (owner decision of 2026-12-08)",
+        "why": "a null numeric and a null minor unit: SIX ISO 4217 amendment 157's row gives \"---\" for both (owner decisions of 2026-12-08)",
         "fields": {
-          "minor_units": 0,
+          "minor_units": null,
           "replaced_by": "EUR",
           "conversion_rate": null,
           "legal_tender_end": null,

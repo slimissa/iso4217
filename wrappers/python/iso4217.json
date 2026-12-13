@@ -7486,9 +7486,9 @@
         "numeric_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_157.pdf",
         "name": "UIC Franc",
         "iso_name": "UIC-Franc",
-        "minor_units": 0,
-        "minor_units_source": null,
-        "symbol": "XFU",
+        "minor_units": null,
+        "minor_units_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_157.pdf",
+        "symbol": null,
         "entity": "International Union of Railways",
         "legal_tender_end": null,
         "legal_tender_end_source": null,
@@ -7499,7 +7499,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": null,
-        "note": "Special settlement currency used by the International Union of Railways (UIC) for cross-border rail tariffs. Withdrawn from ISO 4217 in 2013. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). No numeric code: SIX ISO 4217 amendment 157 (7 November 2013) withdraws the UIC-Franc from Table A.1 with immediate effect, and its row reads \"ZZ05_UIC-Franc  UIC-Franc  ---  ---\" (no alphabetic code, numeric code \"---\", minor unit \"---\"); List Three gives none either. The 956 the registry carried until 2.0.0 had no source."
+        "note": "Special settlement currency used by the International Union of Railways (UIC) for cross-border rail tariffs. Withdrawn from ISO 4217 in 2013. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). No numeric code: SIX ISO 4217 amendment 157 (7 November 2013) withdraws the UIC-Franc from Table A.1 with immediate effect, and its row reads \"ZZ05_UIC-Franc  UIC-Franc  ---  ---\" (no alphabetic code, numeric code \"---\", minor unit \"---\"); List Three gives none either. The 956 the registry carried until 2.0.0 had no source. No minor unit and no symbol (2.0.0 C1): the same row gives the minor unit as \"---\" and states no symbol, so minor_units and symbol are null; the 0 and the symbol \"XFU\" the registry carried until 2.0.0 had no source."
       },
       {
         "code": "XRE",
