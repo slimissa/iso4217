@@ -246,3 +246,32 @@ class TestTheEuroLegacyMinorUnits:
         for code in MINOR_UNIT_SOURCES:
             assert "iso.org" not in WITHDRAWN[code]["minor_units_source"]
             assert WITHDRAWN[code]["minor_units"] == 2
+
+
+# --- 08: the docs record batch 1 ----------------------------------------------------------------------------------------
+
+README = (ROOT / "README.md").read_text(encoding="utf-8")
+PROVENANCE = (ROOT / "docs" / "PROVENANCE.md").read_text(encoding="utf-8")
+
+
+class TestTheDocsStateTheProgress:
+    def _counts(self):
+        recs = list(WITHDRAWN.values()) + list(HISTORICAL.values())
+        w_day = sum(1 for r in WITHDRAWN.values() if r["legal_tender_end"])
+        h_day = sum(1 for r in HISTORICAL.values() if r["legal_tender_end"])
+        mus = sum(1 for r in recs if r["minor_units_source"])
+        return len(WITHDRAWN), len(HISTORICAL), w_day, h_day, mus, len(recs)
+
+    def test_the_readme_counts_are_the_registrys(self):
+        n_w, n_h, w_day, h_day, mus, n = self._counts()
+        assert f"`legal_tender_end` (a sourced day on {w_day}, null on {n_w - w_day})" in README
+        assert f"is sourced on {w_day} of the {n_w} withdrawn records" in README
+        assert f"on none of the {n_h} `historical_non_iso` records" in README and h_day == 0
+        assert f"{n - w_day - h_day} of the {n} are null, each with `recheck_date` 2027-06-30" in README
+        assert f"The minor unit is sourced on {mus} of the {n}." in README
+        assert f"Set on {mus} of the {n} records" in README
+
+    def test_provenance_claims_no_unrecorded_rate_cross_check(self):
+        assert "ECB Council Regulation" not in PROVENANCE
+        assert "Cross-checked against each member state's central bank announcement" not in PROVENANCE
+        assert "`tests/test_c1_sources.py` holds the twelve 2002 rates to Article 1" in PROVENANCE

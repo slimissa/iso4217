@@ -260,8 +260,8 @@ non_iso     cryptocurrencies[], stablecoins[], special_purpose[]   (commodities[
   "minor_units_source": null,
   "symbol": "S",
   "entity": "Austria",
-  "legal_tender_end": null,
-  "legal_tender_end_source": null,
+  "legal_tender_end": "2002-02-28",
+  "legal_tender_end_source": "https://www.ris.bka.gv.at/Dokumente/BgblPdf/2000_72_1/2000_72_1.pdf",
   "recheck_date": "2027-06-30",
   "iso_withdrawn": { "text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01" },
   "iso_entries": [{ "entity": "AUSTRIA", "numeric": "040", "text": "2002-03" }],
@@ -269,6 +269,8 @@ non_iso     cryptocurrencies[], stablecoins[], special_purpose[]   (commodities[
   "conversion_rate": 13.7603
 }
 ```
+
+Its `note` (not shown) quotes both sources: the Austrian Eurogesetz for the last legal-tender day, and Article 1 of Council Regulation (EC) No 2866/98 for the rate. `recheck_date` stays set because the schilling's minor unit has no source yet.
 
 ### A non-ISO entry
 
@@ -299,7 +301,7 @@ Non-ISO fields vary by type; [`schema.json`](./schema.json) is the authority.
 | `name`, `symbol`, `entity` | all | Display name, symbol, and issuing entity. `symbol` is null where no source states one (since v2.0.0, never an empty string); `format` then prints the code in its place, e.g. `USDC1,000.000000`. |
 | `iso_name` | active, withdrawn | ISO's own name for the code, exactly as SIX writes it (trailing spaces trimmed): List One's CcyNm for an active code, the latest List Three row's for a withdrawn one. `name` is the registry's common English name, so the two can differ (`Japanese Yen` / `Yen`). Written by `tools/fill_iso_name.py`, never by hand (v2.0.0). |
 | `minor_units` | all | Decimal places: ISO currencies use 0, 2, 3, or 4; non-ISO instruments may use more (BTC uses 8). The schema allows 0–18. Null on a withdrawn record whose minor unit no source gives (AYM, since v2.0.0); converting an amount in it is then an error in every wrapper. Active codes' minor units are List One's (the parity test pins them). |
-| `minor_units_source` | withdrawn, historical_non_iso | The document that states `minor_units`, or null: not yet sourced (every record today; sessions C source them with each legal-tender day). Never iso.org. Since 2.0.0. |
+| `minor_units_source` | withdrawn, historical_non_iso | The document that states `minor_units`, or null: not yet sourced. Set on 4 of the 135 records (XFU and USS: their SIX amendments; IEP and NLG: the laws that defined the subdivision), null on 131. Never iso.org. Since 2.0.0. |
 | `source_url` | ISO entries | Link to the entry in the ISO 4217 online browsing platform. |
 | `classification` | active | What kind of unit it is. See [Enums](#enums). |
 | `numeric_reused` | active | `true` if the entry's numeric code also appears on a withdrawn entry. Required on every active entry. See [ADR 0008](./docs/decisions/numeric-code-reuse.md). |
@@ -310,7 +312,7 @@ Non-ISO fields vary by type; [`schema.json`](./schema.json) is the authority.
 | `note` | some | Free-text provenance or caveat. |
 | `code_lifetime` | withdrawn, historical_non_iso | `{from, to}`. `to` is ISO's month, `iso_withdrawn.to` (ADR 0006 amended in v2.0.0); in `historical_non_iso` it is the record's own source's end (Unicode CLDR's `to`) or null. See [Known limitations](#known-limitations). |
 | `iso_withdrawn`, `iso_entries` | withdrawn | When ISO moved the code to List Three: its `WthdrwlDt`, copied exactly, with `from`/`to` months, and every List Three entry for the code. See [ADR 0018](./docs/decisions/withdrawal-dates.md). |
-| `legal_tender_end`, `legal_tender_end_source`, `recheck_date` | withdrawn, historical_non_iso | The issuer's last legal-tender day and the document that states it, or null with the date to look again. Never derived from ISO's month. |
+| `legal_tender_end`, `legal_tender_end_source`, `recheck_date` | withdrawn, historical_non_iso | The issuer's last legal-tender day and the document that states it, or null. Never derived from ISO's month. `recheck_date` is when a missing source (the day, or the minor unit) is looked for again; null only when both are sourced. |
 | `replaced_by`, `conversion_rate` | withdrawn, historical_non_iso | What replaced it, and units of this currency per unit of the replacement; either is null where no source gives it (AYM has neither). |
 | `synthetic`, `iso_equivalent`, `origin` | historical_non_iso | Whether the registry made the identifier up (MXN_OLD, for ISO's MXP), and where the code comes from: Unicode CLDR at a pinned release tag, or ADR 0001. |
 
@@ -320,10 +322,12 @@ Non-ISO fields vary by type; [`schema.json`](./schema.json) is the authority.
 |-------|-------|-------|
 | Active ISO currencies | 178 | 154 circulating, 10 fund, 1 indexation, 4 precious_metal, 3 supranational_unit, 4 bond_market_unit, 1 testing, 1 no_currency |
 | Pegged active currencies | 43 | 41 single-anchor (all with a numeric `peg_rate`), 1 basket (MAD), 1 undisclosed (KWD) |
-| Withdrawn ISO currencies | 129 | Every one has `replaced_by` (null only for AYM, which List Three gives none), `iso_withdrawn`, `legal_tender_end` (a sourced day or null) and `code_lifetime.to` |
+| Withdrawn ISO currencies | 129 | Every one has `replaced_by` (null only for AYM, which List Three gives none), `iso_withdrawn`, `legal_tender_end` (a sourced day on 15, null on 114) and `code_lifetime.to` |
 | Cryptocurrencies | 7 | Selected from the top 10 by market cap |
 | Stablecoins | 6 | Selected from the top stablecoins by market cap |
 | Special purpose | 1 | CNH, the offshore renminbi (the IMF, AfDB, SUCRE and Arab Monetary Fund units are active ISO codes since v2.0.0) |
+
+**Sourcing progress** (ADR 0018; one batch per session C): the last legal-tender day is sourced on 15 of the 129 withdrawn records (CUC, USS and ANG; since 2.0.0 C1 the twelve currencies of the 2002 euro changeover: ATS, BEF, DEM, ESP, FIM, FRF, GRD, IEP, ITL, LUF, NLG, PTE) and on none of the 6 `historical_non_iso` records; 120 of the 135 are null, each with `recheck_date` 2027-06-30. The minor unit is sourced on 4 of the 135.
 
 The non-ISO counts are inclusive: BTC and ETH are among the seven cryptocurrencies, not excluded from them. The selection rule is documented in the CHANGELOG entries for v1.4.0, which record which entries were excluded and why.
 
