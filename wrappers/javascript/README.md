@@ -267,7 +267,7 @@ If you install via npm, the JSON is bundled with the package and found automatic
 | Property | Type | Description |
 |----------|------|-------------|
 | `.code` | `string` | ISO 4217 alphabetic code |
-| `.numeric` | `string` | ISO 4217 numeric code (3 digits) |
+| `.numeric` | `string \| null` | ISO 4217 numeric code (3 digits); `null` on XFU (SIX amendment 157 shows none; since 2.0.0), `""` on a non-ISO entry |
 | `.name` | `string` | The registry's common English name (`Japanese Yen`) |
 | `.isoName` | `string \| null` | ISO's name: List One's / List Three's CcyNm (`Yen`); `null` for non-ISO entries (v2.0.0) |
 | `.minorUnits` | `number \| null` | Decimal places (0, 2, 3, 8, 18); `null` where no source gives it (AYM): converting then throws |

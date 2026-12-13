@@ -397,6 +397,15 @@ class TestListPresentation:
         numerics = [r["numeric_code"] for r in rows]
         assert numerics == sorted(numerics)
 
+    def test_sort_by_numeric_code_puts_a_null_numeric_last(self, run_cli):
+        # 2.0.0 C1: XFU's numeric is null (SIX amendment 157); comparing None with "004" raised TypeError at ea2abe0.
+        code, out, err = run_cli(["list", "--withdrawn", "--sort", "numeric_code", "--json"])
+        assert code == 0, err
+        rows = json.loads(out)
+        assert rows[-1]["code"] == "XFU" and rows[-1]["numeric_code"] is None
+        numerics = [r["numeric_code"] for r in rows[:-1]]
+        assert None not in numerics and numerics == sorted(numerics)
+
     def test_limit_truncates(self, run_cli):
         _, out, _ = run_cli(["list", "--limit", "5", "--raw", "code"])
         assert len(out.strip().splitlines()) == 5

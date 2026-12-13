@@ -87,7 +87,7 @@ type rawNonISO struct {
 
 type rawCurrency struct {
 	Code          string       `json:"code"`
-	Numeric       string       `json:"numeric"`
+	Numeric       optString    `json:"numeric"`
 	Name          string       `json:"name"`
 	IsoName       *string      `json:"iso_name"`
 	MinorUnits    *int         `json:"minor_units"`
@@ -158,8 +158,9 @@ type Country struct {
 type Currency struct {
 	// ISO 4217 alphabetic currency code (e.g., "USD").
 	Code string `json:"code"`
-	// ISO 4217 numeric currency code as a 3-digit string (e.g., "840").
-	Numeric string `json:"numeric"`
+	// ISO 4217 numeric currency code as a 3-digit string (e.g., "840"). Nil where a primary source shows the code had
+	// none (2.0.0: XFU, SIX amendment 157), as in Python, JavaScript and Rust; "" for a non-ISO entry, which has none.
+	Numeric *string `json:"numeric"`
 	// The registry's common English name of the currency (e.g., "Japanese Yen"); ISO's own name is IsoName.
 	Name string `json:"name"`
 	// ISO's name for the code (v2.0.0): List One's CcyNm for an active code, the latest List Three row's for a
@@ -1054,7 +1055,7 @@ func newCurrency(raw rawCurrency) *Currency {
 
 	return &Currency{
 		Code:                 raw.Code,
-		Numeric:              raw.Numeric,
+		Numeric:              raw.Numeric.orDefault(""),
 		Name:                 raw.Name,
 		IsoName:              raw.IsoName,
 		MinorUnits:           raw.MinorUnits,

@@ -623,7 +623,8 @@ def _cmd_list(args: argparse.Namespace, registry: CurrencyRegistry) -> int:
     if args.sort == "name":
         rows.sort(key=lambda c: (c.name, c.code))
     elif args.sort == "numeric_code":
-        rows.sort(key=lambda c: (c.numeric, c.code))
+        # 2.0.0 C1: a null numeric (XFU) sorts last; comparing None with a string raised TypeError.
+        rows.sort(key=lambda c: (c.numeric is None, c.numeric or "", c.code))
     else:
         rows.sort(key=lambda c: c.code)
 

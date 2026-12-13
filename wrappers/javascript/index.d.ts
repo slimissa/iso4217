@@ -100,8 +100,11 @@ export declare class Currency {
   /** ISO 4217 alphabetic currency code (e.g., "USD") */
   readonly code: string;
 
-  /** ISO 4217 numeric currency code as a 3-digit string (e.g., "840") */
-  readonly numeric: string;
+  /**
+   * ISO 4217 numeric currency code as a 3-digit string (e.g., "840"); null where a primary source shows the code had
+   * none (2.0.0: XFU, SIX amendment 157); "" for a non-ISO entry.
+   */
+  readonly numeric: string | null;
 
   /** The registry's common English name of the currency (e.g., "Japanese Yen"); ISO's own name is isoName. */
   readonly name: string;

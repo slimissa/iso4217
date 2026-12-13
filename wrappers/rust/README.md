@@ -76,7 +76,7 @@ assert!(registry.active("Usd").is_some());
 let jpy = registry.active("JPY").unwrap();
 
 assert_eq!(jpy.code, "JPY");
-assert_eq!(jpy.numeric, "392");
+assert_eq!(jpy.numeric.as_deref(), Some("392"));
 assert_eq!(jpy.name, "Japanese Yen");
 assert_eq!(jpy.minor_units, 0);  // no subdivision
 assert_eq!(jpy.symbol.as_deref(), Some("¥"));
@@ -287,7 +287,7 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With `o
 | Field | Type | Description |
 |-------|------|-------------|
 | `.code` | `String` | ISO 4217 alphabetic code |
-| `.numeric` | `String` | ISO 4217 numeric code (3 digits) |
+| `.numeric` | `Option<String>` | ISO 4217 numeric code (3 digits); `None` on XFU (SIX amendment 157 shows none; since 2.0.0), `Some("")` on a non-ISO entry |
 | `.name` | `String` | The registry's common English name (`Japanese Yen`) |
 | `.iso_name` | `Option<String>` | ISO's name: List One's / List Three's CcyNm (`Yen`); `None` for non-ISO entries (v2.0.0) |
 | `.minor_units` | `Option<u8>` | Decimal places (0, 2, 3, 8, 18); `None` where no source gives it (AYM): the `try_` conversions return `MinorError::UnknownMinorUnits` (v2.0.0) |

@@ -312,8 +312,12 @@ class Currency {
     return this._data.code;
   }
 
-  /** @returns {string} ISO 4217 numeric code as 3-digit string (e.g., "840") */
+  /**
+   * @returns {string|null} ISO 4217 numeric code as 3-digit string (e.g., "840"); null where a primary source shows the
+   * code had none (2.0.0: XFU, SIX amendment 157), as in Python, Go and Rust; "" for a non-ISO entry, which has none.
+   */
   get numeric() {
+    if (this._data.numeric === null) return null;
     return this._data.numeric || '';
   }
 

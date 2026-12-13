@@ -93,8 +93,8 @@ func TestActiveUSD(t *testing.T) {
 	if usd.Code != "USD" {
 		t.Errorf("Expected Code=USD, got %s", usd.Code)
 	}
-	if usd.Numeric != "840" {
-		t.Errorf("Expected Numeric=840, got %s", usd.Numeric)
+	if usd.Numeric == nil || *usd.Numeric != "840" {
+		t.Errorf("Expected Numeric=840, got %v", usd.Numeric)
 	}
 	if usd.Name != "US Dollar" {
 		t.Errorf("Expected Name='US Dollar', got '%s'", usd.Name)

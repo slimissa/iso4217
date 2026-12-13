@@ -310,8 +310,12 @@ class Currency:
         return self._data["code"]
 
     @property
-    def numeric(self) -> str:
-        """ISO 4217 numeric currency code as a 3-digit string."""
+    def numeric(self) -> Optional[str]:
+        """ISO 4217 numeric currency code as a 3-digit string.
+
+        None where a primary source shows the code had none (2.0.0: XFU, SIX amendment 157; the registry's null, as in
+        JavaScript, Go and Rust). "" for a non-ISO entry, which has no numeric field.
+        """
         return self._data.get("numeric", "")
 
     @property

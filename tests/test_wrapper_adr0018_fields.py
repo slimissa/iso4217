@@ -37,6 +37,7 @@ def python_fields(c) -> dict:
         "synthetic": c.synthetic, "iso_equivalent": c.iso_equivalent,
         "origin_text": origin.get("text"), "origin_source": origin.get("source"),
         "iso_name": c.iso_name,  # v2.0.0 B: List Three's name for a withdrawn code; None for historical_non_iso
+        "numeric": c.numeric,  # 2.0.0 C1: None for XFU (SIX amendment 157), owner decision of 2026-12-08
     }
 
 
@@ -49,6 +50,8 @@ class TestTheFixture:
         assert f["ZWL"]["conversion_rate"] is None and f["ZWL"]["legal_tender_end"] is None
         assert f["MXN_OLD"]["synthetic"] is True and codes["MXN_OLD"]["section"] == "historical_non_iso"
         assert f["MCF"]["origin_text"] == "Unicode CLDR currency code, not ISO 4217"
+        # 2.0.0 C1 (owner decision of 2026-12-08): XFU's numeric is null in all four wrappers, pinned here.
+        assert "numeric" in GROUP["fields"] and f["XFU"]["numeric"] is None and f["CUC"]["numeric"] == "931"
 
     def test_the_vector_count_is_what_the_runners_count(self):
         assert GROUP["vector_count"] == len(GROUP["records"]) * (len(GROUP["fields"]) + 5) + len(
@@ -68,6 +71,7 @@ class TestTheFixture:
             "iso_withdrawn_to": iso.get("to"), "code_lifetime_to": life.get("to"), "synthetic": source.get("synthetic"),
             "iso_equivalent": source.get("iso_equivalent"), "origin_text": origin.get("text"),
             "origin_source": origin.get("source"), "iso_name": source.get("iso_name"),
+            "numeric": source["numeric"],
         }
         assert rec["fields"] == want
 

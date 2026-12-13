@@ -81,8 +81,9 @@ struct RawCurrencies {
 #[derive(Debug, Deserialize, Clone)]
 struct RawCurrency {
     code: String,
-    #[serde(default)]
-    numeric: String,
+    // 2.0.0 C1: an explicit null (XFU, SIX amendment 157) stays None; an absent field (non-ISO) keeps its old default "".
+    #[serde(default = "some_empty_string")]
+    numeric: Option<String>,
     name: String,
     #[serde(default)]
     iso_name: Option<String>,
@@ -199,8 +200,9 @@ impl From<RawCountry> for Country {
 pub struct Currency {
     /// ISO 4217 alphabetic currency code (e.g., "USD").
     pub code: String,
-    /// ISO 4217 numeric currency code as a 3-digit string (e.g., "840").
-    pub numeric: String,
+    /// ISO 4217 numeric currency code as a 3-digit string (e.g., "840"). `None` where a primary source shows the code
+    /// had none (2.0.0: XFU, SIX amendment 157), as in Python, JavaScript and Go; `Some("")` for a non-ISO entry.
+    pub numeric: Option<String>,
     /// The registry's common English name of the currency (e.g., "Japanese Yen"); ISO's own name is `iso_name`.
     pub name: String,
     /// ISO's name for the code (v2.0.0): List One's CcyNm for an active code, the latest List Three row's for a
@@ -894,8 +896,9 @@ fn validate_entry(
 }
 
 /// Entry fields whose explicit null is kept through `drop_null_fields` (v2.0.0 B): for these, null (List One's X-codes:
-/// not stated) and absent (withdrawn and non-ISO entries: the old default, "" or false) mean different things.
-const NULL_IS_NOT_ABSENT: [&str; 2] = ["central_bank", "is_independent"];
+/// not stated) and absent (withdrawn and non-ISO entries: the old default, "" or false) mean different things. 2.0.0 C1
+/// adds `numeric`: null on XFU (SIX amendment 157 shows none), absent on non-ISO entries.
+const NULL_IS_NOT_ABSENT: [&str; 3] = ["central_bank", "is_independent", "numeric"];
 
 /// The contract treats a null optional entry field as absent. serde would reject `null` for a field typed as a
 /// plain `Vec`, so nulls are dropped from the entries before typed decoding (the other wrappers treat them as absent
@@ -1630,7 +1633,7 @@ mod tests {
         let reg = registry();
         let usd = reg.active("USD").expect("USD should exist");
         assert_eq!(usd.code, "USD");
-        assert_eq!(usd.numeric, "840");
+        assert_eq!(usd.numeric.as_deref(), Some("840"));
         assert_eq!(usd.minor_units, Some(2));
         assert_eq!(usd.name, "US Dollar");
         assert_eq!(usd.is_independent, Some(true));
@@ -2697,6 +2700,8 @@ mod adr0018_fields_fixture {
             origin.map_or(Value::Null, |o| json!(o.source)),
         );
         m.insert("iso_name".into(), s(&c.iso_name));
+        // 2.0.0 C1: None for XFU (SIX amendment 157), owner decision of 2026-12-08.
+        m.insert("numeric".into(), s(&c.numeric));
         m
     }
 

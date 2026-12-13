@@ -36,7 +36,7 @@ type xCodesGroup struct {
 // xCodeFields reads every field the fixture names, in JSON's types (a number is float64, a null is nil).
 func xCodeFields(c *Currency) map[string]interface{} {
 	out := map[string]interface{}{
-		"numeric": c.Numeric, "name": c.Name, "classification": str(c.Classification), "minor_units": nil,
+		"numeric": str(c.Numeric), "name": c.Name, "classification": str(c.Classification), "minor_units": nil,
 		"symbol": str(c.Symbol), "central_bank": str(c.CentralBank), "is_independent": nil,
 		"country_count": float64(len(c.Countries)), "iso_name": str(c.IsoName),
 	}

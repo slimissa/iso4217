@@ -76,7 +76,7 @@ fmt.Println(registry.Active("Usd") != nil)  // true
 jpy := registry.Active("JPY")
 
 fmt.Println(jpy.Code)         // "JPY"
-fmt.Println(jpy.Numeric)      // "392"
+fmt.Println(*jpy.Numeric)     // "392" (nil only on XFU)
 fmt.Println(jpy.Name)         // "Japanese Yen"
 fmt.Println(jpy.MinorUnits)   // 0  (no subdivision)
 fmt.Println(jpy.Symbol)       // "¥"
@@ -302,7 +302,7 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With Go
 | Field | Type | Description |
 |-------|------|-------------|
 | `.Code` | `string` | ISO 4217 alphabetic code |
-| `.Numeric` | `string` | ISO 4217 numeric code (3 digits) |
+| `.Numeric` | `*string` | ISO 4217 numeric code (3 digits); nil on XFU (SIX amendment 157 shows none; since 2.0.0), `""` on a non-ISO entry |
 | `.Name` | `string` | The registry's common English name (`Japanese Yen`) |
 | `.IsoName` | `*string` | ISO's name: List One's / List Three's CcyNm (`Yen`); nil for non-ISO entries (v2.0.0) |
 | `.MinorUnits` | `*int` | Decimal places (0, 2, 3, 8, 18); nil where no source gives it (AYM): the Checked conversions return `ErrUnknownMinorUnits` (v2.0.0) |
