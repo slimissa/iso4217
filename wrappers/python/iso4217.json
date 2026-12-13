@@ -7476,7 +7476,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": null,
-        "note": "Special settlement currency used by the BIS for international rail transport liabilities. Withdrawn from ISO 4217 in 2003. Withdrawn without a direct currency successor. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Numeric 955 is not in List Three; unsourced; candidate question to the ISO 4217 Maintenance Agency."
+        "note": "ISO List Three (SIX, published 2026-01-01) lists XFO once: entity \"ZZ01_Gold-Franc\", name \"Gold-Franc\", no numeric code, WthdrwlDt 2006-10. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Numeric 955 is not in List Three; unsourced; candidate question to the ISO 4217 Maintenance Agency."
       },
       {
         "code": "XFU",
