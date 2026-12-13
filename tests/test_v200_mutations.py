@@ -1,5 +1,6 @@
 """
-2.0.0 mutation sweep, sessions A1, A2, A3 (ADR 0018), B (List One's X-codes) and C0 (one breaking release): each fix has at
+2.0.0 mutation sweep, sessions A1, A2, A3 (ADR 0018), B (List One's X-codes), C0 (one breaking release) and C1 (the first
+legal-tender sourcing batch): each fix has at
 least one mutant, and every mutant is killed by the guard named for it. Until C0 this file was test_v1100_mutations.py, named
 for the release then planned (v1.10.0); the owner made it 2.0.0 on 2026-12-07.
 
@@ -14,7 +15,10 @@ and format(), d02 the classification values and IsFund, d03 the eight X-codes mo
 x_codes fixture group, d06 the exact List One parity, d07 iso_name, d08 verified_against, d09 the docs. C0 items ("one
 breaking release, said once, done once"): e01 manual runs of Version and Hygiene, e02 the offline checks, e03
 minor_units_source and the central-bank claim, e04 XFU's numeric and numeric_source, e05 XAD's amendment 179, e06 the
-removal of withdrawn_date from schema, data and tools, e07 from the exports, e08 from the wrappers, e09 the docs.
+removal of withdrawn_date from schema, data and tools, e07 from the exports, e08 from the wrappers, e09 the docs. C1 items
+("every day the registry states, an issuer stated first"): f01 XFU's null numeric in the four wrappers and the CLI, f02 XFU's
+minor unit and symbol, f03 XFO's note, f04 the minor-unit sources or deadlines of CUC, USS and ANG, f05 the legal-tender days
+of the 2002 euro changeover, f06 their conversion rates, f07 their minor-unit sources, f08 the docs.
 
 Kinds: "pytest" (a test file, optionally -k), "shell" (a command run from the copy's root), "go" (go test -run in
 wrappers/go) and "cargo" (cargo test --lib with a name filter in wrappers/rust). The machinery is the v1.9.6
@@ -632,6 +636,113 @@ MUTANTS += [
       DOCS_T, "export_shape"),
 ]
 
+# Session C1 (f01 to f08)
+C1_T = "tests/test_c1_sources.py"
+GO_COPY = "wrappers/go/iso4217.json"
+A158 = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf"
+XFU_MU = '        "iso_name": "UIC-Franc",\n        "minor_units": null,'
+IEP_SRC = "https://centralbank.ie/docs/default-source/consumer-hub-library/the-irish-pound-from-origins-to-emu.pdf?sfvrsn=2"
+DEM_SRC = "https://www.bundesbank.de/de/aufgaben/bargeld/haeufig-gestellte-fragen-faq-/haeufig-gestellte-fragen-zu-dm-muenzen"
+NLG_LTE = ('        "entity": "Netherlands",\n        "legal_tender_end": "2002-01-27",\n        "legal_tender_end_source": '
+           '"https://zoek.officielebekendmakingen.nl/stb-2001-652.pdf",\n        "recheck_date": null,')
+MCF_LTE = ('    "legal_tender_end": null,\n    "legal_tender_end_source": null,\n    "recheck_date": "2027-06-30",\n'
+           '    "replaced_by": "EUR",\n    "conversion_rate": 6.55957,')
+GRD_1478 = ("Council Regulation (EC) No 1478/2000 of 19 June 2000 (OJ L 167, 7.7.2000, p. 1), which inserts Greece's rate "
+            "into Article 1 of Council Regulation (EC) No 2866/98")
+
+MUTANTS += [
+    # f01: XFU's numeric is null in all four wrappers (owner decision of 2026-12-08), and the CLI sorts it.
+    M("F01-go-null-numeric-reads-empty", "f01", "Go reads XFU's null numeric as \"\" again",
+      [(GOW, 'Numeric:              raw.Numeric.orDefault(""),',
+        'Numeric:              optString{set: raw.Numeric.v != nil, v: raw.Numeric.v}.orDefault(""),')],
+      "TestADR0018FieldsFixture", kind="go"),
+    M("F02-rust-null-numeric-dropped", "f01", "the Rust loader drops XFU's null numeric and defaults it to \"\"",
+      [(RSW, 'const NULL_IS_NOT_ABSENT: [&str; 3] = ["central_bank", "is_independent", "numeric"];',
+        'const NULL_IS_NOT_ABSENT: [&str; 3] = ["central_bank", "is_independent", ""];')],
+      "adr0018_fields", kind="cargo"),
+    M("F03-js-null-numeric-reads-empty", "f01", "the JavaScript getter returns \"\" for XFU's null numeric again",
+      [(JSW, "    if (this._data.numeric === null) return null;\n", "")],
+      FIELDS_T, "javascript"),
+    M("F04-python-null-numeric-reads-empty", "f01", "the Python wrapper returns \"\" for XFU's null numeric",
+      [(PYW, 'return self._data.get("numeric", "")', 'return self._data.get("numeric") or ""')],
+      FIELDS_T, "TestPythonWrapper and test_fields"),
+    M("F05-cli-sort-raises-on-null", "f01", "list --sort numeric_code compares None with a string again",
+      [(CLI, '(c.numeric is None, c.numeric or "", c.code)', '(c.numeric, c.code)')],
+      CLI_T, "null_numeric_last"),
+    M("F06-fixture-numeric-unpinned", "f01", "the adr0018_fields group no longer reads numeric",
+      [(FIXTURE, '      "iso_name",\n      "numeric"\n    ],', '      "iso_name"\n    ],')],
+      FIELDS_T, "TestTheFixture"),
+    # f02: XFU has no minor unit and no symbol (SIX amendment 157).
+    M("F07-xfu-minor-unit-back", "f02", "XFU carries the unsourced minor unit 0 again",
+      [(REG, XFU_MU, XFU_MU.replace('"minor_units": null,', '"minor_units": 0,'))],
+      C1_T, "Xfu"),
+    M("F08-xfu-symbol-back", "f02", "XFU carries its code as a symbol again",
+      [(REG, f'"minor_units_source": "{A157}",\n        "symbol": null,', f'"minor_units_source": "{A157}",\n        "symbol": "XFU",')],
+      C1_T, "minor_units_and_symbol_are_null"),
+    M("F09-xfu-minor-unit-unsourced", "f02", "XFU's minor_units_source is null again",
+      [(REG, f'        "minor_units_source": "{A157}",', '        "minor_units_source": null,')],
+      C1_T, "cites_amendment_157"),
+    # f03: XFO's note says what List Three states.
+    M("F10-xfo-withdrawn-2003-again", "f03", "XFO's note says it was withdrawn in 2003 again",
+      [(REG, '"note": "ISO List Three (SIX, published 2026-01-01) lists XFO once',
+        '"note": "Withdrawn from ISO 4217 in 2003. ISO List Three (SIX, published 2026-01-01) lists XFO once')],
+      C1_T, "Xfo"),
+    # f04: CUC, USS, ANG: a minor-unit source or a deadline.
+    M("F11-cuc-deadline-lost", "f04", "CUC's unsourced minor unit has no recheck date",
+      [(REG, '"recheck_date": "2027-06-30",\n        "iso_withdrawn": {"text": "2021-06"',
+        '"recheck_date": null,\n        "iso_withdrawn": {"text": "2021-06"')],
+      C1_T, "recheck_date_is_null_only"),
+    M("F12-uss-minor-unit-unsourced", "f04", "USS's minor unit no longer cites amendment 158",
+      [(REG, f'"minor_units_source": "{A158}",', '"minor_units_source": null,')],
+      C1_T, "uss_cites_amendment_158"),
+    # f05: the legal-tender days of the 2002 euro changeover.
+    M("F13-dem-end-of-acceptance", "f05", "DEM's day is 28 February 2002, the end of acceptance, not of legal tender",
+      [(REG, '"legal_tender_end": "2001-12-31",', '"legal_tender_end": "2002-02-28",')],
+      C1_T, "each_day_and_source"),
+    M("F14-nlg-first-day-without", "f05", "NLG's day is 28 January 2002, the first day it was no longer legal tender",
+      [(REG, '"legal_tender_end": "2002-01-27",', '"legal_tender_end": "2002-01-28",')],
+      LTE_T, "sourced_day_is_kept"),
+    M("F15-frf-list-threes-month-end", "f05", "FRF's day is 2002-03-31, the end of List Three's month, with the decree kept",
+      [(REG, '"legal_tender_end": "2002-02-17",', '"legal_tender_end": "2002-03-31",')],
+      C1_T, "each_day_and_source"),
+    M("F16-mcf-gets-the-francs-day", "f05", "MCF is given the French franc's day and decree",
+      [(REG, MCF_LTE, MCF_LTE.replace('"legal_tender_end": null,\n    "legal_tender_end_source": null,',
+                                      f'"legal_tender_end": "2002-02-17",\n    "legal_tender_end_source": "{FRF_SRC}",'))],
+      C1_T, "monaco"),
+    M("F17-iep-source-iso-org", "f05", "IEP's day cites iso.org",
+      [(REG, f'"legal_tender_end_source": "{IEP_SRC}",', '"legal_tender_end_source": "https://www.iso.org/obp/ui/#iso:code:4217:IEP",')],
+      LTE_T, "iso_org"),
+    M("F18-csv-not-regenerated", "f05", "the CSV still has DEM's day null",
+      [("iso4217.csv", f",2001-12-31,{DEM_SRC},", ",,,")],
+      "python3 tools/export_csv.py --check", kind="shell"),
+    # f06: the conversion rates of Council Regulation (EC) No 2866/98.
+    M("F19-itl-rate-truncated", "f06", "ITL's rate is 1936.2, not Article 1's 1 936,27",
+      [(REG, '"conversion_rate": 1936.27,', '"conversion_rate": 1936.2,')],
+      C1_T, "each_rate_is_article_1s_exactly"),
+    M("F20-grd-regulation-uncited", "f06", "GRD's note cites 2866/98 alone, not the regulation that inserted Greece",
+      [(REG, GRD_1478, "Council Regulation (EC) No 2866/98")],
+      C1_T, "each_note_cites_the_regulation"),
+    # f07: the minor-unit sources of the euro legacy currencies.
+    M("F21-nlg-deadline-kept", "f07", "NLG keeps a recheck date though its day and minor unit are both sourced",
+      [(REG, NLG_LTE, NLG_LTE.replace('"recheck_date": null,', '"recheck_date": "2027-06-30",'))],
+      C1_T, "recheck_date_is_null_only"),
+    M("F22-dem-minor-unit-from-a-lead", "f07", "DEM's minor unit cites Wikipedia, a lead and not a source",
+      [(REG, '        "minor_units_source": null,\n        "symbol": "DM",',
+        '        "minor_units_source": "https://en.wikipedia.org/wiki/Deutsche_Mark",\n        "symbol": "DM",')],
+      C1_T, "ten_others"),
+    M("F23-go-copy-not-synced", "f07", "the Go wrapper's copy still has XFU's minor unit 0",
+      [(GO_COPY, XFU_MU, XFU_MU.replace('"minor_units": null,', '"minor_units": 0,'))],
+      "python3 tools/sync_wrappers.py --check", kind="shell"),
+    # f08: the docs.
+    M("F24-readme-count-stale", "f08", "the README still says 3 sourced days",
+      [("README.md", "`legal_tender_end` (a sourced day on 15, null on 114)", "`legal_tender_end` (a sourced day on 3, null on 126)")],
+      C1_T, "readme_counts"),
+    M("F25-provenance-ecb-again", "f08", "PROVENANCE calls 2866/98 the ECB's again",
+      [("docs/PROVENANCE.md", "| Eurozone irrevocable conversion rates | Council Regulation (EC) No 2866/98, Article 1,",
+        "| Eurozone irrevocable conversion rates | ECB Council Regulation (EC) No 2866/98, Article 1,")],
+      C1_T, "provenance_claims"),
+]
+
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
 A07_ID = "A07-region-export-not-regenerated"
 
@@ -712,7 +823,9 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     a3 = {f"c{n:02d}" for n in range(1, 9)}  # patches 01 to 08 of session A3
     b = {f"d{n:02d}" for n in range(1, 10)}  # patches 01 to 09 of session B
     c0 = {f"e{n:02d}" for n in range(1, 10)}  # patches 01 to 09 of session C0
-    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0, "every A1, A2, A3, B and C0 item that changed something needs a mutant"
+    c1 = {f"f{n:02d}" for n in range(1, 9)}  # patches 01 to 08 of session C1
+    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1, (
+        "every A1, A2, A3, B, C0 and C1 item that changed something needs a mutant")
 
 
 def test_every_target_file_exists():
