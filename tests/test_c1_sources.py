@@ -7,6 +7,7 @@ Each value C1 sets names the document that states it; each value it removes had 
   03  XFO: the note says what List Three states, and nothing no primary source supports.
   04  CUC, USS, ANG: a minor-unit source (USS: amendment 158's row) or a deadline (CUC, ANG: S3 and S5 state none).
   05  The 2002 euro changeover: the last legal-tender day of the twelve, each from its issuer, its gazette or the ECB.
+  06  Their conversion rates: Article 1 of Council Regulation (EC) No 2866/98 (GRD: as inserted by No 1478/2000).
 
 recheck_date (owner decision P4): null only when legal_tender_end and minor_units_source are both sourced.
 """
@@ -180,3 +181,35 @@ class TestTheEuroChangeoverDays:
         # MCF (historical_non_iso): no allowed source states Monaco's day; it is not derived from the French franc's.
         mcf = HISTORICAL["MCF"]
         assert (mcf["legal_tender_end"], mcf["legal_tender_end_source"], mcf["recheck_date"]) == (None, None, RECHECK)
+
+
+# --- 06: the irrevocable rates (brief, Part 2, B3) ---------------------------------------------------------------------
+
+# Article 1 as EUR-Lex prints it: OJ L 359, 31.12.1998, p. 1 (https://eur-lex.europa.eu/eli/reg/1998/2866/oj/eng); GRD
+# inserted by Council Regulation (EC) No 1478/2000, OJ L 167, 7.7.2000, p. 1 (https://eur-lex.europa.eu/eli/reg/2000/1478/oj/eng).
+ARTICLE_1 = {
+    "BEF": "40,3399", "DEM": "1,95583", "ESP": "166,386", "FRF": "6,55957", "IEP": "0,787564", "ITL": "1 936,27",
+    "LUF": "40,3399", "NLG": "2,20371", "ATS": "13,7603", "PTE": "200,482", "FIM": "5,94573", "GRD": "340,750",
+}
+
+
+class TestTheEuroConversionRates:
+    def test_each_rate_is_article_1s_exactly(self):
+        from decimal import Decimal
+
+        for code, printed in ARTICLE_1.items():
+            want = Decimal(printed.replace(" ", "").replace(",", "."))
+            assert Decimal(repr(WITHDRAWN[code]["conversion_rate"])) == want, code
+
+    def test_the_direction_is_units_of_this_currency_per_euro(self):
+        # The schema's direction, the same as CUC's sourced rate: 24 CUP per CUC, so 1/24 CUC per CUP.
+        assert WITHDRAWN["CUC"]["conversion_rate"] == 1 / 24
+        assert all(WITHDRAWN[c]["replaced_by"] == "EUR" and WITHDRAWN[c]["conversion_rate"] > 0.5 for c in ARTICLE_1)
+
+    def test_each_note_cites_the_regulation(self):
+        for code, printed in ARTICLE_1.items():
+            note = WITHDRAWN[code]["note"]
+            assert "Council Regulation (EC) No 2866/98" in note, code
+            assert f"fixes 1 euro at {printed};" in note, code
+            assert ("Council Regulation (EC) No 1478/2000" in note) == (code == "GRD"), code
+            assert "ECB Council Regulation" not in note, code
