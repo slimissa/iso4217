@@ -19,7 +19,8 @@ The threshold is a suggestion, not a fact. Override it with
 --threshold when a stricter or looser policy is warranted.
 
 v2.0.0 (ADR 0018): it also reads every `recheck_date` (withdrawn and historical_non_iso records whose legal-tender day
-has no issuer source yet) and fails the day after one has passed, so a sourcing deadline cannot lapse silently.
+has no issuer source yet, or, since 2.0.0 C1, whose minor unit has none) and fails the day after one has passed, so a
+sourcing deadline cannot lapse silently.
 
 Exit codes:
     0  meta.updated is within threshold and no recheck_date has passed
@@ -247,8 +248,8 @@ def main(argv: Optional[list[str]] = None) -> int:
 
     overdue = overdue_rechecks(args.root, today)
     for code, when in overdue:
-        print(f"FAIL: {code}: recheck_date {when} has passed; source its legal-tender day or set a new recheck date "
-              f"(ADR 0018)", file=sys.stderr)
+        print(f"FAIL: {code}: recheck_date {when} has passed; source its legal-tender day or its minor unit, or set a "
+              f"new recheck date (ADR 0018; 2.0.0 C1, owner decision P4)", file=sys.stderr)
 
     if future or stale or overdue:
         return EXIT_STALE

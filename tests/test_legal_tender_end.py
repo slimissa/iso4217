@@ -10,8 +10,9 @@ or a SIX amendment, per ADR 0018's source table):
   ANG 2025-06-30  Centrale Bank van Curaçao en Sint Maarten: "you can make cash payments in NAf until June 30, 2025."
 
 Every other withdrawn record: legal_tender_end null, legal_tender_end_source null, recheck_date 2027-06-30 (the sourcing
-batches' deadline). withdrawn_date, its deprecated alias, is removed in 2.0.0 (owner decision O2): consumers read
-legal_tender_end.
+batches' deadline). A sourced day keeps that recheck date while its minor unit has no source (2.0.0 C1, owner decision
+P4: CUC, ANG); USS has both, so its recheck_date is null. withdrawn_date, its deprecated alias, is removed in 2.0.0
+(owner decision O2): consumers read legal_tender_end.
 """
 from __future__ import annotations
 
@@ -35,7 +36,8 @@ RECHECK = "2027-06-30"
 def test_a_sourced_day_is_kept_with_its_source(code):
     rec = WITHDRAWN[code]
     day, source = SOURCED[code]
-    assert (rec["legal_tender_end"], rec["legal_tender_end_source"], rec["recheck_date"]) == (day, source, None)
+    recheck = None if rec["minor_units_source"] is not None else RECHECK  # 2.0.0 C1, owner decision P4
+    assert (rec["legal_tender_end"], rec["legal_tender_end_source"], rec["recheck_date"]) == (day, source, recheck)
 
 
 def test_cucs_day_cites_amendment_178_and_its_rate_the_gaceta():

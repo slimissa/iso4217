@@ -150,7 +150,11 @@ class TestTheNullCases:
     @pytest.mark.parametrize("fmt", sorted(ALL))
     def test_a_sourced_day_and_its_rate_survive(self, fmt):
         cuc = BY_CODE[fmt]["CUC"]
-        assert (cuc["legal_tender_end"], cuc["recheck_date"]) == ("2021-06-30", None)
+        # 2.0.0 C1 (owner decision P4): CUC's minor unit has no source yet, so it keeps a recheck date beside its day;
+        # USS has both, so its recheck_date is null.
+        assert (cuc["legal_tender_end"], cuc["recheck_date"]) == ("2021-06-30", "2027-06-30")
+        uss = BY_CODE[fmt]["USS"]
+        assert (uss["legal_tender_end"], uss["recheck_date"]) == ("2014-03-28", None)
         assert "withdrawn_date" not in cuc  # 2.0.0: the column is gone from every format; read legal_tender_end
         assert cuc["legal_tender_end_source"].endswith("dl-currency-iso-amendment-178.pdf")
         assert cuc["conversion_rate"] == 1 / 24  # bit-exact: repr() in text formats, float64 in Parquet

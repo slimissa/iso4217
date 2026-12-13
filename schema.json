@@ -633,7 +633,7 @@
             {"type": "null"},
             {"type": "string", "format": "date", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"}
           ],
-          "description": "ADR 0018: when to look again for an issuer source while legal_tender_end is null. A required key since schema 1.6.0; the value may be null."
+          "description": "ADR 0018: when to look again for an issuer source while legal_tender_end is null; since 2.0.0 C1 (owner decision P4), also while minor_units_source is null. Null only when both are sourced. A required key since schema 1.6.0; the value may be null."
         }
       },
       "if": {

@@ -7378,7 +7378,7 @@
         "entity": "Cuba",
         "legal_tender_end": "2021-06-30",
         "legal_tender_end_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl-currency-iso-amendment-178.pdf",
-        "recheck_date": null,
+        "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "2021-06", "from": "2021-06", "to": "2021-06", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "CUBA", "numeric": "931", "text": "2021-06"}
@@ -7395,7 +7395,7 @@
         "name": "US Dollar (same day)",
         "iso_name": "US Dollar (Same day)",
         "minor_units": 2,
-        "minor_units_source": null,
+        "minor_units_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf",
         "symbol": "USS",
         "entity": "United States",
         "legal_tender_end": "2014-03-28",
@@ -7407,7 +7407,7 @@
         ],
         "replaced_by": "USD",
         "conversion_rate": 1.0,
-        "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2014-03. ISO 4217 amendment 158 (SIX, 28 March 2014), with immediate effect, removed USS 998 from Tables A.1 and A.2 and added it to Table A.3: \"The US Dollar (Same day) is no longer in use and therefore will be removed from the ISO 4217 lists.\" USS was a funds code for same-day settlement of the US dollar, not a separate currency: one USS was one USD, so conversion_rate is 1.0, as for the funds codes BEC, BEL, LUC, LUL, ESA and ESB, whose rate is their currency's."
+        "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2014-03. ISO 4217 amendment 158 (SIX, 28 March 2014), with immediate effect, removed USS 998 from Tables A.1 and A.2 and added it to Table A.3: \"The US Dollar (Same day) is no longer in use and therefore will be removed from the ISO 4217 lists.\" USS was a funds code for same-day settlement of the US dollar, not a separate currency: one USS was one USD, so conversion_rate is 1.0, as for the funds codes BEC, BEL, LUC, LUL, ESA and ESB, whose rate is their currency's. Minor unit (2.0.0 C1): amendment 158's row reads \"UNITED STATES  US Dollar (Same day)  USS  998  2\", minor unit 2; minor_units_source names it."
       },
       {
         "code": "ANG",
@@ -7422,7 +7422,7 @@
         "entity": "Curaçao and Sint Maarten",
         "legal_tender_end": "2025-06-30",
         "legal_tender_end_source": "https://www.caribbean-guilder.com/faq",
-        "recheck_date": null,
+        "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "2025-03", "from": "2025-03", "to": "2025-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "CURAÇAO", "numeric": "532", "text": "2025-03"},

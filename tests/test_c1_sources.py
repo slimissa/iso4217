@@ -5,6 +5,9 @@ Each value C1 sets names the document that states it; each value it removes had 
 
   02  XFU: no minor unit and no symbol, per SIX ISO 4217 amendment 157 (its row: "ZZ05_UIC-Franc  UIC-Franc  ---  ---").
   03  XFO: the note says what List Three states, and nothing no primary source supports.
+  04  CUC, USS, ANG: a minor-unit source (USS: amendment 158's row) or a deadline (CUC, ANG: S3 and S5 state none).
+
+recheck_date (owner decision P4): null only when legal_tender_end and minor_units_source are both sourced.
 """
 
 from __future__ import annotations
@@ -19,6 +22,8 @@ HISTORICAL = {r["code"]: r for r in REGISTRY["historical_non_iso"]}
 
 SIX = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/"
 A157 = SIX + "dl_currency_iso_amendment_157.pdf"
+A158 = SIX + "dl_currency_iso_amendment_158.pdf"
+RECHECK = "2027-06-30"
 LIST_THREE = json.loads((ROOT / "tests" / "fixtures" / "six_list_three_facts.json").read_text(encoding="utf-8"))
 
 
@@ -80,3 +85,28 @@ class TestXfoNoteIsListThrees:
         note = WITHDRAWN["XFO"]["note"]
         assert "conversion_rate is null (ADR 0018: no placeholder rates)" in note
         assert "Numeric 955 is not in List Three; unsourced; candidate question to the ISO 4217 Maintenance Agency." in note
+
+
+# --- 04: CUC, USS, ANG (owner decision P4 of 2026-12-08) --------------------------------------------------------------
+
+class TestMinorUnitSourcesOrDeadlines:
+    def test_uss_cites_amendment_158_whose_row_states_the_minor_unit(self):
+        uss = WITHDRAWN["USS"]
+        assert (uss["minor_units"], uss["minor_units_source"], uss["recheck_date"]) == (2, A158, None)
+        assert 'amendment 158\'s row reads "UNITED STATES  US Dollar (Same day)  USS  998  2", minor unit 2' in uss["note"]
+
+    def test_cuc_and_ang_have_none_and_a_deadline(self):
+        # S3 (the Gaceta, Resolución 177/2020) and S5 (the CBCS FAQ) state no subdivision of CUC or of ANG; S5's
+        # "cents" are the Caribbean guilder's (XCG).
+        for code in ("CUC", "ANG"):
+            r = WITHDRAWN[code]
+            assert (r["minor_units_source"], r["recheck_date"]) == (None, RECHECK), code
+            assert r["legal_tender_end"] is not None, code  # their day stays sourced
+
+
+def test_recheck_date_is_null_only_when_the_day_and_the_minor_unit_are_both_sourced():
+    for r in list(WITHDRAWN.values()) + list(HISTORICAL.values()):
+        sourced = r["legal_tender_end"] is not None and r["minor_units_source"] is not None
+        assert (r["recheck_date"] is None) == sourced, r["code"]
+        if not sourced:
+            assert r["recheck_date"] == RECHECK, r["code"]

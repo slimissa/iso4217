@@ -1805,7 +1805,7 @@
           "conversion_rate": 0.041666666666666664,
           "legal_tender_end": "2021-06-30",
           "legal_tender_end_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl-currency-iso-amendment-178.pdf",
-          "recheck_date": null,
+          "recheck_date": "2027-06-30",
           "iso_withdrawn_text": "2021-06",
           "iso_withdrawn_to": "2021-06",
           "code_lifetime_to": "2021-06",
