@@ -4996,7 +4996,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 30.126,
-        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Slovakia (since 1 January 2009)\", section \"Key changeover dates at a glance\": \"16 January 2009: Last day on which Slovak koruna banknotes and coins will be legal tender\". The page adds: \"From 17 January 2009 only euro banknotes and coins can be used for cash payments in Slovakia\"."
+        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Slovakia (since 1 January 2009)\", section \"Key changeover dates at a glance\": \"16 January 2009: Last day on which Slovak koruna banknotes and coins will be legal tender\". The page adds: \"From 17 January 2009 only euro banknotes and coins can be used for cash payments in Slovakia\". Conversion rate (2.0.0 C2): Council Regulation (EC) No 694/2008 of 8 July 2008 (OJ L 195, 24.7.2008), which the Národná banka Slovenska's text of the Act on the Introduction of the Euro cites (footnote 6), fixes the rate; the ECB states it as \"€1 = SKK 30.1260\" (its text of the regulation was not read in this session); conversion_rate is that rate, units of this currency per euro."
       },
       {
         "code": "EEK",
@@ -5018,7 +5018,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 15.6466,
-        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Estonia (since 1 January 2011)\": \"The kroon will cease to be legal tender from 15 January 2011.\"; section \"Key changeover dates at a glance\": \"14 January 2011: End of the dual circulation period\" and \"15 January 2011: Euro banknotes and coins become the sole legal tender.\" The last day is 14 January 2011."
+        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Estonia (since 1 January 2011)\": \"The kroon will cease to be legal tender from 15 January 2011.\"; section \"Key changeover dates at a glance\": \"14 January 2011: End of the dual circulation period\" and \"15 January 2011: Euro banknotes and coins become the sole legal tender.\" The last day is 14 January 2011. Conversion rate (2.0.0 C2): Council Regulation (EU) No 671/2010 of 13 July 2010 (OJ L 196, 28.7.2010, p. 4), Article 1, inserts into Article 1 of Council Regulation (EC) No 2866/98 the line fixing 1 euro at 15,6466; conversion_rate is that rate, units of this currency per euro."
       },
       {
         "code": "LVL",
@@ -5040,7 +5040,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 0.702804,
-        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Latvia (since 1 January 2014)\": \"Following a two-week period when both currencies were in circulation, the lats ceased to be legal tender on 15 January 2014.\"; its timeline: \"15 January 2014: Euro banknotes and coins become sole legal tender.\" 15 January is the first day without; the last day is 14 January 2014."
+        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Latvia (since 1 January 2014)\": \"Following a two-week period when both currencies were in circulation, the lats ceased to be legal tender on 15 January 2014.\"; its timeline: \"15 January 2014: Euro banknotes and coins become sole legal tender.\" 15 January is the first day without; the last day is 14 January 2014. Conversion rate (2.0.0 C2): Council Regulation (EU) No 870/2013 of 9 July 2013 (OJ L 243, 12.9.2013, p. 1), Article 1, inserts into Article 1 of Council Regulation (EC) No 2866/98 the line fixing 1 euro at 0,702804; conversion_rate is that rate, units of this currency per euro."
       },
       {
         "code": "LTL",
@@ -5062,7 +5062,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 3.4528,
-        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Lithuania (since 1 January 2015)\", section \"Key changeover dates at a glance\": \"16/01/2015: Euro banknotes and coins become sole legal tender.\"; under 01/01/2015: \"For two weeks, to smooth the transition, both currencies - litas and euro - are in circulation and can be used for payments.\" The last day is 15 January 2015."
+        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Lithuania (since 1 January 2015)\", section \"Key changeover dates at a glance\": \"16/01/2015: Euro banknotes and coins become sole legal tender.\"; under 01/01/2015: \"For two weeks, to smooth the transition, both currencies - litas and euro - are in circulation and can be used for payments.\" The last day is 15 January 2015. Conversion rate (2.0.0 C2): Council Regulation (EU) No 851/2014 of 23 July 2014 (OJ L 233, 6.8.2014, p. 21), Article 1, inserts into Article 1 of Council Regulation (EC) No 2866/98 the line fixing 1 euro at 3,45280; conversion_rate is that rate, units of this currency per euro."
       },
       {
         "code": "HRK",
@@ -5085,7 +5085,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 7.5345,
-        "note": "Legal tender (2.0.0 C2): Odluka o objavi uvođenja eura kao službene valute u Republici Hrvatskoj (Narodne novine 85/2022), point II: \"Razdoblje dvojnog optjecaja je razdoblje od 1. siječnja 2023. u 00:00 sati do 14. siječnja 2023. u 24:00 sata.\" The Zakon o uvođenju eura kao službene valute u Republici Hrvatskoj (Narodne novine 57/2022), Article 3, point 8, defines dual circulation as circulation in which \"kuna i euro\" are used \"kao zakonsko sredstvo plaćanja\". The last day is 14 January 2023."
+        "note": "Legal tender (2.0.0 C2): Odluka o objavi uvođenja eura kao službene valute u Republici Hrvatskoj (Narodne novine 85/2022), point II: \"Razdoblje dvojnog optjecaja je razdoblje od 1. siječnja 2023. u 00:00 sati do 14. siječnja 2023. u 24:00 sata.\" The Zakon o uvođenju eura kao službene valute u Republici Hrvatskoj (Narodne novine 57/2022), Article 3, point 8, defines dual circulation as circulation in which \"kuna i euro\" are used \"kao zakonsko sredstvo plaćanja\". The last day is 14 January 2023. Conversion rate (2.0.0 C2): Council Regulation (EU) 2022/1208 of 12 July 2022 (OJ L 187, 14.7.2022), cited in the preamble of Narodne novine 85/2022, whose point II reads \"Fiksni tečaj konverzije određen je na 7,53450 kuna za jedan euro.\" (the regulation's own text was not read in this session); conversion_rate is that rate, units of this currency per euro."
       },
       {
         "code": "BGN",
@@ -5107,7 +5107,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 1.95583,
-        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Bulgaria\", section \"Key changeover milestones for Bulgaria at a glance\": \"1 February 2026: Euro banknotes and coins become the sole legal tender.\" The Law on the Introduction of the Euro in the Republic of Bulgaria (Darzhaven vestnik No 70 of 20 August 2024), Article 24, in the text the Bulgarian National Bank publishes (p. 6): for one month from the introduction of the euro \"банкнотите и монетите в левове продължават да бъдат законно платежно средство\". The last day is 31 January 2026."
+        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Bulgaria\", section \"Key changeover milestones for Bulgaria at a glance\": \"1 February 2026: Euro banknotes and coins become the sole legal tender.\" The Law on the Introduction of the Euro in the Republic of Bulgaria (Darzhaven vestnik No 70 of 20 August 2024), Article 24, in the text the Bulgarian National Bank publishes (p. 6): for one month from the introduction of the euro \"банкнотите и монетите в левове продължават да бъдат законно платежно средство\". The last day is 31 January 2026. Conversion rate (2.0.0 C2): Council Regulation (EU) 2025/1409 of 8 July 2025 (OJ L, 2025/1409, 14.7.2025), Article 1, inserts into Article 1 of Council Regulation (EC) No 2866/98 the line fixing 1 euro at 1,95583; conversion_rate is that rate, units of this currency per euro."
       },
       {
         "code": "CYP",
@@ -5129,7 +5129,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 0.585274,
-        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Cyprus (since 1 January 2008)\", section \"Key changeover dates at a glance\": \"31 January 2008: Last day on which Cyprus pound banknotes and coins will be legal tender\"."
+        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Cyprus (since 1 January 2008)\", section \"Key changeover dates at a glance\": \"31 January 2008: Last day on which Cyprus pound banknotes and coins will be legal tender\". Conversion rate (2.0.0 C2): Council Regulation (EC) No 1135/2007 of 10 July 2007 (OJ L 256, 2.10.2007, p. 2), Article 1, inserts into Article 1 of Council Regulation (EC) No 2866/98 the line fixing 1 euro at 0,585274; conversion_rate is that rate, units of this currency per euro."
       },
       {
         "code": "MTL",
@@ -5151,7 +5151,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 0.4293,
-        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Malta (since 1 January 2008)\", section \"Key changeover dates at a glance\": \"31 January 2008: Last day on which Maltese lira banknotes and coins will be legal tender\". The Central Bank of Malta (news release of 29 January 2018) says the same of its Fifth Series banknotes, \"which ceased to be legal tender after 31 January 2008\"."
+        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Malta (since 1 January 2008)\", section \"Key changeover dates at a glance\": \"31 January 2008: Last day on which Maltese lira banknotes and coins will be legal tender\". The Central Bank of Malta (news release of 29 January 2018) says the same of its Fifth Series banknotes, \"which ceased to be legal tender after 31 January 2008\". Conversion rate (2.0.0 C2): Council Regulation (EC) No 1134/2007 of 10 July 2007 (OJ L 256, 2.10.2007, p. 1), Article 1, inserts into Article 1 of Council Regulation (EC) No 2866/98 the line fixing 1 euro at 0,429300; conversion_rate is that rate, units of this currency per euro."
       },
       {
         "code": "SIT",
@@ -5173,7 +5173,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 239.64,
-        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Slovenia (2007)\", section \"Key changeover dates at a glance\": \"14 January 2007: Last day on which tolar banknotes and coins were legal tender\". The page adds: \"Since 15 January 2007, only euro banknotes and coins can be used for payments in Slovenia.\""
+        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Slovenia (2007)\", section \"Key changeover dates at a glance\": \"14 January 2007: Last day on which tolar banknotes and coins were legal tender\". The page adds: \"Since 15 January 2007, only euro banknotes and coins can be used for payments in Slovenia.\" Conversion rate (2.0.0 C2): Council Regulation (EC) No 1086/2006 of 11 July 2006 (OJ L 195, 15.7.2006, p. 1), Article 1, inserts into Article 1 of Council Regulation (EC) No 2866/98 the line fixing 1 euro at 239,640; conversion_rate is that rate, units of this currency per euro."
       },
       {
         "code": "ROL",

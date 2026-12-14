@@ -10,6 +10,7 @@ One section per patch (patch 01, the toolchain pins, is tests/test_ci_toolchain_
       now names the page or section, and LUF quotes both Luxembourg statements.
   05  The 2007-2026 euro adopters (SIT, CYP, MTL, SKK, EEK, LVL, LTL, HRK, BGN): the last legal-tender day, each from
       the ECB or, for HRK, the Narodne novine; each note quotes it.
+  06  Their conversion rates: each equals Article 1 of the Council Regulation that fixed it; no value changes.
 """
 
 from __future__ import annotations
@@ -230,3 +231,49 @@ class TestTheLaterAdoptersDays:
     def test_no_source_is_iso_org_or_an_aggregator(self):
         for code, (_d, url, _q) in ADOPTERS.items():
             assert "iso.org" not in url and "wikipedia" not in url, code
+
+
+# --- 06: their conversion rates, from the Council Regulation that fixed each (brief, Part 2, B3) ----------------------
+
+from decimal import Decimal  # noqa: E402
+
+REGULATIONS = {
+    # code: (regulation as cited, OJ reference, the rate as the regulation prints it)
+    "SIT": ("Council Regulation (EC) No 1086/2006 of 11 July 2006", "OJ L 195, 15.7.2006, p. 1", "239,640"),
+    "CYP": ("Council Regulation (EC) No 1135/2007 of 10 July 2007", "OJ L 256, 2.10.2007, p. 2", "0,585274"),
+    "MTL": ("Council Regulation (EC) No 1134/2007 of 10 July 2007", "OJ L 256, 2.10.2007, p. 1", "0,429300"),
+    "SKK": ("Council Regulation (EC) No 694/2008 of 8 July 2008", "OJ L 195, 24.7.2008", "30,1260"),
+    "EEK": ("Council Regulation (EU) No 671/2010 of 13 July 2010", "OJ L 196, 28.7.2010, p. 4", "15,6466"),
+    "LVL": ("Council Regulation (EU) No 870/2013 of 9 July 2013", "OJ L 243, 12.9.2013, p. 1", "0,702804"),
+    "LTL": ("Council Regulation (EU) No 851/2014 of 23 July 2014", "OJ L 233, 6.8.2014, p. 21", "3,45280"),
+    "HRK": ("Council Regulation (EU) 2022/1208 of 12 July 2022", "OJ L 187, 14.7.2022", "7,53450"),
+    "BGN": ("Council Regulation (EU) 2025/1409 of 8 July 2025", "OJ L, 2025/1409, 14.7.2025", "1,95583"),
+}
+
+
+class TestTheLaterAdoptersRates:
+    @pytest.mark.parametrize("code", sorted(REGULATIONS))
+    def test_each_rate_is_the_regulations_exactly(self, code):
+        printed = REGULATIONS[code][2]
+        assert Decimal(repr(WITHDRAWN[code]["conversion_rate"])) == Decimal(printed.replace(",", "."))
+
+    @pytest.mark.parametrize("code", sorted(REGULATIONS))
+    def test_each_note_cites_the_regulation(self, code):
+        reg, oj, printed = REGULATIONS[code]
+        note = WITHDRAWN[code]["note"]
+        assert f"Conversion rate (2.0.0 C2): {reg} ({oj})" in note
+        tail = note.split("Conversion rate (2.0.0 C2): ", 1)[1]
+        assert printed in tail or printed.replace(",", ".") in tail  # SKK quotes the ECB's "30.1260"
+        assert "units of this currency per euro." in note
+        assert "ECB Council Regulation" not in note
+
+    def test_the_rate_comes_after_the_day(self):
+        for code in REGULATIONS:
+            note = WITHDRAWN[code]["note"]
+            assert note.index("Legal tender (2.0.0 C2)") < note.index("Conversion rate (2.0.0 C2)"), code
+
+    def test_two_regulations_were_cited_through_national_texts(self):
+        # SKK and HRK: the regulation is named by the NBS's text of the Slovak Euro Act and by Narodne novine 85/2022;
+        # its OJ text was not read in this session, and the note says so.
+        for code in ("SKK", "HRK"):
+            assert "was not read in this session" in WITHDRAWN[code]["note"], code
