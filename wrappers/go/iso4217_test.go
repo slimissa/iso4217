@@ -238,10 +238,11 @@ func TestBGNWithdrawn(t *testing.T) {
 	if bgn.ConversionRate == nil || *bgn.ConversionRate != 1.95583 {
 		t.Errorf("BGN ConversionRate = %v, want 1.95583", bgn.ConversionRate)
 	}
-	// v2.0.0 (ADR 0018): legal_tender_end is null until the Bulgarian National Bank's document gives the lev's last
-	// legal-tender day; 2026-01-01 was the changeover day. (2.0.0 removed its alias WithdrawnDate.)
-	if bgn.LegalTenderEnd != nil {
-		t.Errorf("BGN LegalTenderEnd = %q, want nil (no issuer source yet)", *bgn.LegalTenderEnd)
+	// v2.0.0 (ADR 0018): 2026-01-01 was the changeover day, not the lev's last legal-tender day. 2.0.0 C2 sources it:
+	// 31 January 2026, the end of the one-month dual circulation (ECB; Law on the Introduction of the Euro, Article 24).
+	// (2.0.0 removed its alias WithdrawnDate.)
+	if bgn.LegalTenderEnd == nil || *bgn.LegalTenderEnd != "2026-01-31" {
+		t.Errorf("BGN LegalTenderEnd = %v, want 2026-01-31", bgn.LegalTenderEnd)
 	}
 }
 

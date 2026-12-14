@@ -322,12 +322,12 @@ Non-ISO fields vary by type; [`schema.json`](./schema.json) is the authority.
 |-------|-------|-------|
 | Active ISO currencies | 178 | 154 circulating, 10 fund, 1 indexation, 4 precious_metal, 3 supranational_unit, 4 bond_market_unit, 1 testing, 1 no_currency |
 | Pegged active currencies | 43 | 41 single-anchor (all with a numeric `peg_rate`), 1 basket (MAD), 1 undisclosed (KWD) |
-| Withdrawn ISO currencies | 129 | Every one has `replaced_by` (null only for AYM, which List Three gives none), `iso_withdrawn`, `legal_tender_end` (a sourced day on 15, null on 114) and `code_lifetime.to` |
+| Withdrawn ISO currencies | 129 | Every one has `replaced_by` (null only for AYM, which List Three gives none), `iso_withdrawn`, `legal_tender_end` (a sourced day on 24, null on 105) and `code_lifetime.to` |
 | Cryptocurrencies | 7 | Selected from the top 10 by market cap |
 | Stablecoins | 6 | Selected from the top stablecoins by market cap |
 | Special purpose | 1 | CNH, the offshore renminbi (the IMF, AfDB, SUCRE and Arab Monetary Fund units are active ISO codes since v2.0.0) |
 
-**Sourcing progress** (ADR 0018; one batch per session C): the last legal-tender day is sourced on 15 of the 129 withdrawn records (CUC, USS and ANG; since 2.0.0 C1 the twelve currencies of the 2002 euro changeover: ATS, BEF, DEM, ESP, FIM, FRF, GRD, IEP, ITL, LUF, NLG, PTE) and on none of the 6 `historical_non_iso` records; 120 of the 135 are null, each with `recheck_date` 2027-06-30. The minor unit is sourced on 4 of the 135.
+**Sourcing progress** (ADR 0018; one batch per session C): the last legal-tender day is sourced on 24 of the 129 withdrawn records (CUC, USS and ANG; since 2.0.0 C1 the twelve currencies of the 2002 euro changeover: ATS, BEF, DEM, ESP, FIM, FRF, GRD, IEP, ITL, LUF, NLG, PTE; since 2.0.0 C2 the nine later euro adopters: SIT, CYP, MTL, SKK, EEK, LVL, LTL, HRK, BGN) and on none of the 6 `historical_non_iso` records; 111 of the 135 are null, each with `recheck_date` 2027-06-30. The minor unit is sourced on 4 of the 135.
 
 The non-ISO counts are inclusive: BTC and ETH are among the seven cryptocurrencies, not excluded from them. The selection rule is documented in the CHANGELOG entries for v1.4.0, which record which entries were excluded and why.
 

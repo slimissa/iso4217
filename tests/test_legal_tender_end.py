@@ -49,6 +49,19 @@ SOURCED.update({
     "NLG": ("2002-01-27", "https://zoek.officielebekendmakingen.nl/stb-2001-652.pdf"),
     "PTE": ("2002-02-28", "https://www.bportugal.pt/sites/default/files/anexos/pdf-boletim/boletim_notas_e_moedas_2021_0.pdf"),
 })
+# 2.0.0 C2 (B1, B2): the nine later euro adopters; each quote is in the record's note and in tests/test_c2_sources.py.
+ECB_CHANGEOVER = "https://www.ecb.europa.eu/euro/changeover/{}/html/index.en.html"
+SOURCED.update({
+    "SIT": ("2007-01-14", ECB_CHANGEOVER.format("slovenia")),
+    "CYP": ("2008-01-31", ECB_CHANGEOVER.format("cyprus")),
+    "MTL": ("2008-01-31", ECB_CHANGEOVER.format("malta")),
+    "SKK": ("2009-01-16", ECB_CHANGEOVER.format("slovakia")),
+    "EEK": ("2011-01-14", ECB_CHANGEOVER.format("estonia")),
+    "LVL": ("2014-01-14", ECB_CHANGEOVER.format("latvia")),
+    "LTL": ("2015-01-15", ECB_CHANGEOVER.format("lithuania")),
+    "HRK": ("2023-01-14", "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_07_85_1302.html"),
+    "BGN": ("2026-01-31", ECB_CHANGEOVER.format("bulgaria")),
+})
 RECHECK = "2027-06-30"
 
 

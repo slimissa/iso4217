@@ -325,9 +325,12 @@ class TestWithdrawn:
         assert bgn is not None, "BGN not found in withdrawn"
         assert bgn["replaced_by"] == "EUR"
         assert bgn["conversion_rate"] == 1.95583
-        # v2.0.0 (ADR 0018): 2026-01-01 is the changeover day; the lev's last legal-tender day needs the Bulgarian
-        # National Bank's document, so it is null until then. code_lifetime.to is ISO's month (ADR 0006 amended, v2.0.0).
-        assert (bgn["legal_tender_end"], bgn["recheck_date"]) == (None, "2027-06-30")
+        # v2.0.0 (ADR 0018): 2026-01-01 is the changeover day, not the lev's last legal-tender day. 2.0.0 C2 sources it:
+        # 31 January 2026, the end of the one-month dual circulation (ECB; Law on the Introduction of the Euro,
+        # Article 24). code_lifetime.to is ISO's month (ADR 0006 amended, v2.0.0).
+        assert bgn["legal_tender_end"] == "2026-01-31"
+        assert bgn["legal_tender_end_source"] == "https://www.ecb.europa.eu/euro/changeover/bulgaria/html/index.en.html"
+        assert bgn["recheck_date"] == (None if bgn["minor_units_source"] else "2027-06-30")  # ADR 0018, 2026-12-13
         assert "withdrawn_date" not in bgn  # removed in 2.0.0
         assert bgn["iso_withdrawn"]["text"] == "2026-01"
         assert bgn["code_lifetime"] == {"from": None, "to": "2026-01"}

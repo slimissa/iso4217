@@ -1409,7 +1409,7 @@ class TestPandasRead:
         # v2.0.0, ADR 0018: every active row is null in the ten new columns; a withdrawn row has List Three's months.
         assert df["iso_withdrawn_to"].isna().sum() == 178 + 6
         # CUC, USS and ANG have a sourced day; 2.0.0 C1: so have the twelve currencies of the 2002 euro changeover.
-        assert df["legal_tender_end"].isna().sum() == 313 - 3 - 12
+        assert df["legal_tender_end"].isna().sum() == 313 - 3 - 12 - 9  # 2.0.0 C2: the nine later euro adopters
 
     def test_independent_three_decimal_currencies(self):
         # Locks in the corrected value for docs/v1.5.2-verification.md

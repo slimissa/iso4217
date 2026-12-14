@@ -8,6 +8,8 @@ One section per patch (patch 01, the toolchain pins, is tests/test_ci_toolchain_
   03  MCF: conversion_rate null (owner decision P2); 2866/98 has no line for Monaco and the 6.55957 was derived.
   04  IEP, ITL, LUF, BEF, GRD: the C1 quotes re-read in the documents (owner decision P3); no value changes, each note
       now names the page or section, and LUF quotes both Luxembourg statements.
+  05  The 2007-2026 euro adopters (SIT, CYP, MTL, SKK, EEK, LVL, LTL, HRK, BGN): the last legal-tender day, each from
+      the ECB or, for HRK, the Narodne novine; each note quotes it.
 """
 
 from __future__ import annotations
@@ -169,3 +171,62 @@ class TestTheC1QuotesRechecked:
         with_passage = {c for c, r in WITHDRAWN.items() if "(2.0.0 C2)" in (r.get("note") or "")
                         and "Checked against the document" in r["note"]}
         assert with_passage == set(RECHECKED)
+
+
+# --- 05: the last legal-tender day of the 2007-2026 euro adopters (brief, Part 2, B1 and B2) --------------------------
+
+ECB_CO = "https://www.ecb.europa.eu/euro/changeover/{}/html/index.en.html"
+ADOPTERS = {
+    # code: (legal_tender_end, legal_tender_end_source, a phrase of the quoted text the note carries)
+    "SIT": ("2007-01-14", ECB_CO.format("slovenia"), "14 January 2007: Last day on which tolar banknotes and coins were legal tender"),
+    "CYP": ("2008-01-31", ECB_CO.format("cyprus"), "31 January 2008: Last day on which Cyprus pound banknotes and coins will be legal tender"),
+    "MTL": ("2008-01-31", ECB_CO.format("malta"), "31 January 2008: Last day on which Maltese lira banknotes and coins will be legal tender"),
+    "SKK": ("2009-01-16", ECB_CO.format("slovakia"), "16 January 2009: Last day on which Slovak koruna banknotes and coins will be legal tender"),
+    "EEK": ("2011-01-14", ECB_CO.format("estonia"), "The kroon will cease to be legal tender from 15 January 2011."),
+    "LVL": ("2014-01-14", ECB_CO.format("latvia"), "the lats ceased to be legal tender on 15 January 2014."),
+    "LTL": ("2015-01-15", ECB_CO.format("lithuania"), "16/01/2015: Euro banknotes and coins become sole legal tender."),
+    "HRK": ("2023-01-14", "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_07_85_1302.html",
+            "do 14. siječnja 2023. u 24:00 sata."),
+    "BGN": ("2026-01-31", ECB_CO.format("bulgaria"), "1 February 2026: Euro banknotes and coins become the sole legal tender."),
+}
+LIST_THREE_MONTH = {"SIT": "2007-01", "CYP": "2008-01", "MTL": "2008-01", "SKK": "2009-01", "EEK": "2011-01",
+                    "LVL": "2014-01", "LTL": "2014-12", "HRK": "2023-01", "BGN": "2026-01"}
+
+
+class TestTheLaterAdoptersDays:
+    def test_the_batch_is_list_threes_rows(self):
+        # Brief, Part 2: verify against S2 first. iso_withdrawn is List Three's latest WthdrwlDt (HRK has two rows,
+        # 2015-06 and 2023-01; the latest is kept), and each is replaced by EUR.
+        for code, month in LIST_THREE_MONTH.items():
+            r = WITHDRAWN[code]
+            assert (r["iso_withdrawn"]["text"], r["replaced_by"]) == (month, "EUR"), code
+        assert [e["text"] for e in WITHDRAWN["HRK"]["iso_entries"]] == ["2015-06", "2023-01"]
+
+    @pytest.mark.parametrize("code", sorted(ADOPTERS))
+    def test_each_day_and_source(self, code):
+        day, url, _ = ADOPTERS[code]
+        r = WITHDRAWN[code]
+        assert (r["legal_tender_end"], r["legal_tender_end_source"]) == (day, url)
+
+    @pytest.mark.parametrize("code", sorted(ADOPTERS))
+    def test_each_note_quotes_its_source(self, code):
+        note = WITHDRAWN[code]["note"]
+        assert note.startswith("Legal tender (2.0.0 C2): "), code
+        assert ADOPTERS[code][2] in note, code
+
+    def test_no_day_is_list_threes_month_end_or_the_changeover_day(self):
+        # ADR 0018 rule 2: a month is not a day. BGN's old 2026-01-01 was the changeover day, not the last day.
+        for code, (day, _u, _q) in ADOPTERS.items():
+            assert not day.endswith("-01-01"), code
+        assert WITHDRAWN["BGN"]["legal_tender_end"] == "2026-01-31"
+
+    def test_each_day_is_the_end_of_the_dual_circulation(self):
+        # Two weeks or so for most, a month for Cyprus, Malta and Bulgaria (brief B1: the legal tender's end by law,
+        # not the end of exchange at banks).
+        lengths = {"SIT": 14, "CYP": 31, "MTL": 31, "SKK": 16, "EEK": 14, "LVL": 14, "LTL": 15, "HRK": 14, "BGN": 31}
+        for code, n in lengths.items():
+            assert ADOPTERS[code][0].endswith(f"-01-{n:02d}"), code
+
+    def test_no_source_is_iso_org_or_an_aggregator(self):
+        for code, (_d, url, _q) in ADOPTERS.items():
+            assert "iso.org" not in url and "wikipedia" not in url, code

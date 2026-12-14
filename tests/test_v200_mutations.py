@@ -735,7 +735,7 @@ MUTANTS += [
       "python3 tools/sync_wrappers.py --check", kind="shell"),
     # f08: the docs.
     M("F24-readme-count-stale", "f08", "the README still says 3 sourced days",
-      [("README.md", "`legal_tender_end` (a sourced day on 15, null on 114)", "`legal_tender_end` (a sourced day on 3, null on 126)")],
+      [("README.md", "`legal_tender_end` (a sourced day on 24, null on 105)", "`legal_tender_end` (a sourced day on 3, null on 126)")],
       C1_T, "readme_counts"),
     M("F25-provenance-ecb-again", "f08", "PROVENANCE calls 2866/98 the ECB's again",
       [("docs/PROVENANCE.md", "| Eurozone irrevocable conversion rates | Council Regulation (EC) No 2866/98, Article 1,",

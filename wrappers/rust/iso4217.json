@@ -4987,15 +4987,16 @@
         "minor_units_source": null,
         "symbol": "Sk",
         "entity": "Slovakia",
-        "legal_tender_end": null,
-        "legal_tender_end_source": null,
+        "legal_tender_end": "2009-01-16",
+        "legal_tender_end_source": "https://www.ecb.europa.eu/euro/changeover/slovakia/html/index.en.html",
         "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "2009-01", "from": "2009-01", "to": "2009-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "SLOVAKIA", "numeric": "703", "text": "2009-01"}
         ],
         "replaced_by": "EUR",
-        "conversion_rate": 30.126
+        "conversion_rate": 30.126,
+        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Slovakia (since 1 January 2009)\", section \"Key changeover dates at a glance\": \"16 January 2009: Last day on which Slovak koruna banknotes and coins will be legal tender\". The page adds: \"From 17 January 2009 only euro banknotes and coins can be used for cash payments in Slovakia\"."
       },
       {
         "code": "EEK",
@@ -5008,15 +5009,16 @@
         "minor_units_source": null,
         "symbol": "kr",
         "entity": "Estonia",
-        "legal_tender_end": null,
-        "legal_tender_end_source": null,
+        "legal_tender_end": "2011-01-14",
+        "legal_tender_end_source": "https://www.ecb.europa.eu/euro/changeover/estonia/html/index.en.html",
         "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "2011-01", "from": "2011-01", "to": "2011-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ESTONIA", "numeric": "233", "text": "2011-01"}
         ],
         "replaced_by": "EUR",
-        "conversion_rate": 15.6466
+        "conversion_rate": 15.6466,
+        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Estonia (since 1 January 2011)\": \"The kroon will cease to be legal tender from 15 January 2011.\"; section \"Key changeover dates at a glance\": \"14 January 2011: End of the dual circulation period\" and \"15 January 2011: Euro banknotes and coins become the sole legal tender.\" The last day is 14 January 2011."
       },
       {
         "code": "LVL",
@@ -5029,15 +5031,16 @@
         "minor_units_source": null,
         "symbol": "Ls",
         "entity": "Latvia",
-        "legal_tender_end": null,
-        "legal_tender_end_source": null,
+        "legal_tender_end": "2014-01-14",
+        "legal_tender_end_source": "https://www.ecb.europa.eu/euro/changeover/latvia/html/index.en.html",
         "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "2014-01", "from": "2014-01", "to": "2014-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "LATVIA", "numeric": "428", "text": "2014-01"}
         ],
         "replaced_by": "EUR",
-        "conversion_rate": 0.702804
+        "conversion_rate": 0.702804,
+        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Latvia (since 1 January 2014)\": \"Following a two-week period when both currencies were in circulation, the lats ceased to be legal tender on 15 January 2014.\"; its timeline: \"15 January 2014: Euro banknotes and coins become sole legal tender.\" 15 January is the first day without; the last day is 14 January 2014."
       },
       {
         "code": "LTL",
@@ -5050,15 +5053,16 @@
         "minor_units_source": null,
         "symbol": "Lt",
         "entity": "Lithuania",
-        "legal_tender_end": null,
-        "legal_tender_end_source": null,
+        "legal_tender_end": "2015-01-15",
+        "legal_tender_end_source": "https://www.ecb.europa.eu/euro/changeover/lithuania/html/index.en.html",
         "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "2014-12", "from": "2014-12", "to": "2014-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "LITHUANIA", "numeric": "440", "text": "2014-12"}
         ],
         "replaced_by": "EUR",
-        "conversion_rate": 3.4528
+        "conversion_rate": 3.4528,
+        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Lithuania (since 1 January 2015)\", section \"Key changeover dates at a glance\": \"16/01/2015: Euro banknotes and coins become sole legal tender.\"; under 01/01/2015: \"For two weeks, to smooth the transition, both currencies - litas and euro - are in circulation and can be used for payments.\" The last day is 15 January 2015."
       },
       {
         "code": "HRK",
@@ -5071,8 +5075,8 @@
         "minor_units_source": null,
         "symbol": "kn",
         "entity": "Croatia",
-        "legal_tender_end": null,
-        "legal_tender_end_source": null,
+        "legal_tender_end": "2023-01-14",
+        "legal_tender_end_source": "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_07_85_1302.html",
         "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "2023-01", "from": "2023-01", "to": "2023-01", "list_published": "2026-01-01"},
         "iso_entries": [
@@ -5080,7 +5084,8 @@
           {"entity": "CROATIA", "numeric": "191", "text": "2023-01"}
         ],
         "replaced_by": "EUR",
-        "conversion_rate": 7.5345
+        "conversion_rate": 7.5345,
+        "note": "Legal tender (2.0.0 C2): Odluka o objavi uvođenja eura kao službene valute u Republici Hrvatskoj (Narodne novine 85/2022), point II: \"Razdoblje dvojnog optjecaja je razdoblje od 1. siječnja 2023. u 00:00 sati do 14. siječnja 2023. u 24:00 sata.\" The Zakon o uvođenju eura kao službene valute u Republici Hrvatskoj (Narodne novine 57/2022), Article 3, point 8, defines dual circulation as circulation in which \"kuna i euro\" are used \"kao zakonsko sredstvo plaćanja\". The last day is 14 January 2023."
       },
       {
         "code": "BGN",
@@ -5093,15 +5098,16 @@
         "minor_units_source": null,
         "symbol": "лв",
         "entity": "Bulgaria",
-        "legal_tender_end": null,
-        "legal_tender_end_source": null,
+        "legal_tender_end": "2026-01-31",
+        "legal_tender_end_source": "https://www.ecb.europa.eu/euro/changeover/bulgaria/html/index.en.html",
         "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "2026-01", "from": "2026-01", "to": "2026-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "BULGARIA", "numeric": "975", "text": "2026-01"}
         ],
         "replaced_by": "EUR",
-        "conversion_rate": 1.95583
+        "conversion_rate": 1.95583,
+        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Bulgaria\", section \"Key changeover milestones for Bulgaria at a glance\": \"1 February 2026: Euro banknotes and coins become the sole legal tender.\" The Law on the Introduction of the Euro in the Republic of Bulgaria (Darzhaven vestnik No 70 of 20 August 2024), Article 24, in the text the Bulgarian National Bank publishes (p. 6): for one month from the introduction of the euro \"банкнотите и монетите в левове продължават да бъдат законно платежно средство\". The last day is 31 January 2026."
       },
       {
         "code": "CYP",
@@ -5114,15 +5120,16 @@
         "minor_units_source": null,
         "symbol": "£",
         "entity": "Cyprus",
-        "legal_tender_end": null,
-        "legal_tender_end_source": null,
+        "legal_tender_end": "2008-01-31",
+        "legal_tender_end_source": "https://www.ecb.europa.eu/euro/changeover/cyprus/html/index.en.html",
         "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "2008-01", "from": "2008-01", "to": "2008-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "CYPRUS", "numeric": "196", "text": "2008-01"}
         ],
         "replaced_by": "EUR",
-        "conversion_rate": 0.585274
+        "conversion_rate": 0.585274,
+        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Cyprus (since 1 January 2008)\", section \"Key changeover dates at a glance\": \"31 January 2008: Last day on which Cyprus pound banknotes and coins will be legal tender\"."
       },
       {
         "code": "MTL",
@@ -5135,15 +5142,16 @@
         "minor_units_source": null,
         "symbol": "Lm",
         "entity": "Malta",
-        "legal_tender_end": null,
-        "legal_tender_end_source": null,
+        "legal_tender_end": "2008-01-31",
+        "legal_tender_end_source": "https://www.ecb.europa.eu/euro/changeover/malta/html/index.en.html",
         "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "2008-01", "from": "2008-01", "to": "2008-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "MALTA", "numeric": "470", "text": "2008-01"}
         ],
         "replaced_by": "EUR",
-        "conversion_rate": 0.4293
+        "conversion_rate": 0.4293,
+        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Malta (since 1 January 2008)\", section \"Key changeover dates at a glance\": \"31 January 2008: Last day on which Maltese lira banknotes and coins will be legal tender\". The Central Bank of Malta (news release of 29 January 2018) says the same of its Fifth Series banknotes, \"which ceased to be legal tender after 31 January 2008\"."
       },
       {
         "code": "SIT",
@@ -5156,15 +5164,16 @@
         "minor_units_source": null,
         "symbol": "SIT",
         "entity": "Slovenia",
-        "legal_tender_end": null,
-        "legal_tender_end_source": null,
+        "legal_tender_end": "2007-01-14",
+        "legal_tender_end_source": "https://www.ecb.europa.eu/euro/changeover/slovenia/html/index.en.html",
         "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "2007-01", "from": "2007-01", "to": "2007-01", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "SLOVENIA", "numeric": "705", "text": "2007-01"}
         ],
         "replaced_by": "EUR",
-        "conversion_rate": 239.64
+        "conversion_rate": 239.64,
+        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Slovenia (2007)\", section \"Key changeover dates at a glance\": \"14 January 2007: Last day on which tolar banknotes and coins were legal tender\". The page adds: \"Since 15 January 2007, only euro banknotes and coins can be used for payments in Slovenia.\""
       },
       {
         "code": "ROL",
