@@ -27,6 +27,9 @@ NULLED = {"BRN", "YUM", "AOK", "CSK", "CSJ", "GNE", "GWE", "GNS", "ECV", "ZWL", 
 NULL_FROM_THE_START = {"AYM"}
 # Null because the record it pointed to was removed in A3: YUR's successor, YUO.
 NULL_TARGET_REMOVED = {"YUR"}
+# Null because the rate was derived, not stated (2.0.0 C2, owner decision P2): MCF's 6.55957 was the French franc's rate
+# applied at par; Council Regulation (EC) No 2866/98 has no line for Monaco.
+NULL_DERIVED = {"MCF"}
 
 
 def test_only_the_justified_rates_of_one_remain():
@@ -34,10 +37,10 @@ def test_only_the_justified_rates_of_one_remain():
 
 
 def test_the_nulls_are_exactly_the_former_placeholders():
-    assert {c for c, r in RECORDS.items() if r["conversion_rate"] is None} == NULLED | NULL_FROM_THE_START | NULL_TARGET_REMOVED
+    assert {c for c, r in RECORDS.items() if r["conversion_rate"] is None} == NULLED | NULL_FROM_THE_START | NULL_TARGET_REMOVED | NULL_DERIVED
 
 
-@pytest.mark.parametrize("code", sorted(NULLED | NULL_FROM_THE_START | NULL_TARGET_REMOVED))
+@pytest.mark.parametrize("code", sorted(NULLED | NULL_FROM_THE_START | NULL_TARGET_REMOVED | NULL_DERIVED))
 def test_each_null_says_why(code):
     assert "conversion_rate is null" in RECORDS[code]["note"]
 

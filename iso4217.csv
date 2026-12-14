@@ -308,7 +308,7 @@ ZWN,942,Zimbabwean Dollar (2006),2,Z$,Zimbabwe,withdrawn,false,,,,2006-09,2006-0
 ZWR,935,Zimbabwean Dollar (2008),2,Z$,Zimbabwe,withdrawn,false,,,,2009-06,2009-06,2009-06,,,2027-06-30,2009-06,ZWL,1000000000000.0,Zimbabwe Dollar
 ARL,032,Argentine Peso Ley,2,$L,Argentina,historical_non_iso,false,,,,,,,,,2027-06-30,1983-06-01,ARP,10000.0,
 ARM,032,Argentine Peso Moneda Nacional,2,m$n,Argentina,historical_non_iso,false,,,,,,,,,2027-06-30,1970-01-01,ARL,100.0,
-MCF,250,Monégasque Franc,2,F,France,historical_non_iso,false,,,,,,,,,2027-06-30,2002-02-17,EUR,6.55957,
+MCF,250,Monégasque Franc,2,F,France,historical_non_iso,false,,,,,,,,,2027-06-30,2002-02-17,EUR,,
 MKN,807,Macedonian Denar (old),0,MKN,North Macedonia,historical_non_iso,false,,,,,,,,,2027-06-30,1993-05-20,MKD,100.0,
 MXN_OLD,484,Mexican Peso (pre-1993),2,MXP,Mexico,historical_non_iso,false,,,,,,,,,2027-06-30,,MXN,1000.0,
 YUR,890,Yugoslav Reformed Dinar,2,din.,Yugoslavia,historical_non_iso,false,,,,,,,,,2027-06-30,1993-10-01,,,

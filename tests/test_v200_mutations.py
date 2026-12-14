@@ -646,7 +646,7 @@ DEM_SRC = "https://www.bundesbank.de/de/aufgaben/bargeld/haeufig-gestellte-frage
 NLG_LTE = ('        "entity": "Netherlands",\n        "legal_tender_end": "2002-01-27",\n        "legal_tender_end_source": '
            '"https://zoek.officielebekendmakingen.nl/stb-2001-652.pdf",\n        "recheck_date": null,')
 MCF_LTE = ('    "legal_tender_end": null,\n    "legal_tender_end_source": null,\n    "recheck_date": "2027-06-30",\n'
-           '    "replaced_by": "EUR",\n    "conversion_rate": 6.55957,')
+           '    "replaced_by": "EUR",\n    "conversion_rate": null,')  # 2.0.0 C2 (P2): MCF's rate is null
 GRD_1478 = ("Council Regulation (EC) No 1478/2000 of 19 June 2000 (OJ L 167, 7.7.2000, p. 1), which inserts Greece's rate "
             "into Article 1 of Council Regulation (EC) No 2866/98")
 

@@ -7577,8 +7577,8 @@
     "legal_tender_end_source": null,
     "recheck_date": "2027-06-30",
     "replaced_by": "EUR",
-    "conversion_rate": 6.55957,
-    "note": "Irrevocably fixed conversion rate to EUR per ECB Council Regulation (EC) No 2866/98. Pegged 1:1 to FRF."
+    "conversion_rate": null,
+    "note": "No conversion rate (2.0.0 C2, owner decision P2): Council Regulation (EC) No 2866/98, Article 1, has no line for Monaco; the 6.55957 the registry carried until 2.0.0 was derived (the Monegasque franc at par with the French franc, times the franc's rate), so conversion_rate is null until a Monaco text states a rate. Pegged 1:1 to FRF."
   },
   {
     "code": "ARL",

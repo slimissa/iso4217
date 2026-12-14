@@ -1890,7 +1890,7 @@
         "fields": {
           "minor_units": 2,
           "replaced_by": "EUR",
-          "conversion_rate": 6.55957,
+          "conversion_rate": null,
           "legal_tender_end": null,
           "legal_tender_end_source": null,
           "recheck_date": "2027-06-30",

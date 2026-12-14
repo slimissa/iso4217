@@ -5,6 +5,7 @@ One section per patch (patch 01, the toolchain pins, is tests/test_ci_toolchain_
 
   02  recheck_date means "at least one source field of this record is still null" (owner decision P1, ADR 0018
       amendment of 2026-12-13), checked both ways on the data and by tools/validate.py.
+  03  MCF: conversion_rate null (owner decision P2); 2866/98 has no line for Monaco and the 6.55957 was derived.
 """
 
 from __future__ import annotations
@@ -90,3 +91,33 @@ class TestTheValidatorBothWays:
     def test_the_three_fully_sourced_records(self, code):
         r = WITHDRAWN[code]
         assert all(r[k] is not None for k in validate.source_fields(r)) and r["recheck_date"] is None
+
+
+# --- 03: MCF has no sourced conversion rate (owner decision P2) -------------------------------------------------------
+
+class TestMonaco:
+    MCF = HISTORICAL["MCF"]
+
+    def test_the_rate_is_null(self):
+        assert self.MCF["conversion_rate"] is None
+
+    def test_the_note_no_longer_credits_2866_98_with_a_monaco_rate(self):
+        note = self.MCF["note"]
+        assert "per ECB Council Regulation" not in note
+        assert "Article 1, has no line for Monaco" in note and "conversion_rate is null" in note
+
+    def test_the_rest_of_the_record_is_unchanged(self):
+        # P2 changes the rate and the note only; the day stays unsourced (C1) and the replacement stays EUR.
+        assert (self.MCF["replaced_by"], self.MCF["legal_tender_end"], self.MCF["recheck_date"]) == ("EUR", None, RECHECK)
+        assert self.MCF["minor_units"] == 2 and self.MCF["numeric"] == "250"
+
+    def test_the_exports_carry_the_null(self):
+        import csv
+        with open(ROOT / "iso4217.csv", encoding="utf-8", newline="") as fh:
+            row = next(r for r in csv.DictReader(fh) if r["code"] == "MCF")
+        assert row["conversion_rate"] == ""
+
+    def test_the_fixture_carries_the_null(self):
+        fixture = json.loads((ROOT / "tests" / "cross_language_consistency.json").read_text(encoding="utf-8"))
+        rec = next(r for r in fixture["adr0018_fields"]["records"] if r["code"] == "MCF")
+        assert rec["fields"]["conversion_rate"] is None
