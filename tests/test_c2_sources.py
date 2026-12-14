@@ -12,6 +12,7 @@ One section per patch (patch 01, the toolchain pins, is tests/test_ci_toolchain_
       the ECB or, for HRK, the Narodne novine; each note quotes it.
   06  Their conversion rates: each equals Article 1 of the Council Regulation that fixed it; no value changes.
   07  Their minor units: sourced for SIT, CYP, SKK, LTL, HRK and BGN (recheck_date clears); MTL, EEK, LVL keep theirs.
+  08  README and PROVENANCE record batch 2, the recheck rule and the progress.
 """
 
 from __future__ import annotations
@@ -313,3 +314,32 @@ class TestTheLaterAdoptersMinorUnits:
     def test_the_batch_is_split_exactly(self):
         assert set(MINOR_UNIT_SOURCES) | NOT_FOUND == set(ADOPTERS)
         assert not set(MINOR_UNIT_SOURCES) & NOT_FOUND
+
+
+# --- 08: the docs record batch 2 -------------------------------------------------------------------------------------
+
+README = (ROOT / "README.md").read_text(encoding="utf-8")
+PROVENANCE = (ROOT / "docs" / "PROVENANCE.md").read_text(encoding="utf-8")
+
+
+class TestTheDocsRecordBatchTwo:
+    def _mus(self):
+        recs = _records()
+        return sum(1 for r in recs if r["minor_units_source"]), len(recs)
+
+    def test_the_minor_unit_counts_add_up(self):
+        mus, n = self._mus()
+        assert f"Set on {mus} of the {n} records" in README and f"null on {n - mus}." in README
+        assert f"null on the other {n - mus};" in PROVENANCE
+
+    def test_the_progress_names_the_nine(self):
+        assert "since 2.0.0 C2 the nine later euro adopters: SIT, CYP, MTL, SKK, EEK, LVL, LTL, HRK, BGN" in README
+        assert "Sourced on 24 records" in PROVENANCE and "the nine later euro adopters" in PROVENANCE
+
+    def test_the_recheck_rule_is_stated_as_decided(self):
+        assert "set while any source field of the record" in README
+        assert "ADR 0018 (amended 2026-12-13, owner decision P1)" in PROVENANCE
+
+    def test_the_rates_are_held_to_their_regulations(self):
+        assert "`tests/test_c2_sources.py` the nine later adopters' rates" in PROVENANCE
+        assert "MCF since 2.0.0 C2" in PROVENANCE
