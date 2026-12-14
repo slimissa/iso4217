@@ -633,7 +633,7 @@
             {"type": "null"},
             {"type": "string", "format": "date", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"}
           ],
-          "description": "ADR 0018: when to look again for an issuer source while legal_tender_end is null; since 2.0.0 C1 (owner decision P4), also while minor_units_source is null. Null only when both are sourced. A required key since schema 1.6.0; the value may be null."
+          "description": "ADR 0018 (amended 2026-12-13): when to look again for a source while at least one source field of this record is still null (legal_tender_end_source, minor_units_source, and numeric_source where the record has it; the schema has no rate source field). Set exactly while one is null; null once every source field is set (tools/validate.py checks both ways). A required key since schema 1.6.0; the value may be null."
         }
       },
       "if": {

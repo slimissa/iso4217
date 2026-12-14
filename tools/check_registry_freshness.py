@@ -248,8 +248,8 @@ def main(argv: Optional[list[str]] = None) -> int:
 
     overdue = overdue_rechecks(args.root, today)
     for code, when in overdue:
-        print(f"FAIL: {code}: recheck_date {when} has passed; source its legal-tender day or its minor unit, or set a "
-              f"new recheck date (ADR 0018; 2.0.0 C1, owner decision P4)", file=sys.stderr)
+        print(f"FAIL: {code}: recheck_date {when} has passed; source its null source fields, or set a new recheck "
+              f"date (ADR 0018, amended 2026-12-13)", file=sys.stderr)
 
     if future or stale or overdue:
         return EXIT_STALE

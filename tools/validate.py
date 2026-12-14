@@ -726,6 +726,44 @@ _NON_ISO_DISCLAIMER_PHRASES = (
 )
 
 
+def source_fields(record: Dict) -> List[str]:
+    """The source fields a record carries: every key ending in `_source` (2.0.0: legal_tender_end_source,
+    minor_units_source, and numeric_source where List Three gives no numeric). The schema has no rate source field;
+    a rate's source is cited in the note."""
+    return sorted(k for k in record if k.endswith("_source"))
+
+
+def validate_recheck_date(registry: Dict) -> List[ValidationError]:
+    """
+    2.0.0 C2 (owner decision P1, ADR 0018 amendment of 2026-12-13): `recheck_date` means "at least one source field of
+    this record is still null". Both ways: a record with a recheck_date has a null source field, and a record whose
+    source fields are all set has recheck_date null. Applies to withdrawn and historical_non_iso records.
+    """
+    errors: List[ValidationError] = []
+    sections = (("currencies.withdrawn", registry.get("currencies", {}).get("withdrawn", [])),
+                ("historical_non_iso", registry.get("historical_non_iso", [])))
+    for section, records in sections:
+        for i, rec in enumerate(records):
+            if not isinstance(rec, dict) or "recheck_date" not in rec:
+                continue
+            code = rec.get("code", f"[index {i}]")
+            unsourced = [k for k in source_fields(rec) if rec.get(k) is None]
+            when = rec.get("recheck_date")
+            if when is not None and not unsourced:
+                errors.append(ValidationError(
+                    severity="error", category="integrity", field=f"{section}[{i}] ({code}).recheck_date",
+                    code="RECHECK_WITHOUT_NULL_SOURCE",
+                    message=(f"{code} has recheck_date {when}, but every source field is set "
+                             f"({', '.join(source_fields(rec))}); recheck_date must be null (ADR 0018, 2026-12-13).")))
+            elif when is None and unsourced:
+                errors.append(ValidationError(
+                    severity="error", category="integrity", field=f"{section}[{i}] ({code}).recheck_date",
+                    code="NULL_SOURCE_WITHOUT_RECHECK",
+                    message=(f"{code} has recheck_date null, but {', '.join(unsourced)} "
+                             f"{'is' if len(unsourced) == 1 else 'are'} null; set a recheck date (ADR 0018, 2026-12-13).")))
+    return errors
+
+
 def _has_non_iso_disclaimer(note: str) -> bool:
     """True if `note` contains a recognized non-ISO-4217 disclaimer phrase."""
     lowered = note.lower()
@@ -1631,6 +1669,9 @@ def validate(registry_path: Path, schema_path: Optional[Path] = None, allow_part
 
     # 6b. v1.6.0 field validation
     result.errors.extend(validate_v160_fields(registry))
+
+    # 6c. 2.0.0 C2 (owner decision P1): recheck_date is set exactly while a source field is null
+    result.errors.extend(validate_recheck_date(registry))
 
     # 7. Statistical checks
     stat_errors, stats = validate_statistics(registry, allow_partial=allow_partial)

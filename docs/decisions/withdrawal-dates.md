@@ -179,3 +179,20 @@ sources"; the text of both is kept as it was approved, marked as planned at the 
 
 The "Consumer impact and migration" table above is the plan of 2026-11-29; under this amendment both of its columns
 happen in 2.0.0.
+
+## Amendment (2026-12-13): what `recheck_date` waits for
+
+**Status:** decided by the owner on 2026-12-13 (decision P1, accepting 2.0.0 C1's open item O-1); written in 2.0.0,
+session C2. It amends the second rule of "Decision: two dates, two sources" and decision 2 of "Decisions on the open questions",
+which tie `recheck_date` to a null `legal_tender_end`; their text is kept as approved.
+
+1. **Meaning.** `recheck_date` says when to look again because **at least one source field of the record is still
+   null**: `legal_tender_end_source`, `minor_units_source`, and `numeric_source` where the record has one (List Three
+   gives no numeric). The schema has no source field for a conversion rate; a rate's source is cited in the note, and a
+   rate no document states is null (decision 2 above and "optional conversion rates").
+2. **Both ways.** A record with a `recheck_date` has at least one null source field; a record whose source fields are
+   all set has `recheck_date` null. `tools/validate.py` (`validate_recheck_date`) fails on either breach, on withdrawn
+   and `historical_non_iso` records.
+3. **What it changes.** Session C1 already applied the rule to the day and the minor unit (owner decision P4: CUC and
+   ANG keep 2027-06-30 with a sourced day; IEP, NLG and USS are null). Adding `numeric_source` changes no record: XFO and
+   XRE (null `numeric_source`) and XFU have a null day, so they already carry a recheck date.

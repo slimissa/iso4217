@@ -66,7 +66,7 @@ wherever the registry has no value; never a placeholder:
     iso_withdrawn_to         Last month it covers, YYYY-MM
     legal_tender_end         Last legal-tender day, YYYY-MM-DD, issuer-sourced
     legal_tender_end_source  The issuer document's URL
-    recheck_date             When a null legal_tender_end or minor_units_source is looked at again
+    recheck_date             When a record's null source fields are looked at again
     code_lifetime_to         End of the code's lifetime (ADR 0006): YYYY-MM
     replaced_by              Code of the replacement currency
     conversion_rate          Units of this currency per unit of replaced_by
