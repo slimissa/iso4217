@@ -314,8 +314,9 @@ A PR that touches `iso4217.json` but doesn't regenerate the eight flat-file arti
 
 ## Toolchain pins
 
-Every toolchain in the three workflow files is pinned to an exact version (2.0.0): Python `3.12.16`, Node `20.20.2`,
-Go `1.27.5`, the versions the last green Validate run installed. A spec such as `'3.12'` or `'20'` resolves to the newest
+Every toolchain in the three workflow files is pinned to an exact version (2.0.0): Python `3.12.16` (Linux) and `3.12.10` (Windows: the newest 3.12 that
+actions/python-versions builds for win32-x64; 3.12.11 and later are source-only), Node `20.20.2`, Go `1.27.5`, the
+versions the last green runs installed. A spec such as `'3.12'` or `'20'` resolves to the newest
 release on the day CI runs, so CI would change without a commit. `tests/test_ci_toolchain_pins.py` fails on any
 version that is not `x.y.z`.
 

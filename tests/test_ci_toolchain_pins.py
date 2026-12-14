@@ -99,7 +99,19 @@ class TestTheWorkflows:
     def test_the_pins_are_the_last_green_runs_versions(self):
         # S4 of C2: Validate 49184104437 set up CPython 3.12.16, node v20.20.2 and go 1.27.5.
         text = "\n".join(p.read_text(encoding="utf-8") for p in WORKFLOWS)
-        assert set(re.findall(r"python-version:\s*['\"]?([\w.]+)", text)) == {"3.12.16"}
+        # Python: 3.12.16 on Linux; 3.12.10 on Windows, the newest 3.12 that actions/python-versions builds for
+        # win32-x64 (3.12.11+ are source-only security releases). Run 49408373989 failed on 3.12.16 for Windows 2025.
+        for path in WORKFLOWS:
+            body = path.read_text(encoding="utf-8")
+            starts = [m.start() for m in re.finditer(r"(?m)^  [\w-]+:\s*$", body)] + [len(body)]
+            for a, b in zip(starts, starts[1:]):
+                job = body[a:b]
+                pins = set(re.findall(r"python-version:\s*['\"]?([\w.]+)", job))
+                if not pins:
+                    continue
+                want = {"3.12.10"} if re.search(r"runs-on:\s*windows", job) else {"3.12.16"}
+                assert pins == want, f"{path.name}: {job.splitlines()[0].strip()} pins {pins}, expected {want}"
+        assert set(re.findall(r"python-version:\s*['\"]?([\w.]+)", text)) == {"3.12.16", "3.12.10"}
         assert set(re.findall(r"node-version:\s*['\"]?([\w.]+)", text)) == {"20.20.2"}
         assert set(re.findall(r"go-version:\s*['\"]?([\w.]+)", text)) == {"1.27.5"}
 
