@@ -42,7 +42,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
-          python-version: '3.12'
+          python-version: '3.12.16'
 
       - name: Run sync_wrappers.py
         run: python3 tools/sync_wrappers.py
@@ -71,7 +71,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
-          python-version: '3.12'
+          python-version: '3.12.16'
 
       - name: Check SQL files are in sync
         run: |
@@ -121,7 +121,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
-          python-version: '3.12'
+          python-version: '3.12.16'
 
       - name: Load and read back every SQL dialect
         run: >-
@@ -146,7 +146,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
-          python-version: '3.12'
+          python-version: '3.12.16'
 
       - name: Check CSV files are in sync
         run: |
@@ -179,7 +179,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
-          python-version: '3.12'
+          python-version: '3.12.16'
           cache: 'pip'
           cache-dependency-path: wrappers/python/setup.py
 
@@ -229,7 +229,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
-          python-version: '3.12'
+          python-version: '3.12.16'
           cache: 'pip'
           cache-dependency-path: requirements-ci.txt
 
@@ -269,7 +269,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
-          python-version: '3.12'
+          python-version: '3.12.16'
           cache: 'pip'
           cache-dependency-path: requirements-ci.txt
 
@@ -320,7 +320,7 @@ jobs:
         if: matrix.language == 'python'
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
-          python-version: '3.12'
+          python-version: '3.12.16'
           cache: 'pip'
           cache-dependency-path: requirements-ci.txt
 
@@ -328,7 +328,7 @@ jobs:
         if: matrix.language == 'javascript'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '20'
+          node-version: '20.20.2'
           cache: 'npm'
           cache-dependency-path: wrappers/javascript/package.json
 
@@ -345,6 +345,13 @@ jobs:
         uses: dtolnay/rust-toolchain@686976e191b89faba57d3206551f0f330d8cb249 # stable
         with:
           components: rustfmt
+          # 2.0.0 C2: the one toolchain not pinned to x.y.z. No CI log yet shows the version `stable` installs; the next
+          # step prints it, and C3 pins it (CONTRIBUTING.md, "Toolchain pins"; the exception expires 2027-01-31).
+          toolchain: stable
+
+      - name: Print the Rust toolchain version
+        if: matrix.language == 'rust'
+        run: rustc --version && cargo --version
 
       - name: Cache cargo registry and build output
         if: matrix.language == 'rust'
@@ -386,14 +393,14 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
-          python-version: '3.12'
+          python-version: '3.12.16'
           cache: 'pip'
           cache-dependency-path: requirements-ci.txt
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '20'
+          node-version: '20.20.2'
           cache: 'npm'
           cache-dependency-path: wrappers/javascript/package.json
 
@@ -406,6 +413,12 @@ jobs:
 
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@686976e191b89faba57d3206551f0f330d8cb249 # stable
+        with:
+          # 2.0.0 C2: see validate-wrappers; pinned in C3 once a CI log shows the installed version.
+          toolchain: stable
+
+      - name: Print the Rust toolchain version
+        run: rustc --version && cargo --version
 
       - name: Cache cargo registry and build output
         uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
