@@ -6,6 +6,8 @@ One section per patch (patch 01, the toolchain pins, is tests/test_ci_toolchain_
   02  recheck_date means "at least one source field of this record is still null" (owner decision P1, ADR 0018
       amendment of 2026-12-13), checked both ways on the data and by tools/validate.py.
   03  MCF: conversion_rate null (owner decision P2); 2866/98 has no line for Monaco and the 6.55957 was derived.
+  04  IEP, ITL, LUF, BEF, GRD: the C1 quotes re-read in the documents (owner decision P3); no value changes, each note
+      now names the page or section, and LUF quotes both Luxembourg statements.
 """
 
 from __future__ import annotations
@@ -121,3 +123,49 @@ class TestMonaco:
         fixture = json.loads((ROOT / "tests" / "cross_language_consistency.json").read_text(encoding="utf-8"))
         rec = next(r for r in fixture["adr0018_fields"]["records"] if r["code"] == "MCF")
         assert rec["fields"]["conversion_rate"] is None
+
+
+# --- 04: the C1 quotes, re-read in the documents themselves (owner decision P3) --------------------------------------
+
+ECB_SPEECH = "https://www.ecb.europa.eu/press/key/date/2002/html/sp020228.en.html"
+RECHECKED = {
+    # code: (legal_tender_end kept, source kept, what the C2 passage must say)
+    "IEP": ("2002-02-09",
+            "https://centralbank.ie/docs/default-source/consumer-hub-library/the-irish-pound-from-origins-to-emu.pdf?sfvrsn=2",
+            ["section 1 of the bulletin (p. 89)", "(p. 108)", '"the day immediately following"',
+             "9 February 2002 is the last day of legal tender, not the first day without."]),
+    "ITL": ("2002-02-28", "https://www.bancaditalia.it/servizi-cittadino/servizi/cambio-banconote/cambio-lira-euro/",
+            ['section "Quadro giuridico"', '"At midnight tonight, the 12 national currencies of the euro area will cease '
+             'to be legal tender."']),
+    "LUF": ("2002-02-28", "https://www.bcl.lu/en/publications/bulletins_bcl/Bull_2001_2/Bulletin_2001_2_chap_4.pdf",
+            ["p. 130, section 4.1", "le franc luxembourgeois n'aura plus de cours légal", "keeps the central bank's day"]),
+    "BEF": ("2002-02-28", ECB_SPEECH, ["the speech's third paragraph", "the ECB stays the source"]),
+    "GRD": ("2002-02-28", ECB_SPEECH, ["the speech's third paragraph", "the ECB stays the source"]),
+}
+
+
+class TestTheC1QuotesRechecked:
+    @pytest.mark.parametrize("code", sorted(RECHECKED))
+    def test_no_value_changes(self, code):
+        day, url, _ = RECHECKED[code]
+        r = WITHDRAWN[code]
+        assert (r["legal_tender_end"], r["legal_tender_end_source"]) == (day, url)
+
+    @pytest.mark.parametrize("code", sorted(RECHECKED))
+    def test_the_note_names_where_the_quote_is(self, code):
+        note = WITHDRAWN[code]["note"]
+        assert note.startswith("Legal tender (2.0.0 C1): ")
+        k = note.index("Checked against the document")
+        assert k < note.index("Conversion rate (2.0.0 C1)")
+        for phrase in RECHECKED[code][2]:
+            assert phrase in note, (code, phrase)
+
+    def test_luxembourgs_two_statements_are_both_quoted(self):
+        note = WITHDRAWN["LUF"]["note"]
+        assert "A partir du 1er mars, seuls les billets et pièces en euros auront cours légal" in note  # the BCL
+        assert "A partir du 28 février 2002, le franc luxembourgeois n'aura plus de cours légal" in note  # the government
+
+    def test_only_the_five_gained_a_c2_passage(self):
+        with_passage = {c for c, r in WITHDRAWN.items() if "(2.0.0 C2)" in (r.get("note") or "")
+                        and "Checked against the document" in r["note"]}
+        assert with_passage == set(RECHECKED)

@@ -4739,7 +4739,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 40.3399,
-        "note": "Legal tender (2.0.0 C1): European Central Bank, speech by Eugenio Domingo Solans, 28 February 2002: \"Today, the peseta – peseta banknotes and coins, to be more precise – ceases to be legal tender, along with the lira, the Belgian and Luxembourg francs, the schilling, the escudo, the Finnish markka and the drachma.\" The ECB's press release of that day puts the end at midnight; the last day is 28 February 2002. Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 40,3399; conversion_rate is that rate, units of this currency per euro."
+        "note": "Legal tender (2.0.0 C1): European Central Bank, speech by Eugenio Domingo Solans, 28 February 2002: \"Today, the peseta – peseta banknotes and coins, to be more precise – ceases to be legal tender, along with the lira, the Belgian and Luxembourg francs, the schilling, the escudo, the Finnish markka and the drachma.\" The ECB's press release of that day puts the end at midnight; the last day is 28 February 2002. Checked against the document (2.0.0 C2): the sentence is the speech's third paragraph. No Belgian legal text could be read in this session, so the ECB stays the source. Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 40,3399; conversion_rate is that rate, units of this currency per euro."
       },
       {
         "code": "DEM",
@@ -4862,7 +4862,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 340.75,
-        "note": "Legal tender (2.0.0 C1): European Central Bank, speech by Eugenio Domingo Solans, 28 February 2002: \"Today, the peseta – peseta banknotes and coins, to be more precise – ceases to be legal tender, along with the lira, the Belgian and Luxembourg francs, the schilling, the escudo, the Finnish markka and the drachma.\" The ECB's press release of that day puts the end at midnight; the last day is 28 February 2002. Conversion rate (2.0.0 C1): Council Regulation (EC) No 1478/2000 of 19 June 2000 (OJ L 167, 7.7.2000, p. 1), which inserts Greece's rate into Article 1 of Council Regulation (EC) No 2866/98, fixes 1 euro at 340,750; conversion_rate is that rate, units of this currency per euro."
+        "note": "Legal tender (2.0.0 C1): European Central Bank, speech by Eugenio Domingo Solans, 28 February 2002: \"Today, the peseta – peseta banknotes and coins, to be more precise – ceases to be legal tender, along with the lira, the Belgian and Luxembourg francs, the schilling, the escudo, the Finnish markka and the drachma.\" The ECB's press release of that day puts the end at midnight; the last day is 28 February 2002. Checked against the document (2.0.0 C2): the sentence is the speech's third paragraph. No Greek legal text could be read in its official gazette in this session, so the ECB stays the source. Conversion rate (2.0.0 C1): Council Regulation (EC) No 1478/2000 of 19 June 2000 (OJ L 167, 7.7.2000, p. 1), which inserts Greece's rate into Article 1 of Council Regulation (EC) No 2866/98, fixes 1 euro at 340,750; conversion_rate is that rate, units of this currency per euro."
       },
       {
         "code": "IEP",
@@ -4884,7 +4884,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 0.787564,
-        "note": "Legal tender (2.0.0 C1): Central Bank of Ireland: \"The Irish pound ceased to be legal tender on 9 February 2002.\" S.I. No. 313/2001 specifies 9 February 2002 as the \"earlier operative date\" until which section 9 of the Economic and Monetary Union Act, 1998 lets Irish pound notes and coins \"retain legal tender status\". Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 0,787564; conversion_rate is that rate, units of this currency per euro. Minor unit (2.0.0 C1): Decimal Currency Act, 1969, section 2(1): a unit of money \"which shall be known as the new penny and shall be one-hundredth part of an Irish pound\"; the Economic and Monetary Union Act, 1998, section 6, keeps \"The Irish pound and the penny\" as its denominations until the euro."
+        "note": "Legal tender (2.0.0 C1): Central Bank of Ireland: \"The Irish pound ceased to be legal tender on 9 February 2002.\" S.I. No. 313/2001 specifies 9 February 2002 as the \"earlier operative date\" until which section 9 of the Economic and Monetary Union Act, 1998 lets Irish pound notes and coins \"retain legal tender status\". Checked against the documents (2.0.0 C2): that sentence is in section 1 of the bulletin (p. 89); section 7 (p. 108) adds \"at midnight on 9 February 2002 legal tender status should be withdrawn from Irish pound banknotes and coin\", and the Euro Changeover (Amounts) Act, 2001, section 4(2), makes the repeals tied to the earlier operative date take effect on \"the day immediately following\" it. 9 February 2002 is the last day of legal tender, not the first day without. Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 0,787564; conversion_rate is that rate, units of this currency per euro. Minor unit (2.0.0 C1): Decimal Currency Act, 1969, section 2(1): a unit of money \"which shall be known as the new penny and shall be one-hundredth part of an Irish pound\"; the Economic and Monetary Union Act, 1998, section 6, keeps \"The Irish pound and the penny\" as its denominations until the euro."
       },
       {
         "code": "ITL",
@@ -4908,7 +4908,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 1936.27,
-        "note": "Legal tender (2.0.0 C1): Banca d'Italia: \"Il 28 febbraio 2002 le banconote e le monete in lire hanno cessato di avere corso legale.\" Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 1 936,27; conversion_rate is that rate, units of this currency per euro."
+        "note": "Legal tender (2.0.0 C1): Banca d'Italia: \"Il 28 febbraio 2002 le banconote e le monete in lire hanno cessato di avere corso legale.\" Checked against the document (2.0.0 C2): the sentence is in the page's section \"Quadro giuridico\". The ECB's press release of 28 February 2002 reads \"At midnight tonight, the 12 national currencies of the euro area will cease to be legal tender.\", so 28 February 2002 is the last day of legal tender. Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 1 936,27; conversion_rate is that rate, units of this currency per euro."
       },
       {
         "code": "LUF",
@@ -4930,7 +4930,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 40.3399,
-        "note": "Legal tender (2.0.0 C1): Banque centrale du Luxembourg, Bulletin 2001/2, on 2002: \"A partir du 1er mars, seuls les billets et pièces en euros auront cours légal et seront, de ce fait, exclusivement acceptés en paiement.\" The last day of the franc is 28 February 2002. Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 40,3399; conversion_rate is that rate, units of this currency per euro."
+        "note": "Legal tender (2.0.0 C1): Banque centrale du Luxembourg, Bulletin 2001/2, on 2002: \"A partir du 1er mars, seuls les billets et pièces en euros auront cours légal et seront, de ce fait, exclusivement acceptés en paiement.\" The last day of the franc is 28 February 2002. Checked against the document (2.0.0 C2): the sentence is on p. 130, section 4.1, step 3 (\"circulation exclusive de l'euro\"). The government's notice of 22 February 2002 (gouvernement.lu) reads instead \"A partir du 28 février 2002, le franc luxembourgeois n'aura plus de cours légal\", one day earlier; the registry keeps the central bank's day (owner decision P3). Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 40,3399; conversion_rate is that rate, units of this currency per euro."
       },
       {
         "code": "NLG",
