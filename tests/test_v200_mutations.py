@@ -1,6 +1,6 @@
 """
-2.0.0 mutation sweep, sessions A1, A2, A3 (ADR 0018), B (List One's X-codes), C0 (one breaking release) and C1 (the first
-legal-tender sourcing batch): each fix has at
+2.0.0 mutation sweep, sessions A1, A2, A3 (ADR 0018), B (List One's X-codes), C0 (one breaking release), C1 (the first
+legal-tender sourcing batch) and C2 (the second batch and the toolchain pins): each fix has at
 least one mutant, and every mutant is killed by the guard named for it. Until C0 this file was test_v1100_mutations.py, named
 for the release then planned (v1.10.0); the owner made it 2.0.0 on 2026-12-07.
 
@@ -18,7 +18,10 @@ minor_units_source and the central-bank claim, e04 XFU's numeric and numeric_sou
 removal of withdrawn_date from schema, data and tools, e07 from the exports, e08 from the wrappers, e09 the docs. C1 items
 ("every day the registry states, an issuer stated first"): f01 XFU's null numeric in the four wrappers and the CLI, f02 XFU's
 minor unit and symbol, f03 XFO's note, f04 the minor-unit sources or deadlines of CUC, USS and ANG, f05 the legal-tender days
-of the 2002 euro changeover, f06 their conversion rates, f07 their minor-unit sources, f08 the docs.
+of the 2002 euro changeover, f06 their conversion rates, f07 their minor-unit sources, f08 the docs. C2 items ("pinned,
+quoted, and said once"): g01 the exact toolchain pins and the dated Rust exception, g02 recheck_date over every source
+field (both ways), g03 MCF's derived rate removed, g04 the C1 quotes re-read in the documents, g05 the legal-tender days
+of the 2007-2026 euro adopters, g06 their conversion rates, g07 their minor-unit sources, g08 the docs.
 
 Kinds: "pytest" (a test file, optionally -k), "shell" (a command run from the copy's root), "go" (go test -run in
 wrappers/go) and "cargo" (cargo test --lib with a name filter in wrappers/rust). The machinery is the v1.9.6
@@ -743,6 +746,121 @@ MUTANTS += [
       C1_T, "provenance_claims"),
 ]
 
+# Session C2 (g01 to g08)
+C2_T = "tests/test_c2_sources.py"
+PINS_T = "tests/test_ci_toolchain_pins.py"
+VAL = "tools/validate.py"
+MUTANTS += [
+    # g01: every toolchain version exact; Rust's `stable` the one dated exception, with its version printed.
+    M("G01-python-minor-only-again", "g01", "monitor-amendments.yml asks for Python '3.12' again",
+      [(".github/workflows/monitor-amendments.yml", "python-version: '3.12.16'", "python-version: '3.12'")],
+      PINS_T, "exact_or_the_one"),
+    M("G02-node-major-only-again", "g01", "the cross-language job asks for Node '20' again",
+      [(".github/workflows/validate.yml",
+        "      - name: Set up Node.js\n        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0\n"
+        "        with:\n          node-version: '20.20.2'",
+        "      - name: Set up Node.js\n        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0\n"
+        "        with:\n          node-version: '20'")],
+      PINS_T, "exact_or_the_one"),
+    M("G03-rust-version-not-printed", "g01", "the cross-language job installs `stable` Rust without printing its version",
+      [(".github/workflows/validate.yml",
+        "      - name: Print the Rust toolchain version\n        run: rustc --version && cargo --version\n", "")],
+      PINS_T, "exact_or_the_one or print"),
+    M("G04-rust-exception-never-expires", "g01", "the Rust exception's expiry is moved out of reach",
+      [(PINS_T, "datetime.date(2027, 1, 31)}", "datetime.date(2099, 12, 31)}")],
+      PINS_T, "expiry"),
+    M("G05-contributing-drops-the-pin-rule", "g01", "CONTRIBUTING.md no longer says how a toolchain is pinned",
+      [("CONTRIBUTING.md", "## Toolchain pins\n", "## Toolchains\n")],
+      PINS_T, "written_down"),
+    # g02: recheck_date covers every unsourced field, both ways.
+    M("G06-validator-allows-a-needless-recheck", "g02", "the validator accepts a recheck date on a fully sourced record",
+      [(VAL, "            if when is not None and not unsourced:", "            if False:")],
+      C2_T, "BothWays"),
+    M("G07-validator-ignores-numeric-source", "g02", "the validator counts only the day's and the minor unit's sources",
+      [(VAL, 'return sorted(k for k in record if k.endswith("_source"))',
+        'return sorted(k for k in record if k in ("legal_tender_end_source", "minor_units_source"))')],
+      C2_T, "three_kinds or numeric"),
+    M("G08-validator-not-wired", "g02", "validate() never calls the recheck check",
+      [(VAL, "    result.errors.extend(validate_recheck_date(registry))\n", "")],
+      C2_T, "wired"),
+    M("G09-iep-recheck-back", "g02", "IEP, fully sourced, gets a recheck date again",
+      [(REG, '"legal_tender_end_source": "https://centralbank.ie/docs/default-source/consumer-hub-library/'
+             'the-irish-pound-from-origins-to-emu.pdf?sfvrsn=2",\n        "recheck_date": null,',
+        '"legal_tender_end_source": "https://centralbank.ie/docs/default-source/consumer-hub-library/'
+        'the-irish-pound-from-origins-to-emu.pdf?sfvrsn=2",\n        "recheck_date": "2027-06-30",')],
+      "python3 tools/validate.py", kind="shell"),
+    M("G10-adr-amendment-missing", "g02", "ADR 0018 has no dated amendment for recheck_date",
+      [(ADR18, "## Amendment (2026-12-13): what `recheck_date` waits for", "## Notes on recheck_date")],
+      C2_T, "WrittenDown"),
+    # g03: MCF has no sourced conversion rate.
+    M("G11-mcf-rate-back", "g03", "MCF carries the derived 6.55957 again",
+      [(REG, '    "conversion_rate": null,\n    "note": "No conversion rate (2.0.0 C2',
+        '    "conversion_rate": 6.55957,\n    "note": "No conversion rate (2.0.0 C2')],
+      C2_T, "Monaco"),
+    M("G12-mcf-note-credits-2866", "g03", "MCF's note credits Regulation 2866/98 with a Monaco rate again",
+      [(REG, "Council Regulation (EC) No 2866/98, Article 1, has no line for Monaco;",
+        "per ECB Council Regulation (EC) No 2866/98;")],
+      C2_T, "Monaco"),
+    M("G13-mcf-fixture-not-moved", "g03", "the fixture still expects MCF's 6.55957",
+      [(FIXTURE, '        "why": "a Unicode CLDR origin; code_lifetime.to is CLDR\'s end",\n        "fields": {\n'
+                 '          "minor_units": 2,\n          "replaced_by": "EUR",\n          "conversion_rate": null,',
+        '        "why": "a Unicode CLDR origin; code_lifetime.to is CLDR\'s end",\n        "fields": {\n'
+        '          "minor_units": 2,\n          "replaced_by": "EUR",\n          "conversion_rate": 6.55957,')],
+      FIELDS_T, "python"),
+    # g04: the C1 quotes, re-read in the documents.
+    M("G14-luf-government-unquoted", "g04", "LUF's note no longer quotes the government's statement",
+      [(REG, "reads instead \\\"A partir du 28 février 2002, le franc luxembourgeois n'aura plus de cours légal\\\", "
+             "one day earlier", "differs by one day")],
+      C2_T, "luxembourg"),
+    M("G15-iep-first-day-without", "g04", "IEP's note reads 9 February as the first day without",
+      [(REG, "9 February 2002 is the last day of legal tender, not the first day without.",
+        "10 February 2002 is the first day without legal tender.")],
+      C2_T, "names_where"),
+    # g05: the legal-tender days of the 2007-2026 euro adopters.
+    M("G16-bgn-changeover-day", "g05", "BGN's day is the changeover day again",
+      [(REG, '"legal_tender_end": "2026-01-31",', '"legal_tender_end": "2026-01-01",')],
+      C2_T, "each_day_and_source"),
+    M("G17-lvl-first-day-without", "g05", "LVL's day is the first day without legal tender",
+      [(REG, '"legal_tender_end": "2014-01-14",', '"legal_tender_end": "2014-01-15",')],
+      C2_T, "dual_circulation"),
+    M("G18-skk-list-threes-month-end", "g05", "SKK's day is the end of List Three's month",
+      [(REG, '"legal_tender_end": "2009-01-16",', '"legal_tender_end": "2009-01-31",')],
+      C2_T, "each_day_and_source"),
+    M("G19-hrk-source-wikipedia", "g05", "HRK's day cites Wikipedia",
+      [(REG, '"legal_tender_end_source": "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_07_85_1302.html",',
+        '"legal_tender_end_source": "https://en.wikipedia.org/wiki/Croatian_kuna",')],
+      C2_T, "aggregator"),
+    M("G20-csv-not-regenerated", "g05", "the CSV still has no day for LTL",
+      [("iso4217.csv", ",2015-01-15,https://www.ecb.europa.eu/euro/changeover/lithuania/html/index.en.html,", ",,,")],
+      "python3 tools/export_csv.py --check", kind="shell"),
+    M("G21-go-copy-not-synced", "g05", "the Go wrapper's copy still has no day for HRK",
+      [("wrappers/go/iso4217.json", '"legal_tender_end": "2023-01-14",', '"legal_tender_end": null,')],
+      "python3 tools/sync_wrappers.py --check", kind="shell"),
+    # g06: their conversion rates.
+    M("G22-ltl-rate-off", "g06", "LTL's rate is 3.4529",
+      [(REG, '"conversion_rate": 3.4528', '"conversion_rate": 3.4529')],
+      C2_T, "regulations_exactly"),
+    M("G23-mtl-wrong-regulation", "g06", "MTL's note cites Cyprus's regulation",
+      [(REG, "Council Regulation (EC) No 1134/2007", "Council Regulation (EC) No 1135/2007")],
+      C2_T, "cites_the_regulation"),
+    # g07: their minor-unit sources.
+    M("G24-cyp-source-dropped", "g07", "CYP loses its minor-unit source but keeps no recheck date",
+      [(REG, '"minor_units_source": "https://www.centralbank.cy/en/banknotes-and-coins/cyprus-pound",',
+        '"minor_units_source": null,')],
+      "python3 tools/validate.py", kind="shell"),
+    M("G25-bgn-subdivision-misquoted", "g07", "BGN's note quotes a thousand stotinki",
+      [(REG, "е левът, разделен на 100 стотинки.", "е левът, разделен на 1000 стотинки.")],
+      C2_T, "minor_units or MinorUnits"),
+    # g08: the docs.
+    M("G26-readme-minor-null-count-stale", "g08", "the README still says the minor unit is null on 131",
+      [("README.md", "SIT, CYP, SKK, LTL, HRK and BGN: their central banks or gazettes), null on 125.",
+        "SIT, CYP, SKK, LTL, HRK and BGN: their central banks or gazettes), null on 131.")],
+      C2_T, "minor_unit_counts"),
+    M("G27-provenance-count-stale", "g08", "PROVENANCE still says 15 sourced days",
+      [("docs/PROVENANCE.md", "Sourced on 24 records", "Sourced on 15 records")],
+      C2_T, "progress"),
+]
+
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
 A07_ID = "A07-region-export-not-regenerated"
 
@@ -824,8 +942,9 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     b = {f"d{n:02d}" for n in range(1, 10)}  # patches 01 to 09 of session B
     c0 = {f"e{n:02d}" for n in range(1, 10)}  # patches 01 to 09 of session C0
     c1 = {f"f{n:02d}" for n in range(1, 9)}  # patches 01 to 08 of session C1
-    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1, (
-        "every A1, A2, A3, B, C0 and C1 item that changed something needs a mutant")
+    c2 = {f"g{n:02d}" for n in range(1, 9)}  # patches 01 to 08 of session C2
+    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2, (
+        "every A1, A2, A3, B, C0, C1 and C2 item that changed something needs a mutant")
 
 
 def test_every_target_file_exists():

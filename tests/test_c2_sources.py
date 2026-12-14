@@ -13,6 +13,7 @@ One section per patch (patch 01, the toolchain pins, is tests/test_ci_toolchain_
   06  Their conversion rates: each equals Article 1 of the Council Regulation that fixed it; no value changes.
   07  Their minor units: sourced for SIT, CYP, SKK, LTL, HRK and BGN (recheck_date clears); MTL, EEK, LVL keep theirs.
   08  README and PROVENANCE record batch 2, the recheck rule and the progress.
+  09  Guards the C2 mutants (tests/test_v200_mutations.py) need: the ADR amendment, the schema text, validate() wiring.
 """
 
 from __future__ import annotations
@@ -229,10 +230,13 @@ class TestTheLaterAdoptersDays:
         lengths = {"SIT": 14, "CYP": 31, "MTL": 31, "SKK": 16, "EEK": 14, "LVL": 14, "LTL": 15, "HRK": 14, "BGN": 31}
         for code, n in lengths.items():
             assert ADOPTERS[code][0].endswith(f"-01-{n:02d}"), code
+            assert WITHDRAWN[code]["legal_tender_end"].endswith(f"-01-{n:02d}"), code  # patch 09: the registry too
 
     def test_no_source_is_iso_org_or_an_aggregator(self):
         for code, (_d, url, _q) in ADOPTERS.items():
             assert "iso.org" not in url and "wikipedia" not in url, code
+            src = WITHDRAWN[code]["legal_tender_end_source"]  # patch 09: the registry too
+            assert "iso.org" not in src and "wikipedia" not in src, code
 
 
 # --- 06: their conversion rates, from the Council Regulation that fixed each (brief, Part 2, B3) ----------------------
@@ -343,3 +347,25 @@ class TestTheDocsRecordBatchTwo:
     def test_the_rates_are_held_to_their_regulations(self):
         assert "`tests/test_c2_sources.py` the nine later adopters' rates" in PROVENANCE
         assert "MCF since 2.0.0 C2" in PROVENANCE
+
+
+# --- 09: guards the C2 mutants need (patch 09) ------------------------------------------------------------------------
+
+class TestTheRecheckRuleIsWrittenDownAndWired:
+    def test_the_adr_amendment_is_dated(self):
+        adr = (ROOT / "docs" / "decisions" / "withdrawal-dates.md").read_text(encoding="utf-8")
+        assert "## Amendment (2026-12-13): what `recheck_date` waits for" in adr
+        assert "decided by the owner on 2026-12-13 (decision P1" in adr
+
+    def test_the_schema_states_it(self):
+        schema = json.loads((ROOT / "schema.json").read_text(encoding="utf-8"))
+        desc = schema["definitions"]["withdrawnCurrency"]["properties"]["recheck_date"]["description"]
+        assert "at least one source field of this record is still null" in desc and "both ways" in desc
+
+    def test_validate_wires_it(self, tmp_path):
+        data = copy.deepcopy(REGISTRY)
+        next(r for r in data["currencies"]["withdrawn"] if r["code"] == "USS")["recheck_date"] = RECHECK
+        path = tmp_path / "iso4217.json"
+        path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        result = validate.validate(path, ROOT / "schema.json")
+        assert "RECHECK_WITHOUT_NULL_SOURCE" in [e.code for e in result.errors]
