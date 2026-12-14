@@ -11,6 +11,7 @@ One section per patch (patch 01, the toolchain pins, is tests/test_ci_toolchain_
   05  The 2007-2026 euro adopters (SIT, CYP, MTL, SKK, EEK, LVL, LTL, HRK, BGN): the last legal-tender day, each from
       the ECB or, for HRK, the Narodne novine; each note quotes it.
   06  Their conversion rates: each equals Article 1 of the Council Regulation that fixed it; no value changes.
+  07  Their minor units: sourced for SIT, CYP, SKK, LTL, HRK and BGN (recheck_date clears); MTL, EEK, LVL keep theirs.
 """
 
 from __future__ import annotations
@@ -277,3 +278,38 @@ class TestTheLaterAdoptersRates:
         # its OJ text was not read in this session, and the note says so.
         for code in ("SKK", "HRK"):
             assert "was not read in this session" in WITHDRAWN[code]["note"], code
+
+
+# --- 07: their minor units, where the issuer or its gazette states the subdivision (brief, Part 2, B4) ----------------
+
+MINOR_UNIT_SOURCES = {
+    "SIT": ("https://www.bsi.si/en/cash/the-story-of-the-tolar", "the tolar, which was divided into 100 stotins."),
+    "CYP": ("https://www.centralbank.cy/en/banknotes-and-coins/cyprus-pound",
+            "the Cyprus pound became denominated into 100 cent."),
+    "SKK": ("https://nbs.sk/en/banknotes-and-coins/slovak-currency/", "The Slovak crown is divided into 100 hellers"),
+    "LTL": ("https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.5512/", "yra litas, kurį sudaro 100 centų."),
+    "HRK": ("https://narodne-novine.nn.hr/clanci/sluzbeni/1994_05_37_682.html", "lipu - stoti dio kune"),
+    "BGN": ("https://www.bnb.bg/bnbweb/groups/public/documents/bnb_download/newbnblaw_a2_bg.pdf",
+            "е левът, разделен на 100 стотинки."),
+}
+NOT_FOUND = {"MTL", "EEK", "LVL"}
+
+
+class TestTheLaterAdoptersMinorUnits:
+    @pytest.mark.parametrize("code", sorted(MINOR_UNIT_SOURCES))
+    def test_six_are_sourced_and_their_recheck_date_clears(self, code):
+        url, phrase = MINOR_UNIT_SOURCES[code]
+        r = WITHDRAWN[code]
+        assert (r["minor_units"], r["minor_units_source"], r["recheck_date"]) == (2, url, None)
+        assert "Minor unit (2.0.0 C2): " in r["note"] and phrase in r["note"]
+
+    @pytest.mark.parametrize("code", sorted(NOT_FOUND))
+    def test_three_stay_unsourced_with_their_recheck_date(self, code):
+        r = WITHDRAWN[code]
+        assert (r["minor_units_source"], r["recheck_date"]) == (None, RECHECK)
+        assert r["legal_tender_end"] is not None  # their day is sourced (05)
+        assert "Minor unit (2.0.0 C2)" not in r["note"]
+
+    def test_the_batch_is_split_exactly(self):
+        assert set(MINOR_UNIT_SOURCES) | NOT_FOUND == set(ADOPTERS)
+        assert not set(MINOR_UNIT_SOURCES) & NOT_FOUND
