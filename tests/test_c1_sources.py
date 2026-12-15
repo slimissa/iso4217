@@ -112,7 +112,11 @@ class TestMinorUnitSourcesOrDeadlines:
 
 def test_recheck_date_is_null_only_when_the_day_and_the_minor_unit_are_both_sourced():
     for r in list(WITHDRAWN.values()) + list(HISTORICAL.values()):
-        sourced = r["legal_tender_end"] is not None and r["minor_units_source"] is not None
+        # 2.0.0 C4 (owner decision A): a code that was never notes or coins counts as sourced for legal tender once
+        # its legal_tender_end_source (the text that shows what it is) is set; its day is null.
+        day_sourced = r["legal_tender_end"] is not None or (r["legal_tender_applicable"] is False
+                                                             and r["legal_tender_end_source"] is not None)
+        sourced = day_sourced and r["minor_units_source"] is not None
         # 2.0.0 C3 (owner decision P4): and a set rate has its source.
         sourced = sourced and (r["conversion_rate"] is None or r["conversion_rate_source"] is not None)
         assert (r["recheck_date"] is None) == sourced, r["code"]
@@ -271,7 +275,11 @@ class TestTheDocsStateTheProgress:
         assert f"`legal_tender_end` (a sourced day on {w_day}, null on {n_w - w_day})" in README
         assert f"is sourced on {w_day} of the {n_w} withdrawn records" in README
         assert f"on none of the {n_h} `historical_non_iso` records" in README and h_day == 0
-        assert f"{n - w_day - h_day} of the {n} are null, each with `recheck_date` 2027-06-30" in README
+        # 2.0.0 C4 (owner decision A): a code that was never notes or coins has a null day and a source; it is counted
+        # apart, and the null days that wait for a source are the rest.
+        na = sum(1 for r in list(WITHDRAWN.values()) + list(HISTORICAL.values()) if r["legal_tender_applicable"] is False)
+        assert f"{n - w_day - h_day - na} of the {n} are null and unsourced, each with `recheck_date` 2027-06-30" in README
+        assert f"Since 2.0.0 C4, {na} of the {n} are not applicable (`legal_tender_applicable` false" in README
         assert f"The minor unit is sourced on {mus} of the {n}." in README
         assert f"Set on {mus} of the {n} records" in README
 

@@ -6557,9 +6557,9 @@
         "minor_units_source": null,
         "symbol": "CHC",
         "entity": "Switzerland",
-        "legal_tender_applicable": true,
+        "legal_tender_applicable": false,
         "legal_tender_end": null,
-        "legal_tender_end_source": null,
+        "legal_tender_end_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-three.xml",
         "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "2004-11", "from": "2004-11", "to": "2004-11", "list_published": "2026-01-01"},
         "iso_entries": [
@@ -6568,7 +6568,7 @@
         "replaced_by": "CHW",
         "conversion_rate": 1.0,
         "conversion_rate_source": null,
-        "note": "WIR Bank electronic currency code. Replaced at 1:1 by CHW in 2005. Pegged 1:1 to CHF."
+        "note": "WIR Bank electronic currency code. Replaced at 1:1 by CHW in 2005. Pegged 1:1 to CHF. Not legal tender (2.0.0 C4): ISO List Three (SIX, published 2026-01-01) names it \"WIR Franc (for electronic)\", entity SWITZERLAND: the electronic WIR franc, not notes or coins; legal_tender_end_source is List Three. List Three does not flag it a fund; its name is the only text."
       },
       {
         "code": "CSD",
@@ -7351,9 +7351,9 @@
         "minor_units_source": null,
         "symbol": "ZAL",
         "entity": "South Africa",
-        "legal_tender_applicable": true,
+        "legal_tender_applicable": false,
         "legal_tender_end": null,
-        "legal_tender_end_source": null,
+        "legal_tender_end_source": "https://www.resbank.co.za/en/home/about-us/history",
         "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "1995-03", "from": "1995-03", "to": "1995-03", "list_published": "2026-01-01"},
         "iso_entries": [
@@ -7363,7 +7363,7 @@
         "replaced_by": "ZAR",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Funds code for the Financial Rand. Withdrawn on 1995-03-13 when South Africa unified its dual exchange rate system. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
+        "note": "Funds code for the Financial Rand. Withdrawn on 1995-03-13 when South Africa unified its dual exchange rate system. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Not legal tender (2.0.0 C4): the South African Reserve Bank's history page (\"1985: The dual rand system\") gives the financial rand as \"another rate for capital account payments for non-residents\", says \"foreign investments in South Africa could only be sold for financial rand\", and \"The dual rand system was abolished in 1995.\" An exchange rate for non-residents' capital, never notes or coins; legal_tender_end_source is that page."
       },
       {
         "code": "ADP",
@@ -7496,9 +7496,9 @@
         "minor_units_source": null,
         "symbol": "Pts",
         "entity": "Spain",
-        "legal_tender_applicable": true,
+        "legal_tender_applicable": false,
         "legal_tender_end": null,
-        "legal_tender_end_source": null,
+        "legal_tender_end_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-three.xml",
         "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "1994-12", "from": "1994-12", "to": "1994-12", "list_published": "2026-01-01"},
         "iso_entries": [
@@ -7507,7 +7507,7 @@
         "replaced_by": "EUR",
         "conversion_rate": 166.386,
         "conversion_rate_source": null,
-        "note": "Funds code for Spanish Peseta Account B. Withdrawn alongside ESP when Spain adopted the Euro."
+        "note": "Funds code for Spanish Peseta Account B. Withdrawn alongside ESP when Spain adopted the Euro. Not legal tender (2.0.0 C4): ISO List Three (SIX, published 2026-01-01) names it \"\"A\" Account (convertible Peseta Account)\", entity SPAIN: an account, not notes or coins; legal_tender_end_source is List Three."
       },
       {
         "code": "ILP",
@@ -7664,8 +7664,8 @@
         "minor_units_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf",
         "symbol": "USS",
         "entity": "United States",
-        "legal_tender_applicable": true,
-        "legal_tender_end": "2014-03-28",
+        "legal_tender_applicable": false,
+        "legal_tender_end": null,
         "legal_tender_end_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf",
         "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "2014-03", "from": "2014-03", "to": "2014-03", "list_published": "2026-01-01"},
@@ -7675,7 +7675,7 @@
         "replaced_by": "USD",
         "conversion_rate": 1.0,
         "conversion_rate_source": null,
-        "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2014-03. ISO 4217 amendment 158 (SIX, 28 March 2014), with immediate effect, removed USS 998 from Tables A.1 and A.2 and added it to Table A.3: \"The US Dollar (Same day) is no longer in use and therefore will be removed from the ISO 4217 lists.\" USS was a funds code for same-day settlement of the US dollar, not a separate currency: one USS was one USD, so conversion_rate is 1.0, as for the funds codes BEC, BEL, LUC, LUL, ESA and ESB, whose rate is their currency's. Minor unit (2.0.0 C1): amendment 158's row reads \"UNITED STATES  US Dollar (Same day)  USS  998  2\", minor unit 2; minor_units_source names it."
+        "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2014-03. ISO 4217 amendment 158 (SIX, 28 March 2014), with immediate effect, removed USS 998 from Tables A.1 and A.2 and added it to Table A.3: \"The US Dollar (Same day) is no longer in use and therefore will be removed from the ISO 4217 lists.\" USS was a funds code for same-day settlement of the US dollar, not a separate currency: one USS was one USD, so conversion_rate is 1.0, as for the funds codes BEC, BEL, LUC, LUL, ESA and ESB, whose rate is their currency's. Minor unit (2.0.0 C1): amendment 158's row reads \"UNITED STATES  US Dollar (Same day)  USS  998  2\", minor unit 2; minor_units_source names it. Not legal tender (2.0.0 C4): amendment 158 removes USS from \"Table A.2 – Funds codes registered with the Maintenance Agency\", the table of funds codes: USS was a funds code, never notes or coins, so it has no last legal-tender day; legal_tender_end_source names the amendment. Until 2.0.0 C4 legal_tender_end read 2014-03-28, the amendment's date: that is the day ISO removed the code, with immediate effect, and not a legal-tender day."
       },
       {
         "code": "ANG",
@@ -7764,10 +7764,10 @@
         "minor_units_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_157.pdf",
         "symbol": null,
         "entity": "International Union of Railways",
-        "legal_tender_applicable": true,
+        "legal_tender_applicable": false,
         "legal_tender_end": null,
-        "legal_tender_end_source": null,
-        "recheck_date": "2027-06-30",
+        "legal_tender_end_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-three.xml",
+        "recheck_date": null,
         "iso_withdrawn": {"text": "2013-11", "from": "2013-11", "to": "2013-11", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ZZ05_UIC-Franc", "numeric": null, "text": "2013-11"}
@@ -7775,7 +7775,7 @@
         "replaced_by": "EUR",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Special settlement currency used by the International Union of Railways (UIC) for cross-border rail tariffs. Withdrawn from ISO 4217 in 2013. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). No numeric code: SIX ISO 4217 amendment 157 (7 November 2013) withdraws the UIC-Franc from Table A.1 with immediate effect, and its row reads \"ZZ05_UIC-Franc  UIC-Franc  ---  ---\" (no alphabetic code, numeric code \"---\", minor unit \"---\"); List Three gives none either. The 956 the registry carried until 2.0.0 had no source. No minor unit and no symbol (2.0.0 C1): the same row gives the minor unit as \"---\" and states no symbol, so minor_units and symbol are null; the 0 and the symbol \"XFU\" the registry carried until 2.0.0 had no source."
+        "note": "Special settlement currency used by the International Union of Railways (UIC) for cross-border rail tariffs. Withdrawn from ISO 4217 in 2013. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). No numeric code: SIX ISO 4217 amendment 157 (7 November 2013) withdraws the UIC-Franc from Table A.1 with immediate effect, and its row reads \"ZZ05_UIC-Franc  UIC-Franc  ---  ---\" (no alphabetic code, numeric code \"---\", minor unit \"---\"); List Three gives none either. The 956 the registry carried until 2.0.0 had no source. No minor unit and no symbol (2.0.0 C1): the same row gives the minor unit as \"---\" and states no symbol, so minor_units and symbol are null; the 0 and the symbol \"XFU\" the registry carried until 2.0.0 had no source. Not legal tender (2.0.0 C4): ISO List Three (SIX, published 2026-01-01) flags it a fund, <CcyNm IsFund=\"WAHR\">UIC-Franc</CcyNm> (\"WAHR\", German for true), under the entity \"ZZ05_UIC-Franc\"; second quote, amendment 157: \"The UIC-Franc is withdrawn from Table A.1 because it has long been replaced by the ECU and later by the euro respectively.\" A settlement unit, never notes or coins; legal_tender_end_source is List Three. With every source field set, recheck_date is null."
       },
       {
         "code": "XRE",
@@ -7789,9 +7789,9 @@
         "minor_units_source": null,
         "symbol": "XRE",
         "entity": "RINET",
-        "legal_tender_applicable": true,
+        "legal_tender_applicable": false,
         "legal_tender_end": null,
-        "legal_tender_end_source": null,
+        "legal_tender_end_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-three.xml",
         "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "1999-11", "from": "1999-11", "to": "1999-11", "list_published": "2026-01-01"},
         "iso_entries": [
@@ -7800,7 +7800,7 @@
         "replaced_by": "EUR",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Reinsurance and insurance network settlement currency. Withdrawn from ISO 4217. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Numeric 957 is not in List Three; unsourced; candidate question to the ISO 4217 Maintenance Agency."
+        "note": "Reinsurance and insurance network settlement currency. Withdrawn from ISO 4217. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Not legal tender (2.0.0 C4): ISO List Three (SIX, published 2026-01-01) flags it a fund, <CcyNm IsFund=\"WAHR\">RINET Funds Code</CcyNm> (\"WAHR\", German for true), under the entity \"ZZ02_RINET Funds Code\": a funds code, never notes or coins; legal_tender_end_source is List Three. Numeric 957 is not in List Three; unsourced; candidate question to the ISO 4217 Maintenance Agency."
       },
       {
         "code": "AYM",

@@ -71,7 +71,11 @@ class TestUSS:
 
     def test_the_day_is_the_date_of_amendment_158_with_immediate_effect(self):
         uss = WITHDRAWN["USS"]
-        assert uss["legal_tender_end"] == "2014-03-28"  # withdrawn_date until 2.0.0, which removed the alias
+        # 2.0.0 C4 (owner decision A): USS was a funds code, never notes or coins, so legal_tender_end is null and
+        # legal_tender_applicable false; amendment 158's date stays in the note as the day ISO removed the code.
+        assert (uss["legal_tender_applicable"], uss["legal_tender_end"]) == (False, None)
+        assert uss["legal_tender_end_source"].endswith("/dl_currency_iso_amendment_158.pdf")
+        assert "Until 2.0.0 C4 legal_tender_end read 2014-03-28, the amendment's date: that is the day ISO removed" in uss["note"]
         assert uss["code_lifetime"] == {"from": None, "to": "2014-03"}  # ISO's month (ADR 0006 amended, v2.0.0)
 
     def test_replaced_by_usd_one_for_one_as_a_funds_code(self):

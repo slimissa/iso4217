@@ -391,8 +391,10 @@ class TestWithdrawn:
         legal_tender_end itself, its alias withdrawn_date being removed."""
         r = _registry()
         for c in r["currencies"]["withdrawn"]:
-            assert c.get("legal_tender_end") or c.get("recheck_date"), (
-                f"{c['code']} has neither a legal_tender_end nor a recheck_date"
+            # 2.0.0 C4 (owner decision A): or the code was never notes or coins and the text that shows it is cited.
+            never = c.get("legal_tender_applicable") is False and bool(c.get("legal_tender_end_source"))
+            assert c.get("legal_tender_end") or c.get("recheck_date") or never, (
+                f"{c['code']} has neither a legal_tender_end nor a recheck_date, and is not a sourced never-cash code"
             )
 
 

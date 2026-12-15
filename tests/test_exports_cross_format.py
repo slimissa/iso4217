@@ -162,7 +162,10 @@ class TestTheNullCases:
         # USS has both, but (2.0.0 C3, owner decision P4) its rate has no source, so it keeps a recheck date too.
         assert (cuc["legal_tender_end"], cuc["recheck_date"]) == ("2021-06-30", "2027-06-30")
         uss = BY_CODE[fmt]["USS"]
-        assert (uss["legal_tender_end"], uss["recheck_date"]) == ("2014-03-28", "2027-06-30")
+        # 2.0.0 C4 (owner decision A): USS was a funds code, never notes or coins: no day, a source, false everywhere.
+        assert (uss["legal_tender_end"], uss["recheck_date"]) == (None, "2027-06-30")
+        assert uss["legal_tender_applicable"] is False and uss["legal_tender_end_source"].endswith("amendment_158.pdf")
+        assert cuc["legal_tender_applicable"] is True
         assert cuc["conversion_rate_source"].endswith("/goc-2020-ex73.pdf") and uss["conversion_rate_source"] is None
         assert "withdrawn_date" not in cuc  # 2.0.0: the column is gone from every format; read legal_tender_end
         assert cuc["legal_tender_end_source"].endswith("dl-currency-iso-amendment-178.pdf")

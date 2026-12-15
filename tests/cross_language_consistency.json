@@ -1926,8 +1926,8 @@
           "replaced_by": "EUR",
           "conversion_rate": null,
           "legal_tender_end": null,
-          "legal_tender_end_source": null,
-          "recheck_date": "2027-06-30",
+          "legal_tender_end_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-three.xml",
+          "recheck_date": null,
           "iso_withdrawn_text": "2013-11",
           "iso_withdrawn_to": "2013-11",
           "code_lifetime_to": "2013-11",
@@ -1938,7 +1938,7 @@
           "iso_name": "UIC-Franc",
           "numeric": null,
           "conversion_rate_source": null,
-          "legal_tender_applicable": true
+          "legal_tender_applicable": false
         }
       }
     ],

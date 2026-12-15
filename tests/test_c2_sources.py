@@ -350,7 +350,9 @@ class TestTheDocsRecordBatchTwo:
     def test_the_progress_names_the_nine(self):
         assert "since 2.0.0 C2 the nine later euro adopters: SIT, CYP, MTL, SKK, EEK, LVL, LTL, HRK, BGN" in README
         # 2.0.0 C3: 28 since batch 3 (four of the ten redenominations).
-        assert "Sourced on 29 records" in PROVENANCE  # 2.0.0 C4: AZM and "the nine later euro adopters" in PROVENANCE
+        # 2.0.0 C4: AZM in, USS out (a funds code, owner decision A); "the nine later euro adopters" in PROVENANCE.
+        # The legal_tender_end row's count; the conversion_rate_source row happens to say 28 too.
+        assert "left the field). Sourced on 28 records: CUC, ANG;" in PROVENANCE
 
     def test_the_recheck_rule_is_stated_as_decided(self):
         assert "set while any source field of the record" in README

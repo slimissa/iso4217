@@ -17,6 +17,8 @@ One section per patch:
       tools/validate.py both ways, on synthetic records; every record carries the key, true until patch 08.
   07  legal_tender_applicable in the exports (the last column, after conversion_rate_source), the CLI and the four
       wrappers (the adr0018_fields group of tests/cross_language_consistency.json holds the values).
+  08  The codes that were never notes or coins (R3): six, each from a quoted tier 1-4 text; the other ten candidates
+      stay true (SPEC.md says why).
 """
 
 from __future__ import annotations
@@ -291,3 +293,53 @@ class TestTheExportsCarryTheApplicable:
         assert "get legalTenderApplicable()" in (ROOT / "wrappers" / "javascript" / "index.js").read_text(encoding="utf-8")
         assert "def legal_tender_applicable(self)" in (ROOT / "wrappers" / "python" / "iso4217.py").read_text(encoding="utf-8")
         assert '"legal_tender_applicable",\n)' in (ROOT / "wrappers" / "python" / "iso4217_cli.py").read_text(encoding="utf-8")
+
+
+# --- 08: the codes that were never notes or coins (R3) -------------------------------------------------------------------
+
+A158 = ("https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/"
+        "dl_currency_iso_amendment_158.pdf")
+SARB = "https://www.resbank.co.za/en/home/about-us/history"
+NEVER = {  # code: (legal_tender_end_source, a phrase the dated passage quotes)
+    "USS": (A158, '"Table A.2 – Funds codes registered with the Maintenance Agency"'),
+    "XRE": (SIX_TEXT, '<CcyNm IsFund="WAHR">RINET Funds Code</CcyNm>'),
+    "XFU": (SIX_TEXT, '<CcyNm IsFund="WAHR">UIC-Franc</CcyNm>'),
+    "ZAL": (SARB, '"another rate for capital account payments for non-residents"'),
+    "CHC": (SIX_TEXT, '"WIR Franc (for electronic)"'),
+    "ESB": (SIX_TEXT, '""A" Account (convertible Peseta Account)"'),
+}
+STAY = ("BEC", "BEL", "LUC", "LUL", "ESA", "ADP", "ECV", "XEU", "XFO", "AYM")  # R3 candidates left true
+
+
+class TestTheCodesThatWereNeverCash:
+    def test_the_six_and_only_the_six(self):
+        recs = list(WITHDRAWN.values()) + list(HISTORICAL.values())
+        assert sorted(r["code"] for r in recs if r["legal_tender_applicable"] is False) == sorted(NEVER)
+
+    @pytest.mark.parametrize("code", sorted(NEVER))
+    def test_each_has_its_text_quoted(self, code):
+        rec = WITHDRAWN[code]
+        source, phrase = NEVER[code]
+        assert (rec["legal_tender_applicable"], rec["legal_tender_end"], rec["legal_tender_end_source"]) == (
+            False, None, source)
+        passage = rec["note"][rec["note"].index("Not legal tender (2.0.0 C4): "):]
+        assert phrase in passage, code
+
+    @pytest.mark.parametrize("code", STAY)
+    def test_the_other_candidates_stay_cash_until_a_text_says_otherwise(self, code):
+        assert WITHDRAWN[code]["legal_tender_applicable"] is True
+
+    def test_uss_keeps_its_removal_date_in_the_note(self):
+        uss = WITHDRAWN["USS"]
+        assert uss["recheck_date"] == RECHECK  # its rate's source is still null
+        assert "amendment 158 (SIX, 28 March 2014), with immediate effect" in uss["note"]
+        assert "Until 2.0.0 C4 legal_tender_end read 2014-03-28" in uss["note"]
+
+    def test_xfu_has_every_source_and_no_recheck_date(self):
+        xfu = WITHDRAWN["XFU"]
+        assert [k for k in validate.source_fields(xfu) if xfu[k] is None] == [] and xfu["recheck_date"] is None
+        assert "The UIC-Franc is withdrawn from Table A.1 because it has long been replaced by the ECU" in xfu["note"]
+
+    def test_the_others_keep_their_recheck_date(self):
+        for code in ("XRE", "ZAL", "CHC", "ESB"):
+            assert WITHDRAWN[code]["recheck_date"] == RECHECK, code

@@ -7,6 +7,8 @@ or a SIX amendment, per ADR 0018's source table):
                   ending on June 30, 2021". Not the Gaceta (Resolución 177/2020), which gives a 180-day period from
                   1 January 2021 and no day; it stays the source of the rate.
   USS 2014-03-28  SIX ISO 4217 amendment 158, dated 28 March 2014: "With immediate effect, the following change is made".
+                  Until 2.0.0 C4: USS was a funds code, never notes or coins (owner decision A), and that date is ISO's
+                  removal of the code; its legal_tender_end is null and legal_tender_applicable false (NEVER below).
   ANG 2025-06-30  Centrale Bank van Curaçao en Sint Maarten: "you can make cash payments in NAf until June 30, 2025."
 
 2.0.0 C1 sources twelve more, the currencies of the 2002 euro changeover, each from its issuer, its official gazette or
@@ -31,7 +33,7 @@ WITHDRAWN = {c["code"]: c for c in REGISTRY["currencies"]["withdrawn"]}
 A158 = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf"
 A178 = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl-currency-iso-amendment-178.pdf"
 CBCS = "https://www.caribbean-guilder.com/faq"
-SOURCED = {"CUC": ("2021-06-30", A178), "USS": ("2014-03-28", A158), "ANG": ("2025-06-30", CBCS)}
+SOURCED = {"CUC": ("2021-06-30", A178), "ANG": ("2025-06-30", CBCS)}  # USS: in NEVER since 2.0.0 C4
 # 2.0.0 C1 (B1, B2): the twelve currencies of the 2002 euro changeover; each quote is in the record's note and
 # in tests/test_c1_sources.py.
 ECB_SPEECH = "https://www.ecb.europa.eu/press/key/date/2002/html/sp020228.en.html"
@@ -73,6 +75,12 @@ SOURCED.update({
                           "public-notice-redenomination-leone.pdf"),  # 2.0.0 C4 (P1): the BSL notice
 })
 RECHECK = "2027-06-30"
+# 2.0.0 C4 (owner decision A, ADR 0018 amendment of 2026-12-15): codes that were never notes or coins. No day, because
+# there is none; legal_tender_end_source is the text that shows what each code is. USS's 2014-03-28 (amendment 158's
+# date) was ISO's removal of the code, not a legal-tender day.
+LIST_THREE = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-three.xml"
+NEVER = {"USS": A158, "XRE": LIST_THREE, "XFU": LIST_THREE, "CHC": LIST_THREE, "ESB": LIST_THREE,
+         "ZAL": "https://www.resbank.co.za/en/home/about-us/history"}
 
 
 @pytest.mark.parametrize("code", sorted(SOURCED))
@@ -96,7 +104,20 @@ def test_no_other_record_has_a_day():
     assert sourced == set(SOURCED)
 
 
-@pytest.mark.parametrize("code", sorted(set(WITHDRAWN) - set(SOURCED)))
+@pytest.mark.parametrize("code", sorted(NEVER))
+def test_a_code_that_was_never_cash_has_no_day_and_a_source(code):
+    rec = WITHDRAWN[code]
+    rate_sourced = rec["conversion_rate"] is None or rec["conversion_rate_source"] is not None
+    recheck = None if rec["minor_units_source"] is not None and rate_sourced else RECHECK
+    assert (rec["legal_tender_applicable"], rec["legal_tender_end"], rec["legal_tender_end_source"],
+            rec["recheck_date"]) == (False, None, NEVER[code], recheck)
+
+
+def test_every_other_record_was_cash():
+    assert {c for c, r in WITHDRAWN.items() if r["legal_tender_applicable"] is False} == set(NEVER)
+
+
+@pytest.mark.parametrize("code", sorted(set(WITHDRAWN) - set(SOURCED) - set(NEVER)))
 def test_an_unsourced_day_is_null_with_a_recheck_date(code):
     rec = WITHDRAWN[code]
     assert (rec["legal_tender_end"], rec["legal_tender_end_source"], rec["recheck_date"]) == (None, None, RECHECK)

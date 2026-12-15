@@ -171,7 +171,10 @@ MUTANTS = [
       DATA_T, "TestTheCuratedActiveSet"),
     # -- the third v1.9.7 bundle: USS (c01), CW/SX in the allow-list and ANG -> XCG (c03), the source metadata (c04) --------
     M("Z01-uss-day-derived-from-the-month", "c01", "USS legal_tender_end is List Three's month, made a day (2014-03-01)",
-      [(REG, '"legal_tender_end": "2014-03-28",', '"legal_tender_end": "2014-03-01",')],
+      [(REG, '"legal_tender_end": null,\n        "legal_tender_end_source": "https://www.six-group.com/dam/download/'
+             'financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf",',
+        '"legal_tender_end": "2014-03-01",\n        "legal_tender_end_source": "https://www.six-group.com/dam/download/'
+             'financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf",')],
       DATA_T, "TestUSS"),
     M("Z02-uss-replaced-by-the-next-day-code", "c01", "USS is said to be replaced by USN, not USD",
       [(REG, '"replaced_by": "USD",\n        "conversion_rate": 1.0,\n        "conversion_rate_source": null,\n        "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2014-03.',
