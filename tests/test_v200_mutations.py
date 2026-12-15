@@ -1,6 +1,7 @@
 """
 2.0.0 mutation sweep, sessions A1, A2, A3 (ADR 0018), B (List One's X-codes), C0 (one breaking release), C1 (the first
-legal-tender sourcing batch) and C2 (the second batch and the toolchain pins): each fix has at
+legal-tender sourcing batch), C2 (the second batch and the toolchain pins) and C3 (the third batch and the rate's source
+field): each fix has at
 least one mutant, and every mutant is killed by the guard named for it. Until C0 this file was test_v1100_mutations.py, named
 for the release then planned (v1.10.0); the owner made it 2.0.0 on 2026-12-07.
 
@@ -21,7 +22,10 @@ minor unit and symbol, f03 XFO's note, f04 the minor-unit sources or deadlines o
 of the 2002 euro changeover, f06 their conversion rates, f07 their minor-unit sources, f08 the docs. C2 items ("pinned,
 quoted, and said once"): g01 the exact toolchain pins and the dated Rust exception, g02 recheck_date over every source
 field (both ways), g03 MCF's derived rate removed, g04 the C1 quotes re-read in the documents, g05 the legal-tender days
-of the 2007-2026 euro adopters, g06 their conversion rates, g07 their minor-unit sources, g08 the docs.
+of the 2007-2026 euro adopters, g06 their conversion rates, g07 their minor-unit sources, g08 the docs. C3 items ("every
+number has a page"): h01 the exact Rust pin, h02 Article 1 of 694/2008 and 2022/1208 quoted, h03 LTL's and BGN's national
+texts, h04 conversion_rate_source in the schema and the validator (both ways), h05 in the exports and the wrappers, h06
+the rate sources already quoted, h07 batch 3's days, h08 its ratios, h09 the docs.
 
 Kinds: "pytest" (a test file, optionally -k), "shell" (a command run from the copy's root), "go" (go test -run in
 wrappers/go) and "cargo" (cargo test --lib with a name filter in wrappers/rust). The machinery is the v1.9.6
@@ -861,6 +865,115 @@ MUTANTS += [
       C2_T, "progress"),
 ]
 
+# Session C3 (h01 to h09)
+C3_T = "tests/test_c3_sources.py"
+LTE_T = "tests/test_legal_tender_end.py"
+WF = ".github/workflows/validate.yml"
+SCH_CRS_NULL = ('          "then": {"properties": {"conversion_rate_source": {"type": "null"}}}\n        }\n      ],\n'
+                '      "properties": {\n        "code": {\n          "type": "string",')
+MUTANTS += [
+    # h01: Rust pinned to 1.100.1, the version printed after each Rust step.
+    M("H01-rust-stable-again", "h01", "validate-wrappers installs Rust `stable` again",
+      [(WF, "          # `toolchain` (action.yml at this SHA); an x.y.z value is passed to `rustup toolchain install` unchanged.\n"
+            "          toolchain: 1.100.1\n",
+        "          # `toolchain` (action.yml at this SHA); an x.y.z value is passed to `rustup toolchain install` unchanged.\n"
+            "          toolchain: stable\n")],
+      PINS_T, "every_toolchain_version_is_exact"),
+    M("H02-rust-pin-unwritten", "h01", "CONTRIBUTING's pin list no longer names Rust 1.100.1",
+      [("CONTRIBUTING.md", "Rust `1.100.1`", "Rust `stable`")],
+      PINS_T, "pins_are_written_down"),
+    # h02: Article 1 of Regulations 694/2008 and 2022/1208, quoted with the page.
+    M("H03-skk-line-misquoted", "h02", "SKK's note quotes a rate Article 1 does not print",
+      [(REG, '= 30,1260 Slovak korunas', '= 30,126 Slovak korunas')],
+      C3_T, "article_1"),
+    M("H04-hrk-rate-off", "h02", "HRK's rate differs from Article 1's 7,53450",
+      [(REG, '"conversion_rate": 7.5345,', '"conversion_rate": 7.5346,')],
+      C3_T, "rate_equals_the_regulations"),
+    # h03: LTL from its law, BGN's month said to be a reading.
+    M("H05-ltl-source-back-to-the-ecb", "h03", "LTL's day is sourced to the ECB again, not Law No XII-828",
+      [(REG, '"legal_tender_end_source": "https://e-seimas.lrs.lt/rs/legalact/TAD/c0c22033d44011e39bf688e133d06adf",',
+        '"legal_tender_end_source": "https://www.ecb.europa.eu/euro/changeover/lithuania/html/index.en.html",')],
+      C3_T, "national_texts or ltl"),
+    M("H06-bgn-reading-unsaid", "h03", "BGN's note no longer says 31 January is the registry's reading",
+      [(REG, "counting the month as 1 to 31 January 2026 is the registry's reading", "the law sets the day")],
+      C3_T, "bgn_says"),
+    # h04: the field, both ways, and the quoted-text check.
+    M("H07-null-rate-counts-as-unsourced", "h04", "a null rate's null source asks for a recheck date",
+      [(VAL, '                  and not (k == "conversion_rate_source" and record.get("conversion_rate") is None))',
+        '                  and True)')],
+      C3_T, "null_rate_and_a_null_source"),
+    M("H08-rate-source-check-not-wired", "h04", "validate() never calls the conversion-rate-source check",
+      [(VAL, "    result.errors.extend(validate_conversion_rate_source(registry))\n", "")],
+      C3_T, "TestTheRuleIsWrittenDownAndWired"),
+    M("H09-schema-allows-a-source-without-a-rate", "h04", "the withdrawn schema lets a null rate carry a source",
+      [(SCHEMA, SCH_CRS_NULL, SCH_CRS_NULL.replace('{"type": "null"}}}', '{"type": ["null", "string"]}}}'))],
+      C3_T, "refused_by_the_schema"),
+    M("H10-any-regulation-passes", "h04", "a EUR-Lex URL passes whatever regulation the note names",
+      [(VAL, "                quoted = _names_regulation(note, *reg)\n", "                quoted = True\n")],
+      C3_T, "does_not_name"),
+    # h05: the exports, the CLI and the four wrappers carry it.
+    M("H11-go-misreads-the-field", "h05", "Go reads conversion_rate_source from a misspelt key",
+      [(GOW, '`json:"conversion_rate_source"` // 2.0.0 C3', '`json:"conversion_rate_sources"` // 2.0.0 C3')],
+      "TestADR0018FieldsFixture", kind="go"),
+    M("H12-rust-drops-the-field", "h05", "Rust's Currency never carries conversion_rate_source",
+      [(RSW, "            conversion_rate_source: raw.conversion_rate_source,\n", "            conversion_rate_source: None,\n")],
+      "adr0018_fields", kind="cargo"),
+    M("H13-javascript-loses-the-field", "h05", "the JavaScript wrapper's conversionRateSource is always null",
+      [(JSW, "    return this._data.conversion_rate_source || null;", "    return null;")],
+      FIELDS_T, "javascript"),
+    M("H14-python-loses-the-field", "h05", "the Python wrapper's conversion_rate_source is always None",
+      [(PYW, '        return self._data.get("conversion_rate_source")', "        return None")],
+      FIELDS_T, "Python"),
+    M("H15-sql-export-without-the-column", "h05", "export_sql.py no longer writes conversion_rate_source",
+      [(ESQL, '"conversion_rate", "iso_name", "conversion_rate_source",\n)', '"conversion_rate", "iso_name",\n)')],
+      "python3 tools/export_sql.py --check", kind="shell"),
+    M("H16-csv-not-regenerated", "h05", "the CSV still has no value for CUC's rate source",
+      [("iso4217.csv", ",https://latablilla.uo.edu.cu/wp-content/uploads/2020/12/goc-2020-ex73.pdf\n", ",\n")],
+      "python3 tools/export_csv.py --check", kind="shell"),
+    # h06: the rate sources already quoted; USS waits for its own.
+    M("H17-iep-rate-unsourced", "h06", "IEP's rate source is null again",
+      [(REG, '"conversion_rate": 0.787564,\n        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/1998/2866/oj"',
+        '"conversion_rate": 0.787564,\n        "conversion_rate_source": null')],
+      C3_T, "each_quoted_source"),
+    M("H18-skk-unnamed-regulation", "h06", "SKK's rate source is a regulation its note does not name",
+      [(REG, '"conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/2008/694/oj"',
+        '"conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/2008/695/oj"')],
+      "python3 tools/validate.py", kind="shell"),
+    M("H19-uss-recheck-cleared", "h06", "USS's recheck date is cleared although its rate has no source",
+      [(REG, '"legal_tender_end": "2014-03-28",\n        "legal_tender_end_source": "https://www.six-group.com/dam/download/'
+             'financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf",\n'
+             '        "recheck_date": "2027-06-30",',
+        '"legal_tender_end": "2014-03-28",\n        "legal_tender_end_source": "https://www.six-group.com/dam/download/'
+             'financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf",\n'
+             '        "recheck_date": null,')],
+      "python3 tools/validate.py", kind="shell"),
+    # h07: batch 3's days, each from a document read.
+    M("H20-zmk-day-off", "h07", "ZMK's day is the day after the Act's expiry date",
+      [(REG, '"legal_tender_end": "2013-06-30",', '"legal_tender_end": "2013-07-01",')],
+      C3_T, "each_day_its_source"),
+    M("H21-rol-guessed", "h07", "ROL gets a day and a source from a search snippet, with no document read",
+      [(REG, '"iso_name": "Old Leu",\n        "minor_units": 2,\n        "minor_units_source": null,\n        "symbol": "ROL",\n        "entity": "Romania",\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,',
+        '"iso_name": "Old Leu",\n        "minor_units": 2,\n        "minor_units_source": null,\n        "symbol": "ROL",\n        "entity": "Romania",\n        "legal_tender_end": "2006-12-31",\n        "legal_tender_end_source": "https://bnro.ro/apage.aspx?pid=2785",')],
+      C3_T, "six_without_a_document"),
+    # h08: batch 3's ratios.
+    M("H22-mzm-ratio-off", "h08", "MZM's ratio is ten times Lei 7/2005's",
+      [(REG, '"conversion_rate": 1000.0,\n        "conversion_rate_source": "https://bancomoc.mz/',
+        '"conversion_rate": 10000.0,\n        "conversion_rate_source": "https://bancomoc.mz/')],
+      C3_T, "ratio_equals"),
+    M("H23-sll-stale-date-back", "h08", "SLL's note says again it was revalued on 2022-01-01",
+      [(REG, "conversion_rate is that ratio, units of this currency per new leone.",
+        "conversion_rate is that ratio, units of this currency per new leone. Revalued at 1000:1 into the Sierra Leonean "
+        "Leone (SLE) on 2022-01-01.")],
+      C3_T, "ratio_equals"),
+    # h09: the docs.
+    M("H24-readme-rate-count-stale", "h09", "the README still says 23 rates are sourced",
+      [("README.md", "set on 27 of the 103 records with a rate", "set on 23 of the 103 records with a rate")],
+      C3_T, "docs_state or rate_source_counts"),
+    M("H25-contributing-field-unnamed", "h09", "CONTRIBUTING no longer names conversion_rate_source",
+      [("CONTRIBUTING.md", "`conversion_rate_source` (since 2.0.0 C3)", "the rate's source")],
+      C3_T, "contributing"),
+]
+
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
 A07_ID = "A07-region-export-not-regenerated"
 
@@ -943,8 +1056,9 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     c0 = {f"e{n:02d}" for n in range(1, 10)}  # patches 01 to 09 of session C0
     c1 = {f"f{n:02d}" for n in range(1, 9)}  # patches 01 to 08 of session C1
     c2 = {f"g{n:02d}" for n in range(1, 9)}  # patches 01 to 08 of session C2
-    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2, (
-        "every A1, A2, A3, B, C0, C1 and C2 item that changed something needs a mutant")
+    c3 = {f"h{n:02d}" for n in range(1, 10)}  # patches 01 to 09 of session C3 (10 is this sweep)
+    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3, (
+        "every A1, A2, A3, B, C0, C1, C2 and C3 item that changed something needs a mutant")
 
 
 def test_every_target_file_exists():
