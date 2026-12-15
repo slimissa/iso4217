@@ -9,6 +9,9 @@ One section per patch:
       quotes come from S5 (the Government Printer's text, a scan read from its page images) with page numbers.
   03  AZM: Presidential Decree No. 189 of 7 February 2005 (S6, e-qanun.az), points 1 and 2: legal tender to 31 December
       2006, 1 new manat = 5000 old; the note's wrong 2007-01-01 is corrected; List Three's month stays.
+  04  TRL and CUC: neither official text could be read (Law No 5083 on mevzuat.gov.tr and resmigazete.gov.tr; the
+      Gaceta on gacetaoficial.gob.cu), so TRL keeps the TCMB text and CUC keeps the mirror, whose note now says that it
+      is one and which official reference it reproduces. The URLs are listed in SPEC.md.
 """
 
 from __future__ import annotations
@@ -95,3 +98,23 @@ class TestAzmFromTheDecree:
     def test_the_2007_error_is_corrected(self):
         note = WITHDRAWN["AZM"]["note"]
         assert not note.startswith("Revalued") and "point 1 says 1 January 2006" in note
+
+
+# --- 04: TRL and CUC official sources (owner decisions P4, P5) ----------------------------------------------------------
+
+TCMB = "https://www3.tcmb.gov.tr/ytlkampanya/ytlsitedokuman/tcmb/YTLHUKUKIBOYUTDokuman.pdf"
+CUC_MIRROR = "https://latablilla.uo.edu.cu/wp-content/uploads/2020/12/goc-2020-ex73.pdf"
+
+
+class TestTrlAndCuc:
+    def test_trl_keeps_its_day_ratio_and_the_tcmb_text(self):
+        r = WITHDRAWN["TRL"]
+        assert (r["legal_tender_end"], r["conversion_rate"]) == ("2005-12-31", 1000000)
+        assert r["legal_tender_end_source"] == r["conversion_rate_source"] == TCMB
+
+    def test_cuc_says_its_url_is_a_mirror_and_of_what(self):
+        r = WITHDRAWN["CUC"]
+        assert r["source_url"] == r["conversion_rate_source"] == CUC_MIRROR
+        note = r["note"]
+        assert "Gaceta Oficial No. 73 Extraordinaria, 10 December 2020, GOC-2020-856-EX73" in note
+        assert "are a mirror of that issue on a Cuban university's site, not the official copy" in note
