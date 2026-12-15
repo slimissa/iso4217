@@ -250,6 +250,8 @@ approved, and this amendment replaces that one sentence.
    what a code IS (its amendments and lists), never a legal-tender day. Without such a text, or where the code may have
    been cash, the record stays `true` and null.
 4. **Exports and wrappers.** The field is appended after `conversion_rate_source` in every export, as session C3 did
-   (SQL 19 columns, CSV and Parquet 23), and all four wrappers expose it (Python `bool`, JavaScript `boolean`, Go `bool`,
-   Rust `bool`). Active records have no such field; the exports write it null on active rows. This records the column;
+   (SQL 19 columns, CSV and Parquet 23), and all four wrappers expose it as a nullable boolean (Python
+   `Optional[bool]`, JavaScript `boolean | null`, Go `*bool`, Rust `Option<bool>`): the record types are shared with
+   active records, which have no such field, and a plain boolean would read `false` ("never cash") for USD. Null on an
+   active record means the question does not arise. The exports write it null on active rows. This records the column;
    it does not accept the Proposed "Exports" amendment above.
