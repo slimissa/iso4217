@@ -39,6 +39,7 @@ def python_fields(c) -> dict:
         "iso_name": c.iso_name,  # v2.0.0 B: List Three's name for a withdrawn code; None for historical_non_iso
         "numeric": c.numeric,  # 2.0.0 C1: None for XFU (SIX amendment 157), owner decision of 2026-12-08
         "conversion_rate_source": c.conversion_rate_source,  # 2.0.0 C3
+        "legal_tender_applicable": c.legal_tender_applicable,  # 2.0.0 C4
     }
 
 
@@ -74,6 +75,7 @@ class TestTheFixture:
             "origin_source": origin.get("source"), "iso_name": source.get("iso_name"),
             "numeric": source["numeric"],
             "conversion_rate_source": source.get("conversion_rate_source"),
+            "legal_tender_applicable": source.get("legal_tender_applicable"),
         }
         assert rec["fields"] == want
 

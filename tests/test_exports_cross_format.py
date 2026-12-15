@@ -27,11 +27,12 @@ REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
 SQL_COLUMNS = ("code", "numeric_code", "name", "minor_units", "symbol", "entity", "status",
                "iso_withdrawn_text", "iso_withdrawn_from", "iso_withdrawn_to", "legal_tender_end",
                "legal_tender_end_source", "recheck_date", "code_lifetime_to", "replaced_by",
-               "conversion_rate", "iso_name", "conversion_rate_source")  # 2.0.0 C3: the last column
+               "conversion_rate", "iso_name", "conversion_rate_source",  # 2.0.0 C3
+               "legal_tender_applicable")  # 2.0.0 C4: the last column
 ADR0018 = SQL_COLUMNS[7:16]  # 2.0.0: nine; withdrawn_date (the alias) removed
 # symbol: v2.0.0 B (schema 1.8.0), null where no source states one; iso_name: B, null on historical_non_iso rows
 NULLABLE = set(ADR0018) | {"minor_units", "symbol", "iso_name", "numeric_code",  # numeric_code: 2.0.0 C0, XFU
-                           "conversion_rate_source"}  # 2.0.0 C3
+                           "conversion_rate_source", "legal_tender_applicable"}  # 2.0.0 C3, C4 (null on active rows)
 CSV_FILES = {"iso4217.csv": ",", "iso4217.excel.csv": ",", "iso4217.european.csv": ";", "iso4217.tsv": "\t"}
 STATUS_COUNTS = {
     "active": len(REGISTRY["currencies"]["active"]),
@@ -43,7 +44,11 @@ STATUS_COUNTS = {
 def _sql_rows() -> list[dict]:
     con = sqlite3.connect(":memory:")
     con.executescript((ROOT / "iso4217.sqlite.sql").read_text(encoding="utf-8"))
-    return [dict(zip(SQL_COLUMNS, r)) for r in con.execute(f"SELECT {', '.join(SQL_COLUMNS)} FROM currencies")]
+    rows = [dict(zip(SQL_COLUMNS, r)) for r in con.execute(f"SELECT {', '.join(SQL_COLUMNS)} FROM currencies")]
+    for r in rows:  # 2.0.0 C4: SQLite's STRICT table stores the boolean as 1/0
+        assert r["legal_tender_applicable"] in (None, 0, 1), r
+        r["legal_tender_applicable"] = None if r["legal_tender_applicable"] is None else bool(r["legal_tender_applicable"])
+    return rows
 
 
 def _sql_file_order() -> list[str]:
@@ -61,6 +66,8 @@ def _typed_csv(row: dict) -> dict:
             v = int(v)
         elif c == "conversion_rate":
             v = float(v)
+        elif c == "legal_tender_applicable":
+            v = {"true": True, "false": False}[v]  # 2.0.0 C4: anything else is a KeyError
         out[c] = v
     return out
 

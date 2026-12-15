@@ -119,10 +119,12 @@ LOOKUP_FIELDS: tuple[str, ...] = (
     "iso_name",
     # 2.0.0 C3: the rate's source, the exports' last column (ADR 0018, amendment of 2026-12-15).
     "conversion_rate_source",
+    # 2.0.0 C4: False for a code that was never notes or coins (ADR 0018, amendment of 2026-12-15, decision A).
+    "legal_tender_applicable",
 )
 
 # The ADR 0018 fields: null (JSON null, an empty text cell) on an active currency and wherever the registry has none.
-ADR0018_FIELDS: tuple[str, ...] = LOOKUP_FIELDS[11:21] + ("conversion_rate_source",)
+ADR0018_FIELDS: tuple[str, ...] = LOOKUP_FIELDS[11:21] + ("conversion_rate_source", "legal_tender_applicable")
 
 LIST_DEFAULT_COLUMNS: tuple[str, ...] = (
     "code",

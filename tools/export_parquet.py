@@ -57,10 +57,10 @@ Slower than a byte comparison, but correct.
 
 Schema
 ------
-Twenty-two columns, declared once in PARQUET_SCHEMA below: the eleven of
+Twenty-three columns, declared once in PARQUET_SCHEMA below: the eleven of
 v1.9, then the nine ADR 0018 columns of v2.0.0 less withdrawn_date (removed
 in 2.0.0), null on active rows and wherever the registry has no value, then
-iso_name, then (2.0.0 C3) conversion_rate_source. Rows: active, withdrawn, then
+iso_name, then (2.0.0 C3) conversion_rate_source, then (2.0.0 C4) legal_tender_applicable, a bool. Rows: active, withdrawn, then
 historical_non_iso, each sorted by code. The full rationale
 is in docs/decisions/parquet-schema.md.
 
@@ -145,6 +145,7 @@ COLUMNS: tuple[str, ...] = (
     "conversion_rate",
     "iso_name",  # v2.0.0 B: ISO's name, appended last
     "conversion_rate_source",  # 2.0.0 C3: after iso_name, so no earlier column moves
+    "legal_tender_applicable",  # 2.0.0 C4: after conversion_rate_source, for the same reason
 )
 
 # The Parquet schema. Declared once, used by both the renderer and the
@@ -174,6 +175,7 @@ PARQUET_SCHEMA: pa.Schema = pa.schema(
         pa.field("conversion_rate", pa.float64(), nullable=True),
         pa.field("iso_name", pa.string(), nullable=True),  # v2.0.0 B: null on historical_non_iso rows
         pa.field("conversion_rate_source", pa.string(), nullable=True),  # 2.0.0 C3
+        pa.field("legal_tender_applicable", pa.bool_(), nullable=True),  # 2.0.0 C4: null on active rows
     ]
 )
 
@@ -228,6 +230,7 @@ class CurrencyRow:
     conversion_rate: Optional[float] = None
     iso_name: Optional[str] = None  # v2.0.0 B
     conversion_rate_source: Optional[str] = None  # 2.0.0 C3
+    legal_tender_applicable: Optional[bool] = None  # 2.0.0 C4
 
     def as_dict(self) -> dict:
         """Return the row as a dict in COLUMNS order."""
@@ -246,6 +249,7 @@ class CurrencyRow:
             **{c: getattr(self, c) for c in ADR0018_COLUMNS},
             "iso_name": self.iso_name,
             "conversion_rate_source": self.conversion_rate_source,
+            "legal_tender_applicable": self.legal_tender_applicable,
         }
 
 
@@ -335,6 +339,20 @@ def _conversion_rate_source(entry: dict, status: str, code: str) -> Optional[str
         _fatal(f"Invalid 'conversion_rate_source' for {code}: {value!r}")
     if value is not None and entry.get("conversion_rate") is None:
         _fatal(f"{code} has a conversion_rate_source but no conversion_rate (ADR 0018, 2026-12-15)")
+    return value
+
+
+def _legal_tender_applicable(entry: dict, status: str, code: str) -> Optional[bool]:
+    """2.0.0 C4 (ADR 0018, amendment of 2026-12-15, decision A): False for a code that was never notes or coins,
+    appended after conversion_rate_source so no earlier column moves. None on active rows, which have no such field,
+    and where the key is absent (schema.json requires it on every withdrawn and historical_non_iso record)."""
+    if status == "active":
+        return None
+    value = entry.get("legal_tender_applicable")
+    if value is not None and not isinstance(value, bool):
+        _fatal(f"Invalid 'legal_tender_applicable' for {code}: {value!r}")
+    if value is False and entry.get("legal_tender_end") is not None:
+        _fatal(f"{code} is not applicable for legal tender but has a legal_tender_end (ADR 0018, decision A)")
     return value
 
 
@@ -542,6 +560,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
            for c, v in _adr0018_values(entry, status, code).items()},
         iso_name=_iso_name(entry, status, code),
         conversion_rate_source=_conversion_rate_source(entry, status, code),
+        legal_tender_applicable=_legal_tender_applicable(entry, status, code),
     )
 
 
@@ -602,6 +621,7 @@ def _build_table(registry: Registry) -> pa.Table:
         *(pa.array(column_data[c], type=PARQUET_SCHEMA.field(c).type) for c in ADR0018_COLUMNS),
         pa.array(column_data["iso_name"], type=pa.string()),  # v2.0.0 B
         pa.array(column_data["conversion_rate_source"], type=pa.string()),  # 2.0.0 C3
+        pa.array(column_data["legal_tender_applicable"], type=pa.bool_()),  # 2.0.0 C4
     ]
 
     return pa.Table.from_arrays(arrays, schema=schema_with_metadata)

@@ -103,9 +103,10 @@ type rawCurrency struct {
 	Note          *string      `json:"note"`
 	Countries     []rawCountry `json:"countries"`
 	// Withdrawn fields (2.0.0: withdrawn_date removed; read LegalTenderEnd)
-	ReplacedBy           *string  `json:"replaced_by"`
-	ConversionRate       *float64 `json:"conversion_rate"`
-	ConversionRateSource *string  `json:"conversion_rate_source"` // 2.0.0 C3
+	ReplacedBy            *string  `json:"replaced_by"`
+	ConversionRate        *float64 `json:"conversion_rate"`
+	ConversionRateSource  *string  `json:"conversion_rate_source"`  // 2.0.0 C3
+	LegalTenderApplicable *bool    `json:"legal_tender_applicable"` // 2.0.0 C4
 	// Non-ISO fields
 	Type          *string `json:"type"`
 	MarketCapRank *int    `json:"market_cap_rank"`
@@ -215,6 +216,10 @@ type Currency struct {
 	// ConversionRateSource is the URL of the text that fixes ConversionRate (EUR-Lex for an EU regulation), or nil:
 	// nil wherever ConversionRate is nil, and where the rate's source is not yet quoted (2.0.0 C3, ADR 0018).
 	ConversionRateSource *string `json:"conversion_rate_source,omitempty"`
+	// LegalTenderApplicable is false for a code that was never notes or coins (a funds code, an account, a unit of
+	// account): its LegalTenderEnd is nil because there is no such day. Withdrawn and historical_non_iso only; nil
+	// elsewhere (2.0.0 C4, ADR 0018).
+	LegalTenderApplicable *bool `json:"legal_tender_applicable,omitempty"`
 	// IsoWithdrawn is what ISO's List Three says (ADR 0018, v2.0.0); nil for active, non-ISO and historical_non_iso
 	// entries. Not a legal-tender date.
 	IsoWithdrawn *IsoWithdrawn `json:"iso_withdrawn,omitempty"`
@@ -616,7 +621,7 @@ var (
 	stringFields  = []string{"numeric", "symbol", "entity", "central_bank", "pegged_to", "peg_type", "pegged_since", "note", "replaced_by", "type", "peg_mechanism", "classification", "source_url", "legal_tender_end", "legal_tender_end_source", "recheck_date", "iso_equivalent", "conversion_rate_source"}
 	numberFields  = []string{"peg_rate", "peg_band_pct", "conversion_rate"}
 	integerFields = []string{"market_cap_rank"}
-	booleanFields = []string{"is_independent", "numeric_reused", "synthetic"}
+	booleanFields = []string{"is_independent", "numeric_reused", "synthetic", "legal_tender_applicable"}
 	// v2.0.0 (ADR 0018): objects whose members are strings when present and not null (item 8 of docs/WRAPPER_VALIDATION.md).
 	objectFields = []struct {
 		key     string
@@ -1058,40 +1063,41 @@ func (o optString) orDefault(d string) *string {
 func newCurrency(raw rawCurrency) *Currency {
 
 	return &Currency{
-		Code:                 raw.Code,
-		Numeric:              raw.Numeric.orDefault(""),
-		Name:                 raw.Name,
-		IsoName:              raw.IsoName,
-		MinorUnits:           raw.MinorUnits,
-		Symbol:               raw.Symbol,
-		Entity:               raw.Entity,
-		CentralBank:          raw.CentralBank.orDefault(""),
-		PeggedTo:             raw.PeggedTo,
-		PegType:              raw.PegType,
-		PeggedSince:          raw.PeggedSince,
-		PegRate:              raw.PegRate,
-		PegBandPct:           raw.PegBandPct,
-		IsIndependent:        raw.IsIndependent.orDefault(false),
-		Note:                 raw.Note,
-		Countries:            convertCountries(raw.Countries),
-		ReplacedBy:           raw.ReplacedBy,
-		ConversionRate:       raw.ConversionRate,
-		ConversionRateSource: raw.ConversionRateSource,
-		Type:                 raw.Type,
-		MarketCapRank:        raw.MarketCapRank,
-		PegMechanism:         raw.PegMechanism,
-		Classification:       raw.Classification,
-		NumericReused:        raw.NumericReused,
-		SourceURL:            raw.SourceURL,
-		CodeLifetime:         convertCodeLifetime(raw.CodeLifetime),
-		IsoWithdrawn:         raw.IsoWithdrawn,
-		IsoEntries:           raw.IsoEntries,
-		LegalTenderEnd:       raw.LegalTenderEnd,
-		LegalTenderEndSource: raw.LegalTenderEndSource,
-		RecheckDate:          raw.RecheckDate,
-		Synthetic:            raw.Synthetic,
-		IsoEquivalent:        raw.IsoEquivalent,
-		Origin:               raw.Origin,
+		Code:                  raw.Code,
+		Numeric:               raw.Numeric.orDefault(""),
+		Name:                  raw.Name,
+		IsoName:               raw.IsoName,
+		MinorUnits:            raw.MinorUnits,
+		Symbol:                raw.Symbol,
+		Entity:                raw.Entity,
+		CentralBank:           raw.CentralBank.orDefault(""),
+		PeggedTo:              raw.PeggedTo,
+		PegType:               raw.PegType,
+		PeggedSince:           raw.PeggedSince,
+		PegRate:               raw.PegRate,
+		PegBandPct:            raw.PegBandPct,
+		IsIndependent:         raw.IsIndependent.orDefault(false),
+		Note:                  raw.Note,
+		Countries:             convertCountries(raw.Countries),
+		ReplacedBy:            raw.ReplacedBy,
+		ConversionRate:        raw.ConversionRate,
+		ConversionRateSource:  raw.ConversionRateSource,
+		LegalTenderApplicable: raw.LegalTenderApplicable,
+		Type:                  raw.Type,
+		MarketCapRank:         raw.MarketCapRank,
+		PegMechanism:          raw.PegMechanism,
+		Classification:        raw.Classification,
+		NumericReused:         raw.NumericReused,
+		SourceURL:             raw.SourceURL,
+		CodeLifetime:          convertCodeLifetime(raw.CodeLifetime),
+		IsoWithdrawn:          raw.IsoWithdrawn,
+		IsoEntries:            raw.IsoEntries,
+		LegalTenderEnd:        raw.LegalTenderEnd,
+		LegalTenderEndSource:  raw.LegalTenderEndSource,
+		RecheckDate:           raw.RecheckDate,
+		Synthetic:             raw.Synthetic,
+		IsoEquivalent:         raw.IsoEquivalent,
+		Origin:                raw.Origin,
 	}
 }
 

@@ -294,6 +294,7 @@ If you install via pip, the JSON is bundled with the package and found automatic
 | `.replaced_by` | `str \| None` | Replacement code (withdrawn only) |
 | `.conversion_rate` | `float \| None` | Conversion rate (withdrawn only) |
 | `.conversion_rate_source` | `str \| None` | URL of the text that fixes that rate, or `None` (2.0.0 C3) |
+| `.legal_tender_applicable` | `bool \| None` | `False` for a code that was never notes or coins (its `legal_tender_end` is `None` because there is no such day); withdrawn and historical_non_iso only (2.0.0 C4) |
 
 | Method | Returns | Description |
 |--------|---------|-------------|

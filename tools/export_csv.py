@@ -78,6 +78,10 @@ or the latest List Three row's (withdrawn), exactly as SIX writes it; empty
 Then (2.0.0 C3) conversion_rate_source: the URL of the text that fixes
 conversion_rate; empty (null) on active rows and wherever the registry has none.
 
+Then (2.0.0 C4) legal_tender_applicable: 'true' or 'false' on withdrawn and
+historical_non_iso rows ('false': never notes or coins, so legal_tender_end is
+empty because there is no such day); empty (null) on active rows.
+
 Rows: active, then withdrawn, then (v2.0.0) historical_non_iso, each
 sorted by code. CSV cannot tell an empty string from a null. Since v2.0.0
 (schema 1.8.0) the registry has no empty symbol, so an empty `symbol` field is
@@ -213,6 +217,8 @@ COLUMNS: tuple[str, ...] = (
     "iso_name",
     # 2.0.0 C3 (ADR 0018, 2026-12-15): the rate's source, appended so no earlier column moves.
     "conversion_rate_source",
+    # 2.0.0 C4 (ADR 0018, 2026-12-15, decision A): 'false' for a code that was never cash; appended, so no column moves.
+    "legal_tender_applicable",
 )
 
 # Exit codes (aligned with export_sql.py, refresh_market_caps.py, and
@@ -264,6 +270,7 @@ class CurrencyRow:
     conversion_rate: str = ""
     iso_name: str = ""  # v2.0.0 B; empty (null) on historical_non_iso rows
     conversion_rate_source: str = ""  # 2.0.0 C3; empty (null) on active rows and where the registry has none
+    legal_tender_applicable: str = ""  # 2.0.0 C4; 'true'/'false', empty (null) on active rows
 
     def as_tuple(self) -> tuple[str, ...]:
         """Return the row as a tuple in COLUMNS order."""
@@ -282,6 +289,7 @@ class CurrencyRow:
             *(getattr(self, c) for c in ADR0018_COLUMNS),
             self.iso_name,
             self.conversion_rate_source,
+            self.legal_tender_applicable,
         )
 
 
@@ -374,6 +382,20 @@ def _conversion_rate_source(entry: dict, status: str, code: str) -> Optional[str
         _fatal(f"Invalid 'conversion_rate_source' for {code}: {value!r}")
     if value is not None and entry.get("conversion_rate") is None:
         _fatal(f"{code} has a conversion_rate_source but no conversion_rate (ADR 0018, 2026-12-15)")
+    return value
+
+
+def _legal_tender_applicable(entry: dict, status: str, code: str) -> Optional[bool]:
+    """2.0.0 C4 (ADR 0018, amendment of 2026-12-15, decision A): False for a code that was never notes or coins,
+    appended after conversion_rate_source so no earlier column moves. None on active rows, which have no such field,
+    and where the key is absent (schema.json requires it on every withdrawn and historical_non_iso record)."""
+    if status == "active":
+        return None
+    value = entry.get("legal_tender_applicable")
+    if value is not None and not isinstance(value, bool):
+        _fatal(f"Invalid 'legal_tender_applicable' for {code}: {value!r}")
+    if value is False and entry.get("legal_tender_end") is not None:
+        _fatal(f"{code} is not applicable for legal tender but has a legal_tender_end (ADR 0018, decision A)")
     return value
 
 
@@ -592,7 +614,13 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
         **{c: _csv_cell(v) for c, v in _adr0018_values(entry, status, code).items()},
         iso_name=_csv_cell(_iso_name(entry, status, code)),
         conversion_rate_source=_csv_cell(_conversion_rate_source(entry, status, code)),
+        legal_tender_applicable=_csv_bool(_legal_tender_applicable(entry, status, code)),
     )
+
+
+def _csv_bool(value: Optional[bool]) -> str:
+    """2.0.0 C4: a boolean as is_independent writes it, 'true' or 'false'; "" for null."""
+    return "" if value is None else ("true" if value else "false")
 
 
 def _csv_cell(value) -> str:

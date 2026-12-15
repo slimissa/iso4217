@@ -112,6 +112,7 @@ struct RawCurrency {
     replaced_by: Option<String>,
     conversion_rate: Option<f64>,
     conversion_rate_source: Option<String>, // 2.0.0 C3
+    legal_tender_applicable: Option<bool>,  // 2.0.0 C4
     // Non-ISO fields
     #[serde(rename = "type")]
     currency_type: Option<String>,
@@ -263,6 +264,10 @@ pub struct Currency {
     /// URL of the text that fixes `conversion_rate` (EUR-Lex for an EU regulation), or `None`: `None` wherever
     /// `conversion_rate` is `None`, and where the rate's source is not yet quoted (2.0.0 C3, ADR 0018).
     pub conversion_rate_source: Option<String>,
+    /// `Some(false)` for a code that was never notes or coins (a funds code, an account, a unit of account): its
+    /// `legal_tender_end` is `None` because there is no such day. Withdrawn and historical_non_iso only; `None`
+    /// elsewhere (2.0.0 C4, ADR 0018).
+    pub legal_tender_applicable: Option<bool>,
     /// Type for non-ISO currencies ("cryptocurrency", "stablecoin", etc.).
     pub currency_type: Option<String>,
     /// Market cap rank (crypto/stablecoins only).
@@ -647,6 +652,7 @@ impl From<RawCurrency> for Currency {
             replaced_by: raw.replaced_by,
             conversion_rate: raw.conversion_rate,
             conversion_rate_source: raw.conversion_rate_source,
+            legal_tender_applicable: raw.legal_tender_applicable,
             currency_type: raw.currency_type,
             market_cap_rank: raw.market_cap_rank,
             peg_mechanism: raw.peg_mechanism,
@@ -732,7 +738,12 @@ const STRING_FIELDS: [&str; 18] = [
 ];
 const NUMBER_FIELDS: [&str; 3] = ["peg_rate", "peg_band_pct", "conversion_rate"];
 const INTEGER_FIELDS: [&str; 1] = ["market_cap_rank"];
-const BOOLEAN_FIELDS: [&str; 3] = ["is_independent", "numeric_reused", "synthetic"];
+const BOOLEAN_FIELDS: [&str; 4] = [
+    "is_independent",
+    "numeric_reused",
+    "synthetic",
+    "legal_tender_applicable",
+];
 /// v2.0.0 (ADR 0018): objects whose members are strings when present and not null (item 8 of docs/WRAPPER_VALIDATION.md).
 const OBJECT_FIELDS: [(&str, &[&str]); 2] = [
     ("iso_withdrawn", &["text", "from", "to", "list_published"]),
@@ -2712,6 +2723,11 @@ mod adr0018_fields_fixture {
         m.insert(
             "conversion_rate_source".into(),
             s(&c.conversion_rate_source),
+        );
+        // 2.0.0 C4: None on active and non-ISO entries.
+        m.insert(
+            "legal_tender_applicable".into(),
+            c.legal_tender_applicable.map_or(Value::Null, |b| json!(b)),
         );
         m
     }

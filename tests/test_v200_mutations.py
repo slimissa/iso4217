@@ -624,8 +624,8 @@ MUTANTS += [
     M("E20-go-alias-back", "e08", "the Go Currency has WithdrawnDate again",
       [(GOW, '	ReplacedBy *string `json:"replaced_by,omitempty"`', '	WithdrawnDate *string `json:"withdrawn_date,omitempty"`\n	ReplacedBy    *string `json:"replaced_by,omitempty"`')],
       FIELDS_T, "WithdrawnDateIsGone"),
-    M("E21-fixture-count-not-moved", "e08", "the adr0018_fields group still declares 123 vectors (before C3's field)",
-      [(FIXTURE, '    "vector_count": 129', '    "vector_count": 123')],
+    M("E21-fixture-count-not-moved", "e08", "the adr0018_fields group still declares 129 vectors (before C4's field)",
+      [(FIXTURE, '    "vector_count": 135', '    "vector_count": 129')],
       FIELDS_T, "vector_count"),
     # e09: the docs name 2.0.0 and amend ADR 0018 decision 3.
     M("E22-adr-0018-amendment-missing", "e09", "ADR 0018 has no dated amendment of decision 3",
@@ -638,8 +638,8 @@ MUTANTS += [
     M("E24-contributors-sent-to-swift", "e09", "CONTRIBUTING.md asks for the SWIFT table again",
       [("CONTRIBUTING.md", "  - SIX ISO 4217 List One (active codes", "  - SWIFT ISO 4217 public table\n  - SIX ISO 4217 List One (active codes")],
       DOCS_T, "contributors"),
-    M("E25-readme-columns-stale", "e09", "the README still says the SQL table has seventeen columns (before C3)",
-      [("README.md", "one `currencies` table with eighteen columns", "one `currencies` table with seventeen columns")],
+    M("E25-readme-columns-stale", "e09", "the README still says the SQL table has eighteen columns (before C4)",
+      [("README.md", "one `currencies` table with nineteen columns", "one `currencies` table with eighteen columns")],
       DOCS_T, "export_shape"),
 ]
 
@@ -660,8 +660,8 @@ GRD_1478 = ("Council Regulation (EC) No 1478/2000 of 19 June 2000 (OJ L 167, 7.7
 MUTANTS += [
     # f01: XFU's numeric is null in all four wrappers (owner decision of 2026-12-08), and the CLI sorts it.
     M("F01-go-null-numeric-reads-empty", "f01", "Go reads XFU's null numeric as \"\" again",
-      [(GOW, 'Numeric:              raw.Numeric.orDefault(""),',
-        'Numeric:              optString{set: raw.Numeric.v != nil, v: raw.Numeric.v}.orDefault(""),')],
+      [(GOW, 'Numeric:               raw.Numeric.orDefault(""),',
+        'Numeric:               optString{set: raw.Numeric.v != nil, v: raw.Numeric.v}.orDefault(""),')],
       "TestADR0018FieldsFixture", kind="go"),
     M("F02-rust-null-numeric-dropped", "f01", "the Rust loader drops XFU's null numeric and defaults it to \"\"",
       [(RSW, 'const NULL_IS_NOT_ABSENT: [&str; 3] = ["central_bank", "is_independent", "numeric"];',
@@ -915,7 +915,7 @@ MUTANTS += [
       C3_T, "does_not_name"),
     # h05: the exports, the CLI and the four wrappers carry it.
     M("H11-go-misreads-the-field", "h05", "Go reads conversion_rate_source from a misspelt key",
-      [(GOW, '`json:"conversion_rate_source"` // 2.0.0 C3', '`json:"conversion_rate_sources"` // 2.0.0 C3')],
+      [(GOW, '`json:"conversion_rate_source"`  // 2.0.0 C3', '`json:"conversion_rate_sources"`  // 2.0.0 C3')],
       "TestADR0018FieldsFixture", kind="go"),
     M("H12-rust-drops-the-field", "h05", "Rust's Currency never carries conversion_rate_source",
       [(RSW, "            conversion_rate_source: raw.conversion_rate_source,\n", "            conversion_rate_source: None,\n")],
@@ -927,10 +927,11 @@ MUTANTS += [
       [(PYW, '        return self._data.get("conversion_rate_source")', "        return None")],
       FIELDS_T, "Python"),
     M("H15-sql-export-without-the-column", "h05", "export_sql.py no longer writes conversion_rate_source",
-      [(ESQL, '"conversion_rate", "iso_name", "conversion_rate_source",\n)', '"conversion_rate", "iso_name",\n)')],
+      [(ESQL, '"conversion_rate", "iso_name", "conversion_rate_source",\n    "legal_tender_applicable",\n)',
+        '"conversion_rate", "iso_name",\n    "legal_tender_applicable",\n)')],
       "python3 tools/export_sql.py --check", kind="shell"),
     M("H16-csv-not-regenerated", "h05", "the CSV still has no value for CUC's rate source",
-      [("iso4217.csv", ",https://latablilla.uo.edu.cu/wp-content/uploads/2020/12/goc-2020-ex73.pdf\n", ",\n")],
+      [("iso4217.csv", ",https://latablilla.uo.edu.cu/wp-content/uploads/2020/12/goc-2020-ex73.pdf,true\n", ",,true\n")],
       "python3 tools/export_csv.py --check", kind="shell"),
     # h06: the rate sources already quoted; USS waits for its own.
     M("H17-iep-rate-unsourced", "h06", "IEP's rate source is null again",

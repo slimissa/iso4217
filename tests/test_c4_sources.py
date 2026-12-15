@@ -15,6 +15,8 @@ One section per patch:
   05  (empty: the second pass on ROL, BYR, GHC, MRO and STD found no document to quote; SPEC.md has the table.)
   06  legal_tender_applicable (owner decision A, ADR 0018 amendment of 2026-12-15): the schema, and
       tools/validate.py both ways, on synthetic records; every record carries the key, true until patch 08.
+  07  legal_tender_applicable in the exports (the last column, after conversion_rate_source), the CLI and the four
+      wrappers (the adr0018_fields group of tests/cross_language_consistency.json holds the values).
 """
 
 from __future__ import annotations
@@ -225,3 +227,67 @@ class TestTheApplicableIsWrittenDown:
     def test_every_record_carries_the_key(self):
         recs = list(WITHDRAWN.values()) + list(HISTORICAL.values())
         assert all(isinstance(r["legal_tender_applicable"], bool) for r in recs)
+
+
+# --- 07: the exports and the wrappers carry it ---------------------------------------------------------------------------
+
+class TestTheExportsCarryTheApplicable:
+    def test_it_is_the_last_column_of_every_export(self):
+        import csv
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+        for name, delim in (("iso4217.csv", ","), ("iso4217.excel.csv", ","), ("iso4217.european.csv", ";"),
+                            ("iso4217.tsv", "\t")):
+            with open(ROOT / name, encoding="utf-8-sig", newline="") as f:
+                header = next(csv.reader(f, delimiter=delim))
+            assert header[-2:] == ["conversion_rate_source", "legal_tender_applicable"], name
+        schema = pq.read_schema(ROOT / "iso4217.parquet")
+        assert schema.names[-1] == "legal_tender_applicable" and schema.field("legal_tender_applicable").type == pa.bool_()
+        for name in ("iso4217.sql", "iso4217.postgresql.sql", "iso4217.mysql.sql", "iso4217.sqlite.sql"):
+            sql = (ROOT / name).read_text(encoding="utf-8")
+            assert "conversion_rate_source, legal_tender_applicable) VALUES" in sql, name
+            assert ("INTEGER  NULL CHECK (legal_tender_applicable IN (0, 1))" if "sqlite" in name else
+                    "legal_tender_applicable  BOOLEAN") in sql, name
+
+    def test_each_export_value_is_the_registrys(self):
+        import csv
+        import pyarrow.parquet as pq
+        with open(ROOT / "iso4217.csv", encoding="utf-8", newline="") as f:
+            rows = {r["code"]: r["legal_tender_applicable"] for r in csv.DictReader(f)}
+        pq_rows = {r["code"]: r["legal_tender_applicable"] for r in pq.read_table(ROOT / "iso4217.parquet").to_pylist()}
+        for rec in list(WITHDRAWN.values()) + list(HISTORICAL.values()):
+            want = rec["legal_tender_applicable"]
+            assert rows[rec["code"]] == ("true" if want else "false"), rec["code"]
+            assert pq_rows[rec["code"]] is want, rec["code"]
+        for rec in REGISTRY["currencies"]["active"]:
+            assert rows[rec["code"]] == "" and pq_rows[rec["code"]] is None, rec["code"]
+
+    def test_the_sql_literal_is_true_or_false(self):
+        sql = (ROOT / "iso4217.postgresql.sql").read_text(encoding="utf-8")
+        for code, rec in WITHDRAWN.items():
+            line = next(l for l in sql.splitlines() if l.startswith("INSERT") and f"VALUES ('{code}'," in l)
+            assert line.endswith(", TRUE);" if rec["legal_tender_applicable"] else ", FALSE);"), code
+
+    def test_an_exporter_refuses_a_day_on_a_never_record(self, tmp_path):
+        import subprocess
+        data = copy.deepcopy(REGISTRY)
+        rec = next(r for r in data["currencies"]["withdrawn"] if r["legal_tender_end"] is not None)
+        rec["legal_tender_applicable"] = False
+        (tmp_path / "iso4217.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        for tool, extra in (("export_sql.py", ["--dialect", "sqlite"]), ("export_csv.py", ["--dialect", "rfc"]),
+                            ("export_parquet.py", [])):
+            done = subprocess.run([sys.executable, str(ROOT / "tools" / tool), "--registry", str(tmp_path / "iso4217.json"),
+                                   "--stdout", *extra], capture_output=True, text=True, errors="replace")
+            assert done.returncode != 0 and "not applicable for legal tender" in done.stderr, (tool, done.stderr[-300:])
+
+    def test_the_four_wrappers_and_the_cli_read_it(self):
+        group = json.loads((ROOT / "tests" / "cross_language_consistency.json").read_text(encoding="utf-8"))["adr0018_fields"]
+        assert "legal_tender_applicable" in group["fields"]
+        assert all(isinstance(r["fields"]["legal_tender_applicable"], bool) for r in group["records"])
+        go = (ROOT / "wrappers" / "go" / "iso4217.go").read_text(encoding="utf-8")
+        rs = (ROOT / "wrappers" / "rust" / "src" / "lib.rs").read_text(encoding="utf-8")
+        assert "LegalTenderApplicable *bool `json:\"legal_tender_applicable,omitempty\"`" in go
+        assert "pub legal_tender_applicable: Option<bool>," in rs
+        assert "get legalTenderApplicable()" in (ROOT / "wrappers" / "javascript" / "index.js").read_text(encoding="utf-8")
+        assert "def legal_tender_applicable(self)" in (ROOT / "wrappers" / "python" / "iso4217.py").read_text(encoding="utf-8")
+        assert '"legal_tender_applicable",\n)' in (ROOT / "wrappers" / "python" / "iso4217_cli.py").read_text(encoding="utf-8")

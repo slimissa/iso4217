@@ -38,7 +38,8 @@ nothing stated) is `None` / `null` / `nil` / `None`, while an absent field keeps
    `central_bank`, `pegged_to`, `peg_type`, `pegged_since`, `note`, `replaced_by`, `type`,
    `peg_mechanism`, `classification`, `source_url`, and since v2.0.0 `legal_tender_end`, `legal_tender_end_source`,
    `recheck_date`, `iso_equivalent`, and since 2.0.0 C3 `conversion_rate_source`. (`withdrawn_date` left the list in 2.0.0, with the field.) Numbers: `peg_rate`, `peg_band_pct`, `conversion_rate`. Integer:
-   `market_cap_rank`. Booleans: `is_independent`, `numeric_reused`, and since v2.0.0 `synthetic`.
+   `market_cap_rank`. Booleans: `is_independent`, `numeric_reused`, and since v2.0.0 `synthetic`, and since 2.0.0 C4
+   `legal_tender_applicable`.
 6. `countries`, when present, is an array of objects, each with a string `code`; `name` and `relationship` are strings
    when present. `code_lifetime`, when present, is an object with a string `to`; `from` is a string or null. Since
    v2.0.0, `to` may also be null in `historical_non_iso` (a code ISO never listed has no ISO list to end).

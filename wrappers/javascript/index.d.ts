@@ -218,6 +218,13 @@ export declare class Currency {
   /** URL of the text that fixes `conversionRate` (EUR-Lex for an EU regulation), or `null` (2.0.0 C3). */
   readonly conversionRateSource: string | null;
 
+  /**
+   * `false` for a code that was never notes or coins (a funds code, an account, a unit of account): its
+   * `legalTenderEnd` is `null` because there is no such day. Withdrawn and historical_non_iso only; `null` elsewhere
+   * (2.0.0 C4).
+   */
+  readonly legalTenderApplicable: boolean | null;
+
   /** The day a null `legalTenderEnd` is looked at again (YYYY-MM-DD), or `null`. */
   readonly recheckDate: string | null;
 

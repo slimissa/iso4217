@@ -56,7 +56,7 @@ _STRING_FIELDS = ("numeric", "symbol", "entity", "central_bank", "pegged_to", "p
                   "conversion_rate_source")
 _NUMBER_FIELDS = ("peg_rate", "peg_band_pct", "conversion_rate")
 _INTEGER_FIELDS = ("market_cap_rank",)
-_BOOLEAN_FIELDS = ("is_independent", "numeric_reused", "synthetic")
+_BOOLEAN_FIELDS = ("is_independent", "numeric_reused", "synthetic", "legal_tender_applicable")
 # v2.0.0 (ADR 0018): objects whose members are strings when present and not null (item 8 of docs/WRAPPER_VALIDATION.md).
 _OBJECT_FIELDS = (
     ("iso_withdrawn", ("text", "from", "to", "list_published")),
@@ -508,6 +508,16 @@ class Currency:
         is None, and where the rate's source is not yet quoted (2.0.0 C3, ADR 0018).
         """
         return self._data.get("conversion_rate_source")
+
+    @property
+    def legal_tender_applicable(self) -> Optional[bool]:
+        """
+        Withdrawn and historical_non_iso only (2.0.0 C4, ADR 0018): True if the code was issued as notes or coins with
+        legal-tender status, False if it never was (a funds code, an account, a unit of account), in which case
+        legal_tender_end is None because there is no such day, and legal_tender_end_source is the text that shows
+        what the code is. None on active and non-ISO entries, which have no such field.
+        """
+        return self._data.get("legal_tender_applicable")
 
     # -- ADR 0018 properties (v2.0.0) ---------------------------------------
 

@@ -43,7 +43,9 @@ iso_withdrawn_text, iso_withdrawn_from, iso_withdrawn_to, legal_tender_end,
 legal_tender_end_source, recheck_date, code_lifetime_to,
 replaced_by, conversion_rate; then (v2.0.0 B) iso_name, ISO's name (List
 One's / List Three's CcyNm), NULL on historical_non_iso rows; then (2.0.0 C3)
-conversion_rate_source, the URL of the text that fixes the rate, NULL where none.
+conversion_rate_source, the URL of the text that fixes the rate, NULL where none;
+then (2.0.0 C4) legal_tender_applicable, a boolean (TRUE/FALSE; SQLite's STRICT
+table stores 1/0), FALSE for a code that was never notes or coins, NULL on active rows.
 
 The PostgreSQL, MySQL and SQLite files wrap the INSERTs in one transaction.
 tools/check_sql_dialects.py loads them into real databases.
@@ -130,11 +132,12 @@ TABLE_NAME: str = "currencies"
 
 # Columns of every INSERT, in table order: the seven v1.9 columns, then ADR 0018's nine (v2.0.0; 2.0.0 removed withdrawn_date), then iso_name (v2.0.0
 # B, last so no earlier column moves), then conversion_rate_source (2.0.0 C3, ADR 0018 amendment of 2026-12-15, after
-# iso_name for the same reason).
+# iso_name for the same reason), then legal_tender_applicable (2.0.0 C4, decision A, appended likewise).
 INSERT_COLUMNS: tuple[str, ...] = (
     "code", "numeric_code", "name", "minor_units", "symbol", "entity", "status",
     "iso_withdrawn_text", "iso_withdrawn_from", "iso_withdrawn_to", "legal_tender_end", "legal_tender_end_source",
     "recheck_date", "code_lifetime_to", "replaced_by", "conversion_rate", "iso_name", "conversion_rate_source",
+    "legal_tender_applicable",
 )
 INDEX_NAME: str = "idx_currencies_status"
 
@@ -172,6 +175,8 @@ class CurrencyRow:
     iso_name: Optional[str] = None
     # 2.0.0 C3: the URL of the text that fixes conversion_rate; NULL on active rows and where the registry has none.
     conversion_rate_source: Optional[str] = None
+    # 2.0.0 C4: False for a code that was never notes or coins; NULL on active rows.
+    legal_tender_applicable: Optional[bool] = None
 
 
 @dataclass
@@ -264,6 +269,20 @@ def _conversion_rate_source(entry: dict, status: str, code: str) -> Optional[str
         _fatal(f"Invalid 'conversion_rate_source' for {code}: {value!r}")
     if value is not None and entry.get("conversion_rate") is None:
         _fatal(f"{code} has a conversion_rate_source but no conversion_rate (ADR 0018, 2026-12-15)")
+    return value
+
+
+def _legal_tender_applicable(entry: dict, status: str, code: str) -> Optional[bool]:
+    """2.0.0 C4 (ADR 0018, amendment of 2026-12-15, decision A): False for a code that was never notes or coins,
+    appended after conversion_rate_source so no earlier column moves. None on active rows, which have no such field,
+    and where the key is absent (schema.json requires it on every withdrawn and historical_non_iso record)."""
+    if status == "active":
+        return None
+    value = entry.get("legal_tender_applicable")
+    if value is not None and not isinstance(value, bool):
+        _fatal(f"Invalid 'legal_tender_applicable' for {code}: {value!r}")
+    if value is False and entry.get("legal_tender_end") is not None:
+        _fatal(f"{code} is not applicable for legal tender but has a legal_tender_end (ADR 0018, decision A)")
     return value
 
 
@@ -434,6 +453,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
         **_adr0018_values(entry, status, code),
         iso_name=_iso_name(entry, status, code),
         conversion_rate_source=_conversion_rate_source(entry, status, code),
+        legal_tender_applicable=_legal_tender_applicable(entry, status, code),
     )
 
 
@@ -484,12 +504,17 @@ def _row_to_insert(row: CurrencyRow, dialect: str = "standard") -> str:
     def text(v: Optional[str]) -> str:
         return "NULL" if v is None else f"'{esc(v)}'"
 
+    def boolean(v: Optional[bool]) -> str:
+        # 2.0.0 C4: TRUE/FALSE in every dialect (SQLite reads them as 1/0, its STRICT INTEGER column).
+        return "NULL" if v is None else ("TRUE" if v else "FALSE")
+
     def number(v) -> str:
         # repr() of a float is the shortest literal that reads back as the same double, in every dialect.
         return "NULL" if v is None else repr(v)
 
     extra = [text(getattr(row, c)) for c in ADR0018_COLUMNS[:-1]] + [number(row.conversion_rate), text(row.iso_name),
-                                                                    text(row.conversion_rate_source)]
+                                                                    text(row.conversion_rate_source),
+                                                                    boolean(row.legal_tender_applicable)]
     return (
         f"INSERT INTO {TABLE_NAME} "
         f"({', '.join(INSERT_COLUMNS)}) "
@@ -611,6 +636,7 @@ def render_ansi(registry: Registry) -> str:
         "  conversion_rate          DOUBLE PRECISION  NULL,",
         "  iso_name                 VARCHAR(200)      NULL,",
         "  conversion_rate_source   VARCHAR(500)      NULL,",
+        "  legal_tender_applicable  BOOLEAN           NULL,",
         "  PRIMARY KEY (code),",
         "  CONSTRAINT chk_currencies_code_length CHECK (LENGTH(code) BETWEEN 3 AND 7),",
         "  CONSTRAINT chk_currencies_minor_units CHECK (minor_units BETWEEN 0 AND 18),",
@@ -660,6 +686,7 @@ def render_postgresql(registry: Registry) -> str:
         "  conversion_rate          DOUBLE PRECISION  NULL,",
         "  iso_name                 VARCHAR(200)      NULL,",
         "  conversion_rate_source   VARCHAR(500)      NULL,",
+        "  legal_tender_applicable  BOOLEAN           NULL,",
         "  PRIMARY KEY (code),",
         "  CONSTRAINT chk_currencies_code_length CHECK (LENGTH(code) BETWEEN 3 AND 7),",
         "  CONSTRAINT chk_currencies_minor_units CHECK (minor_units BETWEEN 0 AND 18),",
@@ -710,6 +737,7 @@ def render_mysql(registry: Registry) -> str:
         "  conversion_rate          DOUBLE        NULL,",
         "  iso_name                 VARCHAR(200)  NULL,",
         "  conversion_rate_source   VARCHAR(500)  NULL,",
+        "  legal_tender_applicable  BOOLEAN       NULL,",
         "  PRIMARY KEY (code),",
         "  CONSTRAINT chk_currencies_code_length CHECK (LENGTH(code) BETWEEN 3 AND 7),",
         "  CONSTRAINT chk_currencies_minor_units CHECK (minor_units BETWEEN 0 AND 18),",
@@ -757,6 +785,7 @@ def render_sqlite(registry: Registry) -> str:
         "  conversion_rate          REAL  NULL,",
         "  iso_name                 TEXT  NULL,",
         "  conversion_rate_source   TEXT  NULL,",
+        "  legal_tender_applicable  INTEGER  NULL CHECK (legal_tender_applicable IN (0, 1)),",
         "  PRIMARY KEY (code),",
         "  CONSTRAINT chk_currencies_code_length CHECK (LENGTH(code) BETWEEN 3 AND 7),",
         "  CONSTRAINT chk_currencies_minor_units CHECK (minor_units BETWEEN 0 AND 18),",

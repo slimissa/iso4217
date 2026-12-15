@@ -227,11 +227,13 @@ class TestTheExportsCarryIt:
                             ("iso4217.tsv", "\t")):
             with open(ROOT / name, encoding="utf-8-sig", newline="") as f:
                 header = next(csv.reader(f, delimiter=delim))
-            assert header[-2:] == ["iso_name", "conversion_rate_source"], name
-        assert pq.read_schema(ROOT / "iso4217.parquet").names[-2:] == ["iso_name", "conversion_rate_source"]
+            # 2.0.0 C4 appends legal_tender_applicable after it; the pair stays together and in order.
+            assert header[-3:] == ["iso_name", "conversion_rate_source", "legal_tender_applicable"], name
+        assert pq.read_schema(ROOT / "iso4217.parquet").names[-3:] == ["iso_name", "conversion_rate_source",
+                                                                       "legal_tender_applicable"]
         for name in ("iso4217.sql", "iso4217.postgresql.sql", "iso4217.mysql.sql", "iso4217.sqlite.sql"):
             sql = (ROOT / name).read_text(encoding="utf-8")
-            assert "conversion_rate, iso_name, conversion_rate_source) VALUES" in sql, name
+            assert "conversion_rate, iso_name, conversion_rate_source, legal_tender_applicable) VALUES" in sql, name
 
     def test_each_export_value_is_the_registrys(self):
         import csv

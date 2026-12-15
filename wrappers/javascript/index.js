@@ -101,7 +101,7 @@ const STRING_FIELDS = ['numeric', 'symbol', 'entity', 'central_bank', 'pegged_to
   'legal_tender_end', 'legal_tender_end_source', 'recheck_date', 'iso_equivalent', 'conversion_rate_source'];
 const NUMBER_FIELDS = ['peg_rate', 'peg_band_pct', 'conversion_rate'];
 const INTEGER_FIELDS = ['market_cap_rank'];
-const BOOLEAN_FIELDS = ['is_independent', 'numeric_reused', 'synthetic'];
+const BOOLEAN_FIELDS = ['is_independent', 'numeric_reused', 'synthetic', 'legal_tender_applicable'];
 // v2.0.0 (ADR 0018): objects whose members are strings when present and not null (item 8 of docs/WRAPPER_VALIDATION.md).
 const OBJECT_FIELDS = [
   ['iso_withdrawn', ['text', 'from', 'to', 'list_published']],
@@ -507,6 +507,15 @@ class Currency {
    */
   get conversionRateSource() {
     return this._data.conversion_rate_source || null;
+  }
+
+  /**
+   * @returns {boolean|null} withdrawn and historical_non_iso only (2.0.0 C4, ADR 0018): true if the code was issued as
+   * notes or coins with legal-tender status, false if it never was (a funds code, an account, a unit of account), in
+   * which case legalTenderEnd is null because there is no such day; null on active and non-ISO entries
+   */
+  get legalTenderApplicable() {
+    return typeof this._data.legal_tender_applicable === 'boolean' ? this._data.legal_tender_applicable : null;
   }
 
   // -- ADR 0018 properties (v2.0.0) ---------------------------------------
