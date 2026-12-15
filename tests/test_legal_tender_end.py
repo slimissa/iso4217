@@ -62,6 +62,14 @@ SOURCED.update({
     "HRK": ("2023-01-14", "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_07_85_1302.html"),
     "BGN": ("2026-01-31", ECB_CHANGEOVER.format("bulgaria")),
 })
+# 2.0.0 C3 (batch 3, B1 and B2): four of the ten 2005-2023 redenominations; each quote is in the record's note and in
+# tests/test_c3_sources.py. ROL, AZM, GHC, BYR, MRO and STD stay null (no document read; URLs listed in SPEC.md).
+SOURCED.update({
+    "TRL": ("2005-12-31", "https://www3.tcmb.gov.tr/ytlkampanya/ytlsitedokuman/tcmb/YTLHUKUKIBOYUTDokuman.pdf"),
+    "MZM": ("2012-12-31", "https://www.bancomoc.mz/media/uz3lu15c/aviso_3_ggbm_2006.pdf"),
+    "ZMK": ("2013-06-30", "https://commons.laws.africa/akn/zm/act/2012/8/media/publication/zm-act-2012-8-publication-document.pdf"),
+    "SLL": ("2023-12-31", "https://parliament.gov.sl/uploads/acts/The_Bank_of_Sierra_Leone_Amendment_Act_2024.pdf"),
+})
 RECHECK = "2027-06-30"
 
 

@@ -15,6 +15,9 @@ One section per patch (patch 01, the Rust pin, is tests/test_ci_toolchain_pins.p
       adr0018_fields group of tests/cross_language_consistency.json holds the values).
   06  The rate sources already quoted: the 21 euro predecessors (EUR-Lex ELI of the regulation their note names), CUC
       (the Gaceta) and ANG (the CBCS). Every other set rate keeps a null source; USS's recheck_date returns.
+  07  Batch 3, the ten 2005-2023 redenominations (B1, B2): four days from a document read in this session (TRL, MZM,
+      ZMK, SLL); six stay null with their recheck date (ROL, AZM, GHC, BYR, MRO, STD). List Three's month,
+      replaced_by and code_lifetime are untouched.
 """
 
 from __future__ import annotations
@@ -286,3 +289,46 @@ class TestTheQuotedRateSources:
     def test_provenance_has_the_row(self):
         prov = (ROOT / "docs" / "PROVENANCE.md").read_text(encoding="utf-8")
         assert "| `conversion_rate_source` | withdrawn, historical_non_iso |" in prov
+
+
+# --- 07: batch 3, the last legal-tender day (brief, Part 2, B1 and B2) --------------------------------------------------
+
+BATCH3 = ("ROL", "TRL", "AZM", "MZM", "GHC", "ZMK", "BYR", "MRO", "STD", "SLL")
+# S2, List Three (published 2026-01-01): the month, and the code that replaced each (the registry's replaced_by).
+LIST_THREE = {"ROL": ("2005-06", "RON"), "TRL": ("2005-12", "TRY"), "AZM": ("2005-12", "AZN"), "MZM": ("2006-06", "MZN"),
+              "GHC": ("2008-01", "GHS"), "ZMK": ("2012-12", "ZMW"), "BYR": ("2017-01", "BYN"), "MRO": ("2017-12", "MRU"),
+              "STD": ("2017-12", "STN"), "SLL": ("2023-12", "SLE")}
+DAYS3 = {
+    "TRL": ("2005-12-31", "https://www3.tcmb.gov.tr/ytlkampanya/ytlsitedokuman/tcmb/YTLHUKUKIBOYUTDokuman.pdf",
+            ["Türk Lirası, 1/1/2006 tarihinden başlamak üzere yasal para niteliğini kaybettiğinden"]),
+    "MZM": ("2012-12-31", "https://www.bancomoc.mz/media/uz3lu15c/aviso_3_ggbm_2006.pdf",
+            ["perdem o poder liberatório na República de Moçambique",
+             "terminaram o seu curso legal aos 31 de Dezembro de 2012", "which the registry reads as the last day"]),
+    "ZMK": ("2013-06-30", "https://commons.laws.africa/akn/zm/act/2012/8/media/publication/zm-act-2012-8-publication-document.pdf",
+            ["the existing currency shall continue to be legal tender until the expiry date"]),
+    "SLL": ("2023-12-31", "https://parliament.gov.sl/uploads/acts/The_Bank_of_Sierra_Leone_Amendment_Act_2024.pdf",
+            ["ceased to be legal tender effective 31st December, 2023.",
+             "the existing currency shall continue to be legal tender until 30th September, 2022",
+             "It is the last of three decisions"]),
+}
+
+
+class TestBatchThreeDays:
+    def test_the_batch_is_list_threes_rows(self):
+        for code, (month, repl) in LIST_THREE.items():
+            r = WITHDRAWN[code]
+            assert (r["iso_withdrawn"]["text"], r["replaced_by"], r["code_lifetime"]["to"]) == (month, repl, month), code
+
+    @pytest.mark.parametrize("code", sorted(DAYS3))
+    def test_each_day_its_source_and_its_quote(self, code):
+        day, url, phrases = DAYS3[code]
+        r = WITHDRAWN[code]
+        assert (r["legal_tender_end"], r["legal_tender_end_source"]) == (day, url)
+        assert r["note"].startswith("Legal tender (2.0.0 C3): ")
+        for phrase in phrases:
+            assert phrase in r["note"], phrase
+
+    @pytest.mark.parametrize("code", sorted(set(BATCH3) - set(DAYS3)))
+    def test_the_six_without_a_document_stay_null(self, code):
+        r = WITHDRAWN[code]
+        assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == (None, None, RECHECK)

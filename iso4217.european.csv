@@ -256,7 +256,7 @@ MTP;470;Maltese Pound;0;£M;Malta;withdrawn;false;;;;1983-06;1983-06;1983-06;;;2
 MVQ;462;Maldivian Rupee;0;MRF;Maldives;withdrawn;false;;;;1989-12;1989-12;1989-12;;;2027-06-30;1989-12;MVR;;Maldive Rupee;
 MXP;484;Mexican Peso (pre-1993);0;$;Mexico;withdrawn;false;;;;1993-01;1993-01;1993-01;;;2027-06-30;1993-01;MXN;1000.0;Mexican Peso;
 MZE;508;Mozambican Escudo;2;MZE;Mozambique;withdrawn;false;;;;1978 to 1981;1978-01;1981-12;;;2027-06-30;1981-12;MZM;;Mozambique Escudo;
-MZM;508;Mozambican Metical (old);2;MT;Mozambique;withdrawn;false;;;;2006-06;2006-06;2006-06;;;2027-06-30;2006-06;MZN;1000.0;Mozambique Metical;
+MZM;508;Mozambican Metical (old);2;MT;Mozambique;withdrawn;false;;;;2006-06;2006-06;2006-06;2012-12-31;https://www.bancomoc.mz/media/uz3lu15c/aviso_3_ggbm_2006.pdf;2027-06-30;2006-06;MZN;1000.0;Mozambique Metical;
 NIC;558;Nicaraguan Córdoba (1988);2;C$;Nicaragua;withdrawn;false;;;;1990-10;1990-10;1990-10;;;2027-06-30;1990-10;NIO;5000000.0;Cordoba;
 NLG;528;Dutch Guilder;2;ƒ;Netherlands;withdrawn;false;;;;2002-03;2002-03;2002-03;2002-01-27;https://zoek.officielebekendmakingen.nl/stb-2001-652.pdf;;2002-03;EUR;2.20371;Netherlands Guilder;https://eur-lex.europa.eu/eli/reg/1998/2866/oj
 PEH;604;Peruvian Sol de Oro;0;S/.;Peru;withdrawn;false;;;;1989 to 1990;1989-01;1990-12;;;2027-06-30;1990-12;PEI;1000.0;Sol;
@@ -272,14 +272,14 @@ SDD;736;Sudanese Dinar;2;SDD;Sudan;withdrawn;false;;;;2007-07;2007-07;2007-07;;;
 SDP;736;Sudanese Pound (old);0;SDP;Sudan;withdrawn;false;;;;1998-06;1998-06;1998-06;;;2027-06-30;1998-06;SDD;10.0;Sudanese Pound;
 SIT;705;Slovenian Tolar;2;SIT;Slovenia;withdrawn;false;;;;2007-01;2007-01;2007-01;2007-01-14;https://www.ecb.europa.eu/euro/changeover/slovenia/html/index.en.html;;2007-01;EUR;239.64;Tolar;https://eur-lex.europa.eu/eli/reg/2006/1086/oj
 SKK;703;Slovak Koruna;2;Sk;Slovakia;withdrawn;false;;;;2009-01;2009-01;2009-01;2009-01-16;https://www.ecb.europa.eu/euro/changeover/slovakia/html/index.en.html;;2009-01;EUR;30.126;Slovak Koruna;https://eur-lex.europa.eu/eli/reg/2008/694/oj
-SLL;694;Sierra Leonean Leone (old);2;Le;Sierra Leone;withdrawn;false;;;;2023-12;2023-12;2023-12;;;2027-06-30;2023-12;SLE;1000.0;Leone;
+SLL;694;Sierra Leonean Leone (old);2;Le;Sierra Leone;withdrawn;false;;;;2023-12;2023-12;2023-12;2023-12-31;https://parliament.gov.sl/uploads/acts/The_Bank_of_Sierra_Leone_Amendment_Act_2024.pdf;2027-06-30;2023-12;SLE;1000.0;Leone;
 SRG;740;Surinamese Guilder;2;SRG;Suriname;withdrawn;false;;;;2003-12;2003-12;2003-12;;;2027-06-30;2003-12;SRD;1000.0;Surinam Guilder;
 STD;678;São Tomé and Príncipe Dobra (old);2;Db;São Tomé and Príncipe;withdrawn;false;;;;2017-12;2017-12;2017-12;;;2027-06-30;2017-12;STN;1000.0;Dobra;
 SUR;810;Soviet Union Ruble;0;SUR;Russia;withdrawn;false;;;;1990-12;1990-12;1990-12;;;2027-06-30;1990-12;RUR;;Rouble;
 TJR;762;Tajikistani Ruble;0;TJR;Tajikistan;withdrawn;false;;;;2001-04;2001-04;2001-04;;;2027-06-30;2001-04;TJS;1000.0;Tajik Ruble;
 TMM;795;Turkmenistani Manat (old);2;m;Turkmenistan;withdrawn;false;;;;2009-01;2009-01;2009-01;;;2027-06-30;2009-01;TMT;5000.0;Turkmenistan Manat;
 TPE;626;Portuguese Timorese Escudo;0;$;East Timor;withdrawn;false;;;;2002-11;2002-11;2002-11;;;2027-06-30;2002-11;USD;;Timor Escudo;
-TRL;792;Turkish Lira (old);0;TL;Turkey;withdrawn;false;;;;2005-12;2005-12;2005-12;;;2027-06-30;2005-12;TRY;1000000.0;Old Turkish Lira;
+TRL;792;Turkish Lira (old);0;TL;Turkey;withdrawn;false;;;;2005-12;2005-12;2005-12;2005-12-31;https://www3.tcmb.gov.tr/ytlkampanya/ytlsitedokuman/tcmb/YTLHUKUKIBOYUTDokuman.pdf;2027-06-30;2005-12;TRY;1000000.0;Old Turkish Lira;
 UAK;804;Ukrainian Karbovanets;2;UAK;Ukraine;withdrawn;false;;;;1996-09;1996-09;1996-09;;;2027-06-30;1996-09;UAH;100000.0;Karbovanet;
 UGS;800;Ugandan Shilling (old);0;UGS;Uganda;withdrawn;false;;;;1987-05;1987-05;1987-05;;;2027-06-30;1987-05;UGX;100.0;Uganda Shilling;
 UGW;800;Ugandan Shilling (old, alternative);0;UGW;Uganda;withdrawn;false;;;;1989 to 1990;1989-01;1990-12;;;2027-06-30;1990-12;UGX;100.0;Old Shilling;
@@ -298,7 +298,7 @@ YUD;890;Yugoslav Dinar (1966);2;din.;Yugoslavia;withdrawn;false;;;;1990-01;1990-
 YUM;891;Yugoslav Novi Dinar;2;din.;Yugoslavia;withdrawn;false;;;;2003-07;2003-07;2003-07;;;2027-06-30;2003-07;CSD;;New Dinar;
 YUN;890;Yugoslav Convertible Dinar;2;din.;Yugoslavia;withdrawn;false;;;;1995-11;1995-11;1995-11;;;2027-06-30;1995-11;YUR;10.0;Yugoslavian Dinar;
 ZAL;991;South African Financial Rand;2;ZAL;South Africa;withdrawn;false;;;;1995-03;1995-03;1995-03;;;2027-06-30;1995-03;ZAR;;Financial Rand;
-ZMK;894;Zambian Kwacha (1968);2;ZK;Zambia;withdrawn;false;;;;2012-12;2012-12;2012-12;;;2027-06-30;2012-12;ZMW;1000.0;Zambian Kwacha;
+ZMK;894;Zambian Kwacha (1968);2;ZK;Zambia;withdrawn;false;;;;2012-12;2012-12;2012-12;2013-06-30;https://commons.laws.africa/akn/zm/act/2012/8/media/publication/zm-act-2012-8-publication-document.pdf;2027-06-30;2012-12;ZMW;1000.0;Zambian Kwacha;
 ZRN;180;Zairean New Zaire;2;NZ;Democratic Republic of the Congo;withdrawn;false;;;;1999-06;1999-06;1999-06;;;2027-06-30;1999-06;CDF;100000.0;New Zaire;
 ZRZ;180;Zairean Zaire;2;Z;Democratic Republic of the Congo;withdrawn;false;;;;1994-02;1994-02;1994-02;;;2027-06-30;1994-02;ZRN;3000000.0;Zaire;
 ZWC;716;Rhodesian Dollar;2;R$;Zimbabwe;withdrawn;false;;;;1989-12;1989-12;1989-12;;;2027-06-30;1989-12;ZWD;;Rhodesian Dollar;
