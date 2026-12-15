@@ -52,7 +52,8 @@ MAX_MINOR_UNITS = 36
 
 _STRING_FIELDS = ("numeric", "symbol", "entity", "central_bank", "pegged_to", "peg_type", "pegged_since", "note",
                   "replaced_by", "type", "peg_mechanism", "classification", "source_url",
-                  "legal_tender_end", "legal_tender_end_source", "recheck_date", "iso_equivalent")
+                  "legal_tender_end", "legal_tender_end_source", "recheck_date", "iso_equivalent",
+                  "conversion_rate_source")
 _NUMBER_FIELDS = ("peg_rate", "peg_band_pct", "conversion_rate")
 _INTEGER_FIELDS = ("market_cap_rank",)
 _BOOLEAN_FIELDS = ("is_independent", "numeric_reused", "synthetic")
@@ -499,6 +500,14 @@ class Currency:
         (ADR 0018: never a placeholder).
         """
         return self._data.get("conversion_rate")
+
+    @property
+    def conversion_rate_source(self) -> Optional[str]:
+        """
+        URL of the text that fixes conversion_rate (EUR-Lex for an EU regulation), or None: None wherever conversion_rate
+        is None, and where the rate's source is not yet quoted (2.0.0 C3, ADR 0018).
+        """
+        return self._data.get("conversion_rate_source")
 
     # -- ADR 0018 properties (v2.0.0) ---------------------------------------
 

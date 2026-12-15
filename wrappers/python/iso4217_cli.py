@@ -115,12 +115,14 @@ LOOKUP_FIELDS: tuple[str, ...] = (
     "code_lifetime_to",
     "replaced_by",
     "conversion_rate",
-    # v2.0.0 B: ISO's name, the exports' last column.
+    # v2.0.0 B: ISO's name, after the ADR 0018 columns.
     "iso_name",
+    # 2.0.0 C3: the rate's source, the exports' last column (ADR 0018, amendment of 2026-12-15).
+    "conversion_rate_source",
 )
 
 # The ADR 0018 fields: null (JSON null, an empty text cell) on an active currency and wherever the registry has none.
-ADR0018_FIELDS: tuple[str, ...] = LOOKUP_FIELDS[11:21]
+ADR0018_FIELDS: tuple[str, ...] = LOOKUP_FIELDS[11:21] + ("conversion_rate_source",)
 
 LIST_DEFAULT_COLUMNS: tuple[str, ...] = (
     "code",

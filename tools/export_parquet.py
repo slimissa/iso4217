@@ -57,10 +57,10 @@ Slower than a byte comparison, but correct.
 
 Schema
 ------
-Twenty-one columns, declared once in PARQUET_SCHEMA below: the eleven of
+Twenty-two columns, declared once in PARQUET_SCHEMA below: the eleven of
 v1.9, then the nine ADR 0018 columns of v2.0.0 less withdrawn_date (removed
 in 2.0.0), null on active rows and wherever the registry has no value, then
-iso_name. Rows: active, withdrawn, then
+iso_name, then (2.0.0 C3) conversion_rate_source. Rows: active, withdrawn, then
 historical_non_iso, each sorted by code. The full rationale
 is in docs/decisions/parquet-schema.md.
 
@@ -144,6 +144,7 @@ COLUMNS: tuple[str, ...] = (
     "replaced_by",
     "conversion_rate",
     "iso_name",  # v2.0.0 B: ISO's name, appended last
+    "conversion_rate_source",  # 2.0.0 C3: after iso_name, so no earlier column moves
 )
 
 # The Parquet schema. Declared once, used by both the renderer and the
@@ -172,6 +173,7 @@ PARQUET_SCHEMA: pa.Schema = pa.schema(
         pa.field("replaced_by", pa.string(), nullable=True),
         pa.field("conversion_rate", pa.float64(), nullable=True),
         pa.field("iso_name", pa.string(), nullable=True),  # v2.0.0 B: null on historical_non_iso rows
+        pa.field("conversion_rate_source", pa.string(), nullable=True),  # 2.0.0 C3
     ]
 )
 
@@ -225,6 +227,7 @@ class CurrencyRow:
     replaced_by: Optional[str] = None
     conversion_rate: Optional[float] = None
     iso_name: Optional[str] = None  # v2.0.0 B
+    conversion_rate_source: Optional[str] = None  # 2.0.0 C3
 
     def as_dict(self) -> dict:
         """Return the row as a dict in COLUMNS order."""
@@ -242,6 +245,7 @@ class CurrencyRow:
             "peg_rate": self.peg_rate,
             **{c: getattr(self, c) for c in ADR0018_COLUMNS},
             "iso_name": self.iso_name,
+            "conversion_rate_source": self.conversion_rate_source,
         }
 
 
@@ -318,6 +322,19 @@ def _iso_name(entry: dict, status: str, code: str) -> Optional[str]:
         _fatal(f"Invalid 'iso_name' for {code}: {value!r}")
     if value is not None and status == "historical_non_iso":
         _fatal(f"{code} is historical_non_iso and has an iso_name: ISO does not name it")
+    return value
+
+
+def _conversion_rate_source(entry: dict, status: str, code: str) -> Optional[str]:
+    """2.0.0 C3 (ADR 0018, amendment of 2026-12-15): the URL of the text that fixes conversion_rate, appended after
+    iso_name so no earlier column moves. None on active rows, and wherever the registry has none."""
+    if status == "active":
+        return None
+    value = entry.get("conversion_rate_source")
+    if value is not None and not (isinstance(value, str) and value.startswith(("http://", "https://"))):
+        _fatal(f"Invalid 'conversion_rate_source' for {code}: {value!r}")
+    if value is not None and entry.get("conversion_rate") is None:
+        _fatal(f"{code} has a conversion_rate_source but no conversion_rate (ADR 0018, 2026-12-15)")
     return value
 
 
@@ -524,6 +541,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
         **{c: (datetime.date.fromisoformat(v) if c in DATE_COLUMNS and v is not None else v)
            for c, v in _adr0018_values(entry, status, code).items()},
         iso_name=_iso_name(entry, status, code),
+        conversion_rate_source=_conversion_rate_source(entry, status, code),
     )
 
 
@@ -583,6 +601,7 @@ def _build_table(registry: Registry) -> pa.Table:
         pa.array(column_data["peg_rate"], type=pa.float64()),
         *(pa.array(column_data[c], type=PARQUET_SCHEMA.field(c).type) for c in ADR0018_COLUMNS),
         pa.array(column_data["iso_name"], type=pa.string()),  # v2.0.0 B
+        pa.array(column_data["conversion_rate_source"], type=pa.string()),  # 2.0.0 C3
     ]
 
     return pa.Table.from_arrays(arrays, schema=schema_with_metadata)

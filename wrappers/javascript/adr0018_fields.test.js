@@ -47,6 +47,7 @@ function fields(c) {
     origin_source: v(origin.source),
     iso_name: c.isoName,
     numeric: c.numeric, // 2.0.0 C1: null for XFU (SIX amendment 157), owner decision of 2026-12-08
+    conversion_rate_source: c.conversionRateSource, // 2.0.0 C3
   };
 }
 

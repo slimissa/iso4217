@@ -215,6 +215,9 @@ export declare class Currency {
   /** URL of the issuer document that states `legalTenderEnd`, or `null`. */
   readonly legalTenderEndSource: string | null;
 
+  /** URL of the text that fixes `conversionRate` (EUR-Lex for an EU regulation), or `null` (2.0.0 C3). */
+  readonly conversionRateSource: string | null;
+
   /** The day a null `legalTenderEnd` is looked at again (YYYY-MM-DD), or `null`. */
   readonly recheckDate: string | null;
 

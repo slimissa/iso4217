@@ -604,8 +604,8 @@ MUTANTS += [
       UTC_T, "update_from_iso"),
     # e07: the exports drop the column.
     M("E17-dialect-check-expects-the-column", "e07", "check_sql_dialects.py expects withdrawn_date again",
-      [(DIALECTS, '"legal_tender_end_source", "recheck_date", "code_lifetime_to", "replaced_by", "conversion_rate")',
-        '"legal_tender_end_source", "recheck_date", "withdrawn_date", "code_lifetime_to", "replaced_by", "conversion_rate")')],
+      [(DIALECTS, '"legal_tender_end_source", "recheck_date", "code_lifetime_to", "replaced_by", "conversion_rate",',
+        '"legal_tender_end_source", "recheck_date", "withdrawn_date", "code_lifetime_to", "replaced_by", "conversion_rate",')],
       "python3 tools/check_sql_dialects.py", kind="shell"),
     M("E18-parquet-keeps-the-column", "e07", "export_parquet.py's schema still declares withdrawn_date",
       [(EPQ, '        pa.field("recheck_date", pa.date32(), nullable=True),\n',
@@ -620,8 +620,8 @@ MUTANTS += [
     M("E20-go-alias-back", "e08", "the Go Currency has WithdrawnDate again",
       [(GOW, '	ReplacedBy *string `json:"replaced_by,omitempty"`', '	WithdrawnDate *string `json:"withdrawn_date,omitempty"`\n	ReplacedBy    *string `json:"replaced_by,omitempty"`')],
       FIELDS_T, "WithdrawnDateIsGone"),
-    M("E21-fixture-count-not-moved", "e08", "the adr0018_fields group still declares 103 vectors",
-      [(FIXTURE, '    "vector_count": 123', '    "vector_count": 103')],
+    M("E21-fixture-count-not-moved", "e08", "the adr0018_fields group still declares 123 vectors (before C3's field)",
+      [(FIXTURE, '    "vector_count": 129', '    "vector_count": 123')],
       FIELDS_T, "vector_count"),
     # e09: the docs name 2.0.0 and amend ADR 0018 decision 3.
     M("E22-adr-0018-amendment-missing", "e09", "ADR 0018 has no dated amendment of decision 3",
@@ -634,8 +634,8 @@ MUTANTS += [
     M("E24-contributors-sent-to-swift", "e09", "CONTRIBUTING.md asks for the SWIFT table again",
       [("CONTRIBUTING.md", "  - SIX ISO 4217 List One (active codes", "  - SWIFT ISO 4217 public table\n  - SIX ISO 4217 List One (active codes")],
       DOCS_T, "contributors"),
-    M("E25-readme-columns-stale", "e09", "the README says the SQL table has eighteen columns",
-      [("README.md", "one `currencies` table with seventeen columns", "one `currencies` table with eighteen columns")],
+    M("E25-readme-columns-stale", "e09", "the README still says the SQL table has seventeen columns (before C3)",
+      [("README.md", "one `currencies` table with eighteen columns", "one `currencies` table with seventeen columns")],
       DOCS_T, "export_shape"),
 ]
 
@@ -673,7 +673,7 @@ MUTANTS += [
       [(CLI, '(c.numeric is None, c.numeric or "", c.code)', '(c.numeric, c.code)')],
       CLI_T, "null_numeric_last"),
     M("F06-fixture-numeric-unpinned", "f01", "the adr0018_fields group no longer reads numeric",
-      [(FIXTURE, '      "iso_name",\n      "numeric"\n    ],', '      "iso_name"\n    ],')],
+      [(FIXTURE, '      "iso_name",\n      "numeric",\n', '      "iso_name",\n')],
       FIELDS_T, "TestTheFixture"),
     # f02: XFU has no minor unit and no symbol (SIX amendment 157).
     M("F07-xfu-minor-unit-back", "f02", "XFU carries the unsourced minor unit 0 again",

@@ -310,6 +310,7 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With `o
 | `.code_lifetime.to` | `Option<String>` | ISO's month for a withdrawn code; `None` possible in historical_non_iso (v2.0.0) |
 | `.replaced_by` | `Option<String>` | Replacement code (withdrawn only) |
 | `.conversion_rate` | `Option<f64>` | Conversion rate (withdrawn only) |
+| `.conversion_rate_source` | `Option<String>` | URL of the text that fixes that rate, or `None` (2.0.0 C3) |
 | `.currency_type` | `Option<String>` | Type for non-ISO currencies |
 | `.market_cap_rank` | `Option<u32>` | Market cap rank (crypto/stablecoins) |
 | `.peg_mechanism` | `Option<String>` | Peg mechanism (stablecoins) |

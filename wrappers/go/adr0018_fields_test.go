@@ -47,8 +47,9 @@ func goFields(c *Currency) map[string]interface{} {
 		"legal_tender_end_source": str(c.LegalTenderEndSource), "recheck_date": str(c.RecheckDate),
 		"iso_withdrawn_text": nil, "iso_withdrawn_to": nil, "code_lifetime_to": nil, "synthetic": nil,
 		"iso_equivalent": str(c.IsoEquivalent), "origin_text": nil, "origin_source": nil,
-		"iso_name": str(c.IsoName),
-		"numeric":  str(c.Numeric), // 2.0.0 C1: nil for XFU (SIX amendment 157), owner decision of 2026-12-08
+		"iso_name":               str(c.IsoName),
+		"numeric":                str(c.Numeric),              // 2.0.0 C1: nil for XFU (SIX amendment 157), owner decision of 2026-12-08
+		"conversion_rate_source": str(c.ConversionRateSource), // 2.0.0 C3: a nil *string where unset
 	}
 	if c.MinorUnits != nil {
 		out["minor_units"] = float64(*c.MinorUnits)

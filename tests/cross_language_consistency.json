@@ -1776,7 +1776,7 @@
     ]
   },
   "adr0018_fields": {
-    "description": "ADR 0018 fields and the historical_non_iso section (v2.0.0, ADR 0015 Amendment 2). For each record: currency(code) finds it; of active(), withdrawn(), non_iso() and historical_non_iso(), only the one named by `section` finds it; every field reads the value given, null as None/null/nil/None. `numeric` (2.0.0 C1) is null for XFU: Python None, JavaScript null, Go nil *string, Rust None. `unknown_minor_units`: each conversion of an amount in that code is an error whose message is `message` (Python ValueError, JavaScript Error, Go ErrUnknownMinorUnits from the Checked forms, Rust MinorError::UnknownMinorUnits from the try_ forms, whose text is the part after the code). Every wrapper reads this group by name and fails if it is missing.",
+    "description": "ADR 0018 fields and the historical_non_iso section (v2.0.0, ADR 0015 Amendment 2). For each record: currency(code) finds it; of active(), withdrawn(), non_iso() and historical_non_iso(), only the one named by `section` finds it; every field reads the value given, null as None/null/nil/None. `numeric` (2.0.0 C1) is null for XFU: Python None, JavaScript null, Go nil *string, Rust None. `unknown_minor_units`: each conversion of an amount in that code is an error whose message is `message` (Python ValueError, JavaScript Error, Go ErrUnknownMinorUnits from the Checked forms, Rust MinorError::UnknownMinorUnits from the try_ forms, whose text is the part after the code). `conversion_rate_source` (2.0.0 C3) is a string or null: Python None, JavaScript null, Go nil *string, Rust None. Every wrapper reads this group by name and fails if it is missing.",
     "fields": [
       "minor_units",
       "replaced_by",
@@ -1792,7 +1792,8 @@
       "origin_text",
       "origin_source",
       "iso_name",
-      "numeric"
+      "numeric",
+      "conversion_rate_source"
     ],
     "records": [
       {
@@ -1814,7 +1815,8 @@
           "origin_text": null,
           "origin_source": null,
           "iso_name": "Peso Convertible",
-          "numeric": "931"
+          "numeric": "931",
+          "conversion_rate_source": null
         }
       },
       {
@@ -1836,7 +1838,8 @@
           "origin_text": null,
           "origin_source": null,
           "iso_name": "Azerbaijan Manat",
-          "numeric": "945"
+          "numeric": "945",
+          "conversion_rate_source": null
         }
       },
       {
@@ -1858,7 +1861,8 @@
           "origin_text": null,
           "origin_source": null,
           "iso_name": "Zimbabwe Dollar",
-          "numeric": "932"
+          "numeric": "932",
+          "conversion_rate_source": null
         }
       },
       {
@@ -1880,7 +1884,8 @@
           "origin_text": "A synthetic identifier this registry made up for the pre-1993 Mexican peso, which ISO lists as MXP (ADR 0001)",
           "origin_source": "https://github.com/slimissa/iso4217/blob/main/docs/decisions/withdrawn-codes.md",
           "iso_name": null,
-          "numeric": "484"
+          "numeric": "484",
+          "conversion_rate_source": null
         }
       },
       {
@@ -1902,7 +1907,8 @@
           "origin_text": "Unicode CLDR currency code, not ISO 4217",
           "origin_source": "https://github.com/unicode-org/cldr/blob/release-49/common/bcp47/currency.xml#L176",
           "iso_name": null,
-          "numeric": "250"
+          "numeric": "250",
+          "conversion_rate_source": null
         }
       },
       {
@@ -1924,7 +1930,8 @@
           "origin_text": null,
           "origin_source": null,
           "iso_name": "UIC-Franc",
-          "numeric": null
+          "numeric": null,
+          "conversion_rate_source": null
         }
       }
     ],
@@ -1938,7 +1945,7 @@
       "amount": 1,
       "message": "AYM has no known minor unit"
     },
-    "vector_count": 123
+    "vector_count": 129
   },
   "x_codes": {
     "description": "List One's X-codes as active ISO codes (v2.0.0 B, ADR 0018 decision 1, ADR 0003 Amendment 1). Every record is found by currency() and active() only (non_iso() returns null for each), every field reads the registry's value (null as null; country_count is the length of countries), a currency without a symbol formats with its code in the symbol's place, and converting an amount whose minor unit List One gives as N.A. is an error. Read by the Python, JavaScript, Go and Rust suites.",

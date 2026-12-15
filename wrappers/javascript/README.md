@@ -290,6 +290,7 @@ If you install via npm, the JSON is bundled with the package and found automatic
 | `.synthetic`, `.isoEquivalent`, `.origin` | `boolean`/`string`/`Origin \| null` | historical_non_iso only (ADR 0018) |
 | `.replacedBy` | `string \| null` | Replacement code (withdrawn only) |
 | `.conversionRate` | `number \| null` | Conversion rate (withdrawn only) |
+| `.conversionRateSource` | `string \| null` | URL of the text that fixes that rate, or `null` (2.0.0 C3) |
 | `.type` | `string \| null` | Type for non-ISO currencies |
 | `.marketCapRank` | `number \| null` | Market cap rank (crypto/stablecoins) |
 | `.pegMechanism` | `string \| null` | Peg mechanism (stablecoins) |

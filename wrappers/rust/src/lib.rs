@@ -111,6 +111,7 @@ struct RawCurrency {
     // Withdrawn fields (2.0.0: withdrawn_date removed; read legal_tender_end)
     replaced_by: Option<String>,
     conversion_rate: Option<f64>,
+    conversion_rate_source: Option<String>, // 2.0.0 C3
     // Non-ISO fields
     #[serde(rename = "type")]
     currency_type: Option<String>,
@@ -259,6 +260,9 @@ pub struct Currency {
     pub replaced_by: Option<String>,
     /// Official conversion rate, or `None` where no source states one (ADR 0018: never a placeholder).
     pub conversion_rate: Option<f64>,
+    /// URL of the text that fixes `conversion_rate` (EUR-Lex for an EU regulation), or `None`: `None` wherever
+    /// `conversion_rate` is `None`, and where the rate's source is not yet quoted (2.0.0 C3, ADR 0018).
+    pub conversion_rate_source: Option<String>,
     /// Type for non-ISO currencies ("cryptocurrency", "stablecoin", etc.).
     pub currency_type: Option<String>,
     /// Market cap rank (crypto/stablecoins only).
@@ -642,6 +646,7 @@ impl From<RawCurrency> for Currency {
             countries: raw.countries.into_iter().map(Country::from).collect(),
             replaced_by: raw.replaced_by,
             conversion_rate: raw.conversion_rate,
+            conversion_rate_source: raw.conversion_rate_source,
             currency_type: raw.currency_type,
             market_cap_rank: raw.market_cap_rank,
             peg_mechanism: raw.peg_mechanism,
@@ -705,7 +710,7 @@ pub struct RegistrySummary {
 
 const MAX_MINOR_UNITS: i64 = 36;
 
-const STRING_FIELDS: [&str; 17] = [
+const STRING_FIELDS: [&str; 18] = [
     "numeric",
     "symbol",
     "entity",
@@ -723,6 +728,7 @@ const STRING_FIELDS: [&str; 17] = [
     "legal_tender_end_source",
     "recheck_date",
     "iso_equivalent",
+    "conversion_rate_source",
 ];
 const NUMBER_FIELDS: [&str; 3] = ["peg_rate", "peg_band_pct", "conversion_rate"];
 const INTEGER_FIELDS: [&str; 1] = ["market_cap_rank"];
@@ -2702,6 +2708,11 @@ mod adr0018_fields_fixture {
         m.insert("iso_name".into(), s(&c.iso_name));
         // 2.0.0 C1: None for XFU (SIX amendment 157), owner decision of 2026-12-08.
         m.insert("numeric".into(), s(&c.numeric));
+        // 2.0.0 C3: None where unset.
+        m.insert(
+            "conversion_rate_source".into(),
+            s(&c.conversion_rate_source),
+        );
         m
     }
 

@@ -11,6 +11,8 @@ One section per patch (patch 01, the Rust pin, is tests/test_ci_toolchain_pins.p
   04  conversion_rate_source (owner decision P4, ADR 0018 amendment of 2026-12-15): the schema, and tools/validate.py
       both ways (null rate -> null source; set rate, null source -> recheck_date) and the quoted-text check, on
       synthetic records so the section holds before and after the data is filled.
+  05  conversion_rate_source in the exports (the last column, after iso_name), the CLI and the four wrappers (the
+      adr0018_fields group of tests/cross_language_consistency.json holds the values).
 """
 
 from __future__ import annotations
@@ -205,3 +207,37 @@ class TestTheRuleIsWrittenDownAndWired:
     def test_the_adr_amendment(self):
         adr = (ROOT / "docs" / "decisions" / "withdrawal-dates.md").read_text(encoding="utf-8")
         assert "## Amendment (2026-12-15): a source field for the conversion rate" in adr
+
+
+# --- 05: the exports and the wrappers carry it (owner decision P4) -------------------------------------------------------
+
+class TestTheExportsCarryIt:
+    def test_it_is_the_last_column_of_every_export(self):
+        import csv
+        import pyarrow.parquet as pq
+        for name, delim in (("iso4217.csv", ","), ("iso4217.excel.csv", ","), ("iso4217.european.csv", ";"),
+                            ("iso4217.tsv", "\t")):
+            with open(ROOT / name, encoding="utf-8-sig", newline="") as f:
+                header = next(csv.reader(f, delimiter=delim))
+            assert header[-2:] == ["iso_name", "conversion_rate_source"], name
+        assert pq.read_schema(ROOT / "iso4217.parquet").names[-2:] == ["iso_name", "conversion_rate_source"]
+        for name in ("iso4217.sql", "iso4217.postgresql.sql", "iso4217.mysql.sql", "iso4217.sqlite.sql"):
+            sql = (ROOT / name).read_text(encoding="utf-8")
+            assert "conversion_rate, iso_name, conversion_rate_source) VALUES" in sql, name
+
+    def test_each_export_value_is_the_registrys(self):
+        import csv
+        with open(ROOT / "iso4217.csv", encoding="utf-8", newline="") as f:
+            rows = {r["code"]: r["conversion_rate_source"] for r in csv.DictReader(f)}
+        for rec in _records():
+            assert rows[rec["code"]] == (rec.get("conversion_rate_source") or ""), rec["code"]
+
+    def test_the_four_wrappers_read_it(self):
+        group = json.loads((ROOT / "tests" / "cross_language_consistency.json").read_text(encoding="utf-8"))["adr0018_fields"]
+        assert "conversion_rate_source" in group["fields"]
+        go = (ROOT / "wrappers" / "go" / "iso4217.go").read_text(encoding="utf-8")
+        rs = (ROOT / "wrappers" / "rust" / "src" / "lib.rs").read_text(encoding="utf-8")
+        assert "ConversionRateSource *string `json:\"conversion_rate_source,omitempty\"`" in go
+        assert "pub conversion_rate_source: Option<String>," in rs
+        assert "get conversionRateSource()" in (ROOT / "wrappers" / "javascript" / "index.js").read_text(encoding="utf-8")
+        assert "def conversion_rate_source(self)" in (ROOT / "wrappers" / "python" / "iso4217.py").read_text(encoding="utf-8")

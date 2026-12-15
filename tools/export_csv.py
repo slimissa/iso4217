@@ -75,6 +75,9 @@ Then (v2.0.0 B) iso_name: ISO's name for the code, List One's CcyNm (active)
 or the latest List Three row's (withdrawn), exactly as SIX writes it; empty
 (null) on historical_non_iso rows, which ISO does not name.
 
+Then (2.0.0 C3) conversion_rate_source: the URL of the text that fixes
+conversion_rate; empty (null) on active rows and wherever the registry has none.
+
 Rows: active, then withdrawn, then (v2.0.0) historical_non_iso, each
 sorted by code. CSV cannot tell an empty string from a null. Since v2.0.0
 (schema 1.8.0) the registry has no empty symbol, so an empty `symbol` field is
@@ -208,6 +211,8 @@ COLUMNS: tuple[str, ...] = (
     "conversion_rate",
     # v2.0.0 B: ISO's name, appended so positional readers of the first twenty-one (twenty since 2.0.0) keep working.
     "iso_name",
+    # 2.0.0 C3 (ADR 0018, 2026-12-15): the rate's source, appended so no earlier column moves.
+    "conversion_rate_source",
 )
 
 # Exit codes (aligned with export_sql.py, refresh_market_caps.py, and
@@ -258,6 +263,7 @@ class CurrencyRow:
     replaced_by: str = ""
     conversion_rate: str = ""
     iso_name: str = ""  # v2.0.0 B; empty (null) on historical_non_iso rows
+    conversion_rate_source: str = ""  # 2.0.0 C3; empty (null) on active rows and where the registry has none
 
     def as_tuple(self) -> tuple[str, ...]:
         """Return the row as a tuple in COLUMNS order."""
@@ -275,6 +281,7 @@ class CurrencyRow:
             self.peg_rate,
             *(getattr(self, c) for c in ADR0018_COLUMNS),
             self.iso_name,
+            self.conversion_rate_source,
         )
 
 
@@ -354,6 +361,19 @@ def _iso_name(entry: dict, status: str, code: str) -> Optional[str]:
         _fatal(f"Invalid 'iso_name' for {code}: {value!r}")
     if value is not None and status == "historical_non_iso":
         _fatal(f"{code} is historical_non_iso and has an iso_name: ISO does not name it")
+    return value
+
+
+def _conversion_rate_source(entry: dict, status: str, code: str) -> Optional[str]:
+    """2.0.0 C3 (ADR 0018, amendment of 2026-12-15): the URL of the text that fixes conversion_rate, appended after
+    iso_name so no earlier column moves. None on active rows, and wherever the registry has none."""
+    if status == "active":
+        return None
+    value = entry.get("conversion_rate_source")
+    if value is not None and not (isinstance(value, str) and value.startswith(("http://", "https://"))):
+        _fatal(f"Invalid 'conversion_rate_source' for {code}: {value!r}")
+    if value is not None and entry.get("conversion_rate") is None:
+        _fatal(f"{code} has a conversion_rate_source but no conversion_rate (ADR 0018, 2026-12-15)")
     return value
 
 
@@ -571,6 +591,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
         peg_rate=peg_rate,
         **{c: _csv_cell(v) for c, v in _adr0018_values(entry, status, code).items()},
         iso_name=_csv_cell(_iso_name(entry, status, code)),
+        conversion_rate_source=_csv_cell(_conversion_rate_source(entry, status, code)),
     )
 
 

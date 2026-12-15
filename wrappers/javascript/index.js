@@ -98,7 +98,7 @@ class RegistryDataError extends Error {
 
 const STRING_FIELDS = ['numeric', 'symbol', 'entity', 'central_bank', 'pegged_to', 'peg_type', 'pegged_since', 'note',
   'replaced_by', 'type', 'peg_mechanism', 'classification', 'source_url',
-  'legal_tender_end', 'legal_tender_end_source', 'recheck_date', 'iso_equivalent'];
+  'legal_tender_end', 'legal_tender_end_source', 'recheck_date', 'iso_equivalent', 'conversion_rate_source'];
 const NUMBER_FIELDS = ['peg_rate', 'peg_band_pct', 'conversion_rate'];
 const INTEGER_FIELDS = ['market_cap_rank'];
 const BOOLEAN_FIELDS = ['is_independent', 'numeric_reused', 'synthetic'];
@@ -499,6 +499,14 @@ class Currency {
   /** @returns {number|null} Official conversion rate, or null where no source states one (ADR 0018: no placeholder) */
   get conversionRate() {
     return this._data.conversion_rate != null ? this._data.conversion_rate : null;
+  }
+
+  /**
+   * @returns {string|null} URL of the text that fixes conversionRate (EUR-Lex for an EU regulation), or null: null
+   * wherever conversionRate is null, and where the rate's source is not yet quoted (2.0.0 C3, ADR 0018)
+   */
+  get conversionRateSource() {
+    return this._data.conversion_rate_source || null;
   }
 
   // -- ADR 0018 properties (v2.0.0) ---------------------------------------

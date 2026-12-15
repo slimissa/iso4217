@@ -293,6 +293,7 @@ If you install via pip, the JSON is bundled with the package and found automatic
 | `.synthetic`, `.iso_equivalent`, `.origin` | `bool`/`str`/`dict \| None` | historical_non_iso only (ADR 0018) |
 | `.replaced_by` | `str \| None` | Replacement code (withdrawn only) |
 | `.conversion_rate` | `float \| None` | Conversion rate (withdrawn only) |
+| `.conversion_rate_source` | `str \| None` | URL of the text that fixes that rate, or `None` (2.0.0 C3) |
 
 | Method | Returns | Description |
 |--------|---------|-------------|

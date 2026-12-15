@@ -501,7 +501,7 @@ class TestRowToInsert:
         stmt = _row_to_insert(sample_row)
         # v2.0.0: the seven v1.9 columns, then ADR 0018's columns (ADR 0018 "Exports"; nine since 2.0.0 removed
         # withdrawn_date), then (B) iso_name.
-        expected_cols = "(code, numeric_code, name, minor_units, symbol, entity, status, iso_withdrawn_text, iso_withdrawn_from, iso_withdrawn_to, legal_tender_end, legal_tender_end_source, recheck_date, code_lifetime_to, replaced_by, conversion_rate, iso_name)"
+        expected_cols = "(code, numeric_code, name, minor_units, symbol, entity, status, iso_withdrawn_text, iso_withdrawn_from, iso_withdrawn_to, legal_tender_end, legal_tender_end_source, recheck_date, code_lifetime_to, replaced_by, conversion_rate, iso_name, conversion_rate_source)"
         assert expected_cols in stmt
 
     def test_standard_escaping_used_by_default(self):
@@ -1101,5 +1101,5 @@ def test_numeric_not_used_as_column_name(minimal_registry):
     as an identifier, because it would require quoting on every dialect."""
     sql = render_ansi(minimal_registry)
     # Column list appears in every INSERT
-    assert "(code, numeric_code, name, minor_units, symbol, entity, status, iso_withdrawn_text, iso_withdrawn_from, iso_withdrawn_to, legal_tender_end, legal_tender_end_source, recheck_date, code_lifetime_to, replaced_by, conversion_rate, iso_name)" in sql
+    assert "(code, numeric_code, name, minor_units, symbol, entity, status, iso_withdrawn_text, iso_withdrawn_from, iso_withdrawn_to, legal_tender_end, legal_tender_end_source, recheck_date, code_lifetime_to, replaced_by, conversion_rate, iso_name, conversion_rate_source)" in sql
     assert "(code, numeric, name," not in sql
