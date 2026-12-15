@@ -479,6 +479,12 @@
         "recheck_date"
       ],
       "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties": {"conversion_rate": {"type": "null"}}},
+          "then": {"properties": {"conversion_rate_source": {"type": "null"}}}
+        }
+      ],
       "properties": {
         "code": {
           "type": "string",
@@ -538,6 +544,13 @@
             {"type": "number", "exclusiveMinimum": 0}
           ],
           "description": "Official conversion rate: units of this currency per 1 unit of replacement, or null when no official rate exists (ADR 0018); a note says why. Never a placeholder."
+        },
+        "conversion_rate_source": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "string", "format": "uri", "pattern": "^https?://", "minLength": 1}
+          ],
+          "description": "2.0.0 C3 (ADR 0018, amendment of 2026-12-15; owner decision P4): public URL of the text that fixes conversion_rate (EUR-Lex ELI or CELEX for an EU regulation, else the official gazette or the central bank), or null. Null when conversion_rate is null; a set rate with a null source is unsourced, so recheck_date is set. The note quotes the text (tools/validate.py, validate_conversion_rate_source)."
         },
         "note": {
           "type": "string",
@@ -633,7 +646,7 @@
             {"type": "null"},
             {"type": "string", "format": "date", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"}
           ],
-          "description": "ADR 0018 (amended 2026-12-13): when to look again for a source while at least one source field of this record is still null (legal_tender_end_source, minor_units_source, and numeric_source where the record has it; the schema has no rate source field). Set exactly while one is null; null once every source field is set (tools/validate.py checks both ways). A required key since schema 1.6.0; the value may be null."
+          "description": "ADR 0018 (amended 2026-12-13 and 2026-12-15): when to look again for a source while at least one source field of this record is still null (legal_tender_end_source, minor_units_source, numeric_source where the record has it, and conversion_rate_source where conversion_rate is set; amended 2026-12-15). Set exactly while one is null; null once every source field is set (tools/validate.py checks both ways). A required key since schema 1.6.0; the value may be null."
         }
       },
       "if": {
@@ -658,6 +671,12 @@
                    "legal_tender_end", "legal_tender_end_source", "recheck_date", "replaced_by",
                    "conversion_rate", "code_lifetime"],
       "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties": {"conversion_rate": {"type": "null"}}},
+          "then": {"properties": {"conversion_rate_source": {"type": "null"}}}
+        }
+      ],
       "properties": {
         "code": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]{2,6}$", "description": "The code as used by its origin, or a synthetic identifier (ADR 0001, e.g. MXN_OLD)."},
         "numeric": {"oneOf": [{"type": "null"}, {"type": "string", "pattern": "^\\d{3}$"}]},
@@ -721,6 +740,7 @@
         },
         "replaced_by": {"oneOf": [{"type": "null"}, {"type": "string", "pattern": "^[A-Z]{3}$"}]},
         "conversion_rate": {"oneOf": [{"type": "null"}, {"type": "number", "exclusiveMinimum": 0}], "description": "Units of this currency per 1 unit of replacement, or null when no official rate exists (ADR 0018)."},
+        "conversion_rate_source": {"oneOf": [{"type": "null"}, {"type": "string", "format": "uri", "pattern": "^https?://", "minLength": 1}], "description": "As on withdrawn records (ADR 0018, amendment of 2026-12-15)."},
         "note": {"type": "string"}
       },
       "if": {

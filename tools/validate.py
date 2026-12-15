@@ -728,9 +728,78 @@ _NON_ISO_DISCLAIMER_PHRASES = (
 
 def source_fields(record: Dict) -> List[str]:
     """The source fields a record carries: every key ending in `_source` (2.0.0: legal_tender_end_source,
-    minor_units_source, and numeric_source where List Three gives no numeric). The schema has no rate source field;
-    a rate's source is cited in the note."""
-    return sorted(k for k in record if k.endswith("_source"))
+    minor_units_source, and numeric_source where List Three gives no numeric). 2.0.0 C3 (ADR 0018, amendment of
+    2026-12-15): conversion_rate_source counts only where conversion_rate is set; a null rate has nothing to source."""
+    return sorted(k for k in record if k.endswith("_source")
+                  and not (k == "conversion_rate_source" and record.get("conversion_rate") is None))
+
+
+# EUR-Lex addresses of a regulation: ELI (eli/reg/YYYY/N/oj) or CELEX (3YYYYRNNNN).
+_ELI = re.compile(r"^https?://(?:eur-lex\.europa\.eu|data\.europa\.eu)/eli/reg/(\d{4})/(\d+)/oj/?$")
+_CELEX = re.compile(r"^https?://eur-lex\.europa\.eu/.*CELEX(?::|%3A)3(\d{4})R(\d{4})(?:\D|$)")
+
+
+def _regulation(url: str) -> Optional[Tuple[int, int]]:
+    """(year, number) of the EU regulation a EUR-Lex ELI or CELEX URL names, else None."""
+    m = _ELI.match(url) or _CELEX.match(url)
+    return (int(m.group(1)), int(m.group(2))) if m else None
+
+
+def _names_regulation(note: str, year: int, number: int) -> bool:
+    """True if the note names regulation `number` of `year` as the Official Journal writes it: "No 2866/98",
+    "No 694/2008", or, from 2015, "2022/1208"."""
+    forms = (rf"\bNo {number}/{year % 100:02d}\b", rf"\bNo {number}/{year}\b", rf"\b{year}/{number}\b")
+    return any(re.search(f, note) for f in forms)
+
+
+def validate_conversion_rate_source(registry: Dict) -> List[ValidationError]:
+    """
+    2.0.0 C3 (owner decision P4, ADR 0018 amendment of 2026-12-15). On withdrawn and historical_non_iso records:
+      1. conversion_rate null -> conversion_rate_source null (CONVERSION_RATE_SOURCE_WITHOUT_RATE);
+      2. a set rate with a null source is unsourced: validate_recheck_date requires a recheck_date (source_fields);
+      3. a set source is a text the note quotes (CONVERSION_RATE_SOURCE_NOT_QUOTED): a EUR-Lex ELI or CELEX URL
+         whose regulation the note names, or a URL the record already cites for a quoted document (source_url,
+         legal_tender_end_source, minor_units_source, numeric_source), or, failing both, a note with a dated
+         "Conversion rate (" passage that quotes the text (a note may carry no URL: NOTE_CONTAINS_URL); and the note
+         speaks of the rate. The last branch checks that a passage exists, not which document it names.
+    The repository had no such check for legal_tender_end_source; this one is new.
+    """
+    errors: List[ValidationError] = []
+    sections = (("currencies.withdrawn", registry.get("currencies", {}).get("withdrawn", [])),
+                ("historical_non_iso", registry.get("historical_non_iso", [])))
+    for section, records in sections:
+        for i, rec in enumerate(records):
+            if not isinstance(rec, dict) or "conversion_rate_source" not in rec:
+                continue
+            code = rec.get("code", f"[index {i}]")
+            field = f"{section}[{i}] ({code}).conversion_rate_source"
+            rate, src = rec.get("conversion_rate"), rec.get("conversion_rate_source")
+            if src is None:
+                continue
+            if rate is None:
+                errors.append(ValidationError(
+                    severity="error", category="integrity", field=field, code="CONVERSION_RATE_SOURCE_WITHOUT_RATE",
+                    message=f"{code} has conversion_rate null but conversion_rate_source {src}; a null rate has a null "
+                            f"source (ADR 0018, 2026-12-15)."))
+                continue
+            note = rec.get("note") or ""
+            reg = _regulation(src) if isinstance(src, str) else None
+            cited = {rec.get(k) for k in ("source_url", "legal_tender_end_source", "minor_units_source", "numeric_source")}
+            if reg is not None:
+                quoted = _names_regulation(note, *reg)
+                why = f"the note does not name Regulation {reg[1]}/{reg[0]}"
+            else:
+                quoted = isinstance(src, str) and (src in cited or "Conversion rate (" in note)
+                why = ("it is not a EUR-Lex regulation or a URL the record cites for a quoted document, and the note "
+                       "has no dated \"Conversion rate (\" passage")
+            if quoted and "rate" not in note.lower():
+                quoted, why = False, "the note says nothing of the rate"
+            if not quoted:
+                errors.append(ValidationError(
+                    severity="error", category="integrity", field=field, code="CONVERSION_RATE_SOURCE_NOT_QUOTED",
+                    message=f"{code}: conversion_rate_source {src} is not a text the note quotes: {why} "
+                            f"(ADR 0018, 2026-12-15)."))
+    return errors
 
 
 def validate_recheck_date(registry: Dict) -> List[ValidationError]:
@@ -1672,6 +1741,7 @@ def validate(registry_path: Path, schema_path: Optional[Path] = None, allow_part
 
     # 6c. 2.0.0 C2 (owner decision P1): recheck_date is set exactly while a source field is null
     result.errors.extend(validate_recheck_date(registry))
+    result.errors.extend(validate_conversion_rate_source(registry))
 
     # 7. Statistical checks
     stat_errors, stats = validate_statistics(registry, allow_partial=allow_partial)

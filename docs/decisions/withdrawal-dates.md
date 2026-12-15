@@ -196,3 +196,34 @@ which tie `recheck_date` to a null `legal_tender_end`; their text is kept as app
 3. **What it changes.** Session C1 already applied the rule to the day and the minor unit (owner decision P4: CUC and
    ANG keep 2027-06-30 with a sourced day; IEP, NLG and USS are null). Adding `numeric_source` changes no record: XFO and
    XRE (null `numeric_source`) and XFU have a null day, so they already carry a recheck date.
+
+## Amendment (2026-12-15): a source field for the conversion rate
+
+**Status:** decided by the owner on 2026-12-15 (decision P4); written in 2.0.0, session C3. It amends the amendment of
+2026-12-13 above, whose first rule says the schema has no source field for a conversion rate; that text is kept as
+approved, and this amendment replaces that one sentence.
+
+1. **The field.** Every withdrawn and `historical_non_iso` record carries `conversion_rate_source`, next to
+   `conversion_rate`: the public URL of the text that fixes the rate. For an EU regulation that is its EUR-Lex address
+   (ELI, `https://eur-lex.europa.eu/eli/reg/YYYY/N/oj`, or CELEX); otherwise the official gazette or the central bank.
+   The key is required; the value may be null.
+2. **Both ways.**
+   - `conversion_rate` null → `conversion_rate_source` null. A null rate has nothing to source and does not count as
+     an unsourced field (`schema.json`, and `tools/validate.py`: CONVERSION_RATE_SOURCE_WITHOUT_RATE).
+   - `conversion_rate` set and `conversion_rate_source` null → the rate is unsourced, so `recheck_date` is set: the
+     source field joins the ones `validate_recheck_date` reads (`source_fields`).
+3. **Quoted.** A set `conversion_rate_source` is a text the note quotes (`validate_conversion_rate_source`,
+   CONVERSION_RATE_SOURCE_NOT_QUOTED): a EUR-Lex URL whose regulation the note names ("No 2866/98", "No 694/2008",
+   "2022/1208"), or a URL the record already cites for a document the note quotes (`source_url`,
+   `legal_tender_end_source`, `minor_units_source`, `numeric_source`), or, failing both, a note with a dated
+   "Conversion rate (" passage that quotes the text (notes carry no URLs: NOTE_CONTAINS_URL); and the note speaks of
+   the rate. The last branch checks that the passage exists, not which document it names. `legal_tender_end_source`
+   had no such check, so this one is new.
+4. **Filled only from what is quoted.** Session C3 fills the field only where the note already quotes the text that
+   fixes the rate (the 21 euro predecessors, CUC, ANG) and for the redenominations of its batch 3; every other set rate
+   keeps a null source and a recheck date. USS is the one record whose `recheck_date` this turns from null to set: its
+   rate of 1.0 is the registry's reading of a funds code, which no document quoted in its note states.
+5. **Exports and wrappers.** Every export carries the field as one more column, appended after `iso_name` so that no
+   earlier column moves (SQL 18 columns, CSV and Parquet 22, as in 2.0.0 B for `iso_name`); all four wrappers expose it
+   where they expose `legal_tender_end_source` (Go `*string`, Rust `Option<String>`, null when unset). This records the
+   column; it does not accept the Proposed "Exports" amendment above.
