@@ -19,6 +19,7 @@ One section per patch:
       wrappers (the adr0018_fields group of tests/cross_language_consistency.json holds the values).
   08  The codes that were never notes or coins (R3): six, each from a quoted tier 1-4 text; the other ten candidates
       stay true (SPEC.md says why).
+  09  The README states the C4 progress, and its counts are the registry's.
 """
 
 from __future__ import annotations
@@ -343,3 +344,31 @@ class TestTheCodesThatWereNeverCash:
     def test_the_others_keep_their_recheck_date(self):
         for code in ("XRE", "ZAL", "CHC", "ESB"):
             assert WITHDRAWN[code]["recheck_date"] == RECHECK, code
+
+
+# --- 09: the README records C4 -----------------------------------------------------------------------------------------
+
+README = (ROOT / "README.md").read_text(encoding="utf-8")
+
+
+class TestTheReadmeRecordsC4:
+    def test_the_not_applicable_count_is_the_registrys(self):
+        recs = list(WITHDRAWN.values()) + list(HISTORICAL.values())
+        na = sorted(r["code"] for r in recs if r["legal_tender_applicable"] is False)
+        assert f"since 2.0.0 C4 `legal_tender_applicable` (false on {len(na)}, codes that were never notes or coins)" in README
+        assert f"Since 2.0.0 C4, {len(na)} of the {len(recs)} are not applicable" in README
+        assert "USS, XRE, XFU, ZAL, CHC, ESB" in README and sorted("USS, XRE, XFU, ZAL, CHC, ESB".split(", ")) == na
+
+    def test_the_candidates_left_true_are_named(self):
+        assert ("the other ten (" + ", ".join(STAY) + ") stay `true` until one is found") in README
+
+    def test_the_source_moves_and_the_second_pass_are_stated(self):
+        assert "a second search in C4 found none for ROL, BYR, GHC, MRO or STD" in README
+        assert "SLL's day moved from its 2024 Act to the Bank of Sierra Leone's notice of 10 March 2023" in README
+        assert "CUC's note says its source is a mirror" in README
+
+    def test_the_fully_sourced_count(self):
+        recs = list(WITHDRAWN.values()) + list(HISTORICAL.values())
+        done = [r for r in recs if not [k for k in validate.source_fields(r) if r[k] is None]]
+        assert f"{len(done)} of the {len(recs)} records have every source set and `recheck_date` null." in README
+        assert all(r["recheck_date"] is None for r in done) and "XFU" in {r["code"] for r in done}
