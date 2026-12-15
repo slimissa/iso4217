@@ -475,6 +475,7 @@
         "code_lifetime",
         "iso_withdrawn",
         "iso_entries",
+        "legal_tender_applicable",
         "legal_tender_end",
         "legal_tender_end_source",
         "recheck_date"
@@ -484,6 +485,10 @@
         {
           "if": {"properties": {"conversion_rate": {"type": "null"}}},
           "then": {"properties": {"conversion_rate_source": {"type": "null"}}}
+        },
+        {
+          "if": {"properties": {"legal_tender_applicable": {"const": false}}, "required": ["legal_tender_applicable"]},
+          "then": {"properties": {"legal_tender_end": {"type": "null"}, "legal_tender_end_source": {"type": "string"}}}
         }
       ],
       "properties": {
@@ -628,6 +633,10 @@
           },
           "description": "ADR 0018: every List Three entry for the code, in List Three order (FRF has twelve). Required since schema 1.6.0."
         },
+        "legal_tender_applicable": {
+          "type": "boolean",
+          "description": "2.0.0 C4 (ADR 0018, amendment of 2026-12-15, owner decision A): true if the code was issued as notes or coins with legal-tender status; false if it never was (a funds code, an account, a unit of account, a settlement unit). False: legal_tender_end is null and legal_tender_end_source is the text that shows what the code is, quoted in the note under a dated \"Not legal tender (2.0.0 C4):\" passage (tools/validate.py, validate_legal_tender_applicable)."
+        },
         "legal_tender_end": {
           "oneOf": [
             {"type": "null"},
@@ -669,13 +678,17 @@
       "type": "object",
       "description": "ADR 0018: a code ISO never listed in List Three. Carries no iso_withdrawn and no iso.org source. Defined in schema 1.5.0; v2.0.0 moves the records here.",
       "required": ["code", "numeric", "name", "minor_units", "minor_units_source", "symbol", "entity", "synthetic", "iso_equivalent", "origin",
-                   "legal_tender_end", "legal_tender_end_source", "recheck_date", "replaced_by",
+                   "legal_tender_applicable", "legal_tender_end", "legal_tender_end_source", "recheck_date", "replaced_by",
                    "conversion_rate", "conversion_rate_source", "code_lifetime"],
       "additionalProperties": false,
       "allOf": [
         {
           "if": {"properties": {"conversion_rate": {"type": "null"}}},
           "then": {"properties": {"conversion_rate_source": {"type": "null"}}}
+        },
+        {
+          "if": {"properties": {"legal_tender_applicable": {"const": false}}, "required": ["legal_tender_applicable"]},
+          "then": {"properties": {"legal_tender_end": {"type": "null"}, "legal_tender_end_source": {"type": "string"}}}
         }
       ],
       "properties": {
@@ -732,6 +745,7 @@
             {"type": "string", "format": "date", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"}
           ]
         },
+        "legal_tender_applicable": {"type": "boolean", "description": "As on withdrawn records (ADR 0018, amendment of 2026-12-15, decision A)."},
         "legal_tender_end_source": {"oneOf": [{"type": "null"}, {"type": "string", "format": "uri", "minLength": 1}]},
         "recheck_date": {
           "oneOf": [

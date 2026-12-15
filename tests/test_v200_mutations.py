@@ -96,9 +96,9 @@ ADR18 = "docs/decisions/withdrawal-dates.md"
 A178 = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl-currency-iso-amendment-178.pdf"
 # 2.0.0 C1 sourced FRF's and ATS's days (the French decrees, the Austrian Eurogesetz): the anchors are their new lines.
 FRF_SRC = "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000409970"
-FRF_LTE = ('        "entity": "France",\n        "legal_tender_end": "2002-02-17",\n        "legal_tender_end_source": "'
+FRF_LTE = ('        "entity": "France",\n        "legal_tender_applicable": true,\n        "legal_tender_end": "2002-02-17",\n        "legal_tender_end_source": "'
            + FRF_SRC + '",\n        "recheck_date": "2027-06-30",\n        "iso_withdrawn": {"text": "2002-03"')
-ATS_LTE = ('        "entity": "Austria",\n        "legal_tender_end": "2002-02-28",\n        "legal_tender_end_source": '
+ATS_LTE = ('        "entity": "Austria",\n        "legal_tender_applicable": true,\n        "legal_tender_end": "2002-02-28",\n        "legal_tender_end_source": '
            '"https://www.ris.bka.gv.at/Dokumente/BgblPdf/2000_72_1/2000_72_1.pdf",\n        "recheck_date": "2027-06-30",\n')
 RATE_NULL = '        "conversion_rate": {\n          "oneOf": [\n            {"type": "null"},\n'
 MKD_REUSED = '"code": "MKD",\n        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:MKD",\n        "numeric_reused": false,'
@@ -289,7 +289,7 @@ MUTANTS = [
         '        "conversion_rate": 1.0,\n        "conversion_rate_source": null,\n        "note": "Suspended on 2009-04-12')],
       RATES_T, ""),
     M("B15-legal-tender-end-optional", "b08", "legal_tender_end is no longer a required key",
-      [(SCHEMA, '        "iso_entries",\n        "legal_tender_end",\n', '        "iso_entries",\n')],
+      [(SCHEMA, '        "legal_tender_applicable",\n        "legal_tender_end",\n', '        "legal_tender_applicable",\n')],
       SCHEMA_T, "TestTheNewFieldsAreRequired"),
     M("B16-enrich-recheck-off", "b11", "enrich_field.py --check stops re-deriving numeric_reused",
       [(ENRICH, '            if "numeric_reused" in e and e["numeric_reused"] != derive_numeric_reused(e, data)]',
@@ -650,7 +650,7 @@ A158 = "https://www.six-group.com/dam/download/financial-information/data-center
 XFU_MU = '        "iso_name": "UIC-Franc",\n        "minor_units": null,'
 IEP_SRC = "https://centralbank.ie/docs/default-source/consumer-hub-library/the-irish-pound-from-origins-to-emu.pdf?sfvrsn=2"
 DEM_SRC = "https://www.bundesbank.de/de/aufgaben/bargeld/haeufig-gestellte-fragen-faq-/haeufig-gestellte-fragen-zu-dm-muenzen"
-NLG_LTE = ('        "entity": "Netherlands",\n        "legal_tender_end": "2002-01-27",\n        "legal_tender_end_source": '
+NLG_LTE = ('        "entity": "Netherlands",\n        "legal_tender_applicable": true,\n        "legal_tender_end": "2002-01-27",\n        "legal_tender_end_source": '
            '"https://zoek.officielebekendmakingen.nl/stb-2001-652.pdf",\n        "recheck_date": null,')
 MCF_LTE = ('    "legal_tender_end": null,\n    "legal_tender_end_source": null,\n    "recheck_date": "2027-06-30",\n'
            '    "replaced_by": "EUR",\n    "conversion_rate": null,')  # 2.0.0 C2 (P2): MCF's rate is null
@@ -869,8 +869,10 @@ MUTANTS += [
 C3_T = "tests/test_c3_sources.py"
 LTE_T = "tests/test_legal_tender_end.py"
 WF = ".github/workflows/validate.yml"
-SCH_CRS_NULL = ('          "then": {"properties": {"conversion_rate_source": {"type": "null"}}}\n        }\n      ],\n'
-                '      "properties": {\n        "code": {\n          "type": "string",')
+SCH_CRS_NULL = ('          "then": {"properties": {"conversion_rate_source": {"type": "null"}}}\n        },\n        {\n'
+                '          "if": {"properties": {"legal_tender_applicable": {"const": false}}, "required": ["legal_tender_applicable"]},\n'
+                '          "then": {"properties": {"legal_tender_end": {"type": "null"}, "legal_tender_end_source": {"type": "string"}}}\n'
+                '        }\n      ],\n      "properties": {\n        "code": {\n          "type": "string",')
 MUTANTS += [
     # h01: Rust pinned to 1.100.1, the version printed after each Rust step.
     M("H01-rust-stable-again", "h01", "validate-wrappers installs Rust `stable` again",
@@ -952,8 +954,8 @@ MUTANTS += [
       [(REG, '"legal_tender_end": "2013-06-30",', '"legal_tender_end": "2013-07-01",')],
       C3_T, "each_day_its_source"),
     M("H21-rol-guessed", "h07", "ROL gets a day and a source from a search snippet, with no document read",
-      [(REG, '"iso_name": "Old Leu",\n        "minor_units": 2,\n        "minor_units_source": null,\n        "symbol": "ROL",\n        "entity": "Romania",\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,',
-        '"iso_name": "Old Leu",\n        "minor_units": 2,\n        "minor_units_source": null,\n        "symbol": "ROL",\n        "entity": "Romania",\n        "legal_tender_end": "2006-12-31",\n        "legal_tender_end_source": "https://bnro.ro/apage.aspx?pid=2785",')],
+      [(REG, '"iso_name": "Old Leu",\n        "minor_units": 2,\n        "minor_units_source": null,\n        "symbol": "ROL",\n        "entity": "Romania",\n        "legal_tender_applicable": true,\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,',
+        '"iso_name": "Old Leu",\n        "minor_units": 2,\n        "minor_units_source": null,\n        "symbol": "ROL",\n        "entity": "Romania",\n        "legal_tender_applicable": true,\n        "legal_tender_end": "2006-12-31",\n        "legal_tender_end_source": "https://bnro.ro/apage.aspx?pid=2785",')],
       C3_T, "six_without_a_document"),
     # h08: batch 3's ratios.
     M("H22-mzm-ratio-off", "h08", "MZM's ratio is ten times Lei 7/2005's",

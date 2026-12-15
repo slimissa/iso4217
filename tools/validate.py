@@ -752,6 +752,53 @@ def _names_regulation(note: str, year: int, number: int) -> bool:
     return any(re.search(f, note) for f in forms)
 
 
+_NOT_APPLICABLE_PASSAGE = re.compile(r"Not legal tender \(2\.0\.0 C\d+\): ")
+
+
+def validate_legal_tender_applicable(registry: Dict) -> List[ValidationError]:
+    """
+    2.0.0 C4 (owner decision A, ADR 0018 amendment of 2026-12-15). On withdrawn and historical_non_iso records:
+      - legal_tender_applicable false: legal_tender_end null (LEGAL_TENDER_DAY_NOT_APPLICABLE), legal_tender_end_source
+        set to the text that shows what the code is (LEGAL_TENDER_NOT_APPLICABLE_UNSOURCED), quoted in the note under a
+        dated "Not legal tender (2.0.0 C4):" passage (LEGAL_TENDER_NOT_APPLICABLE_NOT_QUOTED). Its source is then set,
+        so validate_recheck_date counts legal tender as sourced; the record's other source fields count as before.
+      - legal_tender_applicable true: a source with no day is "not applicable" written the wrong way
+        (LEGAL_TENDER_SOURCE_WITHOUT_DAY); otherwise the C2/C3 rules are unchanged.
+    """
+    errors: List[ValidationError] = []
+    sections = (("currencies.withdrawn", registry.get("currencies", {}).get("withdrawn", [])),
+                ("historical_non_iso", registry.get("historical_non_iso", [])))
+    for section, records in sections:
+        for i, rec in enumerate(records):
+            if not isinstance(rec, dict) or "legal_tender_applicable" not in rec:
+                continue
+            code = rec.get("code", f"[index {i}]")
+            field = f"{section}[{i}] ({code}).legal_tender_applicable"
+            applicable = rec.get("legal_tender_applicable")
+            day, src = rec.get("legal_tender_end"), rec.get("legal_tender_end_source")
+            def err(c: str, msg: str) -> None:
+                errors.append(ValidationError(severity="error", category="integrity", field=field, code=c,
+                                              message=f"{code}: {msg} (ADR 0018, amendment of 2026-12-15, decision A)."))
+            if applicable is False:
+                if day is not None:
+                    err("LEGAL_TENDER_DAY_NOT_APPLICABLE",
+                        f"legal_tender_applicable is false but legal_tender_end is {day}; a code that was never notes or "
+                        f"coins has no last legal-tender day")
+                if src is None:
+                    err("LEGAL_TENDER_NOT_APPLICABLE_UNSOURCED",
+                        "legal_tender_applicable is false but legal_tender_end_source is null; it must be the text that "
+                        "shows what the code is")
+                if not _NOT_APPLICABLE_PASSAGE.search(rec.get("note") or ""):
+                    err("LEGAL_TENDER_NOT_APPLICABLE_NOT_QUOTED",
+                        "legal_tender_applicable is false but the note has no dated \"Not legal tender (2.0.0 C4):\" "
+                        "passage quoting that text")
+            elif applicable is True and day is None and src is not None:
+                err("LEGAL_TENDER_SOURCE_WITHOUT_DAY",
+                    f"legal_tender_end is null but legal_tender_end_source is {src}; null means not sourced yet, so its "
+                    f"source is null too (a code that was never cash is legal_tender_applicable false)")
+    return errors
+
+
 def validate_conversion_rate_source(registry: Dict) -> List[ValidationError]:
     """
     2.0.0 C3 (owner decision P4, ADR 0018 amendment of 2026-12-15). On withdrawn and historical_non_iso records:
@@ -1742,6 +1789,7 @@ def validate(registry_path: Path, schema_path: Optional[Path] = None, allow_part
     # 6c. 2.0.0 C2 (owner decision P1): recheck_date is set exactly while a source field is null
     result.errors.extend(validate_recheck_date(registry))
     result.errors.extend(validate_conversion_rate_source(registry))
+    result.errors.extend(validate_legal_tender_applicable(registry))
 
     # 7. Statistical checks
     stat_errors, stats = validate_statistics(registry, allow_partial=allow_partial)

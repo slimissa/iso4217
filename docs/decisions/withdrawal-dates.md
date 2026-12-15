@@ -227,3 +227,29 @@ approved, and this amendment replaces that one sentence.
    earlier column moves (SQL 18 columns, CSV and Parquet 22, as in 2.0.0 B for `iso_name`); all four wrappers expose it
    where they expose `legal_tender_end_source` (Go `*string`, Rust `Option<String>`, null when unset). This records the
    column; it does not accept the Proposed "Exports" amendment above.
+
+## Amendment (2026-12-15): codes that were never notes or coins
+
+**Status:** decided by the owner on 2026-12-15 (decision A); written in 2.0.0, session C4. It adds to the amendments of
+2026-12-13 and 2026-12-15 above and changes nothing they decide for currencies that were cash.
+
+1. **The field.** Every withdrawn and `historical_non_iso` record carries `legal_tender_applicable`, a required boolean.
+   `true`: the code was issued as notes or coins with legal-tender status. `false`: it never was: a funds code, a
+   financial or convertible account, a unit of account, a settlement unit. For those, "the last day of legal tender"
+   has no answer, and a null would read as "not sourced yet".
+2. **Rules, both ways** (`tools/validate.py`, `validate_legal_tender_applicable`):
+   - `false` → `legal_tender_end` null and `legal_tender_end_source` set to the text that shows what the code is (that it
+     was a funds code, an account, a unit of account; not cash), quoted in the note under a dated "Not legal tender (2.0.0
+     C4):" passage. A day with `false` is an error.
+   - `false` → the record counts as sourced for legal tender in the `recheck_date` rule (its source is set); its other
+     source fields count as before.
+   - `true` → the C2 and C3 rules, unchanged; and a `legal_tender_end_source` with no day is an error, so that "not yet"
+     (both null) and "never" (`false`, with its source) cannot be confused.
+3. **Sources.** `false` is set only with a quoted text of the issuing central bank, an official journal or gazette (a
+   government's official legal database included), the ECB, or the ISO 4217 Maintenance Agency (SIX), which may source
+   what a code IS (its amendments and lists), never a legal-tender day. Without such a text, or where the code may have
+   been cash, the record stays `true` and null.
+4. **Exports and wrappers.** The field is appended after `conversion_rate_source` in every export, as session C3 did
+   (SQL 19 columns, CSV and Parquet 23), and all four wrappers expose it (Python `bool`, JavaScript `boolean`, Go `bool`,
+   Rust `bool`). Active records have no such field; the exports write it null on active rows. This records the column;
+   it does not accept the Proposed "Exports" amendment above.
