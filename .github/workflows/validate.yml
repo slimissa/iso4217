@@ -345,9 +345,9 @@ jobs:
         uses: dtolnay/rust-toolchain@686976e191b89faba57d3206551f0f330d8cb249 # stable
         with:
           components: rustfmt
-          # 2.0.0 C2: the one toolchain not pinned to x.y.z. No CI log yet shows the version `stable` installs; the next
-          # step prints it, and C3 pins it (CONTRIBUTING.md, "Toolchain pins"; the exception expires 2027-01-31).
-          toolchain: stable
+          # 2.0.0 C3: the version `stable` installed in Validate run 49414096516 (rustc 1.100.1, 2026-11-25). The input is
+          # `toolchain` (action.yml at this SHA); an x.y.z value is passed to `rustup toolchain install` unchanged.
+          toolchain: 1.100.1
 
       - name: Print the Rust toolchain version
         if: matrix.language == 'rust'
@@ -414,8 +414,8 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@686976e191b89faba57d3206551f0f330d8cb249 # stable
         with:
-          # 2.0.0 C2: see validate-wrappers; pinned in C3 once a CI log shows the installed version.
-          toolchain: stable
+          # 2.0.0 C3: see validate-wrappers.
+          toolchain: 1.100.1
 
       - name: Print the Rust toolchain version
         run: rustc --version && cargo --version

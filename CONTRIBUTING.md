@@ -315,20 +315,19 @@ A PR that touches `iso4217.json` but doesn't regenerate the eight flat-file arti
 ## Toolchain pins
 
 Every toolchain in the three workflow files is pinned to an exact version (2.0.0): Python `3.12.16` (Linux) and `3.12.10` (Windows: the newest 3.12 that
-actions/python-versions builds for win32-x64; 3.12.11 and later are source-only), Node `20.20.2`, Go `1.27.5`, the
-versions the last green runs installed. A spec such as `'3.12'` or `'20'` resolves to the newest
-release on the day CI runs, so CI would change without a commit. `tests/test_ci_toolchain_pins.py` fails on any
+actions/python-versions builds for win32-x64; 3.12.11 and later are source-only), Node `20.20.2`, Go `1.27.5`,
+Rust `1.100.1` (the `toolchain` input of dtolnay/rust-toolchain), the versions the last green runs installed. Both jobs
+that install Rust then run `rustc --version && cargo --version`, so each log shows the pin took effect. A spec such as
+`'3.12'` or `'20'` resolves to the newest release on the day CI runs, so CI would change without a commit. `tests/test_ci_toolchain_pins.py` fails on any
 version that is not `x.y.z`.
+
+**A pin must exist for every OS its job runs on.** Check the setup action's version manifest for each `runs-on` before
+pinning: CPython 3.12.16 has no win32-x64 build, which is why the Windows jobs pin 3.12.10.
 
 **Applying a security fix to a toolchain** (for example a Go advisory that govulncheck reports in the standard library):
 one commit that bumps the pin, in every workflow file that names it, and nothing else, as ac9b82d did for
 GO-2026-7038 (Go 1.27.4 → 1.27.5). Its message names the advisory. Do not widen a pin back to a minor version to pick up
 the fix.
-
-**The one exception: Rust.** Rust still installs `stable`, because no CI log yet shows the version it resolves to. Both
-jobs that install Rust run `rustc --version && cargo --version` right after the toolchain step; once a CI log shows those
-lines, set `toolchain:` to that version. The test allows `stable` only until **2027-01-31**; after that day it fails
-until Rust is pinned.
 
 ---
 

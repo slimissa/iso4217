@@ -1,5 +1,5 @@
 """
-2.0.0 C2: every toolchain version in every workflow file is exact (x.y.z).
+2.0.0 C2, C3: every toolchain version in every workflow file is exact (x.y.z), Rust included.
 
 A version spec such as `python-version: '3.12'`, `node-version: '20'` or Rust's `stable` resolves to whatever is newest
 the day CI runs, so a security fix (or a regression) reaches CI without a commit. C1's run showed it: govulncheck found
@@ -7,8 +7,10 @@ GO-2026-7038 in the Go that `1.27` resolved to, and the fix was one commit pinni
 the version the last green Validate run (49184104437) installed. A security fix is applied the same way: one commit that
 bumps the pin (CONTRIBUTING.md, "Toolchain pins").
 
-One documented exception: Rust stays on `stable` until a CI log shows the version it installs (both Rust jobs print
-`rustc --version` and `cargo --version`). It expires on 2027-01-31: after that day this test fails until Rust is pinned.
+Rust was C2's one dated exception (`stable`, until 2027-01-31). C3 pins it to 1.100.1, the version the last green
+Validate run (49414096516) printed: "rustc 1.100.1 (20ddd0171 2026-11-25)", "cargo 1.100.1 (3acc79c0c 2026-11-05)".
+There is no exception left. Both Rust jobs keep printing `rustc --version` and `cargo --version`, so the log shows the
+pin took effect.
 """
 
 from __future__ import annotations
@@ -28,9 +30,8 @@ VERSION_INPUTS = {
     "actions/setup-go@": "go-version",
     "dtolnay/rust-toolchain@": "toolchain",
 }
-# (action prefix, value) -> last day the exception is allowed. Nothing else is.
-EXCEPTIONS = {("dtolnay/rust-toolchain@", "stable"): datetime.date(2027, 1, 31)}
 PRINT_RUST = "run: rustc --version && cargo --version"
+RUST = "1.100.1"
 
 
 def _steps(text: str) -> list[str]:
@@ -65,15 +66,10 @@ def problems(text: str, name: str, today: datetime.date) -> tuple[list[str], int
                 found.append(f"{name}: a {action} step with no `{key}:` input (it falls back to a moving default)")
                 continue
             value = values[0]
-            if EXACT.fullmatch(value):
-                continue
-            expiry = EXCEPTIONS.get((action, value))
-            if expiry is None:
+            if not EXACT.fullmatch(value):
                 found.append(f"{name}: {key}: {value} is not an exact x.y.z version")
-            elif today > expiry:
-                found.append(f"{name}: {key}: {value} was allowed until {expiry}; pin the version the CI log shows")
             if action == "dtolnay/rust-toolchain@" and not (index + 1 < len(steps) and PRINT_RUST in steps[index + 1]):
-                found.append(f"{name}: Rust on `{value}` is not followed by a step that prints the installed version")
+                found.append(f"{name}: Rust {value} is not followed by a step that prints the installed version")
     return found, checked
 
 
@@ -87,7 +83,7 @@ def _all(today: datetime.date) -> tuple[list[str], int]:
 
 
 class TestTheWorkflows:
-    def test_every_toolchain_version_is_exact_or_the_one_dated_exception(self):
+    def test_every_toolchain_version_is_exact(self):
         found, checked = _all(datetime.date.today())
         # 36 Python, 2 Node, 2 Go, 2 Rust setups in the three files
         assert checked >= 42, f"only {checked} toolchain steps found; the test is not reading the workflows"
@@ -114,16 +110,18 @@ class TestTheWorkflows:
         assert set(re.findall(r"python-version:\s*['\"]?([\w.]+)", text)) == {"3.12.16", "3.12.10"}
         assert set(re.findall(r"node-version:\s*['\"]?([\w.]+)", text)) == {"20.20.2"}
         assert set(re.findall(r"go-version:\s*['\"]?([\w.]+)", text)) == {"1.27.5"}
+        assert set(re.findall(r"^\s+toolchain:\s*['\"]?([\w.]+)", text, re.M)) == {RUST}
 
     def test_both_rust_jobs_print_the_installed_version(self):
         text = (ROOT / ".github" / "workflows" / "validate.yml").read_text(encoding="utf-8")
         assert text.count("dtolnay/rust-toolchain@") == 2
         assert text.count(PRINT_RUST) == 2
 
-    def test_the_exception_is_written_down(self):
+    def test_the_pins_are_written_down(self):
         contributing = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
-        assert "## Toolchain pins" in contributing
-        assert "2027-01-31" in contributing and "rustc --version" in contributing
+        section = contributing.split("## Toolchain pins", 1)[1].split("\n## ", 1)[0]
+        assert f"Rust `{RUST}`" in section and "rustc --version" in section
+        assert "exception" not in section.lower() and "2027-01-31" not in section
 
 
 class TestTheCheckItself:
@@ -156,28 +154,33 @@ class TestTheCheckItself:
         text = self._wf("      - uses: actions/setup-python@x # v\n        with:\n          python-version: \"3.12.16\"\n")
         assert problems(text, "t.yml", self.DAY) == ([], 1)
 
-    def test_rust_stable_passes_until_the_expiry_and_fails_the_day_after(self):
+    def test_rust_stable_is_refused_on_any_day(self):
+        # C2 allowed `stable` until 2027-01-31; C3 removed the exception, so it is refused before that day too.
         text = self._wf(
             "      - uses: dtolnay/rust-toolchain@x # stable\n        with:\n          toolchain: stable\n"
             "      - name: Print\n        run: rustc --version && cargo --version\n"
         )
-        assert problems(text, "t.yml", self.DAY) == ([], 1)
-        found, _ = problems(text, "t.yml", self.DAY + datetime.timedelta(days=1))
-        assert found and "allowed until 2027-01-31" in found[0]
+        for day in (datetime.date(2026, 12, 15), self.DAY, self.DAY + datetime.timedelta(days=1)):
+            found, _ = problems(text, "t.yml", day)
+            assert len(found) == 1 and "toolchain: stable is not an exact" in found[0], day
 
-    def test_rust_stable_without_the_print_step_is_refused(self):
-        text = self._wf("      - uses: dtolnay/rust-toolchain@x # stable\n        with:\n          toolchain: stable\n")
+    def test_rust_without_the_print_step_is_refused(self):
+        text = self._wf("      - uses: dtolnay/rust-toolchain@x # v\n        with:\n          toolchain: 1.100.1\n")
         found, _ = problems(text, "t.yml", self.DAY)
-        assert found and "prints the installed version" in found[0]
+        assert found == ["t.yml: Rust 1.100.1 is not followed by a step that prints the installed version"]
 
-    def test_no_other_value_is_excepted(self):
+    def test_rust_minor_only_and_nightly_are_refused(self):
+        for value in ("1.100", "nightly", "stable 2 months ago"):
+            text = self._wf(
+                f"      - uses: dtolnay/rust-toolchain@x # v\n        with:\n          toolchain: {value}\n"
+                "      - run: rustc --version && cargo --version\n"
+            )
+            found, _ = problems(text, "t.yml", self.DAY)
+            assert found and "not an exact" in found[0], value
+
+    def test_an_exact_rust_with_its_print_step_passes(self):
         text = self._wf(
-            "      - uses: dtolnay/rust-toolchain@x # v\n        with:\n          toolchain: nightly\n"
-            "      - run: rustc --version && cargo --version\n"
+            "      - uses: dtolnay/rust-toolchain@x # v\n        with:\n          toolchain: 1.100.1\n"
+            "      - name: Print\n        run: rustc --version && cargo --version\n"
         )
-        found, _ = problems(text, "t.yml", self.DAY)
-        assert found and "not an exact" in found[0]
-
-    def test_an_exact_rust_needs_no_print_step(self):
-        text = self._wf("      - uses: dtolnay/rust-toolchain@x # v\n        with:\n          toolchain: 1.99.1\n")
         assert problems(text, "t.yml", self.DAY) == ([], 1)
