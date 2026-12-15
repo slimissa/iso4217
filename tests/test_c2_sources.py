@@ -248,11 +248,11 @@ REGULATIONS = {
     "SIT": ("Council Regulation (EC) No 1086/2006 of 11 July 2006", "OJ L 195, 15.7.2006, p. 1", "239,640"),
     "CYP": ("Council Regulation (EC) No 1135/2007 of 10 July 2007", "OJ L 256, 2.10.2007, p. 2", "0,585274"),
     "MTL": ("Council Regulation (EC) No 1134/2007 of 10 July 2007", "OJ L 256, 2.10.2007, p. 1", "0,429300"),
-    "SKK": ("Council Regulation (EC) No 694/2008 of 8 July 2008", "OJ L 195, 24.7.2008", "30,1260"),
+    "SKK": ("Council Regulation (EC) No 694/2008 of 8 July 2008", "OJ L 195, 24.7.2008, p. 3", "30,1260"),  # C3: page
     "EEK": ("Council Regulation (EU) No 671/2010 of 13 July 2010", "OJ L 196, 28.7.2010, p. 4", "15,6466"),
     "LVL": ("Council Regulation (EU) No 870/2013 of 9 July 2013", "OJ L 243, 12.9.2013, p. 1", "0,702804"),
     "LTL": ("Council Regulation (EU) No 851/2014 of 23 July 2014", "OJ L 233, 6.8.2014, p. 21", "3,45280"),
-    "HRK": ("Council Regulation (EU) 2022/1208 of 12 July 2022", "OJ L 187, 14.7.2022", "7,53450"),
+    "HRK": ("Council Regulation (EU) 2022/1208 of 12 July 2022", "OJ L 187, 14.7.2022, p. 18", "7,53450"),  # C3: page
     "BGN": ("Council Regulation (EU) 2025/1409 of 8 July 2025", "OJ L, 2025/1409, 14.7.2025", "1,95583"),
 }
 
@@ -279,10 +279,11 @@ class TestTheLaterAdoptersRates:
             assert note.index("Legal tender (2.0.0 C2)") < note.index("Conversion rate (2.0.0 C2)"), code
 
     def test_two_regulations_were_cited_through_national_texts(self):
-        # SKK and HRK: the regulation is named by the NBS's text of the Slovak Euro Act and by Narodne novine 85/2022;
-        # its OJ text was not read in this session, and the note says so.
+        # SKK and HRK: C2 named the regulation from national texts and said its OJ text was not read. 2.0.0 C3 (P2) read
+        # it (the maintainer's S4 and S5): no note says "not read" any more; tests/test_c3_sources.py holds the quotes.
         for code in ("SKK", "HRK"):
-            assert "was not read in this session" in WITHDRAWN[code]["note"], code
+            assert "not read" not in WITHDRAWN[code]["note"], code
+            assert "(read in the Official Journal in 2.0.0 C3)" in WITHDRAWN[code]["note"], code
 
 
 # --- 07: their minor units, where the issuer or its gazette states the subdivision (brief, Part 2, B4) ----------------
