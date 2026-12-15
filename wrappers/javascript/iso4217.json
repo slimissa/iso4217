@@ -5238,8 +5238,8 @@
         ],
         "replaced_by": "TRY",
         "conversion_rate": 1000000,
-        "conversion_rate_source": null,
-        "note": "Legal tender (2.0.0 C3): Türkiye Cumhuriyet Merkez Bankası, Baş Hukuk Müşavirliği, \"Yeni Türk Lirası ve Hukuki Boyutu\", p. 3: \"Türk Lirası da, 2005 yılında Yasal Para Niteliğini Sürdürecektir.\" (Law No 5083, provisional Article 1: the lira's notes and coins circulated with the new lira from 1/1/2005 to 31/12/2005); p. 4: \"Türk Lirası, 1/1/2006 tarihinden başlamak üzere yasal para niteliğini kaybettiğinden\". The last day is 31 December 2005."
+        "conversion_rate_source": "https://www3.tcmb.gov.tr/ytlkampanya/ytlsitedokuman/tcmb/YTLHUKUKIBOYUTDokuman.pdf",
+        "note": "Legal tender (2.0.0 C3): Türkiye Cumhuriyet Merkez Bankası, Baş Hukuk Müşavirliği, \"Yeni Türk Lirası ve Hukuki Boyutu\", p. 3: \"Türk Lirası da, 2005 yılında Yasal Para Niteliğini Sürdürecektir.\" (Law No 5083, provisional Article 1: the lira's notes and coins circulated with the new lira from 1/1/2005 to 31/12/2005); p. 4: \"Türk Lirası, 1/1/2006 tarihinden başlamak üzere yasal para niteliğini kaybettiğinden\". The last day is 31 December 2005. Conversion rate (2.0.0 C3): the same document, p. 1: \"1 milyon Türk Lirası eşittir 1 Yeni Türk Lirası değişim oranında\" (Law No 5083, Article 2); conversion_rate is that ratio, units of this currency per new lira."
       },
       {
         "code": "RUR",
@@ -6237,8 +6237,8 @@
         ],
         "replaced_by": "ZMW",
         "conversion_rate": 1000.0,
-        "conversion_rate_source": null,
-        "note": "Legal tender (2.0.0 C3): Re-Denomination of Currency Act, 2012 (No. 8 of 2012, assented 23 November 2012; the Government Printer's publication), section 3: \"'expiry date' means the 30th June, 2013\"; section 6(2): \"the existing currency shall continue to be legal tender until the expiry date\". The last day is 30 June 2013. Revalued at 1000:1 into the Zambian Kwacha (ZMW) on 2013-01-01. ZMW remains Zambia's current currency."
+        "conversion_rate_source": "https://commons.laws.africa/akn/zm/act/2012/8/media/publication/zm-act-2012-8-publication-document.pdf",
+        "note": "Legal tender (2.0.0 C3): Re-Denomination of Currency Act, 2012 (No. 8 of 2012, assented 23 November 2012; the Government Printer's publication), section 3: \"'expiry date' means the 30th June, 2013\"; section 6(2): \"the existing currency shall continue to be legal tender until the expiry date\". The last day is 30 June 2013. Conversion rate (2.0.0 C3): the same Act, section 4(2): \"so that one thousand Kwacha shall yield a face value of one Kwacha\"; conversion_rate is that ratio, units of this currency per new kwacha."
       },
       {
         "code": "BUK",
@@ -6858,8 +6858,8 @@
         ],
         "replaced_by": "MZN",
         "conversion_rate": 1000.0,
-        "conversion_rate_source": null,
-        "note": "Legal tender (2.0.0 C3): Banco de Moçambique, Aviso n.º 3/GGBM/2006 of 16 June 2006 (Boletim da República, I Série, No. 26, 29 June 2006, 2.º Suplemento), Article 4: from 1 July to 31 December 2006 the notes and coins of the metical in circulation \"circulam em simultâneo\" with the new family; Article 5: \"A partir de 1 de Janeiro de 2007 e até 31 de Dezembro de 2012, data em que as notas e moedas do Metical em circulação\" (...) \"perdem o poder liberatório na República de Moçambique\". The Governor's speech of 17 May 2017 says the earlier families \"terminaram o seu curso legal aos 31 de Dezembro de 2012\". Article 5 ties the loss of legal tender (poder liberatório) to 31 December 2012, the end of its exchange period, which the registry reads as the last day; Article 4's simultaneous circulation is not the end of legal tender. The last day is 31 December 2012. Revalued at 1000:1 into the Mozambican Metical (MZN) on 2006-07-01. MZN remains Mozambique's current currency."
+        "conversion_rate_source": "https://bancomoc.mz/media/plzfseox/14_21_tb1_pt_lei_7_2005_taxa-de-conversao-metical-nova-familia.pdf",
+        "note": "Legal tender (2.0.0 C3): Banco de Moçambique, Aviso n.º 3/GGBM/2006 of 16 June 2006 (Boletim da República, I Série, No. 26, 29 June 2006, 2.º Suplemento), Article 4: from 1 July to 31 December 2006 the notes and coins of the metical in circulation \"circulam em simultâneo\" with the new family; Article 5: \"A partir de 1 de Janeiro de 2007 e até 31 de Dezembro de 2012, data em que as notas e moedas do Metical em circulação\" (...) \"perdem o poder liberatório na República de Moçambique\". The Governor's speech of 17 May 2017 says the earlier families \"terminaram o seu curso legal aos 31 de Dezembro de 2012\". Article 5 ties the loss of legal tender (poder liberatório) to 31 December 2012, the end of its exchange period, which the registry reads as the last day; Article 4's simultaneous circulation is not the end of legal tender. The last day is 31 December 2012. Conversion rate (2.0.0 C3): Lei n.º 7/2005 of 20 December 2005 (Boletim da República, I Série, No. 50, 20 December 2005, Suplemento), Article 3: \"É fixada em 1000 unidades a taxa de conversão\"; Article 4 divides the metical in circulation by 1000; conversion_rate is that ratio, units of this currency per new metical."
       },
       {
         "code": "MRO",
@@ -6996,8 +6996,8 @@
         ],
         "replaced_by": "SLE",
         "conversion_rate": 1000.0,
-        "conversion_rate_source": null,
-        "note": "Legal tender (2.0.0 C3): The Bank of Sierra Leone (Amendment) Act, 2024 (No. 3 of 2025, Sierra Leone Gazette No. 19 of 13 March 2025), section 26(4), on the old Leones: \"ceased to be legal tender effective 31st December, 2023.\" It is the last of three decisions: the Currency Redenomination Technical Guidelines (Sierra Leone Gazette (Extraordinary) No. 54, 2 August 2022, Govt. Notice No. 293), paragraph 6.3: \"the existing currency shall continue to be legal tender until 30th September, 2022\"; the Bank of Sierra Leone's public notice of 15 September 2022 extended that to 31 March 2023, the Old Leone ceasing to be legal tender from 1 April 2023. Each earlier decision named the last legal-tender day, so the registry reads \"effective 31st December, 2023\" as the end of that day. The last day is 31 December 2023. Revalued at 1000:1 into the Sierra Leonean Leone (SLE) on 2022-01-01."
+        "conversion_rate_source": "https://bsl.gov.sl/Currency%20Redenominaation,%202022-1.pdf",
+        "note": "Legal tender (2.0.0 C3): The Bank of Sierra Leone (Amendment) Act, 2024 (No. 3 of 2025, Sierra Leone Gazette No. 19 of 13 March 2025), section 26(4), on the old Leones: \"ceased to be legal tender effective 31st December, 2023.\" It is the last of three decisions: the Currency Redenomination Technical Guidelines (Sierra Leone Gazette (Extraordinary) No. 54, 2 August 2022, Govt. Notice No. 293), paragraph 6.3: \"the existing currency shall continue to be legal tender until 30th September, 2022\"; the Bank of Sierra Leone's public notice of 15 September 2022 extended that to 31 March 2023, the Old Leone ceasing to be legal tender from 1 April 2023. Each earlier decision named the last legal-tender day, so the registry reads \"effective 31st December, 2023\" as the end of that day. The last day is 31 December 2023. Conversion rate (2.0.0 C3): Bank of Sierra Leone, Currency Redenomination Technical Guidelines (Sierra Leone Gazette (Extraordinary) No. 54, 2 August 2022), paragraph 2.1.2: \"so that one thousand Leones shall yield a face value of one Leone\"; paragraph 2.1.3: the redenominated currency \"shall become legal tender effective 1st July, 2022\". conversion_rate is that ratio, units of this currency per new leone."
       },
       {
         "code": "SRG",

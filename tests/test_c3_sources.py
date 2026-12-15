@@ -18,6 +18,8 @@ One section per patch (patch 01, the Rust pin, is tests/test_ci_toolchain_pins.p
   07  Batch 3, the ten 2005-2023 redenominations (B1, B2): four days from a document read in this session (TRL, MZM,
       ZMK, SLL); six stay null with their recheck date (ROL, AZM, GHC, BYR, MRO, STD). List Three's month,
       replaced_by and code_lifetime are untouched.
+  08  Batch 3 (B3, B4): the four ratios quoted from the same documents (or, MZM and SLL, the text that fixes the
+      ratio), equal to the registry's; no old subdivision is stated in any text read, so minor_units_source stays null.
 """
 
 from __future__ import annotations
@@ -261,8 +263,8 @@ RATE_SOURCES.update({
     "CUC": "https://latablilla.uo.edu.cu/wp-content/uploads/2020/12/goc-2020-ex73.pdf",  # Resolución 177/2020, TERCERO
     "ANG": "https://www.caribbean-guilder.com/faq",  # "The exchange rate ... is 1:1."
 })
-# Filled by later patches of this session (batch 3); listed here so this section stays exact.
-LATER = set()
+# Filled by later patches of this session (batch 3, patch 08); listed here so this section stays exact.
+LATER = {"TRL", "MZM", "ZMK", "SLL"}
 
 
 class TestTheQuotedRateSources:
@@ -332,3 +334,37 @@ class TestBatchThreeDays:
     def test_the_six_without_a_document_stay_null(self, code):
         r = WITHDRAWN[code]
         assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == (None, None, RECHECK)
+
+
+# --- 08: batch 3, the redenomination ratios and minor units (brief, Part 2, B3 and B4) ---------------------------------
+
+RATIOS3 = {
+    "TRL": (Decimal("1000000"), DAYS3["TRL"][1], "1 milyon Türk Lirası eşittir 1 Yeni Türk Lirası değişim oranında"),
+    "MZM": (Decimal("1000"), "https://bancomoc.mz/media/plzfseox/14_21_tb1_pt_lei_7_2005_taxa-de-conversao-metical-nova-familia.pdf",
+            "É fixada em 1000 unidades a taxa de conversão"),
+    "ZMK": (Decimal("1000"), DAYS3["ZMK"][1], "so that one thousand Kwacha shall yield a face value of one Kwacha"),
+    "SLL": (Decimal("1000"), "https://bsl.gov.sl/Currency%20Redenominaation,%202022-1.pdf",
+            "so that one thousand Leones shall yield a face value of one Leone"),
+}
+
+
+class TestBatchThreeRates:
+    @pytest.mark.parametrize("code", sorted(RATIOS3))
+    def test_each_ratio_equals_the_texts_and_is_quoted(self, code):
+        ratio, url, phrase = RATIOS3[code]
+        r = WITHDRAWN[code]
+        assert Decimal(repr(r["conversion_rate"])) == ratio
+        assert r["conversion_rate_source"] == url
+        assert "Conversion rate (2.0.0 C3): " in r["note"] and phrase in r["note"]
+        assert "Revalued at" not in r["note"]  # the unsourced sentence (and SLL's wrong 2022-01-01) is gone
+
+    @pytest.mark.parametrize("code", BATCH3)
+    def test_no_old_subdivision_is_sourced(self, code):
+        # B4: no text read in this session states the old currency's subdivision; TRL and BYR keep 0, unconfirmed.
+        r = WITHDRAWN[code]
+        assert r["minor_units_source"] is None and r["recheck_date"] == RECHECK
+        assert r["minor_units"] == (0 if code in ("TRL", "BYR") else 2)
+
+    @pytest.mark.parametrize("code", sorted(set(BATCH3) - set(RATIOS3)))
+    def test_the_six_others_keep_an_unsourced_rate(self, code):
+        assert WITHDRAWN[code]["conversion_rate"] is not None and WITHDRAWN[code]["conversion_rate_source"] is None
