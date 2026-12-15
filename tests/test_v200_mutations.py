@@ -1,7 +1,7 @@
 """
 2.0.0 mutation sweep, sessions A1, A2, A3 (ADR 0018), B (List One's X-codes), C0 (one breaking release), C1 (the first
-legal-tender sourcing batch), C2 (the second batch and the toolchain pins) and C3 (the third batch and the rate's source
-field): each fix has at
+legal-tender sourcing batch), C2 (the second batch and the toolchain pins), C3 (the third batch and the rate's source
+field) and C4 (official sources for batch 3, and the codes that were never notes or coins): each fix has at
 least one mutant, and every mutant is killed by the guard named for it. Until C0 this file was test_v1100_mutations.py, named
 for the release then planned (v1.10.0); the owner made it 2.0.0 on 2026-12-07.
 
@@ -25,7 +25,11 @@ field (both ways), g03 MCF's derived rate removed, g04 the C1 quotes re-read in 
 of the 2007-2026 euro adopters, g06 their conversion rates, g07 their minor-unit sources, g08 the docs. C3 items ("every
 number has a page"): h01 the exact Rust pin, h02 Article 1 of 694/2008 and 2022/1208 quoted, h03 LTL's and BGN's national
 texts, h04 conversion_rate_source in the schema and the validator (both ways), h05 in the exports and the wrappers, h06
-the rate sources already quoted, h07 batch 3's days, h08 its ratios, h09 the docs.
+the rate sources already quoted, h07 batch 3's days, h08 its ratios, h09 the docs. C4 items ("null means not yet, never
+means never"): i01 SLL from the Bank of Sierra Leone's notice, i02 ZMK from the National Assembly's page, i03 AZM's day and
+ratio, i04 TRL and CUC (CUC's mirror said), i06 legal_tender_applicable in the schema and the validator (both ways), i07 in
+the exports and the wrappers, i08 the six codes that were never notes or coins, i09 the docs; i05 (batch 3's second pass)
+changed nothing, so it has no mutant.
 
 Kinds: "pytest" (a test file, optionally -k), "shell" (a command run from the copy's root), "go" (go test -run in
 wrappers/go) and "cargo" (cargo test --lib with a name filter in wrappers/rust). The machinery is the v1.9.6
@@ -977,6 +981,138 @@ MUTANTS += [
       C3_T, "contributing"),
 ]
 
+# Session C4 (i01 to i09; i05, the second pass on batch 3, found nothing and changed nothing, so it has no mutant)
+C4_T = "tests/test_c4_sources.py"
+BSL_NOTICE = "https://www.six-group.com/dam/download/banking-services/interbank-clearing/en/news/public-notice-redenomination-leone.pdf"
+SLL_ACT = "https://bsl.gov.sl/Currency%20Redenominaation,%202022-1.pdf"
+ZM_MIRROR = "https://commons.laws.africa/akn/zm/act/2012/8/media/publication/zm-act-2012-8-publication-document.pdf"
+L3_URL = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-three.xml"
+A158_URL = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf"
+SCH_NEVER = ('"legal_tender_end_source": {"type": "string"}}}\n        }\n      ],\n      "properties": {\n        "code": {\n'
+             '          "type": "string",')
+MUTANTS += [
+    # i01: SLL from the Bank of Sierra Leone's notice.
+    M("I01-sll-act-again", "i01", "SLL's legal_tender_end_source is a URL other than the notice's",
+      [(REG, f'"legal_tender_end_source": "{BSL_NOTICE}",', f'"legal_tender_end_source": "{SLL_ACT}",')],
+      C4_T, "TestSllFromTheNotice"),
+    M("I02-sll-point-2-unquoted", "i01", "SLL's note quotes point 1 but not point 2",
+      [(REG, '; point 2: \\"In the absence of any further extension, Old Leones shall cease to be Legal Tender in Sierra Leone on '
+             '1st January 2024.\\"', '')],
+      C4_T, "points_1_and_2"),
+    # i02: ZMK from the National Assembly's page.
+    M("I03-zmk-mirror-again", "i02", "ZMK's rate source is the laws.africa mirror again",
+      [(REG, '"conversion_rate": 1000.0,\n        "conversion_rate_source": "https://www.parliament.gov.zm/node/3128",',
+        f'"conversion_rate": 1000.0,\n        "conversion_rate_source": "{ZM_MIRROR}",')],
+      C4_T, "TestZmkFromTheNationalAssembly"),
+    M("I04-zmk-quote-without-its-page", "i02", "ZMK's section 3 quote loses its page",
+      [(REG, "Section 3 (p. 184): ", "Section 3: ")],
+      C4_T, "quotes_carry_their_pages"),
+    # i03: AZM's day and ratio from Decree No. 189.
+    M("I05-azm-day-from-the-old-note", "i03", "AZM's last day is the old note's 2007-01-01",
+      [(REG, '"legal_tender_end": "2006-12-31",\n        "legal_tender_end_source": "https://e-qanun.az/framework/7363",',
+        '"legal_tender_end": "2007-01-01",\n        "legal_tender_end_source": "https://e-qanun.az/framework/7363",')],
+      C4_T, "TestAzmFromTheDecree"),
+    M("I06-azm-ratio-off", "i03", "AZM's ratio is a tenth of point 1's",
+      [(REG, '"conversion_rate": 5000.0,\n        "conversion_rate_source": "https://e-qanun.az/framework/7363"',
+        '"conversion_rate": 500.0,\n        "conversion_rate_source": "https://e-qanun.az/framework/7363"')],
+      C4_T, "day_ratio_and_sources"),
+    # i04: TRL and CUC keep their sources; CUC says its URL is a mirror.
+    M("I07-cuc-mirror-unsaid", "i04", "CUC's note no longer says its URL is a mirror",
+      [(REG, "; source_url and conversion_rate_source are a mirror of that issue on a Cuban university's site, not the "
+             "official copy: the Gaceta's own site could not be reached in 2.0.0 C4", "")],
+      C4_T, "cuc_says_its_url_is_a_mirror"),
+    M("I08-trl-source-silently-replaced", "i04", "TRL's dead official URL is silently replaced by a news page",
+      [(REG, '"conversion_rate": 1000000,\n        "conversion_rate_source": "https://www3.tcmb.gov.tr/',
+        '"conversion_rate": 1000000,\n        "conversion_rate_source": "https://www.aa.com.tr/')],
+      C4_T, "trl_keeps"),
+    # i06: the field in the schema and the validator, both ways.
+    M("I09-schema-never-without-a-source", "i06", "the withdrawn schema lets a never-cash record have no source",
+      [(SCHEMA, SCH_NEVER, SCH_NEVER.replace('{"type": "string"}}}', '{"type": ["null", "string"]}}}'))],
+      C4_T, "false_means_no_day_and_a_source"),
+    M("I10-historical-schema-optional", "i06", "historical_non_iso no longer requires legal_tender_applicable",
+      [(SCHEMA, '"legal_tender_applicable", "legal_tender_end", "legal_tender_end_source", "recheck_date", "replaced_by",',
+        '"legal_tender_end", "legal_tender_end_source", "recheck_date", "replaced_by",')],
+      C4_T, "a_required_boolean"),
+    M("I11-validator-lets-a-day-through", "i06", "validate.py lets a never-cash record keep a day",
+      [(VAL, '            if applicable is False:\n                if day is not None:\n',
+        '            if applicable is False:\n                if False:\n')],
+      C4_T, "never_with_a_day"),
+    M("I12-validator-skips-the-passage", "i06", "validate.py no longer asks for the dated passage",
+      [(VAL, "                if not _NOT_APPLICABLE_PASSAGE.search(rec.get(\"note\") or \"\"):",
+        "                if False:")],
+      C4_T, "dated_passage"),
+    M("I13-validator-one-way-only", "i06", "validate.py lets a cash record carry a source with no day",
+      [(VAL, "            elif applicable is True and day is None and src is not None:",
+        "            elif False:")],
+      C4_T, "source_without_a_day"),
+    M("I14-validator-unwired", "i06", "validate() never calls validate_legal_tender_applicable",
+      [(VAL, "    result.errors.extend(validate_legal_tender_applicable(registry))\n", "")],
+      C4_T, "validate_wires_it"),
+    M("I15-adr-amendment-missing", "i06", "ADR 0018 has no amendment for decision A",
+      [(ADR18, "## Amendment (2026-12-15): codes that were never notes or coins", "## Codes that were never notes or coins")],
+      C4_T, "adr_provenance_contributing_readme"),
+    M("I16-provenance-row-missing", "i06", "PROVENANCE has no row for legal_tender_applicable",
+      [("docs/PROVENANCE.md", "| `legal_tender_applicable` | withdrawn, historical_non_iso | ADR 0018 (amendment of 2026-12-15",
+        "| `legal_tender_applicable_` | withdrawn, historical_non_iso | ADR 0018 (amendment of 2026-12-15")],
+      "python3 tools/check_provenance.py", kind="shell"),
+    # i07: the exports, the CLI and the four wrappers carry it.
+    M("I17-go-misreads-the-field", "i07", "Go reads legal_tender_applicable from a misspelt key",
+      [(GOW, '`json:"legal_tender_applicable"` // 2.0.0 C4', '`json:"legal_tender_applicables"` // 2.0.0 C4')],
+      "TestADR0018FieldsFixture", kind="go"),
+    M("I18-rust-drops-the-field", "i07", "Rust's Currency never carries legal_tender_applicable",
+      [(RSW, "            legal_tender_applicable: raw.legal_tender_applicable,\n", "            legal_tender_applicable: None,\n")],
+      "adr0018_fields", kind="cargo"),
+    M("I19-javascript-loses-the-field", "i07", "the JavaScript wrapper's legalTenderApplicable is always null",
+      [(JSW, "    return typeof this._data.legal_tender_applicable === 'boolean' ? this._data.legal_tender_applicable : null;",
+        "    return null;")],
+      FIELDS_T, "javascript"),
+    M("I20-python-loses-the-field", "i07", "the Python wrapper's legal_tender_applicable is always None",
+      [(PYW, '        return self._data.get("legal_tender_applicable")', "        return None")],
+      FIELDS_T, "Python"),
+    M("I21-sql-writes-null", "i07", "export_sql.py writes NULL for every legal_tender_applicable",
+      [(ESQL, '        return "NULL" if v is None else ("TRUE" if v else "FALSE")', '        return "NULL"')],
+      "python3 tools/export_sql.py --check", kind="shell"),
+    M("I22-csv-writes-python-booleans", "i07", "export_csv.py writes True/False, not true/false",
+      [(ECSV, '    return "" if value is None else ("true" if value else "false")', '    return "" if value is None else str(value)')],
+      "python3 tools/export_csv.py --check", kind="shell"),
+    M("I23-parquet-exporter-accepts-a-day", "i07", "export_parquet.py writes a day for a never-cash record",
+      [(EPQ, '    if value is False and entry.get("legal_tender_end") is not None:\n', '    if False:\n')],
+      C4_T, "refuses_a_day"),
+    M("I24-fixture-field-unpinned", "i07", "the adr0018_fields group no longer reads legal_tender_applicable",
+      [(FIXTURE, '      "conversion_rate_source",\n      "legal_tender_applicable"\n    ],', '      "conversion_rate_source"\n    ],')],
+      C4_T, "four_wrappers_and_the_cli"),
+    # i08: the codes that were never notes or coins.
+    M("I25-uss-day-back", "i08", "USS gets amendment 158's date back as a legal-tender day",
+      [(REG, f'"legal_tender_end": null,\n        "legal_tender_end_source": "{A158_URL}",',
+        f'"legal_tender_end": "2014-03-28",\n        "legal_tender_end_source": "{A158_URL}",')],
+      "python3 tools/validate.py", kind="shell"),
+    M("I26-zal-cash-again-with-its-source", "i08", "ZAL is cash again but keeps the SARB page as a day's source",
+      [(REG, '"entity": "South Africa",\n        "legal_tender_applicable": false,', '"entity": "South Africa",\n        "legal_tender_applicable": true,')],
+      "python3 tools/validate.py", kind="shell"),
+    M("I27-chc-unquoted", "i08", "CHC is never-cash with no dated passage",
+      [(REG, ' Not legal tender (2.0.0 C4): ISO List Three (SIX, published 2026-01-01) names it \\"WIR Franc',
+        ' ISO List Three (SIX, published 2026-01-01) names it \\"WIR Franc')],
+      "python3 tools/validate.py", kind="shell"),
+    M("I28-esa-made-never-cash-unread", "i08", "ESA is made never-cash from a guess, a seventh record",
+      [(REG, '"entity": "Spain",\n        "legal_tender_applicable": true,\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,',
+        f'"entity": "Spain",\n        "legal_tender_applicable": false,\n        "legal_tender_end": null,\n        "legal_tender_end_source": "{L3_URL}",')],
+      C4_T, "six_and_only_the_six"),
+    M("I29-xfu-recheck-kept", "i08", "XFU keeps a recheck date though every source is set",
+      [(REG, f'"legal_tender_end_source": "{L3_URL}",\n        "recheck_date": null,',
+        f'"legal_tender_end_source": "{L3_URL}",\n        "recheck_date": "2027-06-30",')],
+      "python3 tools/validate.py", kind="shell"),
+    M("I30-csv-not-regenerated", "i08", "the CSV still says USS was cash",
+      [("iso4217.csv", "US Dollar (Same day),,false\n", "US Dollar (Same day),,true\n")],
+      "python3 tools/export_csv.py --check", kind="shell"),
+    # i09: the docs.
+    M("I31-readme-count-stale", "i09", "the README says five codes were never cash",
+      [("README.md", "(false on 6, codes that were never notes or coins)", "(false on 5, codes that were never notes or coins)")],
+      C4_T, "not_applicable_count"),
+    M("I32-readme-second-pass-unsaid", "i09", "the README does not say the second pass on batch 3 found nothing",
+      [("README.md", " (a second search in C4 found none for ROL, BYR, GHC, MRO or STD)", "")],
+      C4_T, "second_pass"),
+]
+
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
 A07_ID = "A07-region-export-not-regenerated"
 
@@ -1060,8 +1196,9 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     c1 = {f"f{n:02d}" for n in range(1, 9)}  # patches 01 to 08 of session C1
     c2 = {f"g{n:02d}" for n in range(1, 9)}  # patches 01 to 08 of session C2
     c3 = {f"h{n:02d}" for n in range(1, 10)}  # patches 01 to 09 of session C3 (10 is this sweep)
-    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3, (
-        "every A1, A2, A3, B, C0, C1, C2 and C3 item that changed something needs a mutant")
+    c4 = {f"i{n:02d}" for n in range(1, 10)} - {"i05"}  # patches 01 to 09 of session C4; 05 (batch 3's second pass) was empty
+    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4, (
+        "every A1, A2, A3, B, C0, C1, C2, C3 and C4 item that changed something needs a mutant")
 
 
 def test_every_target_file_exists():
