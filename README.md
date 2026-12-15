@@ -266,7 +266,8 @@ non_iso     cryptocurrencies[], stablecoins[], special_purpose[]   (commodities[
   "iso_withdrawn": { "text": "2002-03", "from": "2002-03", "to": "2002-03", "list_published": "2026-01-01" },
   "iso_entries": [{ "entity": "AUSTRIA", "numeric": "040", "text": "2002-03" }],
   "replaced_by": "EUR",
-  "conversion_rate": 13.7603
+  "conversion_rate": 13.7603,
+  "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/1998/2866/oj"
 }
 ```
 
@@ -312,8 +313,9 @@ Non-ISO fields vary by type; [`schema.json`](./schema.json) is the authority.
 | `note` | some | Free-text provenance or caveat. |
 | `code_lifetime` | withdrawn, historical_non_iso | `{from, to}`. `to` is ISO's month, `iso_withdrawn.to` (ADR 0006 amended in v2.0.0); in `historical_non_iso` it is the record's own source's end (Unicode CLDR's `to`) or null. See [Known limitations](#known-limitations). |
 | `iso_withdrawn`, `iso_entries` | withdrawn | When ISO moved the code to List Three: its `WthdrwlDt`, copied exactly, with `from`/`to` months, and every List Three entry for the code. See [ADR 0018](./docs/decisions/withdrawal-dates.md). |
-| `legal_tender_end`, `legal_tender_end_source`, `recheck_date` | withdrawn, historical_non_iso | The issuer's last legal-tender day and the document that states it, or null. Never derived from ISO's month. `recheck_date` is when a missing source is looked for again: set while any source field of the record (`legal_tender_end_source`, `minor_units_source`, and `numeric_source` where the record has one) is null, null once every one is set (ADR 0018, amended 2026-12-13; `tools/validate.py` checks both ways). |
+| `legal_tender_end`, `legal_tender_end_source`, `recheck_date` | withdrawn, historical_non_iso | The issuer's last legal-tender day and the document that states it, or null. Never derived from ISO's month. `recheck_date` is when a missing source is looked for again: set while any source field of the record (`legal_tender_end_source`, `minor_units_source`, `numeric_source` where the record has one, and `conversion_rate_source` where the rate is set) is null, null once every one is set (ADR 0018, amended 2026-12-13 and 2026-12-15; `tools/validate.py` checks both ways). |
 | `replaced_by`, `conversion_rate` | withdrawn, historical_non_iso | What replaced it, and units of this currency per unit of the replacement; either is null where no source gives it (AYM has neither). |
+| `conversion_rate_source` | withdrawn, historical_non_iso | The URL of the text that fixes `conversion_rate` (EUR-Lex for an EU regulation, else the gazette or the central bank), which the note quotes; null where the rate is null, and where no quoted text fixes it yet, which keeps a `recheck_date` (since 2.0.0 C3; ADR 0018, amended 2026-12-15). |
 | `synthetic`, `iso_equivalent`, `origin` | historical_non_iso | Whether the registry made the identifier up (MXN_OLD, for ISO's MXP), and where the code comes from: Unicode CLDR at a pinned release tag, or ADR 0001. |
 
 ### Coverage

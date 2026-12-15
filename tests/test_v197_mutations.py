@@ -174,8 +174,8 @@ MUTANTS = [
       [(REG, '"legal_tender_end": "2014-03-28",', '"legal_tender_end": "2014-03-01",')],
       DATA_T, "TestUSS"),
     M("Z02-uss-replaced-by-the-next-day-code", "c01", "USS is said to be replaced by USN, not USD",
-      [(REG, '"replaced_by": "USD",\n        "conversion_rate": 1.0,\n        "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2014-03.',
-        '"replaced_by": "USN",\n        "conversion_rate": 1.0,\n        "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2014-03.')],
+      [(REG, '"replaced_by": "USD",\n        "conversion_rate": 1.0,\n        "conversion_rate_source": null,\n        "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2014-03.',
+        '"replaced_by": "USN",\n        "conversion_rate": 1.0,\n        "conversion_rate_source": null,\n        "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2014-03.')],
       DATA_T, "TestUSS"),
     M("Z03-uss-stale-active-note-kept", "c01", "the moved USS record keeps its active note",
       [(REG, '"note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2014-03.',
@@ -193,8 +193,8 @@ MUTANTS = [
     M("Z06-ang-stale-note-kept", "c03", "the moved ANG record still says XCG is not yet active",
       # Anchored on replaced_by since v2.0.0, when iso_withdrawn and iso_entries came to sit after withdrawn_date (after
       # recheck_date since 2.0.0).
-      [(REG, '"replaced_by": "XCG",\n        "conversion_rate": 1.0,\n        "note": "',
-        '"replaced_by": "XCG",\n        "conversion_rate": 1.0,\n        "note": "To be replaced by the Caribbean Guilder (XCG) — not yet active. ')],
+      [(REG, '"replaced_by": "XCG",\n        "conversion_rate": 1.0,\n        "conversion_rate_source": "https://www.caribbean-guilder.com/faq",\n        "note": "',
+        '"replaced_by": "XCG",\n        "conversion_rate": 1.0,\n        "conversion_rate_source": "https://www.caribbean-guilder.com/faq",\n        "note": "To be replaced by the Caribbean Guilder (XCG) — not yet active. ')],
       DATA_T, "TestANG"),
     M("Z07-xcg-peg-date-carried-from-ang", "c03", "XCG's pegged_since is ANG's 1971-01-01, which no source gives for XCG",
       [(REG, '"pegged_since": "2025-03-31",', '"pegged_since": "1971-01-01",')],

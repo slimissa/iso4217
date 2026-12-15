@@ -96,7 +96,9 @@ class TestXfoNoteIsListThrees:
 class TestMinorUnitSourcesOrDeadlines:
     def test_uss_cites_amendment_158_whose_row_states_the_minor_unit(self):
         uss = WITHDRAWN["USS"]
-        assert (uss["minor_units"], uss["minor_units_source"], uss["recheck_date"]) == (2, A158, None)
+        # 2.0.0 C3 (owner decision P4): the rate of 1.0 has no quoted source, so the recheck date is back.
+        assert (uss["minor_units"], uss["minor_units_source"], uss["recheck_date"]) == (2, A158, RECHECK)
+        assert (uss["conversion_rate"], uss["conversion_rate_source"]) == (1.0, None)
         assert 'amendment 158\'s row reads "UNITED STATES  US Dollar (Same day)  USS  998  2", minor unit 2' in uss["note"]
 
     def test_cuc_and_ang_have_none_and_a_deadline(self):
@@ -111,6 +113,8 @@ class TestMinorUnitSourcesOrDeadlines:
 def test_recheck_date_is_null_only_when_the_day_and_the_minor_unit_are_both_sourced():
     for r in list(WITHDRAWN.values()) + list(HISTORICAL.values()):
         sourced = r["legal_tender_end"] is not None and r["minor_units_source"] is not None
+        # 2.0.0 C3 (owner decision P4): and a set rate has its source.
+        sourced = sourced and (r["conversion_rate"] is None or r["conversion_rate_source"] is not None)
         assert (r["recheck_date"] is None) == sourced, r["code"]
         if not sourced:
             assert r["recheck_date"] == RECHECK, r["code"]

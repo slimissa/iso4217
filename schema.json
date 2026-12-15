@@ -470,6 +470,7 @@
         "entity",
         "replaced_by",
         "conversion_rate",
+        "conversion_rate_source",
         "source_url",
         "code_lifetime",
         "iso_withdrawn",
@@ -669,7 +670,7 @@
       "description": "ADR 0018: a code ISO never listed in List Three. Carries no iso_withdrawn and no iso.org source. Defined in schema 1.5.0; v2.0.0 moves the records here.",
       "required": ["code", "numeric", "name", "minor_units", "minor_units_source", "symbol", "entity", "synthetic", "iso_equivalent", "origin",
                    "legal_tender_end", "legal_tender_end_source", "recheck_date", "replaced_by",
-                   "conversion_rate", "code_lifetime"],
+                   "conversion_rate", "conversion_rate_source", "code_lifetime"],
       "additionalProperties": false,
       "allOf": [
         {

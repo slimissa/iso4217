@@ -59,7 +59,8 @@ class TestTheRecheckRule:
         seen = set()
         for r in _records():
             seen |= set(validate.source_fields(r))
-        assert seen == {"legal_tender_end_source", "minor_units_source", "numeric_source"}
+        # 2.0.0 C3 (owner decision P4): conversion_rate_source joins them where the rate is set.
+        assert seen == {"legal_tender_end_source", "minor_units_source", "numeric_source", "conversion_rate_source"}
 
     def test_a_null_numeric_source_alone_keeps_a_recheck_date(self):
         # XFO and XRE: numeric kept, unsourced (C0, O4); their day is null too.
@@ -79,7 +80,8 @@ class TestTheValidatorBothWays:
         return [e.code for e in validate.validate_recheck_date(data)]
 
     def test_a_recheck_date_with_every_source_set_is_refused(self):
-        assert self._with("USS", recheck_date=RECHECK) == ["RECHECK_WITHOUT_NULL_SOURCE"]
+        # 2.0.0 C3: IEP, not USS, whose rate has no source since owner decision P4.
+        assert self._with("IEP", recheck_date=RECHECK) == ["RECHECK_WITHOUT_NULL_SOURCE"]
 
     def test_a_null_source_with_no_recheck_date_is_refused(self):
         assert self._with("CUC", recheck_date=None) == ["NULL_SOURCE_WITHOUT_RECHECK"]
@@ -95,10 +97,16 @@ class TestTheValidatorBothWays:
         data["historical_non_iso"][0]["recheck_date"] = None
         assert [e.code for e in validate.validate_recheck_date(data)] == ["NULL_SOURCE_WITHOUT_RECHECK"]
 
-    @pytest.mark.parametrize("code", ["IEP", "NLG", "USS"])
+    # 2.0.0 C3 (owner decision P4): USS left this list (its rate of 1.0 has no quoted source); C2's six joined it.
+    @pytest.mark.parametrize("code", ["IEP", "NLG", "SIT", "CYP", "SKK", "LTL", "HRK", "BGN"])
     def test_the_three_fully_sourced_records(self, code):
         r = WITHDRAWN[code]
         assert all(r[k] is not None for k in validate.source_fields(r)) and r["recheck_date"] is None
+
+    def test_uss_waits_for_its_rates_source(self):
+        r = WITHDRAWN["USS"]
+        assert [k for k in validate.source_fields(r) if r[k] is None] == ["conversion_rate_source"]
+        assert r["recheck_date"] == RECHECK
 
 
 # --- 03: MCF has no sourced conversion rate (owner decision P2) -------------------------------------------------------
@@ -367,7 +375,7 @@ class TestTheRecheckRuleIsWrittenDownAndWired:
 
     def test_validate_wires_it(self, tmp_path):
         data = copy.deepcopy(REGISTRY)
-        next(r for r in data["currencies"]["withdrawn"] if r["code"] == "USS")["recheck_date"] = RECHECK
+        next(r for r in data["currencies"]["withdrawn"] if r["code"] == "IEP")["recheck_date"] = RECHECK  # C3: IEP
         path = tmp_path / "iso4217.json"
         path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         result = validate.validate(path, ROOT / "schema.json")

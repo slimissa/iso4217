@@ -13,6 +13,8 @@ One section per patch (patch 01, the Rust pin, is tests/test_ci_toolchain_pins.p
       synthetic records so the section holds before and after the data is filled.
   05  conversion_rate_source in the exports (the last column, after iso_name), the CLI and the four wrappers (the
       adr0018_fields group of tests/cross_language_consistency.json holds the values).
+  06  The rate sources already quoted: the 21 euro predecessors (EUR-Lex ELI of the regulation their note names), CUC
+      (the Gaceta) and ANG (the CBCS). Every other set rate keeps a null source; USS's recheck_date returns.
 """
 
 from __future__ import annotations
@@ -241,3 +243,46 @@ class TestTheExportsCarryIt:
         assert "pub conversion_rate_source: Option<String>," in rs
         assert "get conversionRateSource()" in (ROOT / "wrappers" / "javascript" / "index.js").read_text(encoding="utf-8")
         assert "def conversion_rate_source(self)" in (ROOT / "wrappers" / "python" / "iso4217.py").read_text(encoding="utf-8")
+
+
+# --- 06: the conversion-rate sources already quoted (owner decision P4) -------------------------------------------------
+
+ELI = "https://eur-lex.europa.eu/eli/reg/{}/{}/oj"
+RATE_SOURCES = {c: ELI.format(1998, 2866) for c in ("ATS", "BEF", "DEM", "ESP", "FIM", "FRF", "IEP", "ITL", "LUF", "NLG",
+                                                     "PTE")}
+RATE_SOURCES.update({
+    "GRD": ELI.format(2000, 1478), "SIT": ELI.format(2006, 1086), "CYP": ELI.format(2007, 1135),
+    "MTL": ELI.format(2007, 1134), "SKK": ELI.format(2008, 694), "EEK": ELI.format(2010, 671),
+    "LVL": ELI.format(2013, 870), "LTL": ELI.format(2014, 851), "HRK": ELI.format(2022, 1208),
+    "BGN": ELI.format(2025, 1409),
+    "CUC": "https://latablilla.uo.edu.cu/wp-content/uploads/2020/12/goc-2020-ex73.pdf",  # Resolución 177/2020, TERCERO
+    "ANG": "https://www.caribbean-guilder.com/faq",  # "The exchange rate ... is 1:1."
+})
+# Filled by later patches of this session (batch 3); listed here so this section stays exact.
+LATER = set()
+
+
+class TestTheQuotedRateSources:
+    def test_every_record_carries_the_key(self):
+        assert all("conversion_rate_source" in r for r in _records())
+
+    @pytest.mark.parametrize("code", sorted(RATE_SOURCES))
+    def test_each_quoted_source(self, code):
+        assert WITHDRAWN[code]["conversion_rate_source"] == RATE_SOURCES[code]
+
+    def test_no_other_rate_is_sourced(self):
+        others = {r["code"] for r in _records() if r["conversion_rate_source"] is not None} - set(RATE_SOURCES)
+        assert others == LATER
+
+    def test_uss_is_the_one_recheck_date_that_returns(self):
+        # Its rate of 1.0 is the registry's reading of a funds code; amendment 158 states no rate.
+        uss = WITHDRAWN["USS"]
+        assert (uss["conversion_rate"], uss["conversion_rate_source"], uss["recheck_date"]) == (1.0, None, RECHECK)
+
+    def test_the_validator_passes_them(self):
+        assert validate.validate_conversion_rate_source(REGISTRY) == []
+        assert validate.validate_recheck_date(REGISTRY) == []
+
+    def test_provenance_has_the_row(self):
+        prov = (ROOT / "docs" / "PROVENANCE.md").read_text(encoding="utf-8")
+        assert "| `conversion_rate_source` | withdrawn, historical_non_iso |" in prov

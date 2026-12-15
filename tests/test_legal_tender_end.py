@@ -69,7 +69,9 @@ RECHECK = "2027-06-30"
 def test_a_sourced_day_is_kept_with_its_source(code):
     rec = WITHDRAWN[code]
     day, source = SOURCED[code]
-    recheck = None if rec["minor_units_source"] is not None else RECHECK  # 2.0.0 C1, owner decision P4
+    # 2.0.0 C1, owner decision P4; 2.0.0 C3, owner decision P4: a set rate needs its source too (USS's has none).
+    rate_sourced = rec["conversion_rate"] is None or rec["conversion_rate_source"] is not None
+    recheck = None if rec["minor_units_source"] is not None and rate_sourced else RECHECK
     assert (rec["legal_tender_end"], rec["legal_tender_end_source"], rec["recheck_date"]) == (day, source, recheck)
 
 

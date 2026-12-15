@@ -27,7 +27,7 @@ RECORD = {"code": "ZZQ", "numeric": None, "name": "Test Historical Unit", "minor
           "entity": "Nowhere", "synthetic": False, "iso_equivalent": None,
           "origin": {"text": "a test record", "source": "https://example.org/zzq"},
           "legal_tender_end": None, "legal_tender_end_source": None, "recheck_date": "2027-06-30",
-          "replaced_by": "EUR", "conversion_rate": None,
+          "replaced_by": "EUR", "conversion_rate": None, "conversion_rate_source": None,  # 2.0.0 C3: required
           "code_lifetime": {"from": None, "to": None}, "note": "test"}
 
 

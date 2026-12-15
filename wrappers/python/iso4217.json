@@ -4717,6 +4717,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 13.7603,
+        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/1998/2866/oj",
         "note": "Legal tender (2.0.0 C1): Eurogesetz, BGBl. I Nr. 72/2000, Artikel I § 2: \"Mit Ablauf des 28. Februar 2002 verlieren die auf Schilling lautenden Banknoten und die auf Schilling oder Groschen lautenden Scheidemünzen ihre Eigenschaft als gesetzliche Zahlungsmittel.\" Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 13,7603; conversion_rate is that rate, units of this currency per euro."
       },
       {
@@ -4739,6 +4740,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 40.3399,
+        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/1998/2866/oj",
         "note": "Legal tender (2.0.0 C1): European Central Bank, speech by Eugenio Domingo Solans, 28 February 2002: \"Today, the peseta – peseta banknotes and coins, to be more precise – ceases to be legal tender, along with the lira, the Belgian and Luxembourg francs, the schilling, the escudo, the Finnish markka and the drachma.\" The ECB's press release of that day puts the end at midnight; the last day is 28 February 2002. Checked against the document (2.0.0 C2): the sentence is the speech's third paragraph. No Belgian legal text could be read in this session, so the ECB stays the source. Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 40,3399; conversion_rate is that rate, units of this currency per euro."
       },
       {
@@ -4761,6 +4763,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 1.95583,
+        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/1998/2866/oj",
         "note": "Legal tender (2.0.0 C1): Deutsche Bundesbank: \"Im Zuge der Euro-Bargeldeinführung haben am 31. Dezember 2001 alle auf DM lautenden Zahlungsmittel ihre Eigenschaft als gesetzliches Zahlungsmittel verloren.\" DM-Beendigungsgesetz, § 1: \"Mit Ablauf des 31. Dezember 2001 verlieren\" the Bundesbank's banknotes and the Federal Republic's coins \"ihre Eigenschaft als gesetzliches Zahlungsmittel\". Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 1,95583; conversion_rate is that rate, units of this currency per euro."
       },
       {
@@ -4784,6 +4787,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 166.386,
+        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/1998/2866/oj",
         "note": "Legal tender (2.0.0 C1): Banco de España, press note 293 of 2001: from 1 January 2002 the peseta is no longer a unit of account, \"manteniendo exclusivamente su consideración de medio de pago de curso legal (hasta el 28 de febrero)\". Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 166,386; conversion_rate is that rate, units of this currency per euro."
       },
       {
@@ -4807,6 +4811,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 5.94573,
+        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/1998/2866/oj",
         "note": "Legal tender (2.0.0 C1): Suomen Pankki: \"Suomen Pankin liikkeelle laskemat markan nimellisarvoiset setelit (”markka-setelit”) lakkasivat olemasta voimassa laillisina maksuvälineinä 1.3.2002.\" The last day is 28 February 2002; the ECB's speech of that day names the Finnish markka among the currencies that cease to be legal tender. Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 5,94573; conversion_rate is that rate, units of this currency per euro."
       },
       {
@@ -4840,6 +4845,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 6.55957,
+        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/1998/2866/oj",
         "note": "Legal tender (2.0.0 C1): décret n° 2002-192 du 14 février 2002 (banknotes) and décret n° 2002-191 of the same day (coins), JORF n° 40 of 16 February 2002: they \"cesseront d'avoir cours légal à compter du 18 février 2002\". The last day is 17 February 2002. Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 6,55957; conversion_rate is that rate, units of this currency per euro."
       },
       {
@@ -4862,6 +4868,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 340.75,
+        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/2000/1478/oj",
         "note": "Legal tender (2.0.0 C1): European Central Bank, speech by Eugenio Domingo Solans, 28 February 2002: \"Today, the peseta – peseta banknotes and coins, to be more precise – ceases to be legal tender, along with the lira, the Belgian and Luxembourg francs, the schilling, the escudo, the Finnish markka and the drachma.\" The ECB's press release of that day puts the end at midnight; the last day is 28 February 2002. Checked against the document (2.0.0 C2): the sentence is the speech's third paragraph. No Greek legal text could be read in its official gazette in this session, so the ECB stays the source. Conversion rate (2.0.0 C1): Council Regulation (EC) No 1478/2000 of 19 June 2000 (OJ L 167, 7.7.2000, p. 1), which inserts Greece's rate into Article 1 of Council Regulation (EC) No 2866/98, fixes 1 euro at 340,750; conversion_rate is that rate, units of this currency per euro."
       },
       {
@@ -4884,6 +4891,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 0.787564,
+        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/1998/2866/oj",
         "note": "Legal tender (2.0.0 C1): Central Bank of Ireland: \"The Irish pound ceased to be legal tender on 9 February 2002.\" S.I. No. 313/2001 specifies 9 February 2002 as the \"earlier operative date\" until which section 9 of the Economic and Monetary Union Act, 1998 lets Irish pound notes and coins \"retain legal tender status\". Checked against the documents (2.0.0 C2): that sentence is in section 1 of the bulletin (p. 89); section 7 (p. 108) adds \"at midnight on 9 February 2002 legal tender status should be withdrawn from Irish pound banknotes and coin\", and the Euro Changeover (Amounts) Act, 2001, section 4(2), makes the repeals tied to the earlier operative date take effect on \"the day immediately following\" it. 9 February 2002 is the last day of legal tender, not the first day without. Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 0,787564; conversion_rate is that rate, units of this currency per euro. Minor unit (2.0.0 C1): Decimal Currency Act, 1969, section 2(1): a unit of money \"which shall be known as the new penny and shall be one-hundredth part of an Irish pound\"; the Economic and Monetary Union Act, 1998, section 6, keeps \"The Irish pound and the penny\" as its denominations until the euro."
       },
       {
@@ -4908,6 +4916,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 1936.27,
+        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/1998/2866/oj",
         "note": "Legal tender (2.0.0 C1): Banca d'Italia: \"Il 28 febbraio 2002 le banconote e le monete in lire hanno cessato di avere corso legale.\" Checked against the document (2.0.0 C2): the sentence is in the page's section \"Quadro giuridico\". The ECB's press release of 28 February 2002 reads \"At midnight tonight, the 12 national currencies of the euro area will cease to be legal tender.\", so 28 February 2002 is the last day of legal tender. Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 1 936,27; conversion_rate is that rate, units of this currency per euro."
       },
       {
@@ -4930,6 +4939,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 40.3399,
+        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/1998/2866/oj",
         "note": "Legal tender (2.0.0 C1): Banque centrale du Luxembourg, Bulletin 2001/2, on 2002: \"A partir du 1er mars, seuls les billets et pièces en euros auront cours légal et seront, de ce fait, exclusivement acceptés en paiement.\" The last day of the franc is 28 February 2002. Checked against the document (2.0.0 C2): the sentence is on p. 130, section 4.1, step 3 (\"circulation exclusive de l'euro\"). The government's notice of 22 February 2002 (gouvernement.lu) reads instead \"A partir du 28 février 2002, le franc luxembourgeois n'aura plus de cours légal\", one day earlier; the registry keeps the central bank's day (owner decision P3). Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 40,3399; conversion_rate is that rate, units of this currency per euro."
       },
       {
@@ -4952,6 +4962,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 2.20371,
+        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/1998/2866/oj",
         "note": "Legal tender (2.0.0 C1): Staatsblad 2001, 652 (Besluit verwisseling en intrekking van bankbiljetten), nota van toelichting: \"met ingang van 28 januari 2002 de gulden zijn hoedanigheid van wettig betaalmiddel verliest\". The last day is 27 January 2002. Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 2,20371; conversion_rate is that rate, units of this currency per euro. Minor unit (2.0.0 C1): Muntwet 1987, artikel 1, as amended from 1 January 1999 (Staatsblad 1998, 713): \"Naast de euro is de gulden in Nederland rekeneenheid van het geldstelsel; de gulden is verdeeld in honderd centen.\""
       },
       {
@@ -4974,6 +4985,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 200.482,
+        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/1998/2866/oj",
         "note": "Legal tender (2.0.0 C1): Banco de Portugal, Boletim Notas e Moedas 2021: the national currencies, the escudo included, \"perderam o respetivo curso legal no dia 1 de março de 2002\"; Decreto-Lei n.º 117/2001, artigo 2.º: \"A partir de 1 de Março de 2002 deixam de ter curso legal e poder liberatório\". The last day is 28 February 2002. Conversion rate (2.0.0 C1): Council Regulation (EC) No 2866/98 of 31 December 1998, Article 1 (OJ L 359, 31.12.1998, p. 1), fixes 1 euro at 200,482; conversion_rate is that rate, units of this currency per euro."
       },
       {
@@ -4996,6 +5008,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 30.126,
+        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/2008/694/oj",
         "note": "Legal tender (2.0.0 C2): European Central Bank, \"Slovakia (since 1 January 2009)\", section \"Key changeover dates at a glance\": \"16 January 2009: Last day on which Slovak koruna banknotes and coins will be legal tender\". The page adds: \"From 17 January 2009 only euro banknotes and coins can be used for cash payments in Slovakia\". Conversion rate (2.0.0 C2): Council Regulation (EC) No 694/2008 of 8 July 2008 (OJ L 195, 24.7.2008, p. 3), Article 1, inserts into Article 1 of Council Regulation (EC) No 2866/98, between the Slovenian tolar and the Finnish mark, the line \"= 30,1260 Slovak korunas\" (read in the Official Journal in 2.0.0 C3); conversion_rate is that rate, units of this currency per euro. Minor unit (2.0.0 C2): Národná banka Slovenska, \"Slovak koruna currency\", section \"Coins\": \"The Slovak crown is divided into 100 hellers (halier, the abbreviation being hal).\""
       },
       {
@@ -5018,6 +5031,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 15.6466,
+        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/2010/671/oj",
         "note": "Legal tender (2.0.0 C2): European Central Bank, \"Estonia (since 1 January 2011)\": \"The kroon will cease to be legal tender from 15 January 2011.\"; section \"Key changeover dates at a glance\": \"14 January 2011: End of the dual circulation period\" and \"15 January 2011: Euro banknotes and coins become the sole legal tender.\" The last day is 14 January 2011. Conversion rate (2.0.0 C2): Council Regulation (EU) No 671/2010 of 13 July 2010 (OJ L 196, 28.7.2010, p. 4), Article 1, inserts into Article 1 of Council Regulation (EC) No 2866/98 the line fixing 1 euro at 15,6466; conversion_rate is that rate, units of this currency per euro."
       },
       {
@@ -5040,6 +5054,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 0.702804,
+        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/2013/870/oj",
         "note": "Legal tender (2.0.0 C2): European Central Bank, \"Latvia (since 1 January 2014)\": \"Following a two-week period when both currencies were in circulation, the lats ceased to be legal tender on 15 January 2014.\"; its timeline: \"15 January 2014: Euro banknotes and coins become sole legal tender.\" 15 January is the first day without; the last day is 14 January 2014. Conversion rate (2.0.0 C2): Council Regulation (EU) No 870/2013 of 9 July 2013 (OJ L 243, 12.9.2013, p. 1), Article 1, inserts into Article 1 of Council Regulation (EC) No 2866/98 the line fixing 1 euro at 0,702804; conversion_rate is that rate, units of this currency per euro."
       },
       {
@@ -5062,6 +5077,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 3.4528,
+        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/2014/851/oj",
         "note": "Legal tender (2.0.0 C2): Law No XII-828 on the Euro Adoption in the Republic of Lithuania (17 April 2014, TAR 2014-04875), Article 26(1), the source since 2.0.0 C3: the litas, as legal tender in cash settlements (\"kaip teisėta ir privaloma priimti mokėjimo priemonė\"), \"shall be used for 15 calendar days following the euro adoption date\" (the Seimas's English text; the Lithuanian reads \"15 kalendorinių dienų nuo euro įvedimo dienos\"). Counted from 1 January 2015, the euro adoption date, the fifteenth day is 15 January: Lietuvos bankas, on 15 January 2015, called that Thursday \"paskutinei dviejų valiutų apyvartos dienai\" (the last day of dual circulation). Second quote: European Central Bank, \"Lithuania (since 1 January 2015)\", section \"Key changeover dates at a glance\": \"16/01/2015: Euro banknotes and coins become sole legal tender.\" The last day is 15 January 2015. Conversion rate (2.0.0 C2): Council Regulation (EU) No 851/2014 of 23 July 2014 (OJ L 233, 6.8.2014, p. 21), Article 1, inserts into Article 1 of Council Regulation (EC) No 2866/98 the line fixing 1 euro at 3,45280; conversion_rate is that rate, units of this currency per euro. Minor unit (2.0.0 C2): Lietuvos Respublikos pinigų įstatymas (Law on Money), No I-199 of 1 July 1993, Article 1: \"Lietuvos Respublikos piniginis vienetas yra litas, kurį sudaro 100 centų.\""
       },
       {
@@ -5085,6 +5101,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 7.5345,
+        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/2022/1208/oj",
         "note": "Legal tender (2.0.0 C2): Odluka o objavi uvođenja eura kao službene valute u Republici Hrvatskoj (Narodne novine 85/2022), point II: \"Razdoblje dvojnog optjecaja je razdoblje od 1. siječnja 2023. u 00:00 sati do 14. siječnja 2023. u 24:00 sata.\" The Zakon o uvođenju eura kao službene valute u Republici Hrvatskoj (Narodne novine 57/2022), Article 3, point 8, defines dual circulation as circulation in which \"kuna i euro\" are used \"kao zakonsko sredstvo plaćanja\". The last day is 14 January 2023. Conversion rate (2.0.0 C2): Council Regulation (EU) 2022/1208 of 12 July 2022 (OJ L 187, 14.7.2022, p. 18), Article 1, inserts into Article 1 of Council Regulation (EC) No 2866/98, between the French franc and the Irish pound, the line \"= 7,53450 Croatian kuna\" (read in the Official Journal in 2.0.0 C3); Narodne novine 85/2022, point II, states the same rate; conversion_rate is that rate, units of this currency per euro. Minor unit (2.0.0 C2): Narodna banka Hrvatske, Odluka o izdavanju novčanica i kovanog novca koji glase na novčanu jedinicu Republike Hrvatske (Narodne novine 37/1994), point I: \"kovani novac koji glasi na kunu i lipu - stoti dio kune\"."
       },
       {
@@ -5107,6 +5124,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 1.95583,
+        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/2025/1409/oj",
         "note": "Legal tender (2.0.0 C2): European Central Bank, \"Bulgaria\", section \"Key changeover milestones for Bulgaria at a glance\": \"1 February 2026: Euro banknotes and coins become the sole legal tender.\" The Law on the Introduction of the Euro in the Republic of Bulgaria (Darzhaven vestnik No 70 of 20 August 2024), Article 24, in the text the Bulgarian National Bank publishes (p. 6): for one month from the introduction of the euro \"банкнотите и монетите в левове продължават да бъдат законно платежно средство\". Article 24 gives a length, not a day, and neither it nor the rest of the law has a rule for counting a month (checked in 2.0.0 C3); counting the month as 1 to 31 January 2026 is the registry's reading, the one the ECB's \"1 February 2026\" states. The last day is 31 January 2026. Conversion rate (2.0.0 C2): Council Regulation (EU) 2025/1409 of 8 July 2025 (OJ L, 2025/1409, 14.7.2025), Article 1, inserts into Article 1 of Council Regulation (EC) No 2866/98 the line fixing 1 euro at 1,95583; conversion_rate is that rate, units of this currency per euro. Minor unit (2.0.0 C2): Bulgarian National Bank, impact assessment of the draft Law on the Bulgarian National Bank, p. 8, section 1.1: \"Съгласно чл. 24 от действащия Закон за БНБ паричната единица на Република България е левът, разделен на 100 стотинки.\""
       },
       {
@@ -5129,6 +5147,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 0.585274,
+        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/2007/1135/oj",
         "note": "Legal tender (2.0.0 C2): European Central Bank, \"Cyprus (since 1 January 2008)\", section \"Key changeover dates at a glance\": \"31 January 2008: Last day on which Cyprus pound banknotes and coins will be legal tender\". Conversion rate (2.0.0 C2): Council Regulation (EC) No 1135/2007 of 10 July 2007 (OJ L 256, 2.10.2007, p. 2), Article 1, inserts into Article 1 of Council Regulation (EC) No 2866/98 the line fixing 1 euro at 0,585274; conversion_rate is that rate, units of this currency per euro. Minor unit (2.0.0 C2): Central Bank of Cyprus, \"Cyprus pound\": \"In 1983 the mil was replaced by the cent and the Cyprus pound became denominated into 100 cent.\""
       },
       {
@@ -5151,6 +5170,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 0.4293,
+        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/2007/1134/oj",
         "note": "Legal tender (2.0.0 C2): European Central Bank, \"Malta (since 1 January 2008)\", section \"Key changeover dates at a glance\": \"31 January 2008: Last day on which Maltese lira banknotes and coins will be legal tender\". The Central Bank of Malta (news release of 29 January 2018) says the same of its Fifth Series banknotes, \"which ceased to be legal tender after 31 January 2008\". Conversion rate (2.0.0 C2): Council Regulation (EC) No 1134/2007 of 10 July 2007 (OJ L 256, 2.10.2007, p. 1), Article 1, inserts into Article 1 of Council Regulation (EC) No 2866/98 the line fixing 1 euro at 0,429300; conversion_rate is that rate, units of this currency per euro."
       },
       {
@@ -5173,6 +5193,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 239.64,
+        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/2006/1086/oj",
         "note": "Legal tender (2.0.0 C2): European Central Bank, \"Slovenia (2007)\", section \"Key changeover dates at a glance\": \"14 January 2007: Last day on which tolar banknotes and coins were legal tender\". The page adds: \"Since 15 January 2007, only euro banknotes and coins can be used for payments in Slovenia.\" Conversion rate (2.0.0 C2): Council Regulation (EC) No 1086/2006 of 11 July 2006 (OJ L 195, 15.7.2006, p. 1), Article 1, inserts into Article 1 of Council Regulation (EC) No 2866/98 the line fixing 1 euro at 239,640; conversion_rate is that rate, units of this currency per euro. Minor unit (2.0.0 C2): Banka Slovenije, \"The Story of the Tolar\", section \"Payment notes\": \"Slovenia's currency between 8 October 1991 and 31 December 2006 was the tolar, which was divided into 100 stotins.\""
       },
       {
@@ -5194,7 +5215,8 @@
           {"entity": "ROMANIA", "numeric": "642", "text": "2005-06"}
         ],
         "replaced_by": "RON",
-        "conversion_rate": 10000
+        "conversion_rate": 10000,
+        "conversion_rate_source": null
       },
       {
         "code": "TRL",
@@ -5215,7 +5237,8 @@
           {"entity": "TURKEY", "numeric": "792", "text": "2005-12"}
         ],
         "replaced_by": "TRY",
-        "conversion_rate": 1000000
+        "conversion_rate": 1000000,
+        "conversion_rate_source": null
       },
       {
         "code": "RUR",
@@ -5246,7 +5269,8 @@
           {"entity": "UZBEKISTAN", "numeric": "810", "text": "1994-07"}
         ],
         "replaced_by": "RUB",
-        "conversion_rate": 1000
+        "conversion_rate": 1000,
+        "conversion_rate_source": null
       },
       {
         "code": "BRB",
@@ -5268,6 +5292,7 @@
         ],
         "replaced_by": "BRC",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000:1 into the Cruzado (BRC) on 1986-02-28. Part of the Brazilian currency chain: BRB → BRC → BRN → BRE → BRR → BRL."
       },
       {
@@ -5290,6 +5315,7 @@
         ],
         "replaced_by": "BRN",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000:1 into the Cruzado Novo (BRN) on 1989-01-15."
       },
       {
@@ -5312,6 +5338,7 @@
         ],
         "replaced_by": "BRE",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Revalued at 1:1 into the Cruzeiro (BRE) on 1990-03-15. The 1:1 rate reflects the name change without denomination. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -5334,6 +5361,7 @@
         ],
         "replaced_by": "BRR",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000:1 into the Cruzeiro Real (BRR) on 1993-08-01."
       },
       {
@@ -5356,6 +5384,7 @@
         ],
         "replaced_by": "BRL",
         "conversion_rate": 2750.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 2750:1 into the Real (BRL) on 1994-07-01. The Real remains Brazil's current currency."
       },
       {
@@ -5378,6 +5407,7 @@
         ],
         "replaced_by": "YUN",
         "conversion_rate": 10000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 10000:1 into the Convertible Dinar (YUN) on 1990-01-01. Part of the Yugoslav currency chain: YUD → YUN → YUR → (October and January Dinars) → YUM → CSD → RSD; the codes YUO and YUG were removed in v2.0.0 (no source for their existence)."
       },
       {
@@ -5400,6 +5430,7 @@
         ],
         "replaced_by": "YUR",
         "conversion_rate": 10.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 10:1 into the Reformed Dinar (YUR) on 1992-07-01."
       },
       {
@@ -5422,6 +5453,7 @@
         ],
         "replaced_by": "CSD",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Revalued at 1:1 into the Serbian Dinar (CSD) on 2003-07-01. Yugoslavia became Serbia and Montenegro, and the currency was renamed. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -5444,6 +5476,7 @@
         ],
         "replaced_by": "AON",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Revalued at 1:1 into the Novo Kwanza (AON) on 1990-09-25. The 1:1 rate reflects denomination without value change. Part of the Angolan currency chain: AOK → AON → AOR → AOA. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -5466,6 +5499,7 @@
         ],
         "replaced_by": "AOR",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000:1 into the Kwanza Reajustado (AOR) on 1995-07-01."
       },
       {
@@ -5488,6 +5522,7 @@
         ],
         "replaced_by": "AOA",
         "conversion_rate": 1000000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000000:1 into the Kwanza (AOA) on 1999-12-01. The Kwanza remains Angola's current currency."
       },
       {
@@ -5510,6 +5545,7 @@
         ],
         "replaced_by": "BGK",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000:1 into the Lev (BGK) on 1997-07-05. Part of the Bulgarian currency chain: BGJ → BGK → BGL → BGN."
       },
       {
@@ -5532,6 +5568,7 @@
         ],
         "replaced_by": "BGL",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000:1 into the Lev (BGL) on 1999-07-05."
       },
       {
@@ -5554,6 +5591,7 @@
         ],
         "replaced_by": "BGN",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000:1 into the Lev (BGN) on 1999-07-05. BGN remains Bulgaria's current currency, pegged to EUR at 1.95583 BGN per 1 EUR."
       },
       {
@@ -5576,6 +5614,7 @@
         ],
         "replaced_by": "CZK",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Replaced at 1:1 by the Czech Koruna (CZK) and Slovak Koruna (SKK) on 1993-02-08 after the dissolution of Czechoslovakia. Part of the chain: CSK → CSJ → CZK/SKK. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -5598,6 +5637,7 @@
         ],
         "replaced_by": "CZK",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Short-lived transitional code used during the dissolution of Czechoslovakia in early 1993. Replaced at 1:1 by CZK and SKK. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -5620,6 +5660,7 @@
         ],
         "replaced_by": "ARA",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000:1 into the Austral (ARA) on 1985-06-15."
       },
       {
@@ -5642,6 +5683,7 @@
         ],
         "replaced_by": "ARS",
         "conversion_rate": 10000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 10000:1 into the Peso (ARS) on 1992-01-01. ARS remains Argentina's current currency."
       },
       {
@@ -5664,6 +5706,7 @@
         ],
         "replaced_by": "ARP",
         "conversion_rate": 10000.0,
+        "conversion_rate_source": null,
         "note": "Alternative ISO 4217 code for the Peso Ley (ARL). Same currency, different numeric formatting in early ISO editions. Withdrawn alongside ARL."
       },
       {
@@ -5686,6 +5729,7 @@
         ],
         "replaced_by": "GNF",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Revalued at 1:1 into the Guinean Franc (GNF) on 1986-01-01. The Syli was introduced in 1971 to replace the CFA Franc; Guinea later rejoined the Franc Zone in 1985. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -5708,6 +5752,7 @@
         ],
         "replaced_by": "XOF",
         "conversion_rate": 65.0,
+        "conversion_rate_source": null,
         "note": "Replaced at 65:1 by the West African CFA Franc (XOF) on 1997-05-02 when Guinea-Bissau joined the West African Economic and Monetary Union (UEMOA)."
       },
       {
@@ -5730,6 +5775,7 @@
         ],
         "replaced_by": "GWP",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Replaced at 1:1 by the Guinea-Bissau Peso (GWP) on 1975-01-01 after independence from Portugal. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -5752,6 +5798,7 @@
         ],
         "replaced_by": "GNF",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Alternative ISO 4217 code for the Guinean Syli (GNE). Same currency, different code in earlier ISO editions. Withdrawn alongside GNE on 1985-12-31. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -5774,6 +5821,7 @@
         ],
         "replaced_by": "BYR",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000:1 into the Belarusian Ruble (BYR) on 2000-01-01. Part of the Belarusian currency chain: BYB → BYR → BYN."
       },
       {
@@ -5796,6 +5844,7 @@
         ],
         "replaced_by": "BYN",
         "conversion_rate": 10000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 10000:1 into the Belarusian Ruble (BYN) on 2016-07-01. BYN remains Belarus's current currency."
       },
       {
@@ -5818,6 +5867,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 40.3399,
+        "conversion_rate_source": null,
         "note": "Funds code used for international trade settlements. Pegged 1:1 to BEF. Withdrawn alongside BEF when Belgium adopted the Euro. Conversion rate mirrors the irrevocable BEF-EUR fixing rate."
       },
       {
@@ -5840,6 +5890,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 40.3399,
+        "conversion_rate_source": null,
         "note": "Funds code used for domestic financial transactions. Pegged 1:1 to BEF. Withdrawn alongside BEF when Belgium adopted the Euro. Conversion rate mirrors the irrevocable BEF-EUR fixing rate."
       },
       {
@@ -5862,6 +5913,7 @@
         ],
         "replaced_by": "USD",
         "conversion_rate": 25000.0,
+        "conversion_rate_source": null,
         "note": "Replaced at 25000:1 by the US Dollar on 2000-03-13 when Ecuador dollarized. The Sucre had been Ecuador's currency since 1884. USD remains Ecuador's official currency."
       },
       {
@@ -5884,6 +5936,7 @@
         ],
         "replaced_by": "USD",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Indexation unit maintained by the Banco Central del Ecuador for financial contracts. Pegged to the Sucre and withdrawn alongside it during dollarization in 2000. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -5906,6 +5959,7 @@
         ],
         "replaced_by": "PEI",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000:1 into the Inti (PEI) on 1985-02-01. Part of the Peruvian currency chain: PEH → PEI → PEN."
       },
       {
@@ -5928,6 +5982,7 @@
         ],
         "replaced_by": "PEN",
         "conversion_rate": 1000000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000000:1 into the Nuevo Sol (PEN) on 1991-07-01. PEN remains Peru's current currency."
       },
       {
@@ -5950,6 +6005,7 @@
         ],
         "replaced_by": "PEI",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Alternative ISO 4217 code for the Peruvian Sol de Oro (PEH). Same currency, different code in earlier ISO editions. Withdrawn alongside PEH."
       },
       {
@@ -5972,6 +6028,7 @@
         ],
         "replaced_by": "NIO",
         "conversion_rate": 5000000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 5000000:1 into the Córdoba Oro (NIO) on 1991-05-01. NIO remains Nicaragua's current currency."
       },
       {
@@ -5994,6 +6051,7 @@
         ],
         "replaced_by": "MXN",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000:1 into the Nuevo Peso (MXN) on 1993-01-01. MXN remains Mexico's current currency. The numeric code 484 was reused by MXN after the revaluation."
       },
       {
@@ -6017,6 +6075,7 @@
         ],
         "replaced_by": "ZWN",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000:1 into the Zimbabwean Dollar (ZWN) on 2006-08-01. Part of the Zimbabwe currency chain: ZWD → ZWN → ZWR → ZWL → multi-currency → ZWG."
       },
       {
@@ -6039,6 +6098,7 @@
         ],
         "replaced_by": "ZWR",
         "conversion_rate": 10000000000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 10000000000:1 (10 billion to 1) into the Zimbabwean Dollar (ZWR) on 2008-08-01 due to hyperinflation."
       },
       {
@@ -6061,6 +6121,7 @@
         ],
         "replaced_by": "ZWL",
         "conversion_rate": 1000000000000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000000000000:1 (1 trillion to 1) into the Zimbabwean Dollar (ZWL) on 2009-02-02 due to hyperinflation."
       },
       {
@@ -6083,6 +6144,7 @@
         ],
         "replaced_by": "USD",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Suspended on 2009-04-12 when Zimbabwe adopted a multi-currency system. No official rate: no fixed conversion rate was set in the chaotic transition, so conversion_rate is null (ADR 0018; it was a 1.0 placeholder). USD was the primary currency adopted."
       },
       {
@@ -6105,6 +6167,7 @@
         ],
         "replaced_by": "ZWD",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Replaced at 1:1 by the Zimbabwean Dollar (ZWD) on 1980-04-18 when Rhodesia became Zimbabwe. Also listed under code RHD in some ISO editions. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -6127,6 +6190,7 @@
         ],
         "replaced_by": "ZRN",
         "conversion_rate": 3000000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 3000000:1 into the New Zaire (ZRN) on 1993-11-01. Part of the Zairean currency chain: ZRZ → ZRN → CDF."
       },
       {
@@ -6149,6 +6213,7 @@
         ],
         "replaced_by": "CDF",
         "conversion_rate": 100000.0,
+        "conversion_rate_source": null,
         "note": "Replaced at 100000:1 by the Congolese Franc (CDF) on 1997-07-01 when Zaire became the Democratic Republic of the Congo. CDF remains the DRC's current currency."
       },
       {
@@ -6171,6 +6236,7 @@
         ],
         "replaced_by": "ZMW",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000:1 into the Zambian Kwacha (ZMW) on 2013-01-01. ZMW remains Zambia's current currency."
       },
       {
@@ -6193,6 +6259,7 @@
         ],
         "replaced_by": "MMK",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Renamed at 1:1 to the Myanmar Kyat (MMK) on 1989-06-18 when Burma was renamed Myanmar. The numeric code 104 was reused by MMK. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -6215,6 +6282,7 @@
         ],
         "replaced_by": "DEM",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Replaced at 1:1 by the Deutsche Mark (DEM) on 1990-07-01 during German reunification. The DEM was later replaced by EUR in 1999. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -6237,6 +6305,7 @@
         ],
         "replaced_by": "LAK",
         "conversion_rate": 100.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 100:1 into the Lao Kip (LAK) on 1980-01-01. LAK remains Laos's current currency. The numeric code 418 was reused by LAK."
       },
       {
@@ -6259,6 +6328,7 @@
         ],
         "replaced_by": "TJS",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Replaced at 1000:1 by the Tajikistani Somoni (TJS) on 2000-10-30. The Ruble was Tajikistan's transitional currency after independence from the Soviet Union."
       },
       {
@@ -6281,6 +6351,7 @@
         ],
         "replaced_by": "TMT",
         "conversion_rate": 5000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 5000:1 into the Turkmenistani Manat (TMT) on 2009-01-01. TMT remains Turkmenistan's current currency."
       },
       {
@@ -6303,6 +6374,7 @@
         ],
         "replaced_by": "USD",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Replaced by the US Dollar on 2002-01-01 after East Timor's independence. No official rate: USD was adopted as the transitional currency with no fixed conversion rate, so conversion_rate is null (ADR 0018; it was a 1.0 placeholder)."
       },
       {
@@ -6325,6 +6397,7 @@
         ],
         "replaced_by": "VND",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Replaced at 1:1 by the Vietnamese Dong (VND) on 1978-05-03 after the reunification of Vietnam. The numeric code 704 was reused by VND. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -6347,6 +6420,7 @@
         ],
         "replaced_by": "YER",
         "conversion_rate": 26.0,
+        "conversion_rate_source": null,
         "note": "Replaced at 26:1 by the Yemeni Rial (YER) on 1990-05-22 after the unification of North and South Yemen."
       },
       {
@@ -6369,6 +6443,7 @@
         ],
         "replaced_by": "BAM",
         "conversion_rate": 100.0,
+        "conversion_rate_source": null,
         "note": "Replaced at 100:1 by the Convertible Mark (BAM) on 1998-06-22 after the Dayton Agreement."
       },
       {
@@ -6391,6 +6466,7 @@
         ],
         "replaced_by": "BOB",
         "conversion_rate": 1000000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000000:1 into the Boliviano (BOB) on 1987-01-01."
       },
       {
@@ -6413,6 +6489,7 @@
         ],
         "replaced_by": "CHW",
         "conversion_rate": 1.0,
+        "conversion_rate_source": null,
         "note": "WIR Bank electronic currency code. Replaced at 1:1 by CHW in 2005. Pegged 1:1 to CHF."
       },
       {
@@ -6435,6 +6512,7 @@
         ],
         "replaced_by": "RSD",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Replaced at 1:1 by the Serbian Dinar (RSD) on 2006-10-25 when Serbia and Montenegro split. Successor to YUM. Issued while the country was still named Yugoslavia (Serbia and Montenegro). No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -6457,6 +6535,7 @@
         ],
         "replaced_by": "GEL",
         "conversion_rate": 1000000.0,
+        "conversion_rate_source": null,
         "note": "Replaced at 1000000:1 by the Lari (GEL) on 1995-10-02. The Kuponi was Georgia's transitional currency after independence."
       },
       {
@@ -6479,6 +6558,7 @@
         ],
         "replaced_by": "GHS",
         "conversion_rate": 10000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 10000:1 into the Ghanaian Cedi (GHS) on 2007-07-01."
       },
       {
@@ -6501,6 +6581,7 @@
         ],
         "replaced_by": "GHS",
         "conversion_rate": 10000.0,
+        "conversion_rate_source": null,
         "note": "Alternative code for the old Ghanaian Cedi during the 2007 transition period. Same revaluation as GHC."
       },
       {
@@ -6523,6 +6604,7 @@
         ],
         "replaced_by": "XAF",
         "conversion_rate": 4.0,
+        "conversion_rate_source": null,
         "note": "Replaced at 4:1 by the Central African CFA Franc (XAF) on 1985-01-02 when Equatorial Guinea joined the CFA zone."
       },
       {
@@ -6545,6 +6627,7 @@
         ],
         "replaced_by": "HRK",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Replaced at 1000:1 by the Croatian Kuna (HRK) on 1994-05-30."
       },
       {
@@ -6567,6 +6650,7 @@
         ],
         "replaced_by": "LTL",
         "conversion_rate": 100.0,
+        "conversion_rate_source": null,
         "note": "Replaced at 100:1 by the Lithuanian Litas (LTL) on 1993-06-25. The Talonas was Lithuania's transitional currency after independence."
       },
       {
@@ -6589,6 +6673,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 40.3399,
+        "conversion_rate_source": null,
         "note": "Funds code pegged 1:1 to LUF. Withdrawn alongside LUF when Luxembourg adopted the Euro."
       },
       {
@@ -6611,6 +6696,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 40.3399,
+        "conversion_rate_source": null,
         "note": "Funds code pegged 1:1 to LUF. Withdrawn alongside LUF when Luxembourg adopted the Euro."
       },
       {
@@ -6633,6 +6719,7 @@
         ],
         "replaced_by": "LVL",
         "conversion_rate": 200.0,
+        "conversion_rate_source": null,
         "note": "Replaced at 200:1 by the Latvian Lats (LVL) on 1993-03-05. The Rublis was Latvia's transitional currency after independence."
       },
       {
@@ -6655,6 +6742,7 @@
         ],
         "replaced_by": "MGA",
         "conversion_rate": 5.0,
+        "conversion_rate_source": null,
         "note": "Replaced at 5:1 by the Malagasy Ariary (MGA) on 2005-01-01."
       },
       {
@@ -6677,6 +6765,7 @@
         ],
         "replaced_by": "XOF",
         "conversion_rate": 2.0,
+        "conversion_rate_source": null,
         "note": "Replaced at 2:1 by the West African CFA Franc (XOF) on 1984-01-02 when Mali rejoined the CFA zone."
       },
       {
@@ -6699,6 +6788,7 @@
         ],
         "replaced_by": "MTL",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Replaced at 1:1 by the Maltese Lira (MTL) on 1972-05-31. MTL was later replaced by EUR in 2008. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -6721,6 +6811,7 @@
         ],
         "replaced_by": "MVR",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Replaced at 1:1 by the Maldivian Rufiyaa (MVR) on 1981-02-01. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -6743,6 +6834,7 @@
         ],
         "replaced_by": "MZM",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Replaced at 1:1 by the Mozambican Metical (MZM) on 1980-06-16 after independence from Portugal. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -6765,6 +6857,7 @@
         ],
         "replaced_by": "MZN",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000:1 into the Mozambican Metical (MZN) on 2006-07-01. MZN remains Mozambique's current currency."
       },
       {
@@ -6787,6 +6880,7 @@
         ],
         "replaced_by": "MRU",
         "conversion_rate": 10.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 10:1 into the Mauritanian Ouguiya (MRU) on 2018-01-01."
       },
       {
@@ -6809,6 +6903,7 @@
         ],
         "replaced_by": "PLN",
         "conversion_rate": 10000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 10000:1 into the Polish Zloty (PLN) on 1995-01-01. PLN remains Poland's current currency."
       },
       {
@@ -6831,6 +6926,7 @@
         ],
         "replaced_by": "ZWD",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Replaced at 1:1 by the Zimbabwean Dollar (ZWD) on 1980-04-18 when Rhodesia became Zimbabwe. Also listed under code ZWC in some ISO editions. Same entity as ZWD/ZWC — Rhodesia became Zimbabwe on 1980-04-18. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -6853,6 +6949,7 @@
         ],
         "replaced_by": "SDG",
         "conversion_rate": 100.0,
+        "conversion_rate_source": null,
         "note": "Replaced at 100:1 by the Sudanese Pound (SDG) on 2007-01-10."
       },
       {
@@ -6875,6 +6972,7 @@
         ],
         "replaced_by": "SDD",
         "conversion_rate": 10.0,
+        "conversion_rate_source": null,
         "note": "Replaced at 10:1 by the Sudanese Dinar (SDD) on 1992-01-09. SDP was Sudan's currency before the Dinar."
       },
       {
@@ -6897,6 +6995,7 @@
         ],
         "replaced_by": "SLE",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000:1 into the Sierra Leonean Leone (SLE) on 2022-01-01."
       },
       {
@@ -6919,6 +7018,7 @@
         ],
         "replaced_by": "SRD",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Replaced at 1000:1 by the Surinamese Dollar (SRD) on 2004-01-01. SRD remains Suriname's current currency."
       },
       {
@@ -6941,6 +7041,7 @@
         ],
         "replaced_by": "STN",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000:1 into the Dobra (STN) on 2018-01-01. STN remains the current currency."
       },
       {
@@ -6963,6 +7064,7 @@
         ],
         "replaced_by": "RUR",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Replaced at 1:1 by the Russian Ruble (RUR) on 1991-12-26 after the dissolution of the Soviet Union. Each former Soviet republic later issued its own transitional currency. Part of the Soviet/Russian ruble chain: SUR → RUR → RUB. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -6985,6 +7087,7 @@
         ],
         "replaced_by": "UAH",
         "conversion_rate": 100000.0,
+        "conversion_rate_source": null,
         "note": "Replaced at 100000:1 by the Ukrainian Hryvnia (UAH) on 1996-09-02."
       },
       {
@@ -7007,6 +7110,7 @@
         ],
         "replaced_by": "UGX",
         "conversion_rate": 100.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 100:1 into the Ugandan Shilling (UGX) on 1987-05-15."
       },
       {
@@ -7029,6 +7133,7 @@
         ],
         "replaced_by": "UGX",
         "conversion_rate": 100.0,
+        "conversion_rate_source": null,
         "note": "Alternative code for the old Ugandan Shilling (UGS). Same revaluation event."
       },
       {
@@ -7051,6 +7156,7 @@
         ],
         "replaced_by": "UYP",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000:1 into the Uruguayan New Peso (UYP) on 1975-07-01."
       },
       {
@@ -7073,6 +7179,7 @@
         ],
         "replaced_by": "UYU",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000:1 into the Uruguayan Peso (UYU) on 1993-01-01. UYU remains Uruguay's current currency."
       },
       {
@@ -7095,6 +7202,7 @@
         ],
         "replaced_by": "VEF",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000:1 into the Venezuelan Bolívar Fuerte (VEF) on 2008-01-01."
       },
       {
@@ -7119,6 +7227,7 @@
         ],
         "replaced_by": "VES",
         "conversion_rate": 100000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 100000:1 into the Venezuelan Bolívar Soberano (VES) on 2018-08-20."
       },
       {
@@ -7142,6 +7251,7 @@
         ],
         "replaced_by": "ZAR",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Funds code for the Financial Rand. Withdrawn on 1995-03-13 when South Africa unified its dual exchange rate system. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -7164,6 +7274,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 166.386,
+        "conversion_rate_source": null,
         "note": "Irrevocably fixed conversion rate to EUR per ECB Council Regulation (EC) No 2866/98. Pegged 1:1 to ESP."
       },
       {
@@ -7186,6 +7297,7 @@
         ],
         "replaced_by": "AFN",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000:1 into the Afghan Afghani (AFN) on 2003-01-02."
       },
       {
@@ -7208,6 +7320,7 @@
         ],
         "replaced_by": "ALL",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Replaced at 1:1 by the Albanian Lek (ALL) on 1965-08-16. ALL remains Albania's current currency. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -7230,6 +7343,7 @@
         ],
         "replaced_by": "AZN",
         "conversion_rate": 5000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 5000:1 into the Azerbaijani Manat (AZN) on 2007-01-01. AZN remains Azerbaijan's current currency."
       },
       {
@@ -7252,6 +7366,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 166.386,
+        "conversion_rate_source": null,
         "note": "Funds code for Spanish Peseta Account A. Withdrawn alongside ESP when Spain adopted the Euro."
       },
       {
@@ -7274,6 +7389,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": 166.386,
+        "conversion_rate_source": null,
         "note": "Funds code for Spanish Peseta Account B. Withdrawn alongside ESP when Spain adopted the Euro."
       },
       {
@@ -7296,6 +7412,7 @@
         ],
         "replaced_by": "ILR",
         "conversion_rate": 10.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 10:1 into the Israeli Shekel (ILR) on 1980-02-24."
       },
       {
@@ -7318,6 +7435,7 @@
         ],
         "replaced_by": "ILS",
         "conversion_rate": 1000.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 1000:1 into the Israeli New Shekel (ILS) on 1986-01-01. ILS remains Israel's current currency."
       },
       {
@@ -7340,6 +7458,7 @@
         ],
         "replaced_by": "ISK",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Replaced at 1:1 by the Icelandic Króna (ISK) on 1981-01-01. ISK remains Iceland's current currency. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -7362,6 +7481,7 @@
         ],
         "replaced_by": "LSL",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Replaced at 1:1 by the Lesotho Loti (LSL) on 1985-01-02. LSL remains Lesotho's current currency, pegged 1:1 to ZAR. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -7384,6 +7504,7 @@
         ],
         "replaced_by": "ROL",
         "conversion_rate": 100.0,
+        "conversion_rate_source": null,
         "note": "Revalued at 100:1 into the Romanian Leu (ROL) on 1952-01-28. ROL was later revalued into RON in 2005."
       },
       {
@@ -7406,6 +7527,7 @@
         ],
         "replaced_by": "CUP",
         "conversion_rate": 0.041666666666666664,
+        "conversion_rate_source": "https://latablilla.uo.edu.cu/wp-content/uploads/2020/12/goc-2020-ex73.pdf",
         "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2021-06. ISO 4217 amendment 178 (SIX, 4 February 2025) moved CUC to List Three: withdrawal from circulation began on 1 January 2021 under Resolución 177/2020 of the Banco Central de Cuba and was completed on 30 June 2021. Conversion rate from Resolución 177/2020 (Gaceta Oficial No. 73 Extraordinaria, 10 December 2020; source_url is a mirror of that issue), artículo TERCERO: banks and exchange houses exchanged CUC at \"veinticuatro (24) pesos cubanos por un (1) peso convertible\", hence 1/24 CUC per CUP. Artículo UNDÉCIMO converted the bank balances of state bodies and state enterprises at one CUP per CUC, and other balances at 24."
       },
       {
@@ -7421,13 +7543,14 @@
         "entity": "United States",
         "legal_tender_end": "2014-03-28",
         "legal_tender_end_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf",
-        "recheck_date": null,
+        "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "2014-03", "from": "2014-03", "to": "2014-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "UNITED STATES", "numeric": "998", "text": "2014-03"}
         ],
         "replaced_by": "USD",
         "conversion_rate": 1.0,
+        "conversion_rate_source": null,
         "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2014-03. ISO 4217 amendment 158 (SIX, 28 March 2014), with immediate effect, removed USS 998 from Tables A.1 and A.2 and added it to Table A.3: \"The US Dollar (Same day) is no longer in use and therefore will be removed from the ISO 4217 lists.\" USS was a funds code for same-day settlement of the US dollar, not a separate currency: one USS was one USD, so conversion_rate is 1.0, as for the funds codes BEC, BEL, LUC, LUL, ESA and ESB, whose rate is their currency's. Minor unit (2.0.0 C1): amendment 158's row reads \"UNITED STATES  US Dollar (Same day)  USS  998  2\", minor unit 2; minor_units_source names it."
       },
       {
@@ -7452,6 +7575,7 @@
         ],
         "replaced_by": "XCG",
         "conversion_rate": 1.0,
+        "conversion_rate_source": "https://www.caribbean-guilder.com/faq",
         "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2025-03 for CURAÇAO and for SINT MAARTEN (DUTCH PART); an earlier entry for NETHERLANDS ANTILLES reads 2010-10. Replaced by the Caribbean Guilder (XCG), legal tender as of 31 March 2025. Centrale Bank van Curaçao en Sint Maarten: \"The two currencies will co-circulate for 3 months as of March 31, 2025.\" \"This means that you can make cash payments in NAf until June 30, 2025.\" \"The exchange rate between the Netherlands-Antillean guilder and the Caribbean guilder is 1:1.\" legal_tender_end is that last day of cash payment; List Three's month is the introduction of XCG. ANG can still be exchanged at the CBCS until 31 March 2055."
       },
       {
@@ -7474,6 +7598,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Replaced at 1:1 by the Euro (EUR) on 1999-01-01. The ECU was a basket of European currencies used as a unit of account before the Euro's launch. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       },
       {
@@ -7497,6 +7622,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "ISO List Three (SIX, published 2026-01-01) lists XFO once: entity \"ZZ01_Gold-Franc\", name \"Gold-Franc\", no numeric code, WthdrwlDt 2006-10. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Numeric 955 is not in List Three; unsourced; candidate question to the ISO 4217 Maintenance Agency."
       },
       {
@@ -7520,6 +7646,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Special settlement currency used by the International Union of Railways (UIC) for cross-border rail tariffs. Withdrawn from ISO 4217 in 2013. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). No numeric code: SIX ISO 4217 amendment 157 (7 November 2013) withdraws the UIC-Franc from Table A.1 with immediate effect, and its row reads \"ZZ05_UIC-Franc  UIC-Franc  ---  ---\" (no alphabetic code, numeric code \"---\", minor unit \"---\"); List Three gives none either. The 956 the registry carried until 2.0.0 had no source. No minor unit and no symbol (2.0.0 C1): the same row gives the minor unit as \"---\" and states no symbol, so minor_units and symbol are null; the 0 and the symbol \"XFU\" the registry carried until 2.0.0 had no source."
       },
       {
@@ -7543,6 +7670,7 @@
         ],
         "replaced_by": "EUR",
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "Reinsurance and insurance network settlement currency. Withdrawn from ISO 4217. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Numeric 957 is not in List Three; unsourced; candidate question to the ISO 4217 Maintenance Agency."
       },
       {
@@ -7565,6 +7693,7 @@
         ],
         "replaced_by": null,
         "conversion_rate": null,
+        "conversion_rate_source": null,
         "note": "List Three lists AYM (945, Azerbaijan Manat) for Azerbaijan, withdrawn 2005-10, and gives no minor unit and no replacement, so minor_units and replaced_by are null. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
       }
     ]
@@ -7587,6 +7716,7 @@
     "recheck_date": "2027-06-30",
     "replaced_by": "EUR",
     "conversion_rate": null,
+    "conversion_rate_source": null,
     "note": "No conversion rate (2.0.0 C2, owner decision P2): Council Regulation (EC) No 2866/98, Article 1, has no line for Monaco; the 6.55957 the registry carried until 2.0.0 was derived (the Monegasque franc at par with the French franc, times the franc's rate), so conversion_rate is null until a Monaco text states a rate. Pegged 1:1 to FRF."
   },
   {
@@ -7606,6 +7736,7 @@
     "recheck_date": "2027-06-30",
     "replaced_by": "ARP",
     "conversion_rate": 10000.0,
+    "conversion_rate_source": null,
     "note": "Revalued at 10000:1 into the Peso Argentino (ARP) on 1983-06-01. Part of the Argentine currency chain: ARL → ARP → ARA → ARS."
   },
   {
@@ -7625,6 +7756,7 @@
     "recheck_date": "2027-06-30",
     "replaced_by": "ARL",
     "conversion_rate": 100.0,
+    "conversion_rate_source": null,
     "note": "Revalued at 100:1 into the Peso Ley (ARL) on 1970-01-01. Predecessor of the Argentine currency chain: ARM → ARL → ARP → ARA → ARS."
   },
   {
@@ -7644,6 +7776,7 @@
     "recheck_date": "2027-06-30",
     "replaced_by": "MKD",
     "conversion_rate": 100.0,
+    "conversion_rate_source": null,
     "note": "Replaced at 100:1 by the Macedonian Denar (MKD) on 1993-05-05."
   },
   {
@@ -7663,6 +7796,7 @@
     "recheck_date": "2027-06-30",
     "replaced_by": null,
     "conversion_rate": null,
+    "conversion_rate_source": null,
     "note": "Revalued at 1000000:1 into the October Dinar on 1993-10-01. The October Dinar's code, YUO, was removed in v2.0.0 (no source for its existence), so replaced_by is null and conversion_rate is null."
   },
   {
@@ -7682,6 +7816,7 @@
     "recheck_date": "2027-06-30",
     "replaced_by": "MXN",
     "conversion_rate": 1000,
+    "conversion_rate_source": null,
     "note": "The code MXN was reintroduced; this entry refers to the pre-1993 peso. Numeric code 484 was reused by MXN after the 1993 revaluation. Do not use numeric code as a unique key across active + withdrawn."
   }
   ],
