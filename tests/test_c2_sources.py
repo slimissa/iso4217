@@ -188,7 +188,9 @@ ADOPTERS = {
     "SKK": ("2009-01-16", ECB_CO.format("slovakia"), "16 January 2009: Last day on which Slovak koruna banknotes and coins will be legal tender"),
     "EEK": ("2011-01-14", ECB_CO.format("estonia"), "The kroon will cease to be legal tender from 15 January 2011."),
     "LVL": ("2014-01-14", ECB_CO.format("latvia"), "the lats ceased to be legal tender on 15 January 2014."),
-    "LTL": ("2015-01-15", ECB_CO.format("lithuania"), "16/01/2015: Euro banknotes and coins become sole legal tender."),
+    # 2.0.0 C3 (P3): the source is now the national law, Article 26(1); the ECB line stays in the note as a second quote.
+    "LTL": ("2015-01-15", "https://e-seimas.lrs.lt/rs/legalact/TAD/c0c22033d44011e39bf688e133d06adf",
+            "16/01/2015: Euro banknotes and coins become sole legal tender."),
     "HRK": ("2023-01-14", "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_07_85_1302.html",
             "do 14. siječnja 2023. u 24:00 sata."),
     "BGN": ("2026-01-31", ECB_CO.format("bulgaria"), "1 February 2026: Euro banknotes and coins become the sole legal tender."),

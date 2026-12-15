@@ -831,7 +831,7 @@ MUTANTS += [
         '"legal_tender_end_source": "https://en.wikipedia.org/wiki/Croatian_kuna",')],
       C2_T, "aggregator"),
     M("G20-csv-not-regenerated", "g05", "the CSV still has no day for LTL",
-      [("iso4217.csv", ",2015-01-15,https://www.ecb.europa.eu/euro/changeover/lithuania/html/index.en.html,", ",,,")],
+      [("iso4217.csv", ",2015-01-15,https://e-seimas.lrs.lt/rs/legalact/TAD/c0c22033d44011e39bf688e133d06adf,", ",,,")],
       "python3 tools/export_csv.py --check", kind="shell"),
     M("G21-go-copy-not-synced", "g05", "the Go wrapper's copy still has no day for HRK",
       [("wrappers/go/iso4217.json", '"legal_tender_end": "2023-01-14",', '"legal_tender_end": null,')],

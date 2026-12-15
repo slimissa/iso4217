@@ -241,7 +241,7 @@ ISJ,352,Icelandic Króna (old),2,kr,Iceland,withdrawn,false,,,,1989 to 1990,1989
 ITL,380,Italian Lira,0,₤,Italy,withdrawn,false,,,,2002-03,2002-03,2002-03,2002-02-28,https://www.bancaditalia.it/servizi-cittadino/servizi/cambio-banconote/cambio-lira-euro/,2027-06-30,2002-03,EUR,1936.27,Italian Lira
 LAJ,418,Lao Kip (old),0,₭,Laos,withdrawn,false,,,,1979-12,1979-12,1979-12,,,2027-06-30,1979-12,LAK,100.0,Pathet Lao Kip
 LSM,426,Lesotho Loti (old),0,L,Lesotho,withdrawn,false,,,,1985-05,1985-05,1985-05,,,2027-06-30,1985-05,LSL,,Loti
-LTL,440,Lithuanian Litas,2,Lt,Lithuania,withdrawn,false,,,,2014-12,2014-12,2014-12,2015-01-15,https://www.ecb.europa.eu/euro/changeover/lithuania/html/index.en.html,,2014-12,EUR,3.4528,Lithuanian Litas
+LTL,440,Lithuanian Litas,2,Lt,Lithuania,withdrawn,false,,,,2014-12,2014-12,2014-12,2015-01-15,https://e-seimas.lrs.lt/rs/legalact/TAD/c0c22033d44011e39bf688e133d06adf,,2014-12,EUR,3.4528,Lithuanian Litas
 LTT,440,Lithuanian Talonas,2,LTT,Lithuania,withdrawn,false,,,,1993-07,1993-07,1993-07,,,2027-06-30,1993-07,LTL,100.0,Talonas
 LUC,989,Luxembourg Convertible Franc,0,LUC,Luxembourg,withdrawn,false,,,,1990-03,1990-03,1990-03,,,2027-06-30,1990-03,EUR,40.3399,Luxembourg Convertible Franc
 LUF,442,Luxembourg Franc,2,F,Luxembourg,withdrawn,false,,,,2002-03,2002-03,2002-03,2002-02-28,https://www.bcl.lu/en/publications/bulletins_bcl/Bull_2001_2/Bulletin_2001_2_chap_4.pdf,2027-06-30,2002-03,EUR,40.3399,Luxembourg Franc

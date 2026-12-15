@@ -58,7 +58,7 @@ SOURCED.update({
     "SKK": ("2009-01-16", ECB_CHANGEOVER.format("slovakia")),
     "EEK": ("2011-01-14", ECB_CHANGEOVER.format("estonia")),
     "LVL": ("2014-01-14", ECB_CHANGEOVER.format("latvia")),
-    "LTL": ("2015-01-15", ECB_CHANGEOVER.format("lithuania")),
+    "LTL": ("2015-01-15", "https://e-seimas.lrs.lt/rs/legalact/TAD/c0c22033d44011e39bf688e133d06adf"),  # 2.0.0 C3: the law
     "HRK": ("2023-01-14", "https://narodne-novine.nn.hr/clanci/sluzbeni/2022_07_85_1302.html"),
     "BGN": ("2026-01-31", ECB_CHANGEOVER.format("bulgaria")),
 })
