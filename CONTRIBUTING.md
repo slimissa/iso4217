@@ -42,6 +42,9 @@ Withdrawn currencies must have been valid ISO 4217 codes. Include:
   both null with a `recheck_date` (`withdrawn_date`, its alias, was removed in 2.0.0)
 - `replaced_by`: The ISO 4217 code of the replacement
 - `conversion_rate`: The official conversion rate (units of old currency per 1 unit of replacement)
+- `conversion_rate_source` (since 2.0.0 C3): the URL of the text that fixes that rate (EUR-Lex for an EU regulation,
+  else the gazette or the central bank), quoted in the note's dated "Conversion rate (" passage; null where the rate
+  is null, or with a `recheck_date` while no text is quoted (ADR 0018, amendment of 2026-12-15)
 
 **Adding non-ISO currencies:**
 

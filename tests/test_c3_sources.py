@@ -20,6 +20,7 @@ One section per patch (patch 01, the Rust pin, is tests/test_ci_toolchain_pins.p
       replaced_by and code_lifetime are untouched.
   08  Batch 3 (B3, B4): the four ratios quoted from the same documents (or, MZM and SLL, the text that fixes the
       ratio), equal to the registry's; no old subdivision is stated in any text read, so minor_units_source stays null.
+  09  The docs state the progress the data shows (README, CONTRIBUTING).
 """
 
 from __future__ import annotations
@@ -368,3 +369,25 @@ class TestBatchThreeRates:
     @pytest.mark.parametrize("code", sorted(set(BATCH3) - set(RATIOS3)))
     def test_the_six_others_keep_an_unsourced_rate(self, code):
         assert WITHDRAWN[code]["conversion_rate"] is not None and WITHDRAWN[code]["conversion_rate_source"] is None
+
+
+# --- 09: the docs record batch 3 and the sourcing progress --------------------------------------------------------------
+
+class TestTheDocsStateTheProgress:
+    README = (ROOT / "README.md").read_text(encoding="utf-8")
+
+    def test_the_rate_source_counts_are_the_registrys(self):
+        recs = _records()
+        rated = [r for r in recs if r["conversion_rate"] is not None]
+        sourced = [r for r in rated if r["conversion_rate_source"] is not None]
+        assert f"set on {len(sourced)} of the {len(rated)} records with a rate" in self.README
+        assert f"the other {len(rated) - len(sourced)} keep a `recheck_date`" in self.README
+        done = [r for r in recs if r["recheck_date"] is None]
+        assert f"{len(done)} of the {len(recs)} records have every source set and `recheck_date` null." in self.README
+
+    def test_batch_three_is_named(self):
+        assert "Batch 3 (the ten 2005-2023 redenominations: ROL, TRL, AZM, MZM, GHC, ZMK, BYR, MRO, STD, SLL)" in self.README
+        assert "since 2.0.0 C3 four of the ten 2005-2023 redenominations: TRL, MZM, ZMK, SLL" in self.README
+
+    def test_contributing_names_the_field(self):
+        assert "`conversion_rate_source` (since 2.0.0 C3)" in (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
