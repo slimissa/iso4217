@@ -7335,8 +7335,8 @@
         "minor_units_source": null,
         "symbol": "₼",
         "entity": "Azerbaijan",
-        "legal_tender_end": null,
-        "legal_tender_end_source": null,
+        "legal_tender_end": "2006-12-31",
+        "legal_tender_end_source": "https://e-qanun.az/framework/7363",
         "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "2005-12", "from": "2005-12", "to": "2005-12", "list_published": "2026-01-01"},
         "iso_entries": [
@@ -7344,8 +7344,8 @@
         ],
         "replaced_by": "AZN",
         "conversion_rate": 5000.0,
-        "conversion_rate_source": null,
-        "note": "Revalued at 5000:1 into the Azerbaijani Manat (AZN) on 2007-01-01. AZN remains Azerbaijan's current currency."
+        "conversion_rate_source": "https://e-qanun.az/framework/7363",
+        "note": "Legal tender (2.0.0 C4): Decree No. 189 of the President of the Republic of Azerbaijan, 7 February 2005, on the denomination of the manat, as e-qanun.az (the official legal database) serves it with its amendments, Decrees No. 503 of 27 December 2006 and No. 216 of 10 February 2010. Point 2: \"2006-cı il yanvarın 1-dən dekabrın 31-dək köhnə nümunəli pul nişanları qanuni ödəniş vasitəsi kimi dövriyyədə yeni pul nişanları ilə yanaşı hər növ ödənişlərin həyata keçirilməsində, hesablara daxil edilməsində və pul köçürmələri üçün qəbul edilsin\" (from 1 January to 31 December 2006 the old notes are accepted as legal tender (\"qanuni ödəniş vasitəsi kimi\"), alongside the new ones, for all payments, credits to accounts and transfers); from 1 January 2007 they are only exchanged, by the Central Bank and every bank, without limit of amount or time. The last day is 31 December 2006. Conversion rate (2.0.0 C4): the same decree, point 1: \"2006-cı il yanvarın 1-dən Azərbaycan Respublikasında milli valyutanın -manatın denominasiyası həyata keçirilsin. Yeni manata keçid zamanı 1 yeni manat 5000 köhnə manata bərabər tutulsun.\" (from 1 January 2006 the manat is denominated; 1 new manat equals 5000 old manat); conversion_rate is that ratio, units of this currency per new manat. Until 2.0.0 C4 this note said the revaluation took effect on 2007-01-01; point 1 says 1 January 2006. List Three's month for AZM (2005-12) is List Three's and stays."
       },
       {
         "code": "ESA",

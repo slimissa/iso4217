@@ -265,7 +265,7 @@ RATE_SOURCES.update({
     "ANG": "https://www.caribbean-guilder.com/faq",  # "The exchange rate ... is 1:1."
 })
 # Filled by later patches of this session (batch 3, patch 08); listed here so this section stays exact.
-LATER = {"TRL", "MZM", "ZMK", "SLL"}
+LATER = {"TRL", "MZM", "ZMK", "SLL", "AZM"}  # AZM: 2.0.0 C4 (P3)
 
 
 class TestTheQuotedRateSources:
@@ -337,7 +337,8 @@ class TestBatchThreeDays:
         for phrase in phrases:
             assert phrase in r["note"], phrase
 
-    @pytest.mark.parametrize("code", sorted(set(BATCH3) - set(DAYS3)))
+    # AZM left the six in 2.0.0 C4 (P3: Presidential Decree No. 189, tests/test_c4_sources.py).
+    @pytest.mark.parametrize("code", sorted(set(BATCH3) - set(DAYS3) - {"AZM"}))
     def test_the_six_without_a_document_stay_null(self, code):
         r = WITHDRAWN[code]
         assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == (None, None, RECHECK)
@@ -372,7 +373,7 @@ class TestBatchThreeRates:
         assert r["minor_units_source"] is None and r["recheck_date"] == RECHECK
         assert r["minor_units"] == (0 if code in ("TRL", "BYR") else 2)
 
-    @pytest.mark.parametrize("code", sorted(set(BATCH3) - set(RATIOS3)))
+    @pytest.mark.parametrize("code", sorted(set(BATCH3) - set(RATIOS3) - {"AZM"}))  # AZM: 2.0.0 C4 (P3)
     def test_the_six_others_keep_an_unsourced_rate(self, code):
         assert WITHDRAWN[code]["conversion_rate"] is not None and WITHDRAWN[code]["conversion_rate_source"] is None
 

@@ -7,6 +7,8 @@ One section per patch:
       points 1 and 2, is the source; the 2024 Act is the second quote; the C3 "registry reads" sentence is gone.
   02  ZMK: both source fields move from the laws.africa mirror to the National Assembly's page for the Act; the
       quotes come from S5 (the Government Printer's text, a scan read from its page images) with page numbers.
+  03  AZM: Presidential Decree No. 189 of 7 February 2005 (S6, e-qanun.az), points 1 and 2: legal tender to 31 December
+      2006, 1 new manat = 5000 old; the note's wrong 2007-01-01 is corrected; List Three's month stays.
 """
 
 from __future__ import annotations
@@ -69,3 +71,27 @@ class TestZmkFromTheNationalAssembly:
     def test_no_mirror_and_no_ocr_caveat(self):
         r = WITHDRAWN["ZMK"]
         assert "laws.africa" not in json.dumps(r) and "OCR" not in r["note"]
+
+
+# --- 03: AZM's legal tender end and ratio (owner decision P3) -----------------------------------------------------------
+
+AZ_DECREE = "https://e-qanun.az/framework/7363"
+
+
+class TestAzmFromTheDecree:
+    def test_day_ratio_and_sources(self):
+        r = WITHDRAWN["AZM"]
+        assert (r["legal_tender_end"], r["conversion_rate"]) == ("2006-12-31", 5000.0)
+        assert r["legal_tender_end_source"] == r["conversion_rate_source"] == AZ_DECREE
+        assert (r["iso_withdrawn"]["text"], r["recheck_date"]) == ("2005-12", RECHECK)  # minor unit still unsourced
+
+    def test_points_1_and_2_in_azerbaijani_with_a_gloss(self):
+        note = WITHDRAWN["AZM"]["note"]
+        assert "1 yeni manat 5000 köhnə manata bərabər tutulsun" in note
+        assert "2006-cı il yanvarın 1-dən dekabrın 31-dək köhnə nümunəli pul nişanları qanuni ödəniş vasitəsi kimi" in note
+        assert "(from 1 January to 31 December 2006 the old notes are accepted as legal tender" in note
+        assert "Decrees No. 503 of 27 December 2006 and No. 216 of 10 February 2010" in note
+
+    def test_the_2007_error_is_corrected(self):
+        note = WITHDRAWN["AZM"]["note"]
+        assert not note.startswith("Revalued") and "point 1 says 1 January 2006" in note

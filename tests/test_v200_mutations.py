@@ -742,7 +742,7 @@ MUTANTS += [
       "python3 tools/sync_wrappers.py --check", kind="shell"),
     # f08: the docs.
     M("F24-readme-count-stale", "f08", "the README still says 3 sourced days",
-      [("README.md", "`legal_tender_end` (a sourced day on 28, null on 101)", "`legal_tender_end` (a sourced day on 3, null on 126)")],
+      [("README.md", "`legal_tender_end` (a sourced day on 29, null on 100)", "`legal_tender_end` (a sourced day on 3, null on 126)")],
       C1_T, "readme_counts"),
     M("F25-provenance-ecb-again", "f08", "PROVENANCE calls 2866/98 the ECB's again",
       [("docs/PROVENANCE.md", "| Eurozone irrevocable conversion rates | Council Regulation (EC) No 2866/98, Article 1,",
@@ -861,7 +861,7 @@ MUTANTS += [
         "SIT, CYP, SKK, LTL, HRK and BGN: their central banks or gazettes), null on 131.")],
       C2_T, "minor_unit_counts"),
     M("G27-provenance-count-stale", "g08", "PROVENANCE still says 15 sourced days",
-      [("docs/PROVENANCE.md", "Sourced on 28 records", "Sourced on 15 records")],
+      [("docs/PROVENANCE.md", "Sourced on 29 records", "Sourced on 15 records")],
       C2_T, "progress"),
 ]
 
@@ -967,7 +967,7 @@ MUTANTS += [
       C3_T, "ratio_equals"),
     # h09: the docs.
     M("H24-readme-rate-count-stale", "h09", "the README still says 23 rates are sourced",
-      [("README.md", "set on 27 of the 103 records with a rate", "set on 23 of the 103 records with a rate")],
+      [("README.md", "set on 28 of the 103 records with a rate", "set on 23 of the 103 records with a rate")],
       C3_T, "docs_state or rate_source_counts"),
     M("H25-contributing-field-unnamed", "h09", "CONTRIBUTING no longer names conversion_rate_source",
       [("CONTRIBUTING.md", "`conversion_rate_source` (since 2.0.0 C3)", "the rate's source")],
