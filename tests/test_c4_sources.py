@@ -1,0 +1,45 @@
+"""
+2.0.0 session C4: "Null means not yet, never means never."
+
+One section per patch:
+
+  01  SLL: the Bank of Sierra Leone's notice of 10 March 2023 (the maintainer's S4, a scan read from its page image),
+      points 1 and 2, is the source; the 2024 Act is the second quote; the C3 "registry reads" sentence is gone.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
+WITHDRAWN = {r["code"]: r for r in REGISTRY["currencies"]["withdrawn"]}
+HISTORICAL = {r["code"]: r for r in REGISTRY["historical_non_iso"]}
+RECHECK = "2027-06-30"
+
+
+# --- 01: SLL from the Bank of Sierra Leone's notice (owner decision P1) ------------------------------------------------
+
+BSL_NOTICE = ("https://www.six-group.com/dam/download/banking-services/interbank-clearing/en/news/"
+              "public-notice-redenomination-leone.pdf")
+
+
+class TestSllFromTheNotice:
+    def test_the_day_and_its_source(self):
+        r = WITHDRAWN["SLL"]
+        assert (r["legal_tender_end"], r["legal_tender_end_source"]) == ("2023-12-31", BSL_NOTICE)
+
+    def test_points_1_and_2_are_quoted_first_and_the_act_second(self):
+        note = WITHDRAWN["SLL"]["note"]
+        p1 = ('"The transition period, wherein Old Leones (The Pre-Redenomination Notes and Coins) shall continue to be '
+              'legal tender in Sierra Leone, is hereby extended to 31st December 2023."')
+        p2 = '"In the absence of any further extension, Old Leones shall cease to be Legal Tender in Sierra Leone on 1st January 2024."'
+        assert p1 in note and p2 in note
+        assert "amendment 175" in note and "dated 10th March 2023" in note and "read from its page image" in note
+        assert note.index(p2) < note.index("Second quote: The Bank of Sierra Leone (Amendment) Act, 2024")
+
+    def test_the_reading_sentence_is_gone_and_the_history_stays(self):
+        note = WITHDRAWN["SLL"]["note"]
+        assert "registry reads" not in note
+        assert "until 30th September, 2022" in note and "31 March 2023" in note

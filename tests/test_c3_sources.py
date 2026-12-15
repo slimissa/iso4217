@@ -301,6 +301,8 @@ BATCH3 = ("ROL", "TRL", "AZM", "MZM", "GHC", "ZMK", "BYR", "MRO", "STD", "SLL")
 LIST_THREE = {"ROL": ("2005-06", "RON"), "TRL": ("2005-12", "TRY"), "AZM": ("2005-12", "AZN"), "MZM": ("2006-06", "MZN"),
               "GHC": ("2008-01", "GHS"), "ZMK": ("2012-12", "ZMW"), "BYR": ("2017-01", "BYN"), "MRO": ("2017-12", "MRU"),
               "STD": ("2017-12", "STN"), "SLL": ("2023-12", "SLE")}
+# Days re-sourced in a later session keep their value; their legal-tender passage is dated by that session.
+REQUOTED = {"SLL": "C4"}
 DAYS3 = {
     "TRL": ("2005-12-31", "https://www3.tcmb.gov.tr/ytlkampanya/ytlsitedokuman/tcmb/YTLHUKUKIBOYUTDokuman.pdf",
             ["Türk Lirası, 1/1/2006 tarihinden başlamak üzere yasal para niteliğini kaybettiğinden"]),
@@ -309,10 +311,12 @@ DAYS3 = {
              "terminaram o seu curso legal aos 31 de Dezembro de 2012", "which the registry reads as the last day"]),
     "ZMK": ("2013-06-30", "https://commons.laws.africa/akn/zm/act/2012/8/media/publication/zm-act-2012-8-publication-document.pdf",
             ["the existing currency shall continue to be legal tender until the expiry date"]),
-    "SLL": ("2023-12-31", "https://parliament.gov.sl/uploads/acts/The_Bank_of_Sierra_Leone_Amendment_Act_2024.pdf",
+    # 2.0.0 C4 (P1): the source is the BSL notice of 10 March 2023; the Act is the second quote, the C3 history stays.
+    "SLL": ("2023-12-31", "https://www.six-group.com/dam/download/banking-services/interbank-clearing/en/news/"
+                          "public-notice-redenomination-leone.pdf",
             ["ceased to be legal tender effective 31st December, 2023.",
              "the existing currency shall continue to be legal tender until 30th September, 2022",
-             "It is the last of three decisions"]),
+             "Old Leones shall cease to be Legal Tender in Sierra Leone on 1st January 2024."]),
 }
 
 
@@ -327,7 +331,7 @@ class TestBatchThreeDays:
         day, url, phrases = DAYS3[code]
         r = WITHDRAWN[code]
         assert (r["legal_tender_end"], r["legal_tender_end_source"]) == (day, url)
-        assert r["note"].startswith("Legal tender (2.0.0 C3): ")
+        assert r["note"].startswith(f"Legal tender (2.0.0 {REQUOTED.get(code, 'C3')}): ")
         for phrase in phrases:
             assert phrase in r["note"], phrase
 

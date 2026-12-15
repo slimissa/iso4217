@@ -272,7 +272,7 @@ SDD	736	Sudanese Dinar	2	SDD	Sudan	withdrawn	false				2007-07	2007-07	2007-07			
 SDP	736	Sudanese Pound (old)	0	SDP	Sudan	withdrawn	false				1998-06	1998-06	1998-06			2027-06-30	1998-06	SDD	10.0	Sudanese Pound	
 SIT	705	Slovenian Tolar	2	SIT	Slovenia	withdrawn	false				2007-01	2007-01	2007-01	2007-01-14	https://www.ecb.europa.eu/euro/changeover/slovenia/html/index.en.html		2007-01	EUR	239.64	Tolar	https://eur-lex.europa.eu/eli/reg/2006/1086/oj
 SKK	703	Slovak Koruna	2	Sk	Slovakia	withdrawn	false				2009-01	2009-01	2009-01	2009-01-16	https://www.ecb.europa.eu/euro/changeover/slovakia/html/index.en.html		2009-01	EUR	30.126	Slovak Koruna	https://eur-lex.europa.eu/eli/reg/2008/694/oj
-SLL	694	Sierra Leonean Leone (old)	2	Le	Sierra Leone	withdrawn	false				2023-12	2023-12	2023-12	2023-12-31	https://parliament.gov.sl/uploads/acts/The_Bank_of_Sierra_Leone_Amendment_Act_2024.pdf	2027-06-30	2023-12	SLE	1000.0	Leone	https://bsl.gov.sl/Currency%20Redenominaation,%202022-1.pdf
+SLL	694	Sierra Leonean Leone (old)	2	Le	Sierra Leone	withdrawn	false				2023-12	2023-12	2023-12	2023-12-31	https://www.six-group.com/dam/download/banking-services/interbank-clearing/en/news/public-notice-redenomination-leone.pdf	2027-06-30	2023-12	SLE	1000.0	Leone	https://bsl.gov.sl/Currency%20Redenominaation,%202022-1.pdf
 SRG	740	Surinamese Guilder	2	SRG	Suriname	withdrawn	false				2003-12	2003-12	2003-12			2027-06-30	2003-12	SRD	1000.0	Surinam Guilder	
 STD	678	São Tomé and Príncipe Dobra (old)	2	Db	São Tomé and Príncipe	withdrawn	false				2017-12	2017-12	2017-12			2027-06-30	2017-12	STN	1000.0	Dobra	
 SUR	810	Soviet Union Ruble	0	SUR	Russia	withdrawn	false				1990-12	1990-12	1990-12			2027-06-30	1990-12	RUR		Rouble	
