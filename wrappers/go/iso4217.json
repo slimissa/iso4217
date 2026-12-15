@@ -6229,7 +6229,7 @@
         "symbol": "ZK",
         "entity": "Zambia",
         "legal_tender_end": "2013-06-30",
-        "legal_tender_end_source": "https://commons.laws.africa/akn/zm/act/2012/8/media/publication/zm-act-2012-8-publication-document.pdf",
+        "legal_tender_end_source": "https://www.parliament.gov.zm/node/3128",
         "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "2012-12", "from": "2012-12", "to": "2012-12", "list_published": "2026-01-01"},
         "iso_entries": [
@@ -6237,8 +6237,8 @@
         ],
         "replaced_by": "ZMW",
         "conversion_rate": 1000.0,
-        "conversion_rate_source": "https://commons.laws.africa/akn/zm/act/2012/8/media/publication/zm-act-2012-8-publication-document.pdf",
-        "note": "Legal tender (2.0.0 C3): Re-Denomination of Currency Act, 2012 (No. 8 of 2012, assented 23 November 2012; the Government Printer's publication), section 3: \"'expiry date' means the 30th June, 2013\"; section 6(2): \"the existing currency shall continue to be legal tender until the expiry date\". The last day is 30 June 2013. Conversion rate (2.0.0 C3): the same Act, section 4(2): \"so that one thousand Kwacha shall yield a face value of one Kwacha\"; conversion_rate is that ratio, units of this currency per new kwacha."
+        "conversion_rate_source": "https://www.parliament.gov.zm/node/3128",
+        "note": "Legal tender (2.0.0 C4): Re-Denomination of Currency Act, 2012 (No. 8 of 2012, assented 23 November 2012), the Government Printer's text, pp. 181-188, which the National Assembly's page for the Act links (\"Document: Redomination of Currency.PDF\"); a scan, read from its page images. Section 3 (p. 184): \"'expiry date' means the 30th June, 2013\"; section 6(2) (p. 185): \"Notwithstanding anything contained in this Act or any other written law, the existing currency shall continue to be legal tender until the expiry date after which it shall cease to be legal tender.\" The last day is 30 June 2013. Conversion rate (2.0.0 C4): the same Act, section 4(2) (p. 185): \"The re-denomination of the existing currency shall be done by dividing the nominal value of the existing currency by a multiplicand of one thousand so that one thousand Kwacha shall yield a face value of one Kwacha\"; conversion_rate is that ratio, units of this currency per new kwacha."
       },
       {
         "code": "BUK",

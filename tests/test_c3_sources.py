@@ -302,14 +302,16 @@ LIST_THREE = {"ROL": ("2005-06", "RON"), "TRL": ("2005-12", "TRY"), "AZM": ("200
               "GHC": ("2008-01", "GHS"), "ZMK": ("2012-12", "ZMW"), "BYR": ("2017-01", "BYN"), "MRO": ("2017-12", "MRU"),
               "STD": ("2017-12", "STN"), "SLL": ("2023-12", "SLE")}
 # Days re-sourced in a later session keep their value; their legal-tender passage is dated by that session.
-REQUOTED = {"SLL": "C4"}
+REQUOTED = {"SLL": "C4", "ZMK": "C4"}
+RATE_REQUOTED = {"ZMK": "C4"}
 DAYS3 = {
     "TRL": ("2005-12-31", "https://www3.tcmb.gov.tr/ytlkampanya/ytlsitedokuman/tcmb/YTLHUKUKIBOYUTDokuman.pdf",
             ["Türk Lirası, 1/1/2006 tarihinden başlamak üzere yasal para niteliğini kaybettiğinden"]),
     "MZM": ("2012-12-31", "https://www.bancomoc.mz/media/uz3lu15c/aviso_3_ggbm_2006.pdf",
             ["perdem o poder liberatório na República de Moçambique",
              "terminaram o seu curso legal aos 31 de Dezembro de 2012", "which the registry reads as the last day"]),
-    "ZMK": ("2013-06-30", "https://commons.laws.africa/akn/zm/act/2012/8/media/publication/zm-act-2012-8-publication-document.pdf",
+    # 2.0.0 C4 (P2): the National Assembly's page for the Act replaces the laws.africa mirror.
+    "ZMK": ("2013-06-30", "https://www.parliament.gov.zm/node/3128",
             ["the existing currency shall continue to be legal tender until the expiry date"]),
     # 2.0.0 C4 (P1): the source is the BSL notice of 10 March 2023; the Act is the second quote, the C3 history stays.
     "SLL": ("2023-12-31", "https://www.six-group.com/dam/download/banking-services/interbank-clearing/en/news/"
@@ -360,7 +362,7 @@ class TestBatchThreeRates:
         r = WITHDRAWN[code]
         assert Decimal(repr(r["conversion_rate"])) == ratio
         assert r["conversion_rate_source"] == url
-        assert "Conversion rate (2.0.0 C3): " in r["note"] and phrase in r["note"]
+        assert f"Conversion rate (2.0.0 {RATE_REQUOTED.get(code, 'C3')}): " in r["note"] and phrase in r["note"]
         assert "Revalued at" not in r["note"]  # the unsourced sentence (and SLL's wrong 2022-01-01) is gone
 
     @pytest.mark.parametrize("code", BATCH3)

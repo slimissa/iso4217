@@ -67,7 +67,7 @@ SOURCED.update({
 SOURCED.update({
     "TRL": ("2005-12-31", "https://www3.tcmb.gov.tr/ytlkampanya/ytlsitedokuman/tcmb/YTLHUKUKIBOYUTDokuman.pdf"),
     "MZM": ("2012-12-31", "https://www.bancomoc.mz/media/uz3lu15c/aviso_3_ggbm_2006.pdf"),
-    "ZMK": ("2013-06-30", "https://commons.laws.africa/akn/zm/act/2012/8/media/publication/zm-act-2012-8-publication-document.pdf"),
+    "ZMK": ("2013-06-30", "https://www.parliament.gov.zm/node/3128"),  # 2.0.0 C4 (P2): the National Assembly
     "SLL": ("2023-12-31", "https://www.six-group.com/dam/download/banking-services/interbank-clearing/en/news/"
                           "public-notice-redenomination-leone.pdf"),  # 2.0.0 C4 (P1): the BSL notice
 })

@@ -5,6 +5,8 @@ One section per patch:
 
   01  SLL: the Bank of Sierra Leone's notice of 10 March 2023 (the maintainer's S4, a scan read from its page image),
       points 1 and 2, is the source; the 2024 Act is the second quote; the C3 "registry reads" sentence is gone.
+  02  ZMK: both source fields move from the laws.africa mirror to the National Assembly's page for the Act; the
+      quotes come from S5 (the Government Printer's text, a scan read from its page images) with page numbers.
 """
 
 from __future__ import annotations
@@ -43,3 +45,27 @@ class TestSllFromTheNotice:
         note = WITHDRAWN["SLL"]["note"]
         assert "registry reads" not in note
         assert "until 30th September, 2022" in note and "31 March 2023" in note
+
+
+# --- 02: ZMK from the National Assembly's text (owner decision P2) -----------------------------------------------------
+
+ZM_NODE = "https://www.parliament.gov.zm/node/3128"
+
+
+class TestZmkFromTheNationalAssembly:
+    def test_both_sources_are_the_assembly_page(self):
+        r = WITHDRAWN["ZMK"]
+        assert (r["legal_tender_end"], r["conversion_rate"]) == ("2013-06-30", 1000.0)
+        assert r["legal_tender_end_source"] == r["conversion_rate_source"] == ZM_NODE
+
+    def test_the_quotes_carry_their_pages(self):
+        note = WITHDRAWN["ZMK"]["note"]
+        assert "Section 3 (p. 184): \"'expiry date' means the 30th June, 2013\"" in note
+        assert ("section 6(2) (p. 185): \"Notwithstanding anything contained in this Act or any other written law, the "
+                "existing currency shall continue to be legal tender until the expiry date after which it shall cease to be "
+                "legal tender.\"") in note
+        assert "section 4(2) (p. 185)" in note and "so that one thousand Kwacha shall yield a face value of one Kwacha" in note
+
+    def test_no_mirror_and_no_ocr_caveat(self):
+        r = WITHDRAWN["ZMK"]
+        assert "laws.africa" not in json.dumps(r) and "OCR" not in r["note"]
