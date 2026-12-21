@@ -125,7 +125,8 @@ def test_adr_0018_states_the_corrected_facts():
     # v2.0.0 (A2 patch 12): facts corrected in the ADR, nothing else changed.
     adr = (ROOT / "docs" / "decisions" / "withdrawal-dates.md").read_text(encoding="utf-8")
     assert "FRF under twelve entities" in adr and "FRF under ten entities" not in adr
-    assert "CUC 2021-06-30 (SIX amendment 178, which states the day;" in adr
+    # 2.0.0 C6 (decision D1): line 46 corrected in place, its old wording quoted.
+    assert 'CUC 2021-06-30 (as written on 2026-11-29: "SIX amendment 178, which states the day"; corrected' in adr
     frf = [r for r in json.loads((ROOT / "tests" / "fixtures" / "six_list_three_facts.json").read_text(encoding="utf-8"))["rows"]
            if r["code"] == "FRF"]
     assert len(frf) == 12

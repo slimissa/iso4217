@@ -279,8 +279,11 @@ MUTANTS = [
     M("B09-alias-out-of-step", "b03", "ATS carries the removed withdrawn_date again, with its old day",
       [(REG, ATS_LTE, ATS_LTE + '        "withdrawn_date": "1999-01-01",\n')],
       LTE_T, "alias"),
-    M("B10-cuc-day-cites-the-gaceta", "b03", "CUC's day cites the Gaceta, which states no day",
-      [(REG, '"legal_tender_end_source": "' + A178 + '"', '"legal_tender_end_source": "https://www.gacetaoficial.gob.cu/"')],
+    # 2.0.0 C6 (decision D1) re-anchored: CUC's day stands on Decreto-Ley 37/2021 (the Gaceta's own copy); the mutant
+    # puts back amendment 178, which paraphrases and quotes no text of the issuer.
+    M("B10-cuc-day-cites-the-gaceta", "b03", "CUC's day cites amendment 178 again, a SIX paraphrase",
+      [(REG, '"legal_tender_end_source": "https://www.gacetaoficial.gob.cu/sites/default/files/goc-2021-ex51.pdf"',
+        '"legal_tender_end_source": "' + A178 + '"')],
       LTE_T, "cucs_day"),
     M("B11-historical-record-keeps-iso-org", "b04", "MCF keeps an iso.org source_url in historical_non_iso",
       [(REG, '    "code": "MCF",\n', '    "code": "MCF",\n    "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:MCF",\n')],

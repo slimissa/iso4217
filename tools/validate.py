@@ -799,6 +799,56 @@ def validate_legal_tender_applicable(registry: Dict) -> List[ValidationError]:
     return errors
 
 
+_SIX_HOST = re.compile(r"^https?://(?:www\.)?six-group\.com/")
+_SIX_QUOTES_PASSAGE = re.compile(r"Issuer's text, as SIX quotes it \(2\.0\.0 C\d+\): ")
+_SIX_HOSTS_PASSAGE = re.compile(r"Issuer's text, as SIX hosts it \(2\.0\.0 C\d+\): ")
+
+
+def validate_six_legal_tender_day(registry: Dict) -> List[ValidationError]:
+    """
+    2.0.0 C6 (owner decision D1, ADR 0018 amendment of 2026-12-21). On withdrawn and historical_non_iso records:
+      - a legal_tender_end whose source is a SIX amendment (six-group.com, under /amendments/) needs a dated
+        "Issuer's text, as SIX quotes it (2.0.0 C6):" passage quoting the issuer's text in quotation marks
+        (SIX_DAY_NOT_ISSUER_QUOTED): a SIX paraphrase does not source a day;
+      - a legal_tender_end whose source is another six-group.com document (one SIX only hosts) needs a dated
+        "Issuer's text, as SIX hosts it (2.0.0 C6):" passage saying whose text it is (SIX_HOSTED_TEXT_NOT_NAMED);
+      - the other way: either passage in a note whose day is null or not sourced on six-group.com
+        (ISSUER_TEXT_MARKER_WITHOUT_SIX_DAY).
+    """
+    errors: List[ValidationError] = []
+    sections = (("currencies.withdrawn", registry.get("currencies", {}).get("withdrawn", [])),
+                ("historical_non_iso", registry.get("historical_non_iso", [])))
+    for section, records in sections:
+        for i, rec in enumerate(records):
+            if not isinstance(rec, dict):
+                continue
+            code = rec.get("code", f"[index {i}]")
+            field = f"{section}[{i}] ({code}).legal_tender_end_source"
+            day, src = rec.get("legal_tender_end"), rec.get("legal_tender_end_source")
+            note = rec.get("note") or ""
+            quotes, hosts = _SIX_QUOTES_PASSAGE.search(note), _SIX_HOSTS_PASSAGE.search(note)
+            six = day is not None and isinstance(src, str) and bool(_SIX_HOST.match(src))
+            def err(c: str, msg: str) -> None:
+                errors.append(ValidationError(severity="error", category="integrity", field=field, code=c,
+                                              message=f"{code}: {msg} (ADR 0018, amendment of 2026-12-21, decision D1)."))
+            if six and "/amendments/" in src:
+                if not quotes or '"' not in note[quotes.end():]:
+                    err("SIX_DAY_NOT_ISSUER_QUOTED",
+                        f"legal_tender_end {day} is sourced on SIX amendment {src}, but the note has no dated "
+                        f"\"Issuer's text, as SIX quotes it (2.0.0 C6):\" passage quoting the issuer's text; a SIX "
+                        f"paraphrase does not source a day")
+            elif six:
+                if not hosts:
+                    err("SIX_HOSTED_TEXT_NOT_NAMED",
+                        f"legal_tender_end {day} is sourced on {src}, a document SIX hosts, but the note has no dated "
+                        f"\"Issuer's text, as SIX hosts it (2.0.0 C6):\" passage saying whose text it is")
+            if (quotes or hosts) and not six:
+                err("ISSUER_TEXT_MARKER_WITHOUT_SIX_DAY",
+                    "the note has an \"Issuer's text, as SIX ...\" passage but the record's day is null or not "
+                    "sourced on six-group.com")
+    return errors
+
+
 def validate_conversion_rate_source(registry: Dict) -> List[ValidationError]:
     """
     2.0.0 C3 (owner decision P4, ADR 0018 amendment of 2026-12-15). On withdrawn and historical_non_iso records:
@@ -1790,6 +1840,7 @@ def validate(registry_path: Path, schema_path: Optional[Path] = None, allow_part
     result.errors.extend(validate_recheck_date(registry))
     result.errors.extend(validate_conversion_rate_source(registry))
     result.errors.extend(validate_legal_tender_applicable(registry))
+    result.errors.extend(validate_six_legal_tender_day(registry))
 
     # 7. Statistical checks
     stat_errors, stats = validate_statistics(registry, allow_partial=allow_partial)

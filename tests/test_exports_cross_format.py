@@ -168,7 +168,8 @@ class TestTheNullCases:
         assert cuc["legal_tender_applicable"] is True
         assert cuc["conversion_rate_source"].endswith("/goc-2020-ex73.pdf") and uss["conversion_rate_source"] is None
         assert "withdrawn_date" not in cuc  # 2.0.0: the column is gone from every format; read legal_tender_end
-        assert cuc["legal_tender_end_source"].endswith("dl-currency-iso-amendment-178.pdf")
+        # 2.0.0 C6 (decision D1): amendment 178 paraphrases; the day stands on Decreto-Ley 37/2021 (the Gaceta).
+        assert cuc["legal_tender_end_source"].endswith("/goc-2021-ex51.pdf")
         assert cuc["conversion_rate"] == 1 / 24  # bit-exact: repr() in text formats, float64 in Parquet
 
     def test_the_null_counts_are_the_registrys(self):

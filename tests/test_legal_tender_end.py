@@ -33,7 +33,9 @@ WITHDRAWN = {c["code"]: c for c in REGISTRY["currencies"]["withdrawn"]}
 A158 = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf"
 A178 = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl-currency-iso-amendment-178.pdf"
 CBCS = "https://www.caribbean-guilder.com/faq"
-SOURCED = {"CUC": ("2021-06-30", A178), "ANG": ("2025-06-30", CBCS)}  # USS: in NEVER since 2.0.0 C4
+# 2.0.0 C6 (owner decision D1): amendment 178 paraphrases, so CUC's day stands on Decreto-Ley 37/2021, Artículo 2.
+GO51 = "https://www.gacetaoficial.gob.cu/sites/default/files/goc-2021-ex51.pdf"
+SOURCED = {"CUC": ("2021-06-30", GO51), "ANG": ("2025-06-30", CBCS)}  # USS: in NEVER since 2.0.0 C4
 # 2.0.0 C1 (B1, B2): the twelve currencies of the 2002 euro changeover; each quote is in the record's note and
 # in tests/test_c1_sources.py.
 ECB_SPEECH = "https://www.ecb.europa.eu/press/key/date/2002/html/sp020228.en.html"
@@ -94,9 +96,11 @@ def test_a_sourced_day_is_kept_with_its_source(code):
     assert (rec["legal_tender_end"], rec["legal_tender_end_source"], rec["recheck_date"]) == (day, source, recheck)
 
 
-def test_cucs_day_cites_amendment_178_and_its_rate_the_gaceta():
+def test_cucs_day_cites_the_gaceta_not_amendment_178_and_its_rate_the_gaceta():
     cuc = WITHDRAWN["CUC"]
-    assert cuc["legal_tender_end_source"] == A178
+    # 2.0.0 C6 (decision D1): a SIX amendment sources a day only by quoting the issuer; 178 does not.
+    assert cuc["legal_tender_end_source"] == GO51 != A178
+    assert "amendment 178 (SIX, 4 February 2025)" in cuc["note"]  # kept as ISO's description
     assert cuc["source_url"].endswith("/goc-2020-ex73.pdf")  # the Gaceta: the rate, 1/24 (artículo TERCERO)
 
 

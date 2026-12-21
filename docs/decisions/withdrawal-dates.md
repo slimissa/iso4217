@@ -2,7 +2,7 @@
 
 **Status:** Accepted 2026-11-29 by the CTO. Target release: v1.10.0 (minor; changes the schema), as planned at the time; to ship as 2.0.0, a major release, under the amendment of 2026-12-07 below. Owner: LASS.
 
-**Relation to earlier ADRs:** amends ADR 0001 (Withdrawn currency codes and synthetic identifiers) on where synthetic identifiers live; amends ADR 0006 (`code_lifetime`) only if its end date is derived from `withdrawn_date`, to be checked when this ADR is implemented. Amended 2026-11-29 after approval: the `MXN_OLD` rule follows ADR 0001 instead of dropping the code. Corrected 2026-11-30 (v2.0.0 work, then labelled v1.10.0; facts only): FRF has twelve List Three entries, not ten; CUC's day is stated by SIX amendment 178, not by the Gaceta. Implemented in 2.0.0's third session (A3) (owner decisions O1 to O4, 2026-11-30): AYM added with null minor_units and replaced_by; ADR 0006 amended (`code_lifetime.to` is ISO's month); the codes ISO never listed checked against Unicode CLDR, five kept and five removed; the exports' shape recorded below ("Exports"). Decisions 1 and 5 implemented in 2.0.0 B: List One's fourteen X-codes are active (eight moved from `non_iso`, six added; ADR 0003 Amendment 1 classifies them), `symbol` may be null, `iso_name` carries ISO's name, and `verified_against` lost the two sources with no evidence behind them.
+**Relation to earlier ADRs:** amends ADR 0001 (Withdrawn currency codes and synthetic identifiers) on where synthetic identifiers live; amends ADR 0006 (`code_lifetime`) only if its end date is derived from `withdrawn_date`, to be checked when this ADR is implemented. Amended 2026-11-29 after approval: the `MXN_OLD` rule follows ADR 0001 instead of dropping the code. Corrected 2026-11-30 (v2.0.0 work, then labelled v1.10.0; facts only): FRF has twelve List Three entries, not ten; CUC's day is stated by SIX amendment 178, not by the Gaceta (corrected again on 2026-12-21, see the amendment of that date: amendment 178 paraphrases, so it does not source the day). Implemented in 2.0.0's third session (A3) (owner decisions O1 to O4, 2026-11-30): AYM added with null minor_units and replaced_by; ADR 0006 amended (`code_lifetime.to` is ISO's month); the codes ISO never listed checked against Unicode CLDR, five kept and five removed; the exports' shape recorded below ("Exports"). Decisions 1 and 5 implemented in 2.0.0 B: List One's fourteen X-codes are active (eight moved from `non_iso`, six added; ADR 0003 Amendment 1 classifies them), `symbol` may be null, `iso_name` carries ISO's name, and `verified_against` lost the two sources with no evidence behind them.
 
 ## Decision in three lines
 
@@ -43,7 +43,7 @@ Rules:
 3. A code that List Three lists more than once (FRF under twelve entities, VEF three times, HRK twice) gets the latest `WthdrwlDt` for the code; the per-entity entries go in an `iso_entries` list with entity, numeric and `WthdrwlDt`.
 4. `withdrawn_date` stays as a deprecated alias equal to `legal_tender_end` through the v1.10.x line, and is removed in v2.0.0. (As planned at the time. Amended 2026-12-07: removed in 2.0.0, the release that introduces `legal_tender_end`; see below.)
 
-The three records moved in v1.9.7 already meet this rule: CUC 2021-06-30 (SIX amendment 178, which states the day; the Gaceta Oficial No. 73 Extraordinaria, Resolución 177/2020, gives a 180-day period and no day, and is the source of the rate), USS 2014-03-28 (SIX amendment 158), ANG 2025-06-30 (CBCS). BGN does not yet: it is dated 2026-01-01, the euro changeover day, while [Likely] the lev stayed legal tender during a dual-circulation month; its day needs the Bulgarian National Bank's source.
+The three records moved in v1.9.7 already meet this rule: CUC 2021-06-30 (as written on 2026-11-29: "SIX amendment 178, which states the day"; corrected on 2026-12-21 by the amendment of that date below: amendment 178 describes the withdrawal in SIX's own words and quotes no text of the issuer, so it does not source the day, which since 2.0.0 C6 stands on Decreto-Ley 37/2021, Gaceta Oficial No. 51 Extraordinaria of 21 June 2021, Artículo 2; the Gaceta Oficial No. 73 Extraordinaria, Resolución 177/2020, gives a 180-day period and no day, and is the source of the rate), USS 2014-03-28 (SIX amendment 158), ANG 2025-06-30 (CBCS). BGN does not yet: it is dated 2026-01-01, the euro changeover day, while [Likely] the lev stayed legal tender during a dual-circulation month; its day needs the Bulgarian National Bank's source.
 
 ## Codes ISO never listed, and optional conversion rates
 
@@ -270,3 +270,35 @@ approved, and this amendment replaces that one sentence.
    account or market merged at par), would replace the null.
 3. **USS.** ADR 0018's own rule for a rate of 1.0 ("where the code is a funds code of the same currency (USS to USD)")
    stands; it never rested on BEC.
+
+## Amendment (2026-12-21): SIX sources a day only by quoting the issuer
+
+**Status:** decided by the owner on 2026-12-21 (decision D1); written in 2.0.0, session C6. It amends the
+`legal_tender_end` row of "Decision: two dates, two sources", whose Source column reads "The issuer: a central bank, an
+official gazette, or a SIX amendment that states a day"; that text is kept as approved, and this amendment replaces its
+last clause. It also narrows point 3 of the amendment of 2026-12-15 ("codes that were never notes or coins"), which says
+SIX may source what a code is but "never a legal-tender day": SIX may, in the one case below. Line 46's account of CUC is
+corrected in place, with its old wording quoted.
+
+1. **The rule.** A SIX amendment sources a legal-tender day only where it quotes the issuer's own text that states that
+   day, in quotation marks or as a reproduced notice. Its own words ("The withdrawal process was completed within 180
+   days, ending on June 30, 2021", amendment 178) do not. When the issuer's text is found, it replaces the amendment as
+   the source, and the amendment becomes the second quote.
+2. **A document SIX only hosts.** A document on six-group.com that is the issuer's own text (SLL: the Bank of Sierra
+   Leone's public notice of 10 March 2023, attached to amendment 175) is the issuer's text, not a SIX amendment, and
+   sources the day as such; the note says so.
+3. **Markers, checked both ways** (`tools/validate.py`, `validate_six_legal_tender_day`):
+   - a day whose `legal_tender_end_source` is a SIX amendment (a six-group.com URL under `/amendments/`) needs a dated
+     "Issuer's text, as SIX quotes it (2.0.0 C6):" passage in the note, with the quoted text in quotation marks
+     (SIX_DAY_NOT_ISSUER_QUOTED);
+   - a day whose source is any other six-group.com document needs a dated "Issuer's text, as SIX hosts it (2.0.0 C6):"
+     passage saying whose text it is (SIX_HOSTED_TEXT_NOT_NAMED);
+   - either marker in a note whose day is null or not sourced on six-group.com is an error
+     (ISSUER_TEXT_MARKER_WITHOUT_SIX_DAY), so the marker cannot outlive the source it explains.
+4. **What it changed in 2.0.0 C6.** Every day sourced on six-group.com was checked: CUC (amendment 178) paraphrases, so
+   the amendment no longer sources its day; the Gaceta Oficial's own copy of Decreto-Ley 37/2021 (No. 51 Extraordinaria,
+   21 June 2021, Artículo 2: from 1 July 2021 the peso convertible "deja de tener aceptación") was found and now does.
+   TMM (amendment 142) quotes the transition rules in quotation marks ("The outstanding banknotes and coins will cease to
+   be legal tender after 31 December 2009"), so it gets 2009-12-31 from the amendment. SLL's source is the issuer's
+   notice that SIX hosts. The records whose `legal_tender_end_source` is a SIX list or amendment with no day (USS, XFU,
+   XRE, CHC, ESB: `legal_tender_applicable` false) are unaffected: the rule is about days.
