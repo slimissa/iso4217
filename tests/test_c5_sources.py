@@ -212,10 +212,12 @@ README = (ROOT / "README.md").read_text(encoding="utf-8")
 class TestTheReadmeRecordsC5:
     def test_the_batch_is_named_with_what_it_sourced(self):
         assert ("Batch C5 (the twelve 1998-2018 redenominations: " + ", ".join(BATCH) + ") sourced RUR's day and rate") in README
-        assert "the other ten wait for a central bank or gazette text, and GHP for an owner decision" in README
+        # 2.0.0 C6: GHP's owner decision came (D2); the sentence says so.
+        assert "the other ten wait for a central bank or gazette text; GHP, which waited for an owner decision in C5" in README
 
     def test_the_stops_and_the_corrections_are_stated(self):
-        assert "CUC's day, from SIX amendment 178, waits for an owner decision" in README
+        # 2.0.0 C6: the decision came (D1); the sentence says what it changed.
+        assert "CUC's day, from SIX amendment 178, waited for an owner decision" in README
         assert "STD's note quotes the two texts of its central bank that give two last days (29 or 30 June 2018)" in README
         assert "BEC, BEL, LUC, LUL, ESA and ESB have no successor and no rate" in README
 

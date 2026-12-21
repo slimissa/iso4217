@@ -278,7 +278,9 @@ class TestTheDocsStateTheProgress:
         # 2.0.0 C4 (owner decision A): a code that was never notes or coins has a null day and a source; it is counted
         # apart, and the null days that wait for a source are the rest.
         na = sum(1 for r in list(WITHDRAWN.values()) + list(HISTORICAL.values()) if r["legal_tender_applicable"] is False)
-        assert f"{n - w_day - h_day - na} of the {n} are null and unsourced, each with `recheck_date` 2027-06-30" in README
+        # 2.0.0 C6 (decision D2): a renaming has no day either, but its source is set; it is not "unsourced".
+        renamed = sum(1 for r in list(WITHDRAWN.values()) + list(HISTORICAL.values()) if r.get("succession") == "renaming")
+        assert f"{n - w_day - h_day - na - renamed} of the {n} are null and unsourced, each with `recheck_date` 2027-06-30" in README
         assert f"Since 2.0.0 C4, {na} of the {n} are not applicable (`legal_tender_applicable` false" in README
         assert f"The minor unit is sourced on {mus} of the {n}." in README
         assert f"Set on {mus} of the {n} records" in README

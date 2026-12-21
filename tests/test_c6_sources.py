@@ -24,6 +24,7 @@ One section per patch:
   08  Batch C6, rates and successors: ZWL is followed by ZWG at SIX's factor 2498.7242 (amendment 177; unsourced, no
       Reserve Bank text read), not by USD; MGF's rate of 5 is sourced by Loi n° 94-004, Article 7, and its succession
       stays null (a change of unit fits neither renaming nor replacement). No minor unit of the batch was sourced.
+  09  The README records C6 and the two owner decisions C5 waited for; its succession counts are the registry's.
 """
 
 from __future__ import annotations
@@ -457,3 +458,34 @@ class TestBatchC6:
     def test_the_others_are_unchanged(self, code):
         r = WITHDRAWN[code]
         assert (r["conversion_rate_source"], r["succession"], r["legal_tender_end_source"]) == (None, None, None)
+
+
+# --- 09: the README records C6 ----------------------------------------------------------------------------------------------
+
+class TestTheReadmeRecordsC6:
+    README = (ROOT / "README.md").read_text(encoding="utf-8")
+
+    def test_the_decisions_and_the_batch_are_recorded(self):
+        assert "In C6 (owner decision D1, ADR 0018 amended 2026-12-21) a SIX amendment sources a day only where it quotes" \
+               in self.README
+        assert "Also in C6 (owner decision D2), `succession` records how a code ended: GHP and ZWN are renamings" in self.README
+        assert "Batch C6 (Zimbabwe and Angola: RHD, ZWC, ZWD, ZWN, ZWR, ZWL, AOK, AON, AOR) found no last day" in self.README
+        assert "waits for an owner decision" not in self.README
+
+    def test_the_succession_counts_are_the_registrys(self):
+        w = [r["succession"] for r in WITHDRAWN.values()]
+        assert (w.count("renaming"), w.count("replacement"), w.count(None)) == (2, 30, 97)
+        assert all(r["succession"] is None for r in HISTORICAL.values())
+        assert ('`succession` ("renaming" on 2 and "replacement" on 30 of the 129, null on the other 97; null on the 6 '
+                '`historical_non_iso` records)') in self.README
+
+    def test_the_replaced_by_claim_is_true(self):
+        nulls = sorted(c for c, r in WITHDRAWN.items() if r["replaced_by"] is None)
+        assert nulls == ["AYM", "BEC", "BEL", "ESA", "ESB", "LUC", "LUL"]
+        assert "null for AYM, which List Three gives none, and since 2.0.0 C5 for BEC, BEL, LUC, LUL, ESA and ESB" \
+            in self.README
+
+    def test_the_null_and_unsourced_count_is_the_registrys(self):
+        recs = list(WITHDRAWN.values()) + list(HISTORICAL.values())
+        n = sum(1 for r in recs if r["legal_tender_end"] is None and r["legal_tender_end_source"] is None)
+        assert n == 97 and f"records; {n} of the 135 are null and unsourced" in self.README

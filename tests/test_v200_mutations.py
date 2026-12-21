@@ -1192,8 +1192,9 @@ MUTANTS += [
     M("J17-adr-decision-p1-missing", "j07", "ADR 0018 does not record decision P1",
       [(ADR18, "## Amendment (2026-12-21): no successor before it existed", "## No successor before it existed")],
       C5_T, "decision_p1"),
-    M("J18-readme-stops-unsaid", "j07", "the README does not say CUC waits for an owner decision",
-      [("README.md", "CUC's day, from SIX amendment 178, waits for an owner decision", "CUC's day, from SIX amendment 178, stands")],
+    # 2.0.0 C6 re-anchored: the decision came (D1); the README says CUC waited for it.
+    M("J18-readme-stops-unsaid", "j07", "the README does not say CUC waited for an owner decision",
+      [("README.md", "CUC's day, from SIX amendment 178, waited for an owner decision", "CUC's day, from SIX amendment 178, stands")],
       C5_T, "stops_and"),
 ]
 
