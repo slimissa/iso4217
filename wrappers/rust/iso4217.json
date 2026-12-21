@@ -5276,8 +5276,8 @@
         "symbol": "RUR",
         "entity": "Russia",
         "legal_tender_applicable": true,
-        "legal_tender_end": null,
-        "legal_tender_end_source": null,
+        "legal_tender_end": "1998-12-31",
+        "legal_tender_end_source": "https://www.cbr.ru/Collection/Collection/File/7815/ar_1998.pdf",
         "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "2004-01", "from": "2004-01", "to": "2004-01", "list_published": "2026-01-01"},
         "iso_entries": [
@@ -5295,7 +5295,8 @@
         ],
         "replaced_by": "RUB",
         "conversion_rate": 1000,
-        "conversion_rate_source": null
+        "conversion_rate_source": null,
+        "note": "ISO List Three (SIX, published 2026-01-01) lists RUR for eleven entities; the RUSSIAN FEDERATION entry reads WthdrwlDt 2004-01, the other ten 1993-01 to 1995-05. Legal tender (2.0.0 C5): Bank of Russia, Annual Report 1998 (Годовой отчет 1998), section V.3 on the rouble's denomination, p. 132: the denomination \"предусматривала параллельное обращение на протяжении всего 1998 года денежных знаков старого и нового образцов\" (parallel circulation of the old and new notes and coins throughout 1998); p. 134: \"в связи с прекращением их обращения с 1 января 1999 года\" (their circulation ended from 1 January 1999). The last day, in the Russian Federation, is 31 December 1998. The report speaks of circulation (обращение), not of legal tender in those words. The other entities' last days are not sourced."
       },
       {
         "code": "BRB",

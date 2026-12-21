@@ -12,6 +12,11 @@ One section per patch:
       "Account B" and ESA's "Account A" go.
   03  STD keeps a null day (owner decision P3): NAP 20/2017, Article 4 ("A partir de 30 de Junho": last day 29 June)
       and the BCSTP's reform page ("até 30 de Junho": last day 30 June) are both quoted with their dates.
+  04  (empty: CUC. STOP. The brief's P4 says a SIX amendment may not source a legal-tender day; ADR 0018's decision
+      table says it may, "a SIX amendment that states a day", and names CUC's 2021-06-30 from amendment 178. SPEC.md.)
+  05  Batch C5, legal tender: RUR's last day, 31 December 1998, from the Bank of Russia's Annual Report 1998 (pp. 132,
+      134). RUR had no note; it is written from the texts quoted. The other eleven codes are unchanged (SPEC.md; GHP is
+      a STOP: it is the new cedi's first code, renamed GHS, not the old cedi).
 """
 
 from __future__ import annotations
@@ -123,3 +128,42 @@ class TestStdKeepsNull:
         note = WITHDRAWN["STD"]["note"]
         assert note.startswith("Revalued at 1000:1 into the Dobra (STN) on 2018-01-01.")
         assert '"entrarão em circulação no dia 1 de Janeiro de 2018"' in note
+
+
+# --- 05: batch C5, legal tender -------------------------------------------------------------------------------------------
+
+CBR_1998 = "https://www.cbr.ru/Collection/Collection/File/7815/ar_1998.pdf"
+BATCH = ("AFA", "BGL", "SRG", "RUR", "MGF", "GHP", "SDD", "VEB", "VEF", "TMM", "YUM", "CSD")
+
+
+class TestBatchC5LegalTender:
+    def test_rur_from_the_bank_of_russia(self):
+        r = WITHDRAWN["RUR"]
+        assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == ("1998-12-31", CBR_1998, RECHECK)
+        note = r["note"]
+        assert ('"предусматривала параллельное обращение на протяжении всего 1998 года денежных знаков старого и '
+                'нового образцов"') in note
+        assert '"в связи с прекращением их обращения с 1 января 1999 года"' in note
+        assert "The report speaks of circulation (обращение), not of legal tender in those words." in note
+
+    def test_rur_note_is_written_from_the_sources_only(self):
+        note = WITHDRAWN["RUR"]["note"]
+        assert note.startswith("ISO List Three (SIX, published 2026-01-01) lists RUR for eleven entities; the RUSSIAN "
+                               "FEDERATION entry reads WthdrwlDt 2004-01")
+        entries = WITHDRAWN["RUR"]["iso_entries"]
+        assert len(entries) == 11
+        assert {e["text"] for e in entries if e["entity"] == "RUSSIAN FEDERATION"} == {"2004-01"}
+        others = sorted(e["text"] for e in entries if e["entity"] != "RUSSIAN FEDERATION")
+        assert (others[0], others[-1]) == ("1993-01", "1995-05")
+
+    @pytest.mark.parametrize("code", [c for c in BATCH if c != "RUR"])
+    def test_the_other_eleven_keep_a_null_day(self, code):
+        r = WITHDRAWN[code]
+        assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == (None, None, RECHECK)
+
+    def test_the_list_three_months_were_checked(self):
+        months = {"AFA": "2003-01", "BGL": "2003-11", "SRG": "2003-12", "RUR": "2004-01", "MGF": "2004-12",
+                  "GHP": "2007-06", "SDD": "2007-07", "VEB": "2008-01", "VEF": "2018-08", "TMM": "2009-01",
+                  "YUM": "2003-07", "CSD": "2006-10"}
+        for code, month in months.items():
+            assert WITHDRAWN[code]["iso_withdrawn"]["text"] == month, code

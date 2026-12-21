@@ -71,6 +71,7 @@ SOURCED.update({
     "MZM": ("2012-12-31", "https://www.bancomoc.mz/media/uz3lu15c/aviso_3_ggbm_2006.pdf"),
     "ZMK": ("2013-06-30", "https://www.parliament.gov.zm/node/3128"),  # 2.0.0 C4 (P2): the National Assembly
     "AZM": ("2006-12-31", "https://e-qanun.az/framework/7363"),  # 2.0.0 C4 (P3): Presidential Decree No. 189
+    "RUR": ("1998-12-31", "https://www.cbr.ru/Collection/Collection/File/7815/ar_1998.pdf"),  # 2.0.0 C5: Bank of Russia
     "SLL": ("2023-12-31", "https://www.six-group.com/dam/download/banking-services/interbank-clearing/en/news/"
                           "public-notice-redenomination-leone.pdf"),  # 2.0.0 C4 (P1): the BSL notice
 })
