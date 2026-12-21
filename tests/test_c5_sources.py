@@ -17,6 +17,8 @@ One section per patch:
   05  Batch C5, legal tender: RUR's last day, 31 December 1998, from the Bank of Russia's Annual Report 1998 (pp. 132,
       134). RUR had no note; it is written from the texts quoted. The other eleven codes are unchanged (SPEC.md; GHP is
       a STOP: it is the new cedi's first code, renamed GHS, not the old cedi).
+  06  Batch C5, rates: RUR (the same report, p. 129) and VEB (a Comunicado of the Banco Central de Venezuela). No
+      minor unit of the batch was sourced.
 """
 
 from __future__ import annotations
@@ -167,3 +169,32 @@ class TestBatchC5LegalTender:
                   "YUM": "2003-07", "CSD": "2006-10"}
         for code, month in months.items():
             assert WITHDRAWN[code]["iso_withdrawn"]["text"] == month, code
+
+
+# --- 06: batch C5, rates and minor units ----------------------------------------------------------------------------------
+
+BCV = "https://bcv.org.ve/system/files/documentos/avisopibi080307.pdf"
+
+
+class TestBatchC5Rates:
+    def test_rur_rate_from_the_same_report(self):
+        r = WITHDRAWN["RUR"]
+        assert (r["conversion_rate"], r["conversion_rate_source"]) == (1000, CBR_1998)
+        assert ('Conversion rate (2.0.0 C5): the same report, p. 129: "Ранее обращавшиеся денежные знаки образца '
+                '1993—1995 годов подлежали замене на новые в соотношении 1000:1."') in r["note"]
+
+    def test_veb_rate_from_the_bcv(self):
+        r = WITHDRAWN["VEB"]
+        assert (r["conversion_rate"], r["conversion_rate_source"]) == (1000.0, BCV)
+        assert '"Así, por ejemplo, 1.000 bolívares actuales equivaldrán a un bolívar fuerte."' in r["note"]
+        assert r["legal_tender_end"] is None and r["recheck_date"] == RECHECK
+
+    def test_no_other_rate_or_minor_unit_of_the_batch_is_sourced(self):
+        for code in BATCH:
+            r = WITHDRAWN[code]
+            assert r["minor_units_source"] is None, code
+            if code not in ("RUR", "VEB"):
+                assert r["conversion_rate_source"] is None, code
+
+    def test_the_rate_sources_pass_the_validator(self):
+        assert validate.validate_conversion_rate_source(REGISTRY) == []

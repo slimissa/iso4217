@@ -267,7 +267,7 @@ RATE_SOURCES.update({
     "ANG": "https://www.caribbean-guilder.com/faq",  # "The exchange rate ... is 1:1."
 })
 # Filled by later patches of this session (batch 3, patch 08); listed here so this section stays exact.
-LATER = {"TRL", "MZM", "ZMK", "SLL", "AZM"}  # AZM: 2.0.0 C4 (P3)
+LATER = {"TRL", "MZM", "ZMK", "SLL", "AZM", "RUR", "VEB"}  # AZM: 2.0.0 C4 (P3); RUR, VEB: 2.0.0 C5 (B3)
 
 
 class TestTheQuotedRateSources:

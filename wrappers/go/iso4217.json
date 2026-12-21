@@ -5295,8 +5295,8 @@
         ],
         "replaced_by": "RUB",
         "conversion_rate": 1000,
-        "conversion_rate_source": null,
-        "note": "ISO List Three (SIX, published 2026-01-01) lists RUR for eleven entities; the RUSSIAN FEDERATION entry reads WthdrwlDt 2004-01, the other ten 1993-01 to 1995-05. Legal tender (2.0.0 C5): Bank of Russia, Annual Report 1998 (Годовой отчет 1998), section V.3 on the rouble's denomination, p. 132: the denomination \"предусматривала параллельное обращение на протяжении всего 1998 года денежных знаков старого и нового образцов\" (parallel circulation of the old and new notes and coins throughout 1998); p. 134: \"в связи с прекращением их обращения с 1 января 1999 года\" (their circulation ended from 1 January 1999). The last day, in the Russian Federation, is 31 December 1998. The report speaks of circulation (обращение), not of legal tender in those words. The other entities' last days are not sourced."
+        "conversion_rate_source": "https://www.cbr.ru/Collection/Collection/File/7815/ar_1998.pdf",
+        "note": "ISO List Three (SIX, published 2026-01-01) lists RUR for eleven entities; the RUSSIAN FEDERATION entry reads WthdrwlDt 2004-01, the other ten 1993-01 to 1995-05. Legal tender (2.0.0 C5): Bank of Russia, Annual Report 1998 (Годовой отчет 1998), section V.3 on the rouble's denomination, p. 132: the denomination \"предусматривала параллельное обращение на протяжении всего 1998 года денежных знаков старого и нового образцов\" (parallel circulation of the old and new notes and coins throughout 1998); p. 134: \"в связи с прекращением их обращения с 1 января 1999 года\" (their circulation ended from 1 January 1999). The last day, in the Russian Federation, is 31 December 1998. The report speaks of circulation (обращение), not of legal tender in those words. The other entities' last days are not sourced. Conversion rate (2.0.0 C5): the same report, p. 129: \"Ранее обращавшиеся денежные знаки образца 1993—1995 годов подлежали замене на новые в соотношении 1000:1.\" (the 1993-1995 notes and coins were to be exchanged for the new ones at 1000:1)."
       },
       {
         "code": "BRB",
@@ -7312,8 +7312,8 @@
         ],
         "replaced_by": "VEF",
         "conversion_rate": 1000.0,
-        "conversion_rate_source": null,
-        "note": "Revalued at 1000:1 into the Venezuelan Bolívar Fuerte (VEF) on 2008-01-01."
+        "conversion_rate_source": "https://bcv.org.ve/system/files/documentos/avisopibi080307.pdf",
+        "note": "Revalued at 1000:1 into the Venezuelan Bolívar Fuerte (VEF) on 2008-01-01. Conversion rate (2.0.0 C5): Banco Central de Venezuela, Comunicado on the reconversión monetaria (after the Ley de Reconversión Monetaria, published on 6 March 2007): \"Así, por ejemplo, 1.000 bolívares actuales equivaldrán a un bolívar fuerte.\""
       },
       {
         "code": "VEF",

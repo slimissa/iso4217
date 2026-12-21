@@ -267,7 +267,7 @@ PTE,620,Portuguese Escudo,0,$,Portugal,withdrawn,false,,,,2002-03,2002-03,2002-0
 RHD,716,Rhodesian Dollar,2,R$,Zimbabwe,withdrawn,false,,,,1978 to 1981,1978-01,1981-12,,,2027-06-30,1981-12,ZWD,,Rhodesian Dollar,,true
 ROK,642,Romanian Leu (old),0,ROL,Romania,withdrawn,false,,,,1989 to 1990,1989-01,1990-12,,,2027-06-30,1990-12,ROL,100.0,Leu A/52,,true
 ROL,642,Romanian Leu (old),2,ROL,Romania,withdrawn,false,,,,2005-06,2005-06,2005-06,,,2027-06-30,2005-06,RON,10000.0,Old Leu,,true
-RUR,810,Russian Ruble (old),2,RUR,Russia,withdrawn,false,,,,2004-01,2004-01,2004-01,1998-12-31,https://www.cbr.ru/Collection/Collection/File/7815/ar_1998.pdf,2027-06-30,2004-01,RUB,1000.0,Russian Ruble,,true
+RUR,810,Russian Ruble (old),2,RUR,Russia,withdrawn,false,,,,2004-01,2004-01,2004-01,1998-12-31,https://www.cbr.ru/Collection/Collection/File/7815/ar_1998.pdf,2027-06-30,2004-01,RUB,1000.0,Russian Ruble,https://www.cbr.ru/Collection/Collection/File/7815/ar_1998.pdf,true
 SDD,736,Sudanese Dinar,2,SDD,Sudan,withdrawn,false,,,,2007-07,2007-07,2007-07,,,2027-06-30,2007-07,SDG,100.0,Sudanese Dinar,,true
 SDP,736,Sudanese Pound (old),0,SDP,Sudan,withdrawn,false,,,,1998-06,1998-06,1998-06,,,2027-06-30,1998-06,SDD,10.0,Sudanese Pound,,true
 SIT,705,Slovenian Tolar,2,SIT,Slovenia,withdrawn,false,,,,2007-01,2007-01,2007-01,2007-01-14,https://www.ecb.europa.eu/euro/changeover/slovenia/html/index.en.html,,2007-01,EUR,239.64,Tolar,https://eur-lex.europa.eu/eli/reg/2006/1086/oj,true
@@ -286,7 +286,7 @@ UGW,800,"Ugandan Shilling (old, alternative)",0,UGW,Uganda,withdrawn,false,,,,19
 USS,998,US Dollar (same day),2,USS,United States,withdrawn,false,,,,2014-03,2014-03,2014-03,,https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf,2027-06-30,2014-03,USD,1.0,US Dollar (Same day),,false
 UYN,858,Uruguayan Peso (old),2,UYN,Uruguay,withdrawn,false,,,,1989-12,1989-12,1989-12,,,2027-06-30,1989-12,UYP,1000.0,Old Uruguay Peso,,true
 UYP,858,Uruguayan New Peso,0,UYP,Uruguay,withdrawn,false,,,,1993-03,1993-03,1993-03,,,2027-06-30,1993-03,UYU,1000.0,Uruguayan Peso,,true
-VEB,862,Venezuelan Bolívar (old),2,Bs,Venezuela,withdrawn,false,,,,2008-01,2008-01,2008-01,,,2027-06-30,2008-01,VEF,1000.0,Bolivar,,true
+VEB,862,Venezuelan Bolívar (old),2,Bs,Venezuela,withdrawn,false,,,,2008-01,2008-01,2008-01,,,2027-06-30,2008-01,VEF,1000.0,Bolivar,https://bcv.org.ve/system/files/documentos/avisopibi080307.pdf,true
 VEF,937,Venezuelan Bolívar Fuerte,2,Bs.F,Venezuela,withdrawn,false,,,,2018-08,2018-08,2018-08,,,2027-06-30,2018-08,VES,100000.0,Bolívar,,true
 VNC,704,Vietnamese Dong (old),0,₫,Vietnam,withdrawn,false,,,,1989-1990,1989-01,1990-12,,,2027-06-30,1990-12,VND,,Old Dong,,true
 XEU,954,European Currency Unit,0,ECU,European Union,withdrawn,false,,,,1999-01,1999-01,1999-01,,,2027-06-30,1999-01,EUR,,European Currency Unit (E.C.U),,true
