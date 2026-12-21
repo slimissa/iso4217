@@ -9,6 +9,9 @@ One section per patch:
       Extraordinaria, 21 June 2021, Artículo 2) does. SLL's notice is the issuer's text that SIX hosts.
   02  TMM: ISO 4217 amendment 142 quotes, in quotation marks, the transition rules of the Central Bank of Turkmenistan
       ("will cease to be legal tender after 31 December 2009"): legal_tender_end 2009-12-31, source the amendment.
+  03  Owner decision D2 (ADR 0018, amendment of 2026-12-21): `succession` on every withdrawn and historical_non_iso
+      record, "replacement", "renaming" or null; validate.py both ways; "replacement" only where the note quotes the
+      text that fixes the ratio (conversion_rate_source: 30 records), null elsewhere.
 """
 
 from __future__ import annotations
@@ -169,3 +172,85 @@ class TestTmmUnderTheSixRule:
         days = [r for r in WITHDRAWN.values() if r["legal_tender_end"] is not None]
         assert len(days) == 30 and f"sourced on {len(days)} of the 129 withdrawn records" in readme
         assert "since 2.0.0 C6 TMM, from ISO 4217 amendment 142" in readme
+
+
+# --- 03: succession, the field (owner decision D2) -----------------------------------------------------------------------
+
+SCHEMA = json.loads((ROOT / "schema.json").read_text(encoding="utf-8"))
+ALL = {**WITHDRAWN, **HISTORICAL}
+
+
+class TestSuccessionTheField:
+    @pytest.mark.parametrize("definition", ["withdrawnCurrency", "historicalNonIsoCurrency"])
+    def test_a_required_key_with_three_values(self, definition):
+        d = SCHEMA["definitions"][definition]
+        assert "succession" in d["required"]
+        assert d["properties"]["succession"]["oneOf"] == [{"type": "null"},
+                                                            {"type": "string", "enum": ["replacement", "renaming"]}]
+
+    def test_every_record_carries_it(self):
+        assert all("succession" in r for r in ALL.values()) and len(ALL) == 135
+
+    def test_it_follows_legal_tender_applicable_in_the_file(self):
+        import re
+        text = (ROOT / "iso4217.json").read_text(encoding="utf-8")
+        assert len(re.findall(r'"legal_tender_applicable": (?:true|false),\n +"succession": ', text)) == 135
+
+    def test_replacement_exactly_where_a_quoted_text_fixes_the_ratio(self):
+        replacement = {c for c, r in ALL.items() if r["succession"] == "replacement"}
+        assert replacement == {c for c, r in ALL.items() if r["conversion_rate_source"] is not None
+                               and r["succession"] != "renaming" and c != "MGF"}
+        assert len(replacement) == 30
+
+    def test_the_schema_refuses_a_value_outside_the_three(self):
+        import jsonschema
+        doc = copy.deepcopy(REGISTRY)
+        doc["currencies"]["withdrawn"][0]["succession"] = "merger"
+        assert list(jsonschema.Draft7Validator(SCHEMA).iter_errors(doc))
+
+
+class TestSuccessionValidatorBothWays:
+    def test_the_registry_passes(self):
+        assert validate.validate_succession(REGISTRY) == []
+
+    def test_a_value_outside_the_three(self):
+        assert _codes(_with("DEM", succession="merger"), validate.validate_succession) == ["SUCCESSION_INVALID"]
+
+    def test_replacement_needs_its_successor_and_the_quoted_ratio(self):
+        assert _codes(_with("DEM", replaced_by=None), validate.validate_succession) == ["REPLACEMENT_WITHOUT_SUCCESSOR"]
+        assert _codes(_with("GHC", succession="replacement"), validate.validate_succession) == ["REPLACEMENT_UNSOURCED"]
+
+    def test_renaming_needs_every_part(self):
+        reg = _with("GHC", succession="renaming")  # rate 10000, no rate source, no source, no passage
+        assert _codes(reg, validate.validate_succession) == ["RENAMING_NOT_QUOTED", "RENAMING_RATE_NOT_ONE",
+                                                              "RENAMING_RATE_UNSOURCED", "RENAMING_UNSOURCED"]
+        reg = _with("DEM", succession="renaming", conversion_rate=1, legal_tender_end_source="https://example.org/x",
+                    note="Renamed (2.0.0 C6): \"x\".")
+        assert _codes(reg, validate.validate_succession) == ["RENAMING_WITH_DAY"]
+        reg = _with("USS", succession="renaming", note=WITHDRAWN["USS"]["note"] + " Renamed (2.0.0 C6): \"x\".",
+                    conversion_rate_source="https://example.org/x")
+        assert "RENAMING_NOT_APPLICABLE" in _codes(reg, validate.validate_succession)
+        reg = _with("AYM", succession="renaming", conversion_rate=1, conversion_rate_source="https://example.org/x",
+                    legal_tender_end_source="https://example.org/x", note="Renamed (2.0.0 C6): \"x\".")
+        assert _codes(reg, validate.validate_succession) == ["RENAMING_WITHOUT_SUCCESSOR"]
+
+    def test_a_renamed_passage_needs_the_field(self):
+        reg = _with("GHC", note=WITHDRAWN["GHC"]["note"] + " Renamed (2.0.0 C6): \"x\".")
+        assert _codes(reg, validate.validate_succession) == ["RENAMED_PASSAGE_WITHOUT_RENAMING"]
+
+    def test_the_c4_source_without_a_day_error_has_exactly_this_exception(self):
+        reg = _with("GHC", legal_tender_end_source="https://example.org/x")
+        assert _codes(reg, validate.validate_legal_tender_applicable) == ["LEGAL_TENDER_SOURCE_WITHOUT_DAY"]
+        reg = _with("GHC", legal_tender_end_source="https://example.org/x", succession="renaming")
+        assert _codes(reg, validate.validate_legal_tender_applicable) == []
+
+    def test_the_main_validation_runs_the_check(self):
+        src = (ROOT / "tools" / "validate.py").read_text(encoding="utf-8")
+        assert "result.errors.extend(validate_succession(registry))" in src
+
+    def test_the_adr_records_decision_d2(self):
+        assert "## Amendment (2026-12-21): renamings, a field" in ADR
+        assert "\"replacement\" is never set by default" in ADR_FLAT
+        prov = (ROOT / "docs" / "PROVENANCE.md").read_text(encoding="utf-8")
+        assert "| `succession` | withdrawn, historical_non_iso | ADR 0018 (amendment of 2026-12-21" in prov
+        assert "- `succession` (since 2.0.0 C6)" in (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")

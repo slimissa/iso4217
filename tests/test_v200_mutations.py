@@ -103,9 +103,9 @@ ADR18 = "docs/decisions/withdrawal-dates.md"
 A178 = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl-currency-iso-amendment-178.pdf"
 # 2.0.0 C1 sourced FRF's and ATS's days (the French decrees, the Austrian Eurogesetz): the anchors are their new lines.
 FRF_SRC = "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000409970"
-FRF_LTE = ('        "entity": "France",\n        "legal_tender_applicable": true,\n        "legal_tender_end": "2002-02-17",\n        "legal_tender_end_source": "'
+FRF_LTE = ('        "entity": "France",\n        "legal_tender_applicable": true,\n        "succession": \"replacement\",\n        "legal_tender_end": "2002-02-17",\n        "legal_tender_end_source": "'
            + FRF_SRC + '",\n        "recheck_date": "2027-06-30",\n        "iso_withdrawn": {"text": "2002-03"')
-ATS_LTE = ('        "entity": "Austria",\n        "legal_tender_applicable": true,\n        "legal_tender_end": "2002-02-28",\n        "legal_tender_end_source": '
+ATS_LTE = ('        "entity": "Austria",\n        "legal_tender_applicable": true,\n        "succession": \"replacement\",\n        "legal_tender_end": "2002-02-28",\n        "legal_tender_end_source": '
            '"https://www.ris.bka.gv.at/Dokumente/BgblPdf/2000_72_1/2000_72_1.pdf",\n        "recheck_date": "2027-06-30",\n')
 RATE_NULL = '        "conversion_rate": {\n          "oneOf": [\n            {"type": "null"},\n'
 MKD_REUSED = '"code": "MKD",\n        "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:MKD",\n        "numeric_reused": false,'
@@ -299,7 +299,8 @@ MUTANTS = [
         '        "conversion_rate": 1.0,\n        "conversion_rate_source": null,\n        "note": "Suspended on 2009-04-12')],
       RATES_T, ""),
     M("B15-legal-tender-end-optional", "b08", "legal_tender_end is no longer a required key",
-      [(SCHEMA, '        "legal_tender_applicable",\n        "legal_tender_end",\n', '        "legal_tender_applicable",\n')],
+      [(SCHEMA, '        "legal_tender_applicable",\n        "succession",\n        "legal_tender_end",\n',
+        '        "legal_tender_applicable",\n        "succession",\n')],  # 2.0.0 C6 re-anchored (succession)
       SCHEMA_T, "TestTheNewFieldsAreRequired"),
     M("B16-enrich-recheck-off", "b11", "enrich_field.py --check stops re-deriving numeric_reused",
       [(ENRICH, '            if "numeric_reused" in e and e["numeric_reused"] != derive_numeric_reused(e, data)]',
@@ -660,7 +661,7 @@ A158 = "https://www.six-group.com/dam/download/financial-information/data-center
 XFU_MU = '        "iso_name": "UIC-Franc",\n        "minor_units": null,'
 IEP_SRC = "https://centralbank.ie/docs/default-source/consumer-hub-library/the-irish-pound-from-origins-to-emu.pdf?sfvrsn=2"
 DEM_SRC = "https://www.bundesbank.de/de/aufgaben/bargeld/haeufig-gestellte-fragen-faq-/haeufig-gestellte-fragen-zu-dm-muenzen"
-NLG_LTE = ('        "entity": "Netherlands",\n        "legal_tender_applicable": true,\n        "legal_tender_end": "2002-01-27",\n        "legal_tender_end_source": '
+NLG_LTE = ('        "entity": "Netherlands",\n        "legal_tender_applicable": true,\n        "succession": \"replacement\",\n        "legal_tender_end": "2002-01-27",\n        "legal_tender_end_source": '
            '"https://zoek.officielebekendmakingen.nl/stb-2001-652.pdf",\n        "recheck_date": null,')
 MCF_LTE = ('    "legal_tender_end": null,\n    "legal_tender_end_source": null,\n    "recheck_date": "2027-06-30",\n'
            '    "replaced_by": "EUR",\n    "conversion_rate": null,')  # 2.0.0 C2 (P2): MCF's rate is null
@@ -879,10 +880,8 @@ MUTANTS += [
 C3_T = "tests/test_c3_sources.py"
 LTE_T = "tests/test_legal_tender_end.py"
 WF = ".github/workflows/validate.yml"
-SCH_CRS_NULL = ('          "then": {"properties": {"conversion_rate_source": {"type": "null"}}}\n        },\n        {\n'
-                '          "if": {"properties": {"legal_tender_applicable": {"const": false}}, "required": ["legal_tender_applicable"]},\n'
-                '          "then": {"properties": {"legal_tender_end": {"type": "null"}, "legal_tender_end_source": {"type": "string"}}}\n'
-                '        }\n      ],\n      "properties": {\n        "code": {\n          "type": "string",')
+SCH_CRS_NULL = (  # 2.0.0 C6 re-anchored: the succession rules follow the never-cash rule
+    '          "then": {"properties": {"conversion_rate_source": {"type": "null"}}}\n        },\n        {\n          "if": {"properties": {"legal_tender_applicable": {"const": false}}, "required": ["legal_tender_applicable"]},\n          "then": {"properties": {"legal_tender_end": {"type": "null"}, "legal_tender_end_source": {"type": "string"}}}\n        },\n        {\n          "if": {"properties": {"succession": {"const": "renaming"}}, "required": ["succession"]},\n          "then": {"properties": {"replaced_by": {"type": "string"}, "conversion_rate": {"const": 1},\n                                  "conversion_rate_source": {"type": "string"}, "legal_tender_applicable": {"const": true},\n                                  "legal_tender_end": {"type": "null"}, "legal_tender_end_source": {"type": "string"}}}\n        },\n        {\n          "if": {"properties": {"succession": {"const": "replacement"}}, "required": ["succession"]},\n          "then": {"properties": {"replaced_by": {"type": "string"}, "conversion_rate_source": {"type": "string"}}}\n        }\n      ],\n      "properties": {\n        "code": {\n          "type": "string",')
 MUTANTS += [
     # h01: Rust pinned to 1.100.1, the version printed after each Rust step.
     M("H01-rust-stable-again", "h01", "validate-wrappers installs Rust `stable` again",
@@ -918,7 +917,7 @@ MUTANTS += [
       [(VAL, "    result.errors.extend(validate_conversion_rate_source(registry))\n", "")],
       C3_T, "TestTheRuleIsWrittenDownAndWired"),
     M("H09-schema-allows-a-source-without-a-rate", "h04", "the withdrawn schema lets a null rate carry a source",
-      [(SCHEMA, SCH_CRS_NULL, SCH_CRS_NULL.replace('{"type": "null"}}}', '{"type": ["null", "string"]}}}'))],
+      [(SCHEMA, SCH_CRS_NULL, SCH_CRS_NULL.replace('{"type": "null"}}}', '{"type": ["null", "string"]}}}', 1))],
       C3_T, "refused_by_the_schema"),
     M("H10-any-regulation-passes", "h04", "a EUR-Lex URL passes whatever regulation the note names",
       [(VAL, "                quoted = _names_regulation(note, *reg)\n", "                quoted = True\n")],
@@ -965,8 +964,8 @@ MUTANTS += [
       [(REG, '"legal_tender_end": "2013-06-30",', '"legal_tender_end": "2013-07-01",')],
       C3_T, "each_day_its_source"),
     M("H21-rol-guessed", "h07", "ROL gets a day and a source from a search snippet, with no document read",
-      [(REG, '"iso_name": "Old Leu",\n        "minor_units": 2,\n        "minor_units_source": null,\n        "symbol": "ROL",\n        "entity": "Romania",\n        "legal_tender_applicable": true,\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,',
-        '"iso_name": "Old Leu",\n        "minor_units": 2,\n        "minor_units_source": null,\n        "symbol": "ROL",\n        "entity": "Romania",\n        "legal_tender_applicable": true,\n        "legal_tender_end": "2006-12-31",\n        "legal_tender_end_source": "https://bnro.ro/apage.aspx?pid=2785",')],
+      [(REG, '"iso_name": "Old Leu",\n        "minor_units": 2,\n        "minor_units_source": null,\n        "symbol": "ROL",\n        "entity": "Romania",\n        "legal_tender_applicable": true,\n        "succession": null,\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,',
+        '"iso_name": "Old Leu",\n        "minor_units": 2,\n        "minor_units_source": null,\n        "symbol": "ROL",\n        "entity": "Romania",\n        "legal_tender_applicable": true,\n        "succession": null,\n        "legal_tender_end": "2006-12-31",\n        "legal_tender_end_source": "https://bnro.ro/apage.aspx?pid=2785",')],
       C3_T, "six_without_a_document"),
     # h08: batch 3's ratios.
     M("H22-mzm-ratio-off", "h08", "MZM's ratio is ten times Lei 7/2005's",
@@ -994,8 +993,8 @@ SLL_ACT = "https://bsl.gov.sl/Currency%20Redenominaation,%202022-1.pdf"
 ZM_MIRROR = "https://commons.laws.africa/akn/zm/act/2012/8/media/publication/zm-act-2012-8-publication-document.pdf"
 L3_URL = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-three.xml"
 A158_URL = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf"
-SCH_NEVER = ('"legal_tender_end_source": {"type": "string"}}}\n        }\n      ],\n      "properties": {\n        "code": {\n'
-             '          "type": "string",')
+SCH_NEVER = (  # 2.0.0 C6 re-anchored: the succession rules follow the never-cash rule
+    '"legal_tender_end_source": {"type": "string"}}}\n        },\n        {\n          "if": {"properties": {"succession": {"const": "renaming"}}, "required": ["succession"]},\n          "then": {"properties": {"replaced_by": {"type": "string"}, "conversion_rate": {"const": 1},\n                                  "conversion_rate_source": {"type": "string"}, "legal_tender_applicable": {"const": true},\n                                  "legal_tender_end": {"type": "null"}, "legal_tender_end_source": {"type": "string"}}}\n        },\n        {\n          "if": {"properties": {"succession": {"const": "replacement"}}, "required": ["succession"]},\n          "then": {"properties": {"replaced_by": {"type": "string"}, "conversion_rate_source": {"type": "string"}}}\n        }\n      ],\n      "properties": {\n        "code": {\n          "type": "string",')
 MUTANTS += [
     # i01: SLL from the Bank of Sierra Leone's notice.
     M("I01-sll-act-again", "i01", "SLL's legal_tender_end_source is a URL other than the notice's",
@@ -1033,11 +1032,11 @@ MUTANTS += [
       C4_T, "trl_keeps"),
     # i06: the field in the schema and the validator, both ways.
     M("I09-schema-never-without-a-source", "i06", "the withdrawn schema lets a never-cash record have no source",
-      [(SCHEMA, SCH_NEVER, SCH_NEVER.replace('{"type": "string"}}}', '{"type": ["null", "string"]}}}'))],
+      [(SCHEMA, SCH_NEVER, SCH_NEVER.replace('{"type": "string"}}}', '{"type": ["null", "string"]}}}', 1))],
       C4_T, "false_means_no_day_and_a_source"),
     M("I10-historical-schema-optional", "i06", "historical_non_iso no longer requires legal_tender_applicable",
-      [(SCHEMA, '"legal_tender_applicable", "legal_tender_end", "legal_tender_end_source", "recheck_date", "replaced_by",',
-        '"legal_tender_end", "legal_tender_end_source", "recheck_date", "replaced_by",')],
+      [(SCHEMA, '"legal_tender_applicable", "succession", "legal_tender_end", "legal_tender_end_source", "recheck_date", "replaced_by",',
+        '"succession", "legal_tender_end", "legal_tender_end_source", "recheck_date", "replaced_by",')],  # 2.0.0 C6
       C4_T, "a_required_boolean"),
     M("I11-validator-lets-a-day-through", "i06", "validate.py lets a never-cash record keep a day",
       [(VAL, '            if applicable is False:\n                if day is not None:\n',
@@ -1048,7 +1047,7 @@ MUTANTS += [
         "                if False:")],
       C4_T, "dated_passage"),
     M("I13-validator-one-way-only", "i06", "validate.py lets a cash record carry a source with no day",
-      [(VAL, "            elif applicable is True and day is None and src is not None:",
+      [(VAL, '            elif applicable is True and day is None and src is not None and rec.get("succession") != "renaming":',
         "            elif False:")],
       C4_T, "source_without_a_day"),
     M("I14-validator-unwired", "i06", "validate() never calls validate_legal_tender_applicable",
@@ -1100,8 +1099,8 @@ MUTANTS += [
         ' ISO List Three (SIX, published 2026-01-01) names it \\"WIR Franc')],
       "python3 tools/validate.py", kind="shell"),
     M("I28-esa-made-never-cash-unread", "i08", "ESA is made never-cash from a guess, a seventh record",
-      [(REG, '"entity": "Spain",\n        "legal_tender_applicable": true,\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,',
-        f'"entity": "Spain",\n        "legal_tender_applicable": false,\n        "legal_tender_end": null,\n        "legal_tender_end_source": "{L3_URL}",')],
+      [(REG, '"entity": "Spain",\n        "legal_tender_applicable": true,\n        "succession": null,\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,',
+        f'"entity": "Spain",\n        "legal_tender_applicable": false,\n        "succession": null,\n        "legal_tender_end": null,\n        "legal_tender_end_source": "{L3_URL}",')],
       C4_T, "six_and_only_the_six"),
     M("I29-xfu-recheck-kept", "i08", "XFU keeps a recheck date though every source is set",
       [(REG, f'"legal_tender_end_source": "{L3_URL}",\n        "recheck_date": null,',
@@ -1150,8 +1149,8 @@ MUTANTS += [
       C5_T, "esa_says"),
     # j03: STD keeps null with both texts quoted.
     M("J07-std-gets-a-day", "j03", "STD gets 30 June 2018 although its two texts disagree",
-      [(REG, '"entity": "São Tomé and Príncipe",\n        "legal_tender_applicable": true,\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,',
-        '"entity": "São Tomé and Príncipe",\n        "legal_tender_applicable": true,\n        "legal_tender_end": "2018-06-30",\n        "legal_tender_end_source": "https://www.bcstp.st/Reforma_Monetaria",')],
+      [(REG, '"entity": "São Tomé and Príncipe",\n        "legal_tender_applicable": true,\n        "succession": null,\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,',
+        '"entity": "São Tomé and Príncipe",\n        "legal_tender_applicable": true,\n        "succession": null,\n        "legal_tender_end": "2018-06-30",\n        "legal_tender_end_source": "https://www.bcstp.st/Reforma_Monetaria",')],
       C5_T, "StdKeepsNull"),
     M("J08-std-faq-unquoted", "j03", "STD's note drops the date from the reform page's answer",
       [(REG, 'aceites como meio de pagamento até 30 de Junho de 2018.', 'aceites como meio de pagamento.')],
@@ -1171,8 +1170,8 @@ MUTANTS += [
     # 2.0.0 C6 re-anchored: owner decision D1 lets amendment 142 source TMM's day (it quotes the issuer); the mutant
     # takes the day away again.
     M("J12-tmm-day-from-six", "j05", "TMM loses amendment 142's day, which decision D1 allows",
-      [(REG, '"entity": "Turkmenistan",\n        "legal_tender_applicable": true,\n        "legal_tender_end": "2009-12-31",\n        "legal_tender_end_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_142.pdf",',
-        '"entity": "Turkmenistan",\n        "legal_tender_applicable": true,\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,')],
+      [(REG, '"entity": "Turkmenistan",\n        "legal_tender_applicable": true,\n        "succession": null,\n        "legal_tender_end": "2009-12-31",\n        "legal_tender_end_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_142.pdf",',
+        '"entity": "Turkmenistan",\n        "legal_tender_applicable": true,\n        "succession": null,\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,')],
       LTE_T, "sourced_day"),
     # j06: batch C5, rates.
     M("J13-veb-rate-unquoted", "j06", "VEB's rate source has no quoting passage",

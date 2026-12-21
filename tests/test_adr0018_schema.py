@@ -173,7 +173,8 @@ class TestHistoricalNonIso:
             "minor_units_source": None, "symbol": "$",
             "entity": "Mexico", "synthetic": True, "iso_equivalent": "MXP",
             "origin": {"text": "synthetic identifier (ADR 0001)", "source": "https://example.org/adr-0001"},
-            "legal_tender_applicable": True, "legal_tender_end": None, "legal_tender_end_source": None, "recheck_date": "2027-06-30",
+            "legal_tender_applicable": True, "succession": None,  # 2.0.0 C6: required
+            "legal_tender_end": None, "legal_tender_end_source": None, "recheck_date": "2027-06-30",
             "replaced_by": "MXN", "conversion_rate": 1000, "conversion_rate_source": None,  # 2.0.0 C3: required
             "code_lifetime": {"from": None, "to": "1993-01-01"}}
 

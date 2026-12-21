@@ -763,7 +763,8 @@ def validate_legal_tender_applicable(registry: Dict) -> List[ValidationError]:
         dated "Not legal tender (2.0.0 C4):" passage (LEGAL_TENDER_NOT_APPLICABLE_NOT_QUOTED). Its source is then set,
         so validate_recheck_date counts legal tender as sourced; the record's other source fields count as before.
       - legal_tender_applicable true: a source with no day is "not applicable" written the wrong way
-        (LEGAL_TENDER_SOURCE_WITHOUT_DAY); otherwise the C2/C3 rules are unchanged.
+        (LEGAL_TENDER_SOURCE_WITHOUT_DAY); otherwise the C2/C3 rules are unchanged. 2.0.0 C6 (decision D2): the one
+        exception is succession "renaming", whose source is the text that shows the renaming (validate_succession).
     """
     errors: List[ValidationError] = []
     sections = (("currencies.withdrawn", registry.get("currencies", {}).get("withdrawn", [])),
@@ -792,7 +793,7 @@ def validate_legal_tender_applicable(registry: Dict) -> List[ValidationError]:
                     err("LEGAL_TENDER_NOT_APPLICABLE_NOT_QUOTED",
                         "legal_tender_applicable is false but the note has no dated \"Not legal tender (2.0.0 C4):\" "
                         "passage quoting that text")
-            elif applicable is True and day is None and src is not None:
+            elif applicable is True and day is None and src is not None and rec.get("succession") != "renaming":
                 err("LEGAL_TENDER_SOURCE_WITHOUT_DAY",
                     f"legal_tender_end is null but legal_tender_end_source is {src}; null means not sourced yet, so its "
                     f"source is null too (a code that was never cash is legal_tender_applicable false)")
@@ -846,6 +847,71 @@ def validate_six_legal_tender_day(registry: Dict) -> List[ValidationError]:
                 err("ISSUER_TEXT_MARKER_WITHOUT_SIX_DAY",
                     "the note has an \"Issuer's text, as SIX ...\" passage but the record's day is null or not "
                     "sourced on six-group.com")
+    return errors
+
+
+_RENAMED_PASSAGE = re.compile(r"Renamed \(2\.0\.0 C\d+\): ")
+SUCCESSION_VALUES = (None, "replacement", "renaming")
+
+
+def validate_succession(registry: Dict) -> List[ValidationError]:
+    """
+    2.0.0 C6 (owner decision D2, ADR 0018 amendment of 2026-12-21). On withdrawn and historical_non_iso records,
+    `succession` is "replacement", "renaming" or null (SUCCESSION_INVALID):
+      - "renaming" (the same currency under a new code, no exchange of notes and coins): replaced_by set
+        (RENAMING_WITHOUT_SUCCESSOR), conversion_rate 1 (RENAMING_RATE_NOT_ONE) with a conversion_rate_source
+        (RENAMING_RATE_UNSOURCED), legal_tender_end null (RENAMING_WITH_DAY), legal_tender_end_source set to the text
+        that shows the renaming (RENAMING_UNSOURCED), quoted in the note under a dated "Renamed (2.0.0 C6):" passage
+        (RENAMING_NOT_QUOTED); and legal_tender_applicable true (RENAMING_NOT_APPLICABLE: a funds code that was renamed
+        needs a rule first). validate_legal_tender_applicable lets a renaming carry a source without a day, and
+        validate_recheck_date counts its legal tender as sourced.
+      - the other way: a "Renamed (" passage on a record that is not "renaming" (RENAMED_PASSAGE_WITHOUT_RENAMING).
+      - "replacement" (new notes and coins exchanged for the old ones): replaced_by set
+        (REPLACEMENT_WITHOUT_SUCCESSOR) and a conversion_rate_source, the quoted text that fixes the ratio
+        (REPLACEMENT_UNSOURCED). Null is the default: "not established".
+    """
+    errors: List[ValidationError] = []
+    sections = (("currencies.withdrawn", registry.get("currencies", {}).get("withdrawn", [])),
+                ("historical_non_iso", registry.get("historical_non_iso", [])))
+    for section, records in sections:
+        for i, rec in enumerate(records):
+            if not isinstance(rec, dict) or "succession" not in rec:
+                continue
+            code = rec.get("code", f"[index {i}]")
+            field = f"{section}[{i}] ({code}).succession"
+            kind = rec.get("succession")
+            note = rec.get("note") or ""
+            def err(c: str, msg: str) -> None:
+                errors.append(ValidationError(severity="error", category="integrity", field=field, code=c,
+                                              message=f"{code}: {msg} (ADR 0018, amendment of 2026-12-21, decision D2)."))
+            if kind not in SUCCESSION_VALUES:
+                err("SUCCESSION_INVALID", f"succession is {kind!r}; it is \"replacement\", \"renaming\" or null")
+                continue
+            if kind == "renaming":
+                if rec.get("replaced_by") is None:
+                    err("RENAMING_WITHOUT_SUCCESSOR", "a renaming names the new code in replaced_by")
+                rate = rec.get("conversion_rate")
+                if isinstance(rate, bool) or rate != 1:
+                    err("RENAMING_RATE_NOT_ONE", f"a renaming has conversion_rate 1, not {rate!r}")
+                if rec.get("conversion_rate_source") is None:
+                    err("RENAMING_RATE_UNSOURCED", "a renaming's rate of 1 needs its conversion_rate_source")
+                if rec.get("legal_tender_end") is not None:
+                    err("RENAMING_WITH_DAY", f"a renaming has no last legal-tender day, not {rec.get('legal_tender_end')}")
+                if rec.get("legal_tender_end_source") is None:
+                    err("RENAMING_UNSOURCED", "legal_tender_end_source must be the text that shows the renaming")
+                if not _RENAMED_PASSAGE.search(note):
+                    err("RENAMING_NOT_QUOTED", "the note has no dated \"Renamed (2.0.0 C6):\" passage quoting that text")
+                if rec.get("legal_tender_applicable") is False:
+                    err("RENAMING_NOT_APPLICABLE", "a renamed code that was never notes or coins needs a rule first")
+            elif _RENAMED_PASSAGE.search(note):
+                err("RENAMED_PASSAGE_WITHOUT_RENAMING",
+                    f"the note has a \"Renamed (\" passage but succession is {kind!r}")
+            if kind == "replacement":
+                if rec.get("replaced_by") is None:
+                    err("REPLACEMENT_WITHOUT_SUCCESSOR", "a replacement names its successor in replaced_by")
+                if rec.get("conversion_rate_source") is None:
+                    err("REPLACEMENT_UNSOURCED", "\"replacement\" is set only where the note quotes the text that fixes "
+                        "the ratio (conversion_rate_source); not established is null")
     return errors
 
 
@@ -1841,6 +1907,7 @@ def validate(registry_path: Path, schema_path: Optional[Path] = None, allow_part
     result.errors.extend(validate_conversion_rate_source(registry))
     result.errors.extend(validate_legal_tender_applicable(registry))
     result.errors.extend(validate_six_legal_tender_day(registry))
+    result.errors.extend(validate_succession(registry))
 
     # 7. Statistical checks
     stat_errors, stats = validate_statistics(registry, allow_partial=allow_partial)

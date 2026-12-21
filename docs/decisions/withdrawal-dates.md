@@ -302,3 +302,35 @@ corrected in place, with its old wording quoted.
    be legal tender after 31 December 2009"), so it gets 2009-12-31 from the amendment. SLL's source is the issuer's
    notice that SIX hosts. The records whose `legal_tender_end_source` is a SIX list or amendment with no day (USS, XFU,
    XRE, CHC, ESB: `legal_tender_applicable` false) are unaffected: the rule is about days.
+
+## Amendment (2026-12-21): renamings, a field
+
+**Status:** decided by the owner on 2026-12-21 (decision D2); written in 2.0.0, session C6. It adds a field and changes
+point 2 of the amendment of 2026-12-15 ("codes that were never notes or coins") in one place: "a
+`legal_tender_end_source` with no day is an error" now has one exception, a renaming.
+
+1. **The field.** Every withdrawn and `historical_non_iso` record carries `succession`, a required key whose value is
+   `"replacement"`, `"renaming"` or null. What a value means lives in this field, not in a sentence of the note.
+2. **`"renaming"`**: the same currency under a new code, with no exchange of notes and coins (the old notes carried on
+   under the new code, or the old code never had notes of its own). Then `replaced_by` names the new code;
+   `conversion_rate` is 1 with its `conversion_rate_source`; `legal_tender_end` is null, because the notes did not stop
+   being legal tender; `legal_tender_end_source` is the text that shows the renaming (tiers 1 to 4; SIX may show a code
+   change), quoted in the note under a dated "Renamed (2.0.0 C6):" passage. The record counts as sourced for legal tender
+   in the `recheck_date` rule. A renaming of a code that was never notes or coins (`legal_tender_applicable` false) is
+   refused until a rule for it is written.
+3. **`"replacement"`**: new notes and coins exchanged for the old ones. Set only where the note already quotes a text
+   that fixes the ratio between the old currency and its successor: the record's `conversion_rate_source` (C1 to C5:
+   the 21 euro predecessors, CUC, ANG, TRL, MZM, ZMK, SLL, AZM, RUR, VEB). An exchange that no quoted text shows, or a
+   text with no ratio, leaves null until its rate is sourced.
+4. **null**: not established. Every other record. "replacement" is never set by default: that would be a claim with no
+   source.
+5. **Both ways** (`tools/validate.py`, `validate_succession`): "renaming" with a missing successor, a rate other than 1,
+   no rate source, a day, no source, no "Renamed (2.0.0 C6):" passage, or `legal_tender_applicable` false is an error; a
+   "Renamed (" passage on a record that is not a renaming is an error; "replacement" without `replaced_by` or without
+   `conversion_rate_source` is an error. `validate_legal_tender_applicable` lets exactly "renaming" carry a
+   `legal_tender_end_source` with no day.
+6. **Exports and wrappers.** The field is appended after `legal_tender_applicable` in every export (SQL 20 columns, CSV
+   and Parquet 24), and all four wrappers expose it as a nullable string (Python `Optional[str]`, JavaScript
+   `string | null`, Go `*string`, Rust `Option<String>`): the record types are shared with active records, which have no
+   such field. The exports write it null on active rows. This records the column; it does not accept the Proposed
+   "Exports" amendment above.
