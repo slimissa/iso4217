@@ -243,12 +243,13 @@ class TestTheExportsCarryTheApplicable:
                             ("iso4217.tsv", "\t")):
             with open(ROOT / name, encoding="utf-8-sig", newline="") as f:
                 header = next(csv.reader(f, delimiter=delim))
-            assert header[-2:] == ["conversion_rate_source", "legal_tender_applicable"], name
+            # 2.0.0 C6 appends succession after it; the pair stays together and in order.
+            assert header[-3:-1] == ["conversion_rate_source", "legal_tender_applicable"], name
         schema = pq.read_schema(ROOT / "iso4217.parquet")
-        assert schema.names[-1] == "legal_tender_applicable" and schema.field("legal_tender_applicable").type == pa.bool_()
+        assert schema.names[-2] == "legal_tender_applicable" and schema.field("legal_tender_applicable").type == pa.bool_()
         for name in ("iso4217.sql", "iso4217.postgresql.sql", "iso4217.mysql.sql", "iso4217.sqlite.sql"):
             sql = (ROOT / name).read_text(encoding="utf-8")
-            assert "conversion_rate_source, legal_tender_applicable) VALUES" in sql, name
+            assert "conversion_rate_source, legal_tender_applicable, succession) VALUES" in sql, name
             assert ("INTEGER  NULL CHECK (legal_tender_applicable IN (0, 1))" if "sqlite" in name else
                     "legal_tender_applicable  BOOLEAN") in sql, name
 
@@ -269,7 +270,9 @@ class TestTheExportsCarryTheApplicable:
         sql = (ROOT / "iso4217.postgresql.sql").read_text(encoding="utf-8")
         for code, rec in WITHDRAWN.items():
             line = next(l for l in sql.splitlines() if l.startswith("INSERT") and f"VALUES ('{code}'," in l)
-            assert line.endswith(", TRUE);" if rec["legal_tender_applicable"] else ", FALSE);"), code
+            # 2.0.0 C6: succession follows, a quoted string or NULL.
+            tail = "NULL" if rec["succession"] is None else f"'{rec['succession']}'"
+            assert line.endswith((", TRUE, " if rec["legal_tender_applicable"] else ", FALSE, ") + tail + ");"), code
 
     def test_an_exporter_refuses_a_day_on_a_never_record(self, tmp_path):
         import subprocess
@@ -293,7 +296,9 @@ class TestTheExportsCarryTheApplicable:
         assert "pub legal_tender_applicable: Option<bool>," in rs
         assert "get legalTenderApplicable()" in (ROOT / "wrappers" / "javascript" / "index.js").read_text(encoding="utf-8")
         assert "def legal_tender_applicable(self)" in (ROOT / "wrappers" / "python" / "iso4217.py").read_text(encoding="utf-8")
-        assert '"legal_tender_applicable",\n)' in (ROOT / "wrappers" / "python" / "iso4217_cli.py").read_text(encoding="utf-8")
+        cli = (ROOT / "wrappers" / "python" / "iso4217_cli.py").read_text(encoding="utf-8")
+        # 2.0.0 C6: succession follows it in the CLI's lookup fields.
+        assert '    "legal_tender_applicable",\n' in cli and '    "succession",\n)' in cli
 
 
 # --- 08: the codes that were never notes or coins (R3) -------------------------------------------------------------------

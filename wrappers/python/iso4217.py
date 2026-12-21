@@ -53,7 +53,7 @@ MAX_MINOR_UNITS = 36
 _STRING_FIELDS = ("numeric", "symbol", "entity", "central_bank", "pegged_to", "peg_type", "pegged_since", "note",
                   "replaced_by", "type", "peg_mechanism", "classification", "source_url",
                   "legal_tender_end", "legal_tender_end_source", "recheck_date", "iso_equivalent",
-                  "conversion_rate_source")
+                  "conversion_rate_source", "succession")
 _NUMBER_FIELDS = ("peg_rate", "peg_band_pct", "conversion_rate")
 _INTEGER_FIELDS = ("market_cap_rank",)
 _BOOLEAN_FIELDS = ("is_independent", "numeric_reused", "synthetic", "legal_tender_applicable")
@@ -518,6 +518,16 @@ class Currency:
         what the code is. None on active and non-ISO entries, which have no such field.
         """
         return self._data.get("legal_tender_applicable")
+
+    @property
+    def succession(self) -> Optional[str]:
+        """
+        Withdrawn and historical_non_iso only (2.0.0 C6, ADR 0018): "renaming" (the same currency under a new code, no
+        exchange of notes and coins: legal_tender_end is None because the notes did not stop being legal tender, and
+        conversion_rate is 1), "replacement" (new notes and coins exchanged; the note quotes the text that fixes the
+        ratio), or None: not established, and on active and non-ISO entries, which have no such field.
+        """
+        return self._data.get("succession")
 
     # -- ADR 0018 properties (v2.0.0) ---------------------------------------
 

@@ -45,7 +45,9 @@ replaced_by, conversion_rate; then (v2.0.0 B) iso_name, ISO's name (List
 One's / List Three's CcyNm), NULL on historical_non_iso rows; then (2.0.0 C3)
 conversion_rate_source, the URL of the text that fixes the rate, NULL where none;
 then (2.0.0 C4) legal_tender_applicable, a boolean (TRUE/FALSE; SQLite's STRICT
-table stores 1/0), FALSE for a code that was never notes or coins, NULL on active rows.
+table stores 1/0), FALSE for a code that was never notes or coins, NULL on active rows;
+then (2.0.0 C6) succession, 'replacement' or 'renaming', NULL where not established
+and on active rows.
 
 The PostgreSQL, MySQL and SQLite files wrap the INSERTs in one transaction.
 tools/check_sql_dialects.py loads them into real databases.
@@ -132,12 +134,13 @@ TABLE_NAME: str = "currencies"
 
 # Columns of every INSERT, in table order: the seven v1.9 columns, then ADR 0018's nine (v2.0.0; 2.0.0 removed withdrawn_date), then iso_name (v2.0.0
 # B, last so no earlier column moves), then conversion_rate_source (2.0.0 C3, ADR 0018 amendment of 2026-12-15, after
-# iso_name for the same reason), then legal_tender_applicable (2.0.0 C4, decision A, appended likewise).
+# iso_name for the same reason), then legal_tender_applicable (2.0.0 C4, decision A, appended likewise), then
+# succession (2.0.0 C6, decision D2, appended likewise).
 INSERT_COLUMNS: tuple[str, ...] = (
     "code", "numeric_code", "name", "minor_units", "symbol", "entity", "status",
     "iso_withdrawn_text", "iso_withdrawn_from", "iso_withdrawn_to", "legal_tender_end", "legal_tender_end_source",
     "recheck_date", "code_lifetime_to", "replaced_by", "conversion_rate", "iso_name", "conversion_rate_source",
-    "legal_tender_applicable",
+    "legal_tender_applicable", "succession",
 )
 INDEX_NAME: str = "idx_currencies_status"
 
@@ -177,6 +180,8 @@ class CurrencyRow:
     conversion_rate_source: Optional[str] = None
     # 2.0.0 C4: False for a code that was never notes or coins; NULL on active rows.
     legal_tender_applicable: Optional[bool] = None
+    # 2.0.0 C6: "replacement" or "renaming"; NULL where not established and on active rows.
+    succession: Optional[str] = None
 
 
 @dataclass
@@ -283,6 +288,19 @@ def _legal_tender_applicable(entry: dict, status: str, code: str) -> Optional[bo
         _fatal(f"Invalid 'legal_tender_applicable' for {code}: {value!r}")
     if value is False and entry.get("legal_tender_end") is not None:
         _fatal(f"{code} is not applicable for legal tender but has a legal_tender_end (ADR 0018, decision A)")
+    return value
+
+
+def _succession(entry: dict, status: str, code: str) -> Optional[str]:
+    """2.0.0 C6 (ADR 0018, amendment of 2026-12-21, decision D2): "replacement", "renaming" or None, appended after
+    legal_tender_applicable so no earlier column moves. None on active rows, which have no such field."""
+    if status == "active":
+        return None
+    value = entry.get("succession")
+    if value not in (None, "replacement", "renaming"):
+        _fatal(f"Invalid 'succession' for {code}: {value!r}")
+    if value == "renaming" and entry.get("legal_tender_end") is not None:
+        _fatal(f"{code} is a renaming but has a legal_tender_end (ADR 0018, decision D2)")
     return value
 
 
@@ -454,6 +472,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
         iso_name=_iso_name(entry, status, code),
         conversion_rate_source=_conversion_rate_source(entry, status, code),
         legal_tender_applicable=_legal_tender_applicable(entry, status, code),
+        succession=_succession(entry, status, code),
     )
 
 
@@ -514,7 +533,8 @@ def _row_to_insert(row: CurrencyRow, dialect: str = "standard") -> str:
 
     extra = [text(getattr(row, c)) for c in ADR0018_COLUMNS[:-1]] + [number(row.conversion_rate), text(row.iso_name),
                                                                     text(row.conversion_rate_source),
-                                                                    boolean(row.legal_tender_applicable)]
+                                                                    boolean(row.legal_tender_applicable),
+                                                                    text(row.succession)]
     return (
         f"INSERT INTO {TABLE_NAME} "
         f"({', '.join(INSERT_COLUMNS)}) "
@@ -637,6 +657,7 @@ def render_ansi(registry: Registry) -> str:
         "  iso_name                 VARCHAR(200)      NULL,",
         "  conversion_rate_source   VARCHAR(500)      NULL,",
         "  legal_tender_applicable  BOOLEAN           NULL,",
+        "  succession               VARCHAR(20)       NULL,",
         "  PRIMARY KEY (code),",
         "  CONSTRAINT chk_currencies_code_length CHECK (LENGTH(code) BETWEEN 3 AND 7),",
         "  CONSTRAINT chk_currencies_minor_units CHECK (minor_units BETWEEN 0 AND 18),",
@@ -687,6 +708,7 @@ def render_postgresql(registry: Registry) -> str:
         "  iso_name                 VARCHAR(200)      NULL,",
         "  conversion_rate_source   VARCHAR(500)      NULL,",
         "  legal_tender_applicable  BOOLEAN           NULL,",
+        "  succession               VARCHAR(20)       NULL,",
         "  PRIMARY KEY (code),",
         "  CONSTRAINT chk_currencies_code_length CHECK (LENGTH(code) BETWEEN 3 AND 7),",
         "  CONSTRAINT chk_currencies_minor_units CHECK (minor_units BETWEEN 0 AND 18),",
@@ -738,6 +760,7 @@ def render_mysql(registry: Registry) -> str:
         "  iso_name                 VARCHAR(200)  NULL,",
         "  conversion_rate_source   VARCHAR(500)  NULL,",
         "  legal_tender_applicable  BOOLEAN       NULL,",
+        "  succession               VARCHAR(20)   NULL,",
         "  PRIMARY KEY (code),",
         "  CONSTRAINT chk_currencies_code_length CHECK (LENGTH(code) BETWEEN 3 AND 7),",
         "  CONSTRAINT chk_currencies_minor_units CHECK (minor_units BETWEEN 0 AND 18),",
@@ -786,6 +809,7 @@ def render_sqlite(registry: Registry) -> str:
         "  iso_name                 TEXT  NULL,",
         "  conversion_rate_source   TEXT  NULL,",
         "  legal_tender_applicable  INTEGER  NULL CHECK (legal_tender_applicable IN (0, 1)),",
+        "  succession               TEXT  NULL CHECK (succession IN ('replacement', 'renaming')),",
         "  PRIMARY KEY (code),",
         "  CONSTRAINT chk_currencies_code_length CHECK (LENGTH(code) BETWEEN 3 AND 7),",
         "  CONSTRAINT chk_currencies_minor_units CHECK (minor_units BETWEEN 0 AND 18),",

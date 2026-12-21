@@ -12,6 +12,8 @@ One section per patch:
   03  Owner decision D2 (ADR 0018, amendment of 2026-12-21): `succession` on every withdrawn and historical_non_iso
       record, "replacement", "renaming" or null; validate.py both ways; "replacement" only where the note quotes the
       text that fixes the ratio (conversion_rate_source: 30 records), null elsewhere.
+  04  succession in the four wrappers (a nullable string), the fixture, the CLI and every export, appended after
+      legal_tender_applicable (SQL 20 columns, CSV and Parquet 24); null on active rows.
 """
 
 from __future__ import annotations
@@ -254,3 +256,72 @@ class TestSuccessionValidatorBothWays:
         prov = (ROOT / "docs" / "PROVENANCE.md").read_text(encoding="utf-8")
         assert "| `succession` | withdrawn, historical_non_iso | ADR 0018 (amendment of 2026-12-21" in prov
         assert "- `succession` (since 2.0.0 C6)" in (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
+
+
+# --- 04: succession in the wrappers and the exports ------------------------------------------------------------------------
+
+CSV_DIALECTS = (("iso4217.csv", ","), ("iso4217.excel.csv", ","), ("iso4217.european.csv", ";"), ("iso4217.tsv", "\t"))
+
+
+class TestTheExportsCarrySuccession:
+    def test_it_is_the_last_column_everywhere(self):
+        import csv
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+        for name, delim in CSV_DIALECTS:
+            with open(ROOT / name, encoding="utf-8-sig", newline="") as f:
+                header = next(csv.reader(f, delimiter=delim))
+            assert len(header) == 24 and header[-2:] == ["legal_tender_applicable", "succession"], name
+        schema = pq.read_schema(ROOT / "iso4217.parquet")
+        assert len(schema.names) == 24 and schema.names[-1] == "succession"
+        assert schema.field("succession").type == pa.string() and schema.field("succession").nullable
+        for name in ("iso4217.sql", "iso4217.postgresql.sql", "iso4217.mysql.sql", "iso4217.sqlite.sql"):
+            sql = (ROOT / name).read_text(encoding="utf-8")
+            assert "legal_tender_applicable, succession) VALUES" in sql, name
+            assert ("CHECK (succession IN ('replacement', 'renaming'))" if "sqlite" in name else
+                    "succession               VARCHAR(20)") in sql, name
+
+    def test_each_export_value_is_the_registrys(self):
+        import csv
+        import pyarrow.parquet as pq
+        with open(ROOT / "iso4217.csv", encoding="utf-8", newline="") as f:
+            rows = {r["code"]: r["succession"] for r in csv.DictReader(f)}
+        pq_rows = {r["code"]: r["succession"] for r in pq.read_table(ROOT / "iso4217.parquet").to_pylist()}
+        for code, rec in ALL.items():
+            assert rows[code] == (rec["succession"] or "") and pq_rows[code] == rec["succession"], code
+        for rec in REGISTRY["currencies"]["active"]:
+            assert rows[rec["code"]] == "" and pq_rows[rec["code"]] is None, rec["code"]
+
+    def test_an_exporter_refuses_a_value_outside_the_three(self, tmp_path):
+        import subprocess
+        reg = copy.deepcopy(REGISTRY)
+        reg["currencies"]["withdrawn"][0]["succession"] = "merger"
+        (tmp_path / "iso4217.json").write_text(json.dumps(reg, ensure_ascii=False), encoding="utf-8")
+        for tool, extra in (("export_sql.py", ["--dialect", "sqlite"]), ("export_csv.py", ["--dialect", "rfc"]),
+                            ("export_parquet.py", [])):
+            done = subprocess.run([sys.executable, str(ROOT / "tools" / tool), "--registry", str(tmp_path / "iso4217.json"),
+                                   "--stdout", *extra], capture_output=True, text=True, errors="replace")
+            assert done.returncode != 0 and "Invalid 'succession'" in done.stderr, (tool, done.stderr[-300:])
+
+    def test_the_four_wrappers_the_fixture_and_the_cli_read_it(self):
+        group = json.loads((ROOT / "tests" / "cross_language_consistency.json").read_text(encoding="utf-8"))["adr0018_fields"]
+        assert group["fields"][-1] == "succession" and group["vector_count"] == len(group["records"]) * (len(group["fields"]) + 5) + \
+            len(group["unknown_minor_units"]["calls"])
+        assert {r["fields"]["succession"] for r in group["records"]} <= {None, "replacement", "renaming"}
+        go = (ROOT / "wrappers" / "go" / "iso4217.go").read_text(encoding="utf-8")
+        rs = (ROOT / "wrappers" / "rust" / "src" / "lib.rs").read_text(encoding="utf-8")
+        assert "Succession *string `json:\"succession,omitempty\"`" in go
+        assert "pub succession: Option<String>," in rs
+        assert "get succession()" in (ROOT / "wrappers" / "javascript" / "index.js").read_text(encoding="utf-8")
+        assert "readonly succession: string | null;" in (ROOT / "wrappers" / "javascript" / "index.d.ts").read_text(
+            encoding="utf-8")
+        assert "def succession(self) -> Optional[str]:" in (ROOT / "wrappers" / "python" / "iso4217.py").read_text(
+            encoding="utf-8")
+        assert '    "succession",\n)' in (ROOT / "wrappers" / "python" / "iso4217_cli.py").read_text(encoding="utf-8")
+
+    def test_the_python_wrapper_reads_it(self):
+        sys.path.insert(0, str(ROOT / "wrappers" / "python"))
+        from iso4217 import CurrencyRegistry
+        reg = CurrencyRegistry()
+        assert reg.currency("DEM").succession == "replacement"
+        assert reg.currency("GHC").succession is None and reg.currency("USD").succession is None

@@ -46,7 +46,8 @@ EXIT_OK, EXIT_FAIL, EXIT_UNREACHABLE = 0, 1, 2
 ADR0018 = ("iso_withdrawn_text", "iso_withdrawn_from", "iso_withdrawn_to", "legal_tender_end",
            "legal_tender_end_source", "recheck_date", "code_lifetime_to", "replaced_by", "conversion_rate",
            "conversion_rate_source",  # 2.0.0 C3
-           "legal_tender_applicable")  # 2.0.0 C4: the table's last column
+           "legal_tender_applicable",  # 2.0.0 C4
+           "succession")  # 2.0.0 C6: the table's last column
 SAMPLES = ("CUC", "AYM", "MXN_OLD")
 SAMPLE_COLUMNS = ("code", "minor_units", "status") + ADR0018
 
@@ -69,7 +70,7 @@ def expected(root: Path) -> dict:
                "iso_withdrawn_text": iso.get("text"), "iso_withdrawn_from": iso.get("from"),
                "iso_withdrawn_to": iso.get("to"), "code_lifetime_to": lifetime.get("to")}
         for c in ("legal_tender_end", "legal_tender_end_source", "recheck_date", "replaced_by", "conversion_rate_source",
-                  "legal_tender_applicable"):
+                  "legal_tender_applicable", "succession"):
             out[c] = rec.get(c)
         rate = rec.get("conversion_rate")
         out["conversion_rate"] = None if rate is None else float(rate)

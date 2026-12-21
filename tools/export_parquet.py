@@ -57,10 +57,11 @@ Slower than a byte comparison, but correct.
 
 Schema
 ------
-Twenty-three columns, declared once in PARQUET_SCHEMA below: the eleven of
+Twenty-four columns, declared once in PARQUET_SCHEMA below: the eleven of
 v1.9, then the nine ADR 0018 columns of v2.0.0 less withdrawn_date (removed
 in 2.0.0), null on active rows and wherever the registry has no value, then
-iso_name, then (2.0.0 C3) conversion_rate_source, then (2.0.0 C4) legal_tender_applicable, a bool. Rows: active, withdrawn, then
+iso_name, then (2.0.0 C3) conversion_rate_source, then (2.0.0 C4) legal_tender_applicable, a bool, then
+(2.0.0 C6) succession, a string. Rows: active, withdrawn, then
 historical_non_iso, each sorted by code. The full rationale
 is in docs/decisions/parquet-schema.md.
 
@@ -146,6 +147,7 @@ COLUMNS: tuple[str, ...] = (
     "iso_name",  # v2.0.0 B: ISO's name, appended last
     "conversion_rate_source",  # 2.0.0 C3: after iso_name, so no earlier column moves
     "legal_tender_applicable",  # 2.0.0 C4: after conversion_rate_source, for the same reason
+    "succession",  # 2.0.0 C6: after legal_tender_applicable, for the same reason
 )
 
 # The Parquet schema. Declared once, used by both the renderer and the
@@ -176,6 +178,7 @@ PARQUET_SCHEMA: pa.Schema = pa.schema(
         pa.field("iso_name", pa.string(), nullable=True),  # v2.0.0 B: null on historical_non_iso rows
         pa.field("conversion_rate_source", pa.string(), nullable=True),  # 2.0.0 C3
         pa.field("legal_tender_applicable", pa.bool_(), nullable=True),  # 2.0.0 C4: null on active rows
+        pa.field("succession", pa.string(), nullable=True),  # 2.0.0 C6: null where not established, and on active rows
     ]
 )
 
@@ -231,6 +234,7 @@ class CurrencyRow:
     iso_name: Optional[str] = None  # v2.0.0 B
     conversion_rate_source: Optional[str] = None  # 2.0.0 C3
     legal_tender_applicable: Optional[bool] = None  # 2.0.0 C4
+    succession: Optional[str] = None  # 2.0.0 C6
 
     def as_dict(self) -> dict:
         """Return the row as a dict in COLUMNS order."""
@@ -250,6 +254,7 @@ class CurrencyRow:
             "iso_name": self.iso_name,
             "conversion_rate_source": self.conversion_rate_source,
             "legal_tender_applicable": self.legal_tender_applicable,
+            "succession": self.succession,
         }
 
 
@@ -353,6 +358,19 @@ def _legal_tender_applicable(entry: dict, status: str, code: str) -> Optional[bo
         _fatal(f"Invalid 'legal_tender_applicable' for {code}: {value!r}")
     if value is False and entry.get("legal_tender_end") is not None:
         _fatal(f"{code} is not applicable for legal tender but has a legal_tender_end (ADR 0018, decision A)")
+    return value
+
+
+def _succession(entry: dict, status: str, code: str) -> Optional[str]:
+    """2.0.0 C6 (ADR 0018, amendment of 2026-12-21, decision D2): "replacement", "renaming" or None, appended after
+    legal_tender_applicable so no earlier column moves. None on active rows, which have no such field."""
+    if status == "active":
+        return None
+    value = entry.get("succession")
+    if value not in (None, "replacement", "renaming"):
+        _fatal(f"Invalid 'succession' for {code}: {value!r}")
+    if value == "renaming" and entry.get("legal_tender_end") is not None:
+        _fatal(f"{code} is a renaming but has a legal_tender_end (ADR 0018, decision D2)")
     return value
 
 
@@ -561,6 +579,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
         iso_name=_iso_name(entry, status, code),
         conversion_rate_source=_conversion_rate_source(entry, status, code),
         legal_tender_applicable=_legal_tender_applicable(entry, status, code),
+        succession=_succession(entry, status, code),
     )
 
 
@@ -622,6 +641,7 @@ def _build_table(registry: Registry) -> pa.Table:
         pa.array(column_data["iso_name"], type=pa.string()),  # v2.0.0 B
         pa.array(column_data["conversion_rate_source"], type=pa.string()),  # 2.0.0 C3
         pa.array(column_data["legal_tender_applicable"], type=pa.bool_()),  # 2.0.0 C4
+        pa.array(column_data["succession"], type=pa.string()),  # 2.0.0 C6
     ]
 
     return pa.Table.from_arrays(arrays, schema=schema_with_metadata)

@@ -82,6 +82,9 @@ Then (2.0.0 C4) legal_tender_applicable: 'true' or 'false' on withdrawn and
 historical_non_iso rows ('false': never notes or coins, so legal_tender_end is
 empty because there is no such day); empty (null) on active rows.
 
+Then (2.0.0 C6) succession: 'replacement', 'renaming' or empty (null: not
+established) on withdrawn and historical_non_iso rows; empty on active rows.
+
 Rows: active, then withdrawn, then (v2.0.0) historical_non_iso, each
 sorted by code. CSV cannot tell an empty string from a null. Since v2.0.0
 (schema 1.8.0) the registry has no empty symbol, so an empty `symbol` field is
@@ -219,6 +222,8 @@ COLUMNS: tuple[str, ...] = (
     "conversion_rate_source",
     # 2.0.0 C4 (ADR 0018, 2026-12-15, decision A): 'false' for a code that was never cash; appended, so no column moves.
     "legal_tender_applicable",
+    # 2.0.0 C6 (ADR 0018, 2026-12-21, decision D2): how the code ended; appended, so no column moves.
+    "succession",
 )
 
 # Exit codes (aligned with export_sql.py, refresh_market_caps.py, and
@@ -271,6 +276,7 @@ class CurrencyRow:
     iso_name: str = ""  # v2.0.0 B; empty (null) on historical_non_iso rows
     conversion_rate_source: str = ""  # 2.0.0 C3; empty (null) on active rows and where the registry has none
     legal_tender_applicable: str = ""  # 2.0.0 C4; 'true'/'false', empty (null) on active rows
+    succession: str = ""  # 2.0.0 C6; 'replacement'/'renaming', empty (null) where not established and on active rows
 
     def as_tuple(self) -> tuple[str, ...]:
         """Return the row as a tuple in COLUMNS order."""
@@ -290,6 +296,7 @@ class CurrencyRow:
             self.iso_name,
             self.conversion_rate_source,
             self.legal_tender_applicable,
+            self.succession,
         )
 
 
@@ -396,6 +403,19 @@ def _legal_tender_applicable(entry: dict, status: str, code: str) -> Optional[bo
         _fatal(f"Invalid 'legal_tender_applicable' for {code}: {value!r}")
     if value is False and entry.get("legal_tender_end") is not None:
         _fatal(f"{code} is not applicable for legal tender but has a legal_tender_end (ADR 0018, decision A)")
+    return value
+
+
+def _succession(entry: dict, status: str, code: str) -> Optional[str]:
+    """2.0.0 C6 (ADR 0018, amendment of 2026-12-21, decision D2): "replacement", "renaming" or None, appended after
+    legal_tender_applicable so no earlier column moves. None on active rows, which have no such field."""
+    if status == "active":
+        return None
+    value = entry.get("succession")
+    if value not in (None, "replacement", "renaming"):
+        _fatal(f"Invalid 'succession' for {code}: {value!r}")
+    if value == "renaming" and entry.get("legal_tender_end") is not None:
+        _fatal(f"{code} is a renaming but has a legal_tender_end (ADR 0018, decision D2)")
     return value
 
 
@@ -615,6 +635,7 @@ def _row_from_entry(entry: dict, status: str) -> CurrencyRow:
         iso_name=_csv_cell(_iso_name(entry, status, code)),
         conversion_rate_source=_csv_cell(_conversion_rate_source(entry, status, code)),
         legal_tender_applicable=_csv_bool(_legal_tender_applicable(entry, status, code)),
+        succession=_csv_cell(_succession(entry, status, code)),
     )
 
 

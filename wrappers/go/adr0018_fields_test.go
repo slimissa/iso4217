@@ -51,6 +51,7 @@ func goFields(c *Currency) map[string]interface{} {
 		"numeric":                 str(c.Numeric),              // 2.0.0 C1: nil for XFU (SIX amendment 157), owner decision of 2026-12-08
 		"conversion_rate_source":  str(c.ConversionRateSource), // 2.0.0 C3: a nil *string where unset
 		"legal_tender_applicable": nil,                         // 2.0.0 C4: set below from a non-nil *bool
+		"succession":              str(c.Succession),           // 2.0.0 C6: a nil *string where unset
 	}
 	if c.MinorUnits != nil {
 		out["minor_units"] = float64(*c.MinorUnits)

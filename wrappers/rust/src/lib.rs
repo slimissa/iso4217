@@ -113,6 +113,7 @@ struct RawCurrency {
     conversion_rate: Option<f64>,
     conversion_rate_source: Option<String>, // 2.0.0 C3
     legal_tender_applicable: Option<bool>,  // 2.0.0 C4
+    succession: Option<String>,             // 2.0.0 C6
     // Non-ISO fields
     #[serde(rename = "type")]
     currency_type: Option<String>,
@@ -268,6 +269,10 @@ pub struct Currency {
     /// `legal_tender_end` is `None` because there is no such day. Withdrawn and historical_non_iso only; `None`
     /// elsewhere (2.0.0 C4, ADR 0018).
     pub legal_tender_applicable: Option<bool>,
+    /// `Some("renaming")` (the same currency under a new code, no exchange of notes and coins: `legal_tender_end` is
+    /// `None` and `conversion_rate` 1), `Some("replacement")` (new notes and coins exchanged, the ratio's text quoted) or
+    /// `None`: not established. Withdrawn and historical_non_iso only; `None` elsewhere (2.0.0 C6, ADR 0018).
+    pub succession: Option<String>,
     /// Type for non-ISO currencies ("cryptocurrency", "stablecoin", etc.).
     pub currency_type: Option<String>,
     /// Market cap rank (crypto/stablecoins only).
@@ -653,6 +658,7 @@ impl From<RawCurrency> for Currency {
             conversion_rate: raw.conversion_rate,
             conversion_rate_source: raw.conversion_rate_source,
             legal_tender_applicable: raw.legal_tender_applicable,
+            succession: raw.succession,
             currency_type: raw.currency_type,
             market_cap_rank: raw.market_cap_rank,
             peg_mechanism: raw.peg_mechanism,
@@ -716,7 +722,7 @@ pub struct RegistrySummary {
 
 const MAX_MINOR_UNITS: i64 = 36;
 
-const STRING_FIELDS: [&str; 18] = [
+const STRING_FIELDS: [&str; 19] = [
     "numeric",
     "symbol",
     "entity",
@@ -735,6 +741,7 @@ const STRING_FIELDS: [&str; 18] = [
     "recheck_date",
     "iso_equivalent",
     "conversion_rate_source",
+    "succession",
 ];
 const NUMBER_FIELDS: [&str; 3] = ["peg_rate", "peg_band_pct", "conversion_rate"];
 const INTEGER_FIELDS: [&str; 1] = ["market_cap_rank"];
@@ -2729,6 +2736,8 @@ mod adr0018_fields_fixture {
             "legal_tender_applicable".into(),
             c.legal_tender_applicable.map_or(Value::Null, |b| json!(b)),
         );
+        // 2.0.0 C6: None on active and non-ISO entries, and where not established.
+        m.insert("succession".into(), s(&c.succession));
         m
     }
 

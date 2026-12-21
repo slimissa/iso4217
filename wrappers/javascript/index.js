@@ -98,7 +98,8 @@ class RegistryDataError extends Error {
 
 const STRING_FIELDS = ['numeric', 'symbol', 'entity', 'central_bank', 'pegged_to', 'peg_type', 'pegged_since', 'note',
   'replaced_by', 'type', 'peg_mechanism', 'classification', 'source_url',
-  'legal_tender_end', 'legal_tender_end_source', 'recheck_date', 'iso_equivalent', 'conversion_rate_source'];
+  'legal_tender_end', 'legal_tender_end_source', 'recheck_date', 'iso_equivalent', 'conversion_rate_source',
+  'succession'];
 const NUMBER_FIELDS = ['peg_rate', 'peg_band_pct', 'conversion_rate'];
 const INTEGER_FIELDS = ['market_cap_rank'];
 const BOOLEAN_FIELDS = ['is_independent', 'numeric_reused', 'synthetic', 'legal_tender_applicable'];
@@ -516,6 +517,15 @@ class Currency {
    */
   get legalTenderApplicable() {
     return typeof this._data.legal_tender_applicable === 'boolean' ? this._data.legal_tender_applicable : null;
+  }
+
+  /**
+   * @returns {string|null} withdrawn and historical_non_iso only (2.0.0 C6, ADR 0018): 'renaming' (the same currency
+   * under a new code, no exchange of notes and coins: legalTenderEnd is null and conversionRate 1), 'replacement' (new
+   * notes and coins exchanged, the ratio's text quoted), or null: not established, and on active and non-ISO entries
+   */
+  get succession() {
+    return typeof this._data.succession === 'string' ? this._data.succession : null;
   }
 
   // -- ADR 0018 properties (v2.0.0) ---------------------------------------

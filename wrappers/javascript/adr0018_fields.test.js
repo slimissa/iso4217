@@ -49,6 +49,7 @@ function fields(c) {
     numeric: c.numeric, // 2.0.0 C1: null for XFU (SIX amendment 157), owner decision of 2026-12-08
     conversion_rate_source: c.conversionRateSource, // 2.0.0 C3
     legal_tender_applicable: c.legalTenderApplicable, // 2.0.0 C4
+    succession: c.succession, // 2.0.0 C6
   };
 }
 

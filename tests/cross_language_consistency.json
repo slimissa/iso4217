@@ -1776,7 +1776,7 @@
     ]
   },
   "adr0018_fields": {
-    "description": "ADR 0018 fields and the historical_non_iso section (v2.0.0, ADR 0015 Amendment 2). For each record: currency(code) finds it; of active(), withdrawn(), non_iso() and historical_non_iso(), only the one named by `section` finds it; every field reads the value given, null as None/null/nil/None. `numeric` (2.0.0 C1) is null for XFU: Python None, JavaScript null, Go nil *string, Rust None. `unknown_minor_units`: each conversion of an amount in that code is an error whose message is `message` (Python ValueError, JavaScript Error, Go ErrUnknownMinorUnits from the Checked forms, Rust MinorError::UnknownMinorUnits from the try_ forms, whose text is the part after the code). `conversion_rate_source` (2.0.0 C3) is a string or null: Python None, JavaScript null, Go nil *string, Rust None. `legal_tender_applicable` (2.0.0 C4) is a boolean on withdrawn and historical_non_iso records: Python bool, JavaScript boolean, Go *bool, Rust Option<bool>; null (None/null/nil/None) on any other entry. Every wrapper reads this group by name and fails if it is missing.",
+    "description": "ADR 0018 fields and the historical_non_iso section (v2.0.0, ADR 0015 Amendment 2). For each record: currency(code) finds it; of active(), withdrawn(), non_iso() and historical_non_iso(), only the one named by `section` finds it; every field reads the value given, null as None/null/nil/None. `numeric` (2.0.0 C1) is null for XFU: Python None, JavaScript null, Go nil *string, Rust None. `unknown_minor_units`: each conversion of an amount in that code is an error whose message is `message` (Python ValueError, JavaScript Error, Go ErrUnknownMinorUnits from the Checked forms, Rust MinorError::UnknownMinorUnits from the try_ forms, whose text is the part after the code). `conversion_rate_source` (2.0.0 C3) is a string or null: Python None, JavaScript null, Go nil *string, Rust None. `legal_tender_applicable` (2.0.0 C4) is a boolean on withdrawn and historical_non_iso records: Python bool, JavaScript boolean, Go *bool, Rust Option<bool>; null (None/null/nil/None) on any other entry. `succession` (2.0.0 C6) is a string, \"replacement\" or \"renaming\", or null on withdrawn and historical_non_iso records: Python Optional[str], JavaScript string | null, Go *string, Rust Option<String>; null on any other entry. Every wrapper reads this group by name and fails if it is missing.",
     "fields": [
       "minor_units",
       "replaced_by",
@@ -1794,7 +1794,8 @@
       "iso_name",
       "numeric",
       "conversion_rate_source",
-      "legal_tender_applicable"
+      "legal_tender_applicable",
+      "succession"
     ],
     "records": [
       {
@@ -1818,7 +1819,8 @@
           "iso_name": "Peso Convertible",
           "numeric": "931",
           "conversion_rate_source": "https://latablilla.uo.edu.cu/wp-content/uploads/2020/12/goc-2020-ex73.pdf",
-          "legal_tender_applicable": true
+          "legal_tender_applicable": true,
+          "succession": "replacement"
         }
       },
       {
@@ -1842,7 +1844,8 @@
           "iso_name": "Azerbaijan Manat",
           "numeric": "945",
           "conversion_rate_source": null,
-          "legal_tender_applicable": true
+          "legal_tender_applicable": true,
+          "succession": null
         }
       },
       {
@@ -1866,7 +1869,8 @@
           "iso_name": "Zimbabwe Dollar",
           "numeric": "932",
           "conversion_rate_source": null,
-          "legal_tender_applicable": true
+          "legal_tender_applicable": true,
+          "succession": null
         }
       },
       {
@@ -1890,7 +1894,8 @@
           "iso_name": null,
           "numeric": "484",
           "conversion_rate_source": null,
-          "legal_tender_applicable": true
+          "legal_tender_applicable": true,
+          "succession": null
         }
       },
       {
@@ -1914,7 +1919,8 @@
           "iso_name": null,
           "numeric": "250",
           "conversion_rate_source": null,
-          "legal_tender_applicable": true
+          "legal_tender_applicable": true,
+          "succession": null
         }
       },
       {
@@ -1938,7 +1944,8 @@
           "iso_name": "UIC-Franc",
           "numeric": null,
           "conversion_rate_source": null,
-          "legal_tender_applicable": false
+          "legal_tender_applicable": false,
+          "succession": null
         }
       }
     ],
@@ -1952,7 +1959,7 @@
       "amount": 1,
       "message": "AYM has no known minor unit"
     },
-    "vector_count": 135
+    "vector_count": 141
   },
   "x_codes": {
     "description": "List One's X-codes as active ISO codes (v2.0.0 B, ADR 0018 decision 1, ADR 0003 Amendment 1). Every record is found by currency() and active() only (non_iso() returns null for each), every field reads the registry's value (null as null; country_count is the length of countries), a currency without a symbol formats with its code in the symbol's place, and converting an amount whose minor unit List One gives as N.A. is an error. Read by the Python, JavaScript, Go and Rust suites.",

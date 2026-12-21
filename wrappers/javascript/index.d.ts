@@ -225,6 +225,13 @@ export declare class Currency {
    */
   readonly legalTenderApplicable: boolean | null;
 
+  /**
+   * `'renaming'` (the same currency under a new code, no exchange of notes and coins: `legalTenderEnd` is `null`,
+   * `conversionRate` 1), `'replacement'` (new notes and coins exchanged, the ratio's text quoted) or `null` (not
+   * established). Withdrawn and historical_non_iso only; `null` elsewhere (2.0.0 C6).
+   */
+  readonly succession: string | null;
+
   /** The day a null `legalTenderEnd` is looked at again (YYYY-MM-DD), or `null`. */
   readonly recheckDate: string | null;
 

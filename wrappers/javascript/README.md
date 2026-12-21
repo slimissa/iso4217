@@ -291,6 +291,7 @@ If you install via npm, the JSON is bundled with the package and found automatic
 | `.replacedBy` | `string \| null` | Replacement code (withdrawn only) |
 | `.conversionRate` | `number \| null` | Conversion rate (withdrawn only) |
 | `.conversionRateSource` | `string \| null` | URL of the text that fixes that rate, or `null` (2.0.0 C3) |
+| `.succession` | `string \| null` | `'renaming'` (same currency, new code, no exchange: no `legalTenderEnd`, rate 1), `'replacement'` (notes exchanged, the ratio's text quoted) or `null` (not established); withdrawn and historical_non_iso only (2.0.0 C6) |
 | `.legalTenderApplicable` | `boolean \| null` | `false` for a code that was never notes or coins (its `legalTenderEnd` is `null` because there is no such day); withdrawn and historical_non_iso only (2.0.0 C4) |
 | `.type` | `string \| null` | Type for non-ISO currencies |
 | `.marketCapRank` | `number \| null` | Market cap rank (crypto/stablecoins) |

@@ -107,6 +107,7 @@ type rawCurrency struct {
 	ConversionRate        *float64 `json:"conversion_rate"`
 	ConversionRateSource  *string  `json:"conversion_rate_source"`  // 2.0.0 C3
 	LegalTenderApplicable *bool    `json:"legal_tender_applicable"` // 2.0.0 C4
+	Succession            *string  `json:"succession"`              // 2.0.0 C6
 	// Non-ISO fields
 	Type          *string `json:"type"`
 	MarketCapRank *int    `json:"market_cap_rank"`
@@ -220,6 +221,10 @@ type Currency struct {
 	// account): its LegalTenderEnd is nil because there is no such day. Withdrawn and historical_non_iso only; nil
 	// elsewhere (2.0.0 C4, ADR 0018).
 	LegalTenderApplicable *bool `json:"legal_tender_applicable,omitempty"`
+	// Succession is "renaming" (the same currency under a new code, no exchange of notes and coins: LegalTenderEnd
+	// is nil and ConversionRate 1), "replacement" (new notes and coins exchanged, the ratio's text quoted) or nil:
+	// not established. Withdrawn and historical_non_iso only; nil elsewhere (2.0.0 C6, ADR 0018).
+	Succession *string `json:"succession,omitempty"`
 	// IsoWithdrawn is what ISO's List Three says (ADR 0018, v2.0.0); nil for active, non-ISO and historical_non_iso
 	// entries. Not a legal-tender date.
 	IsoWithdrawn *IsoWithdrawn `json:"iso_withdrawn,omitempty"`
@@ -618,7 +623,7 @@ var ErrMalformedRegistry = errors.New("malformed registry data")
 const maxMinorUnits = 36
 
 var (
-	stringFields  = []string{"numeric", "symbol", "entity", "central_bank", "pegged_to", "peg_type", "pegged_since", "note", "replaced_by", "type", "peg_mechanism", "classification", "source_url", "legal_tender_end", "legal_tender_end_source", "recheck_date", "iso_equivalent", "conversion_rate_source"}
+	stringFields  = []string{"numeric", "symbol", "entity", "central_bank", "pegged_to", "peg_type", "pegged_since", "note", "replaced_by", "type", "peg_mechanism", "classification", "source_url", "legal_tender_end", "legal_tender_end_source", "recheck_date", "iso_equivalent", "conversion_rate_source", "succession"}
 	numberFields  = []string{"peg_rate", "peg_band_pct", "conversion_rate"}
 	integerFields = []string{"market_cap_rank"}
 	booleanFields = []string{"is_independent", "numeric_reused", "synthetic", "legal_tender_applicable"}
@@ -1083,6 +1088,7 @@ func newCurrency(raw rawCurrency) *Currency {
 		ConversionRate:        raw.ConversionRate,
 		ConversionRateSource:  raw.ConversionRateSource,
 		LegalTenderApplicable: raw.LegalTenderApplicable,
+		Succession:            raw.Succession,
 		Type:                  raw.Type,
 		MarketCapRank:         raw.MarketCapRank,
 		PegMechanism:          raw.PegMechanism,

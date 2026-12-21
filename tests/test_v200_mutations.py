@@ -635,8 +635,8 @@ MUTANTS += [
     M("E20-go-alias-back", "e08", "the Go Currency has WithdrawnDate again",
       [(GOW, '	ReplacedBy *string `json:"replaced_by,omitempty"`', '	WithdrawnDate *string `json:"withdrawn_date,omitempty"`\n	ReplacedBy    *string `json:"replaced_by,omitempty"`')],
       FIELDS_T, "WithdrawnDateIsGone"),
-    M("E21-fixture-count-not-moved", "e08", "the adr0018_fields group still declares 129 vectors (before C4's field)",
-      [(FIXTURE, '    "vector_count": 135', '    "vector_count": 129')],
+    M("E21-fixture-count-not-moved", "e08", "the adr0018_fields group still declares 135 vectors (before C6's field)",
+      [(FIXTURE, '    "vector_count": 141', '    "vector_count": 135')],  # 2.0.0 C6 re-anchored
       FIELDS_T, "vector_count"),
     # e09: the docs name 2.0.0 and amend ADR 0018 decision 3.
     M("E22-adr-0018-amendment-missing", "e09", "ADR 0018 has no dated amendment of decision 3",
@@ -649,8 +649,8 @@ MUTANTS += [
     M("E24-contributors-sent-to-swift", "e09", "CONTRIBUTING.md asks for the SWIFT table again",
       [("CONTRIBUTING.md", "  - SIX ISO 4217 List One (active codes", "  - SWIFT ISO 4217 public table\n  - SIX ISO 4217 List One (active codes")],
       DOCS_T, "contributors"),
-    M("E25-readme-columns-stale", "e09", "the README still says the SQL table has eighteen columns (before C4)",
-      [("README.md", "one `currencies` table with nineteen columns", "one `currencies` table with eighteen columns")],
+    M("E25-readme-columns-stale", "e09", "the README still says the SQL table has nineteen columns (before C6)",
+      [("README.md", "one `currencies` table with twenty columns", "one `currencies` table with nineteen columns")],
       DOCS_T, "export_shape"),
 ]
 
@@ -936,11 +936,12 @@ MUTANTS += [
       [(PYW, '        return self._data.get("conversion_rate_source")', "        return None")],
       FIELDS_T, "Python"),
     M("H15-sql-export-without-the-column", "h05", "export_sql.py no longer writes conversion_rate_source",
-      [(ESQL, '"conversion_rate", "iso_name", "conversion_rate_source",\n    "legal_tender_applicable",\n)',
-        '"conversion_rate", "iso_name",\n    "legal_tender_applicable",\n)')],
+      [(ESQL, '"conversion_rate", "iso_name", "conversion_rate_source",\n    "legal_tender_applicable", "succession",\n)',
+        '"conversion_rate", "iso_name",\n    "legal_tender_applicable", "succession",\n)')],  # 2.0.0 C6 re-anchored
       "python3 tools/export_sql.py --check", kind="shell"),
     M("H16-csv-not-regenerated", "h05", "the CSV still has no value for CUC's rate source",
-      [("iso4217.csv", ",https://latablilla.uo.edu.cu/wp-content/uploads/2020/12/goc-2020-ex73.pdf,true\n", ",,true\n")],
+      [("iso4217.csv", ",https://latablilla.uo.edu.cu/wp-content/uploads/2020/12/goc-2020-ex73.pdf,true,replacement\n",
+        ",,true,replacement\n")],  # 2.0.0 C6 re-anchored: succession is the last column
       "python3 tools/export_csv.py --check", kind="shell"),
     # h06: the rate sources already quoted; USS waits for its own.
     M("H17-iep-rate-unsourced", "h06", "IEP's rate source is null again",
@@ -1084,7 +1085,8 @@ MUTANTS += [
       [(EPQ, '    if value is False and entry.get("legal_tender_end") is not None:\n', '    if False:\n')],
       C4_T, "refuses_a_day"),
     M("I24-fixture-field-unpinned", "i07", "the adr0018_fields group no longer reads legal_tender_applicable",
-      [(FIXTURE, '      "conversion_rate_source",\n      "legal_tender_applicable"\n    ],', '      "conversion_rate_source"\n    ],')],
+      [(FIXTURE, '      "conversion_rate_source",\n      "legal_tender_applicable",\n      "succession"\n    ],',
+        '      "conversion_rate_source",\n      "succession"\n    ],')],  # 2.0.0 C6 re-anchored
       C4_T, "four_wrappers_and_the_cli"),
     # i08: the codes that were never notes or coins.
     M("I25-uss-day-back", "i08", "USS gets amendment 158's date back as a legal-tender day",
@@ -1107,7 +1109,7 @@ MUTANTS += [
         f'"legal_tender_end_source": "{L3_URL}",\n        "recheck_date": "2027-06-30",')],
       "python3 tools/validate.py", kind="shell"),
     M("I30-csv-not-regenerated", "i08", "the CSV still says USS was cash",
-      [("iso4217.csv", "US Dollar (Same day),,false\n", "US Dollar (Same day),,true\n")],
+      [("iso4217.csv", "US Dollar (Same day),,false,\n", "US Dollar (Same day),,true,\n")],  # 2.0.0 C6 re-anchored
       "python3 tools/export_csv.py --check", kind="shell"),
     # i09: the docs.
     M("I31-readme-count-stale", "i09", "the README says five codes were never cash",

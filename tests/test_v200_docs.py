@@ -70,8 +70,8 @@ def test_provenance_names_no_unchecked_cross_check():
 
 
 def test_the_readme_states_the_2_0_0_export_shape():
-    assert "one `currencies` table with nineteen columns" in README  # 2.0.0 C3, C4: + conversion_rate_source, legal_tender_applicable
+    assert "one `currencies` table with twenty columns" in README  # 2.0.0 C3, C4, C6: + conversion_rate_source, legal_tender_applicable, succession
     assert "then ADR 0018's nine (" in README
-    assert "Twenty-three columns: SQL's seven" in README
-    assert "flat Parquet, 23 columns" in README
+    assert "Twenty-four columns: SQL's seven" in README
+    assert "flat Parquet, 24 columns" in README
     assert "`withdrawn_date`, `code_lifetime_to`" not in README

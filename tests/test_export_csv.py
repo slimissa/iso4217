@@ -259,7 +259,7 @@ class TestConstants:
 
     def test_columns_has_twenty_two(self):
         # v2.0.0: the eleven v1.9 columns, then ADR 0018's ten, appended (ADR 0018 "Exports"); B: iso_name, last.
-        assert len(COLUMNS) == 23  # 2.0.0: withdrawn_date removed; C3: conversion_rate_source; C4: legal_tender_applicable, last
+        assert len(COLUMNS) == 24  # 2.0.0: withdrawn_date removed; C3: conversion_rate_source; C4: legal_tender_applicable; C6: succession, last
 
     def test_columns_first_seven_match_sql_export(self):
         """The first seven columns must be identical to the SQL export's,
@@ -280,7 +280,7 @@ class TestConstants:
 
     def test_the_next_nine_are_adr_0018s_in_the_sql_order_then_iso_name(self):
         # 2.0.0: nine, withdrawn_date (the deprecated alias of legal_tender_end) removed.
-        assert COLUMNS[11:] == ("iso_withdrawn_text", "iso_withdrawn_from", "iso_withdrawn_to", "legal_tender_end", "legal_tender_end_source", "recheck_date", "code_lifetime_to", "replaced_by", "conversion_rate", "iso_name", "conversion_rate_source", "legal_tender_applicable")
+        assert COLUMNS[11:] == ("iso_withdrawn_text", "iso_withdrawn_from", "iso_withdrawn_to", "legal_tender_end", "legal_tender_end_source", "recheck_date", "code_lifetime_to", "replaced_by", "conversion_rate", "iso_name", "conversion_rate_source", "legal_tender_applicable", "succession")
 
     def test_bom_only_on_excel_dialect(self):
         for name, has_bom in DIALECT_BOM.items():
@@ -319,7 +319,7 @@ class TestCurrencyRow:
         assert a != b
 
     def test_as_tuple_has_twenty_two_fields(self):
-        assert len(_build_row().as_tuple()) == 23  # 2.0.0 C3, C4
+        assert len(_build_row().as_tuple()) == 24  # 2.0.0 C3, C4, C6
 
     def test_as_tuple_order_matches_columns(self):
         row = _build_row(
@@ -351,6 +351,7 @@ class TestCurrencyRow:
             "",  # iso_name defaults to null (v2.0.0 B)
             "",  # conversion_rate_source defaults to null (2.0.0 C3)
             "",  # legal_tender_applicable defaults to null (2.0.0 C4)
+            "",  # succession defaults to null (2.0.0 C6)
         )
 
 

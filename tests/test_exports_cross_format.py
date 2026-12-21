@@ -28,11 +28,13 @@ SQL_COLUMNS = ("code", "numeric_code", "name", "minor_units", "symbol", "entity"
                "iso_withdrawn_text", "iso_withdrawn_from", "iso_withdrawn_to", "legal_tender_end",
                "legal_tender_end_source", "recheck_date", "code_lifetime_to", "replaced_by",
                "conversion_rate", "iso_name", "conversion_rate_source",  # 2.0.0 C3
-               "legal_tender_applicable")  # 2.0.0 C4: the last column
+               "legal_tender_applicable",  # 2.0.0 C4
+               "succession")  # 2.0.0 C6: the last column
 ADR0018 = SQL_COLUMNS[7:16]  # 2.0.0: nine; withdrawn_date (the alias) removed
 # symbol: v2.0.0 B (schema 1.8.0), null where no source states one; iso_name: B, null on historical_non_iso rows
 NULLABLE = set(ADR0018) | {"minor_units", "symbol", "iso_name", "numeric_code",  # numeric_code: 2.0.0 C0, XFU
-                           "conversion_rate_source", "legal_tender_applicable"}  # 2.0.0 C3, C4 (null on active rows)
+                           "conversion_rate_source", "legal_tender_applicable",  # 2.0.0 C3, C4 (null on active rows)
+                           "succession"}  # 2.0.0 C6 (null on active rows and where not established)
 CSV_FILES = {"iso4217.csv": ",", "iso4217.excel.csv": ",", "iso4217.european.csv": ";", "iso4217.tsv": "\t"}
 STATUS_COUNTS = {
     "active": len(REGISTRY["currencies"]["active"]),
