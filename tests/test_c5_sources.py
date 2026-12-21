@@ -196,7 +196,8 @@ class TestBatchC5Rates:
         for code in BATCH:
             r = WITHDRAWN[code]
             assert r["minor_units_source"] is None, code
-            if code not in ("RUR", "VEB", "GHP"):  # GHP: 2.0.0 C6, a renaming's rate of 1 (amendment 139)
+            # GHP: 2.0.0 C6, a renaming's rate of 1 (amendment 139); MGF: 2.0.0 C6, Loi n° 94-004.
+            if code not in ("RUR", "VEB", "GHP", "MGF"):
                 assert r["conversion_rate_source"] is None, code
 
     def test_the_rate_sources_pass_the_validator(self):
@@ -225,7 +226,8 @@ class TestTheReadmeRecordsC5:
         sourced = [r for r in rated if r["conversion_rate_source"] is not None]
         assert f"sourced on {len(days)} of the {len(WITHDRAWN)} withdrawn records" in README
         assert f"set on {len(sourced)} of the {len(rated)} records with a rate" in README
-        assert (len(days), len(sourced), len(rated)) == (30, 32, 97)  # 2.0.0 C6: + TMM's day; + GHP, ZWN (renamings)
+        # 2.0.0 C6: + TMM's day; + GHP, ZWN (renamings), MGF (its law); ZWL gets SIX's factor, unsourced.
+        assert (len(days), len(sourced), len(rated)) == (30, 33, 98)
 
 
     def test_adr_and_provenance_record_decision_p1(self):

@@ -1854,8 +1854,8 @@
         "why": "a null conversion_rate (no official rate) and a null legal_tender_end with a recheck_date",
         "fields": {
           "minor_units": 2,
-          "replaced_by": "USD",
-          "conversion_rate": null,
+          "replaced_by": "ZWG",
+          "conversion_rate": 2498.7242,
           "legal_tender_end": null,
           "legal_tender_end_source": null,
           "recheck_date": "2027-06-30",

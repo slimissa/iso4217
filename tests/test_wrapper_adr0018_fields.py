@@ -50,7 +50,9 @@ class TestTheFixture:
         assert {"CUC", "AYM", "ZWL", "MXN_OLD", "MCF"} <= set(codes)
         f = {c: r["fields"] for c, r in codes.items()}
         assert f["AYM"]["minor_units"] is None and f["AYM"]["replaced_by"] is None  # O1
-        assert f["ZWL"]["conversion_rate"] is None and f["ZWL"]["legal_tender_end"] is None
+        # 2.0.0 C6: ZWL's former placeholder is SIX's factor to ZWG (amendment 177), not 1.0 and not a day.
+        assert f["ZWL"]["conversion_rate"] == 2498.7242 and f["ZWL"]["replaced_by"] == "ZWG"
+        assert f["ZWL"]["legal_tender_end"] is None
         assert f["MXN_OLD"]["synthetic"] is True and codes["MXN_OLD"]["section"] == "historical_non_iso"
         assert f["MCF"]["origin_text"] == "Unicode CLDR currency code, not ISO 4217"
         # 2.0.0 C1 (owner decision of 2026-12-08): XFU's numeric is null in all four wrappers, pinned here.

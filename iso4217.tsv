@@ -248,7 +248,7 @@ LUF	442	Luxembourg Franc	2	F	Luxembourg	withdrawn	false				2002-03	2002-03	2002-
 LUL	988	Luxembourg Financial Franc	0	LUL	Luxembourg	withdrawn	false				1990-03	1990-03	1990-03			2027-06-30	1990-03			Luxembourg Financial Franc		true	
 LVL	428	Latvian Lats	2	Ls	Latvia	withdrawn	false				2014-01	2014-01	2014-01	2014-01-14	https://www.ecb.europa.eu/euro/changeover/latvia/html/index.en.html	2027-06-30	2014-01	EUR	0.702804	Latvian Lats	https://eur-lex.europa.eu/eli/reg/2013/870/oj	true	replacement
 LVR	428	Latvian Rublis	2	LVR	Latvia	withdrawn	false				1994-12	1994-12	1994-12			2027-06-30	1994-12	LVL	200.0	Latvian Ruble		true	
-MGF	450	Malagasy Franc	0	FMG	Madagascar	withdrawn	false				2004-12	2004-12	2004-12			2027-06-30	2004-12	MGA	5.0	Malagasy Franc		true	
+MGF	450	Malagasy Franc	0	FMG	Madagascar	withdrawn	false				2004-12	2004-12	2004-12			2027-06-30	2004-12	MGA	5.0	Malagasy Franc	https://www.assemblee-nationale.mg/wp-content/uploads/2020/11/Loi-n°-94-004-PORTANT-STATUTS-DE-LA-BANQUE-CENTRALE-DE-MADAGASCAR.pdf	true	
 MLF	466	Malian Franc	0	MLF	Mali	withdrawn	false				1984-11	1984-11	1984-11			2027-06-30	1984-11	XOF	2.0	Mali Franc		true	
 MRO	478	Mauritanian Ouguiya (old)	2	UM	Mauritania	withdrawn	false				2017-12	2017-12	2017-12			2027-06-30	2017-12	MRU	10.0	Ouguiya		true	
 MTL	470	Maltese Lira	2	Lm	Malta	withdrawn	false				2008-01	2008-01	2008-01	2008-01-31	https://www.ecb.europa.eu/euro/changeover/malta/html/index.en.html	2027-06-30	2008-01	EUR	0.4293	Maltese Lira	https://eur-lex.europa.eu/eli/reg/2007/1134/oj	true	replacement
@@ -303,7 +303,7 @@ ZRN	180	Zairean New Zaire	2	NZ	Democratic Republic of the Congo	withdrawn	false	
 ZRZ	180	Zairean Zaire	2	Z	Democratic Republic of the Congo	withdrawn	false				1994-02	1994-02	1994-02			2027-06-30	1994-02	ZRN	3000000.0	Zaire		true	
 ZWC	716	Rhodesian Dollar	2	R$	Zimbabwe	withdrawn	false				1989-12	1989-12	1989-12			2027-06-30	1989-12	ZWD		Rhodesian Dollar		true	
 ZWD	716	Zimbabwean Dollar (1980)	2	Z$	Zimbabwe	withdrawn	false				2008-08	2008-08	2008-08			2027-06-30	2008-08	ZWR	10000000000.0	Zimbabwe Dollar		true	
-ZWL	932	Zimbabwean Dollar (2009)	2	Z$	Zimbabwe	withdrawn	false				2024-09	2024-09	2024-09			2027-06-30	2024-09	USD		Zimbabwe Dollar		true	
+ZWL	932	Zimbabwean Dollar (2009)	2	Z$	Zimbabwe	withdrawn	false				2024-09	2024-09	2024-09			2027-06-30	2024-09	ZWG	2498.7242	Zimbabwe Dollar		true	
 ZWN	942	Zimbabwean Dollar (2006)	2	Z$	Zimbabwe	withdrawn	false				2006-09	2006-09	2006-09		https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_133.pdf	2027-06-30	2006-09	ZWD	1.0	Zimbabwe Dollar (new)	https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_133.pdf	true	renaming
 ZWR	935	Zimbabwean Dollar (2008)	2	Z$	Zimbabwe	withdrawn	false				2009-06	2009-06	2009-06			2027-06-30	2009-06	ZWL	1000000000000.0	Zimbabwe Dollar		true	
 ARL	032	Argentine Peso Ley	2	$L	Argentina	historical_non_iso	false									2027-06-30	1983-06-01	ARP	10000.0			true	

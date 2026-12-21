@@ -6268,10 +6268,10 @@
         "iso_entries": [
           {"entity": "ZIMBABWE", "numeric": "932", "text": "2024-09"}
         ],
-        "replaced_by": "USD",
-        "conversion_rate": null,
+        "replaced_by": "ZWG",
+        "conversion_rate": 2498.7242,
         "conversion_rate_source": null,
-        "note": "Suspended on 2009-04-12 when Zimbabwe adopted a multi-currency system. No official rate: no fixed conversion rate was set in the chaotic transition, so conversion_rate is null (ADR 0018; it was a 1.0 placeholder). USD was the primary currency adopted."
+        "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2024-09. Successor (2.0.0 C6): ISO 4217 amendment 177 (SIX, 20 June 2024) adds Zimbabwe Gold, ZWG 924, effective 25 June 2024, with the remark \"the new currency ZWG will replace the old currency ZWL\", the two running concurrently for two months at \"1:2498.7242 (ZWG:ZWL)\", and moves ZWL to List Three effective 1 September 2024. So replaced_by is ZWG, the code ISO names, and conversion_rate 2498.7242, the factor SIX states; no text of the Reserve Bank of Zimbabwe was read (its 2024 Monetary Policy Statement and Statutory Instrument 60 of 2024), so conversion_rate_source is null and succession is not established. Three events touch ZWL, and only the last is the end of the code: the multi-currency system of 2009, which suspended the Zimbabwe dollar; its demonetisation in 2015 (Statutory Instrument 70 of 2015, not read); and the Zimbabwe Gold in 2024. Until 2.0.0 C6 this record read replaced_by USD and conversion_rate null, from a note that said ZWL was \"Suspended on 2009-04-12 when Zimbabwe adopted a multi-currency system\" and that \"USD was the primary currency adopted\"; no text names USD as its successor. The day stays null: amendment 177 says, in SIX's own words, that ZWL \"will expire on 31 August 2024\", which does not source a legal-tender day (ADR 0018, amendment of 2026-12-21)."
       },
       {
         "code": "ZWC",
@@ -6920,8 +6920,8 @@
         ],
         "replaced_by": "MGA",
         "conversion_rate": 5.0,
-        "conversion_rate_source": null,
-        "note": "Replaced at 5:1 by the Malagasy Ariary (MGA) on 2005-01-01."
+        "conversion_rate_source": "https://www.assemblee-nationale.mg/wp-content/uploads/2020/11/Loi-n°-94-004-PORTANT-STATUTS-DE-LA-BANQUE-CENTRALE-DE-MADAGASCAR.pdf",
+        "note": "Replaced at 5:1 by the Malagasy Ariary (MGA) on 2005-01-01. Conversion rate (2.0.0 C6): Loi n° 94-004 of 10 June 1994 on the statutes of the Banque Centrale de Madagascar (the text on the Assemblée nationale's site), Article 7 (p. 6): \"Le Franc Malgache est l'unité monétaire de Madagascar.\"; the same article admits the denominations iraimbilanja and ariary, the ariary \"(valant cinq francs Malgaches) sont admises\": five francs per ariary, which conversion_rate is. Succession (2.0.0 C6): not established. The ariary was a unit worth five francs, not a new code for the same unit at 1:1, so a renaming does not fit; and no text read shows an exchange of notes and coins, so neither does a replacement. Loi n° 2003-004, which amended Article 7, could not be read."
       },
       {
         "code": "MLF",

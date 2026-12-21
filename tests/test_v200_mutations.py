@@ -295,8 +295,8 @@ MUTANTS = [
       [(REG, MKD_REUSED, MKD_REUSED.replace('"numeric_reused": false,', '"numeric_reused": true,'))],
       "python3 tools/enrich_field.py --field numeric_reused --check", kind="shell"),
     M("B14-zwl-placeholder-back", "b06", "ZWL's 1.0 placeholder rate is back",
-      [(REG, '        "conversion_rate": null,\n        "conversion_rate_source": null,\n        "note": "Suspended on 2009-04-12',
-        '        "conversion_rate": 1.0,\n        "conversion_rate_source": null,\n        "note": "Suspended on 2009-04-12')],
+      [(REG, '"replaced_by": "ZWG",\n        "conversion_rate": 2498.7242,',
+        '"replaced_by": "ZWG",\n        "conversion_rate": 1.0,')],  # 2.0.0 C6 re-anchored: SIX's factor replaced it
       RATES_T, ""),
     M("B15-legal-tender-end-optional", "b08", "legal_tender_end is no longer a required key",
       [(SCHEMA, '        "legal_tender_applicable",\n        "succession",\n        "legal_tender_end",\n',
@@ -980,7 +980,7 @@ MUTANTS += [
       C3_T, "ratio_equals"),
     # h09: the docs.
     M("H24-readme-rate-count-stale", "h09", "the README still counts 103 records with a rate (before C5)",
-      [("README.md", "set on 32 of the 97 records with a rate", "set on 28 of the 103 records with a rate")],
+      [("README.md", "set on 33 of the 98 records with a rate", "set on 28 of the 103 records with a rate")],
       C3_T, "docs_state or rate_source_counts"),
     M("H25-contributing-field-unnamed", "h09", "CONTRIBUTING no longer names conversion_rate_source",
       [("CONTRIBUTING.md", "`conversion_rate_source` (since 2.0.0 C3)", "the rate's source")],
@@ -1184,7 +1184,7 @@ MUTANTS += [
       C5_T, "rur_rate"),
     # j07: the docs.
     M("J15-readme-rate-count-stale", "j07", "the README still says 28 of 97 rates are sourced",
-      [("README.md", "set on 32 of the 97 records with a rate", "set on 28 of the 97 records with a rate")],
+      [("README.md", "set on 33 of the 98 records with a rate", "set on 28 of the 97 records with a rate")],
       C5_T, "counts_are"),
     M("J16-readme-batch-unrecorded", "j07", "the README does not say what batch C5 sourced",
       [("README.md", ") sourced RUR's day and rate (the Bank of Russia's Annual Report 1998)", ") sourced nothing")],

@@ -23,7 +23,9 @@ ONE_FOR_ONE = {
     "GHP": "renamed GHS at the Bank of Ghana's request (amendment 139)",
     "ZWN": "never adopted; the redenominated dollar kept ZWD (amendment 133)",
 }
-NULLED = {"BRN", "YUM", "AOK", "CSK", "CSJ", "GNE", "GWE", "GNS", "ECV", "ZWL", "ZWC", "BUK", "DDM", "TPE", "VNC", "CSD",
+# 2.0.0 C6: ZWL left NULLED: ISO 4217 amendment 177 names its successor, ZWG, and the factor 2498.7242
+# (test_zwl_has_the_factor_six_states_not_the_placeholder).
+NULLED = {"BRN", "YUM", "AOK", "CSK", "CSJ", "GNE", "GWE", "GNS", "ECV", "ZWC", "BUK", "DDM", "TPE", "VNC", "CSD",
           "MTP", "MVQ", "MZE", "RHD", "SUR", "ZAL", "ALK", "ISJ", "LSM", "XEU", "XFO", "XFU", "XRE"}
 # A2 also nulled YUG and YUO; A3 removed both records (owner decision O3, no source for their existence).
 # Null from the start, not a former placeholder: v2.0.0 (A3) adds AYM with List Three's facts only (owner decision O1).
@@ -52,7 +54,14 @@ def test_each_null_says_why(code):
     assert "conversion_rate is null" in RECORDS[code]["note"]
 
 
-@pytest.mark.parametrize("code", ["ZWL", "TPE"])
+def test_zwl_has_the_factor_six_states_not_the_placeholder():
+    # 2.0.0 C6: the former 1.0 placeholder; amendment 177's "1:2498.7242 (ZWG:ZWL)", unsourced (no Reserve Bank text).
+    zwl = RECORDS["ZWL"]
+    assert (zwl["replaced_by"], zwl["conversion_rate"], zwl["conversion_rate_source"]) == ("ZWG", 2498.7242, None)
+    assert '"1:2498.7242 (ZWG:ZWL)"' in zwl["note"] and "placeholder indicating" not in zwl["note"]
+
+
+@pytest.mark.parametrize("code", ["TPE"])  # ZWL: 2.0.0 C6, the test above
 def test_the_two_known_placeholders_say_no_official_rate(code):
     note = RECORDS[code]["note"]
     assert "No official rate" in note and "placeholder indicating" not in note

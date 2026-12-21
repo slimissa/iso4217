@@ -19,6 +19,11 @@ One section per patch:
       that no ZWD -> ZWN -> ZWD loop exists between two commits. YUM, CSD, MGF, RHD, ZWC and AOK stay null (SPEC.md).
   06  C5's leftovers: ESA's and ESB's `name` from List Three (L1). RUR (L2: Decree No 822 on pravo.gov.ru or kremlin.ru)
       and STD (L3: the BCSTP's reform page) are unchanged: neither site could be read (SPEC.md lists the URLs).
+  07  (empty: batch C6, legal tender. No last day of RHD, ZWC, ZWD, ZWN, ZWR, ZWL, AOK, AON or AOR was found in a text
+      that states it; SPEC.md has the table.)
+  08  Batch C6, rates and successors: ZWL is followed by ZWG at SIX's factor 2498.7242 (amendment 177; unsourced, no
+      Reserve Bank text read), not by USD; MGF's rate of 5 is sourced by Loi n° 94-004, Article 7, and its succession
+      stays null (a change of unit fits neither renaming nor replacement). No minor unit of the batch was sourced.
 """
 
 from __future__ import annotations
@@ -408,3 +413,47 @@ class TestTheLeftovers:
         assert rur["legal_tender_end_source"] == "https://www.cbr.ru/Collection/Collection/File/7815/ar_1998.pdf"
         assert "Decree" not in rur["note"]
         assert (std["legal_tender_end"], std["conversion_rate_source"]) == (None, None)
+
+
+# --- 08: batch C6, rates, successors and minor units -------------------------------------------------------------------------
+
+BATCH_C6 = {"RHD": "1978 to 1981", "ZWC": "1989-12", "ZWD": "2008-08", "ZWN": "2006-09", "ZWR": "2009-06",
+            "ZWL": "2024-09", "AOK": "1991-03", "AON": "2000-02", "AOR": "2000-02"}
+LOI_94_004 = ("https://www.assemblee-nationale.mg/wp-content/uploads/2020/11/"
+              "Loi-n°-94-004-PORTANT-STATUTS-DE-LA-BANQUE-CENTRALE-DE-MADAGASCAR.pdf")
+
+
+class TestBatchC6:
+    def test_the_list_three_months_were_checked(self):
+        for code, month in BATCH_C6.items():
+            assert WITHDRAWN[code]["iso_withdrawn"]["text"] == month, code
+
+    @pytest.mark.parametrize("code", sorted(BATCH_C6))
+    def test_no_day_was_found(self, code):
+        r = WITHDRAWN[code]
+        assert r["legal_tender_end"] is None and r["recheck_date"] == RECHECK and r["minor_units_source"] is None
+
+    def test_zwl_is_followed_by_zwg_not_usd(self):
+        r = WITHDRAWN["ZWL"]
+        assert (r["replaced_by"], r["conversion_rate"], r["conversion_rate_source"], r["succession"]) == \
+            ("ZWG", 2498.7242, None, None)
+        assert '"the new currency ZWG will replace the old currency ZWL"' in r["note"]
+        assert "Three events touch ZWL, and only the last is the end of the code" in r["note"]
+        assert "Until 2.0.0 C6 this record read replaced_by USD and conversion_rate null" in r["note"]
+
+    def test_zwg_existed_when_zwl_ended(self):
+        active = {r["code"] for r in REGISTRY["currencies"]["active"]}
+        assert "ZWG" in active
+
+    def test_mgf_rate_from_its_law_and_no_succession(self):
+        r = WITHDRAWN["MGF"]
+        assert (r["conversion_rate"], r["conversion_rate_source"], r["succession"]) == (5.0, LOI_94_004, None)
+        assert "Conversion rate (2.0.0 C6): Loi n° 94-004" in r["note"]
+        assert '"Le Franc Malgache est l\'unité monétaire de Madagascar."' in r["note"]
+        assert '"(valant cinq francs Malgaches) sont admises"' in r["note"]
+        assert "a renaming does not fit" in r["note"]
+
+    @pytest.mark.parametrize("code", ["RHD", "ZWC", "ZWR", "AOK", "AON", "AOR"])
+    def test_the_others_are_unchanged(self, code):
+        r = WITHDRAWN[code]
+        assert (r["conversion_rate_source"], r["succession"], r["legal_tender_end_source"]) == (None, None, None)
