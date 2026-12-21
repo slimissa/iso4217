@@ -17,6 +17,8 @@ One section per patch:
   05  The renamings found: GHP (amendment 139, the Bank of Ghana had the code changed to GHS) and ZWN (amendment 133,
       ZWD stayed the code of the redenominated dollar). ZWD's successor is ZWR (amendment 141), in the same commit so
       that no ZWD -> ZWN -> ZWD loop exists between two commits. YUM, CSD, MGF, RHD, ZWC and AOK stay null (SPEC.md).
+  06  C5's leftovers: ESA's and ESB's `name` from List Three (L1). RUR (L2: Decree No 822 on pravo.gov.ru or kremlin.ru)
+      and STD (L3: the BCSTP's reform page) are unchanged: neither site could be read (SPEC.md lists the URLs).
 """
 
 from __future__ import annotations
@@ -382,3 +384,27 @@ class TestTheRenamings:
     def test_the_counts(self):
         kinds = [r["succession"] for r in ALL.values()]
         assert (kinds.count("renaming"), kinds.count("replacement"), kinds.count(None)) == (2, 30, 103)
+
+
+# --- 06: C5's leftovers ---------------------------------------------------------------------------------------------------
+
+class TestTheLeftovers:
+    def test_the_spanish_names_are_list_threes(self):
+        assert WITHDRAWN["ESA"]["name"] == WITHDRAWN["ESA"]["iso_name"] == "Spanish Peseta"
+        assert WITHDRAWN["ESB"]["name"] == WITHDRAWN["ESB"]["iso_name"] == '"A" Account (convertible Peseta Account)'
+
+    def test_the_exports_carry_the_new_names(self):
+        import csv
+        with open(ROOT / "iso4217.csv", encoding="utf-8", newline="") as f:
+            names = {r["code"]: r["name"] for r in csv.DictReader(f)}
+        assert (names["ESA"], names["ESB"]) == ("Spanish Peseta", '"A" Account (convertible Peseta Account)')
+        for lang in ("python", "javascript", "go", "rust"):
+            copy_ = json.loads((ROOT / "wrappers" / lang / "iso4217.json").read_text(encoding="utf-8"))
+            esb = next(r for r in copy_["currencies"]["withdrawn"] if r["code"] == "ESB")
+            assert esb["name"] == '"A" Account (convertible Peseta Account)', lang
+
+    def test_rur_and_std_are_unchanged(self):
+        rur, std = WITHDRAWN["RUR"], WITHDRAWN["STD"]
+        assert rur["legal_tender_end_source"] == "https://www.cbr.ru/Collection/Collection/File/7815/ar_1998.pdf"
+        assert "Decree" not in rur["note"]
+        assert (std["legal_tender_end"], std["conversion_rate_source"]) == (None, None)
