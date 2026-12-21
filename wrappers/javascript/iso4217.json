@@ -7144,7 +7144,7 @@
         "replaced_by": "STN",
         "conversion_rate": 1000.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 1000:1 into the Dobra (STN) on 2018-01-01. STN remains the current currency."
+        "note": "Revalued at 1000:1 into the Dobra (STN) on 2018-01-01. STN remains the current currency. Legal tender (2.0.0 C5): null, because two texts of the Banco Central de São Tomé e Príncipe (BCSTP) give two last days. NAP 20/2017 of 8 December 2017 (\"Procedimento para troca da Dobra nas Instituições Financeiras Bancárias\", Diário da República No. 185, 14 December 2017), Article 4 \"Poder liberatório\" (p. 2272): \"A partir de 30 de Junho de 2018, as notas e moedas da Actual Família da Dobra perdem o poder liberatório\"; \"a partir de\" makes 30 June the first day without, so the last day would be 29 June 2018. The BCSTP's page on the monetary reform, question 31: \"As notas e moedas de Dobras actualmente em circulação serão aceites como meio de pagamento até 30 de Junho de 2018.\"; \"até\" makes 30 June the last day. The same page also says: \"A partir de 1 de Janeiro de 2020, as únicas notas e moedas com o poder liberatório no território nacional serão as da “Nova Família” da Dobra.\" The day stays null until a text settles it. The 1 January 2018 above agrees with both: NAP 20/2017, Article 3(1), runs the exchange from 1 January to 30 June 2018, and the reform page says the new family \"entrarão em circulação no dia 1 de Janeiro de 2018\"."
       },
       {
         "code": "SUR",

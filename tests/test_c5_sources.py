@@ -10,6 +10,8 @@ One section per patch:
       the Euro" sentences go.
   02  ESA and ESB: the notes say only what List Three (S2) or the P1 text (the Orden of 23 January 1981) says; ESB's
       "Account B" and ESA's "Account A" go.
+  03  STD keeps a null day (owner decision P3): NAP 20/2017, Article 4 ("A partir de 30 de Junho": last day 29 June)
+      and the BCSTP's reform page ("até 30 de Junho": last day 30 June) are both quoted with their dates.
 """
 
 from __future__ import annotations
@@ -98,3 +100,26 @@ class TestTheSpanishNotesFromListThree:
     def test_no_note_claims_an_account_letter_list_three_does_not_give(self):
         assert "Funds code for Spanish Peseta Account" not in WITHDRAWN["ESA"]["note"].replace('called it "Funds code for Spanish Peseta Account A"', "")
         assert "Account B" not in WITHDRAWN["ESB"]["note"].replace('said "Account B"', "")
+
+
+# --- 03: STD keeps null with both texts quoted (owner decision P3) -------------------------------------------------------
+
+
+class TestStdKeepsNull:
+    def test_the_day_stays_null_and_the_record_waits(self):
+        r = WITHDRAWN["STD"]
+        assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == (None, None, RECHECK)
+
+    def test_both_texts_are_quoted_with_their_dates(self):
+        note = WITHDRAWN["STD"]["note"]
+        assert "NAP 20/2017 of 8 December 2017" in note and "Diário da República No. 185, 14 December 2017" in note
+        assert ('"A partir de 30 de Junho de 2018, as notas e moedas da Actual Família da Dobra perdem o poder '
+                'liberatório"') in note
+        assert ('"As notas e moedas de Dobras actualmente em circulação serão aceites como meio de pagamento até 30 de '
+                'Junho de 2018."') in note
+        assert "the last day would be 29 June 2018" in note and "makes 30 June the last day" in note
+
+    def test_the_revaluation_day_is_kept_and_supported(self):
+        note = WITHDRAWN["STD"]["note"]
+        assert note.startswith("Revalued at 1000:1 into the Dobra (STN) on 2018-01-01.")
+        assert '"entrarão em circulação no dia 1 de Janeiro de 2018"' in note
