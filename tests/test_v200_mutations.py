@@ -1,7 +1,8 @@
 """
 2.0.0 mutation sweep, sessions A1, A2, A3 (ADR 0018), B (List One's X-codes), C0 (one breaking release), C1 (the first
 legal-tender sourcing batch), C2 (the second batch and the toolchain pins), C3 (the third batch and the rate's source
-field) and C4 (official sources for batch 3, and the codes that were never notes or coins): each fix has at
+field), C4 (official sources for batch 3, and the codes that were never notes or coins) and C5 (no successor before it
+existed, and the 1998-2018 redenominations): each fix has at
 least one mutant, and every mutant is killed by the guard named for it. Until C0 this file was test_v1100_mutations.py, named
 for the release then planned (v1.10.0); the owner made it 2.0.0 on 2026-12-07.
 
@@ -29,7 +30,9 @@ the rate sources already quoted, h07 batch 3's days, h08 its ratios, h09 the doc
 means never"): i01 SLL from the Bank of Sierra Leone's notice, i02 ZMK from the National Assembly's page, i03 AZM's day and
 ratio, i04 TRL and CUC (CUC's mirror said), i06 legal_tender_applicable in the schema and the validator (both ways), i07 in
 the exports and the wrappers, i08 the six codes that were never notes or coins, i09 the docs; i05 (batch 3's second pass)
-changed nothing, so it has no mutant.
+changed nothing, so it has no mutant. C5 items ("no successor before it existed"): j01 the pre-euro funds codes lose
+their euro successor, j02 ESA's and ESB's notes from List Three, j03 STD keeps null with both texts quoted, j05 RUR's
+day, j06 RUR's and VEB's rates, j07 the docs; j04 (CUC) was a STOP and changed nothing.
 
 Kinds: "pytest" (a test file, optionally -k), "shell" (a command run from the copy's root), "go" (go test -run in
 wrappers/go) and "cargo" (cargo test --lib with a name filter in wrappers/rust). The machinery is the v1.9.6
@@ -1113,6 +1116,81 @@ MUTANTS += [
       C4_T, "second_pass"),
 ]
 
+# Session C5 (j01 to j07; j04, CUC, was a STOP and changed nothing, so it has no mutant)
+C5_T = "tests/test_c5_sources.py"
+CBR_URL = "https://www.cbr.ru/Collection/Collection/File/7815/ar_1998.pdf"
+MUTANTS += [
+    # j01: the pre-euro funds codes lose their euro successor.
+    M("J01-bec-keeps-the-euro", "j01", "BEC keeps replaced_by EUR and BEF's euro rate",
+      [(REG, '"replaced_by": null,\n        "conversion_rate": null,\n        "conversion_rate_source": null,\n        "note": "Funds code used for international trade settlements.',
+        '"replaced_by": "EUR",\n        "conversion_rate": 40.3399,\n        "conversion_rate_source": null,\n        "note": "Funds code used for international trade settlements.')],
+      C5_T, "no_successor_and_no_rate"),
+    M("J02-luc-gets-a-successor-that-did-not-exist", "j01", "LUC's successor is the euro again, with no rate",
+      [(REG, '"replaced_by": null,\n        "conversion_rate": null,\n        "conversion_rate_source": null,\n        "note": "Funds code. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \\"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des changes,\\"; \\"L\'écart de cotation du franc entre les marchés libre et réglementé avait en effet pratiquement disparu\\". The text names no successor and no rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 40.3399, the euro rate of LUF, for a code ISO withdrew in 1990-03, nine years before the euro."\n      },\n      {\n        "code": "LUL"',
+        '"replaced_by": "EUR",\n        "conversion_rate": null,\n        "conversion_rate_source": null,\n        "note": "Funds code. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \\"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des changes,\\"; \\"L\'écart de cotation du franc entre les marchés libre et réglementé avait en effet pratiquement disparu\\". The text names no successor and no rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 40.3399, the euro rate of LUF, for a code ISO withdrew in 1990-03, nine years before the euro."\n      },\n      {\n        "code": "LUL"')],
+      C5_T, "successor_existed"),
+    M("J03-the-false-euro-sentence-returns", "j01", "ESB's note says again it was withdrawn when Spain adopted the euro",
+      [(REG, 'for a code ISO withdrew in 1994-12, years before the euro.',
+        'for a code ISO withdrew in 1994-12, years before the euro. Withdrawn alongside ESP when Spain adopted the Euro.')],
+      C5_T, "false_sentences"),
+    M("J04-nbb-quote-misdated", "j01", "BEL's quote of the NBB has the wrong year",
+      [(REG, '"note": "Funds code used for domestic financial transactions. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \\"Le 5 mars 1990,',
+        '"note": "Funds code used for domestic financial transactions. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \\"Le 5 mars 1991,')],
+      C5_T, "nbb_text"),
+    # j02: ESA and ESB notes from List Three.
+    M("J05-esa-account-a-again", "j02", "ESA's note opens again with the account letter no text gives",
+      [(REG, '"note": "ISO List Three (SIX, published 2026-01-01) names it \\"Spanish Peseta\\"',
+        '"note": "Funds code for Spanish Peseta Account A. ISO List Three (SIX, published 2026-01-01) names it \\"Spanish Peseta\\"')],
+      C5_T, "esa_says"),
+    M("J06-esa-orden-overclaimed", "j02", "ESA's note no longer says the Orden does not name it",
+      [(REG, 'pesetas convertibles\\"; it does not name ESA.', 'pesetas convertibles\\".')],
+      C5_T, "esa_says"),
+    # j03: STD keeps null with both texts quoted.
+    M("J07-std-gets-a-day", "j03", "STD gets 30 June 2018 although its two texts disagree",
+      [(REG, '"entity": "São Tomé and Príncipe",\n        "legal_tender_applicable": true,\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,',
+        '"entity": "São Tomé and Príncipe",\n        "legal_tender_applicable": true,\n        "legal_tender_end": "2018-06-30",\n        "legal_tender_end_source": "https://www.bcstp.st/Reforma_Monetaria",')],
+      C5_T, "StdKeepsNull"),
+    M("J08-std-faq-unquoted", "j03", "STD's note drops the date from the reform page's answer",
+      [(REG, 'aceites como meio de pagamento até 30 de Junho de 2018.', 'aceites como meio de pagamento.')],
+      C5_T, "both_texts"),
+    # j05: batch C5, legal tender.
+    M("J09-rur-first-day-without", "j05", "RUR's day is the first day without (1 January 1999), not the last",
+      [(REG, f'"legal_tender_end": "1998-12-31",\n        "legal_tender_end_source": "{CBR_URL}",',
+        f'"legal_tender_end": "1999-01-01",\n        "legal_tender_end_source": "{CBR_URL}",')],
+      C5_T, "rur_from"),
+    M("J10-rur-from-the-press", "j05", "RUR's day cites a newspaper instead of the Bank of Russia",
+      [(REG, f'"legal_tender_end": "1998-12-31",\n        "legal_tender_end_source": "{CBR_URL}",',
+        '"legal_tender_end": "1998-12-31",\n        "legal_tender_end_source": "https://www.kommersant.ru/doc/20587",')],
+      C5_T, "rur_from"),
+    M("J11-rur-circulation-read-as-legal-tender", "j05", "RUR's note no longer says the report speaks of circulation",
+      [(REG, 'The report speaks of circulation (обращение), not of legal tender in those words. ', '')],
+      C5_T, "rur_from"),
+    M("J12-tmm-day-from-six", "j05", "TMM gets amendment 142's day, which this session may not use",
+      [(REG, '"entity": "Turkmenistan",\n        "legal_tender_applicable": true,\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,',
+        '"entity": "Turkmenistan",\n        "legal_tender_applicable": true,\n        "legal_tender_end": "2009-12-31",\n        "legal_tender_end_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_142.pdf",')],
+      C5_T, "other_eleven"),
+    # j06: batch C5, rates.
+    M("J13-veb-rate-unquoted", "j06", "VEB's rate source has no quoting passage",
+      [(REG, ' Conversion rate (2.0.0 C5): Banco Central de Venezuela, Comunicado', ' Banco Central de Venezuela, Comunicado')],
+      "python3 tools/validate.py", kind="shell"),
+    M("J14-rur-rate-misread", "j06", "RUR's rate is 100, not the report's 1000:1",
+      [(REG, f'"conversion_rate": 1000,\n        "conversion_rate_source": "{CBR_URL}",', f'"conversion_rate": 100,\n        "conversion_rate_source": "{CBR_URL}",')],
+      C5_T, "rur_rate"),
+    # j07: the docs.
+    M("J15-readme-rate-count-stale", "j07", "the README still says 28 of 97 rates are sourced",
+      [("README.md", "set on 30 of the 97 records with a rate", "set on 28 of the 97 records with a rate")],
+      C5_T, "counts_are"),
+    M("J16-readme-batch-unrecorded", "j07", "the README does not say what batch C5 sourced",
+      [("README.md", ") sourced RUR's day and rate (the Bank of Russia's Annual Report 1998)", ") sourced nothing")],
+      C5_T, "batch_is_named"),
+    M("J17-adr-decision-p1-missing", "j07", "ADR 0018 does not record decision P1",
+      [(ADR18, "## Amendment (2026-12-21): no successor before it existed", "## No successor before it existed")],
+      C5_T, "decision_p1"),
+    M("J18-readme-stops-unsaid", "j07", "the README does not say CUC waits for an owner decision",
+      [("README.md", "CUC's day, from SIX amendment 178, waits for an owner decision", "CUC's day, from SIX amendment 178, stands")],
+      C5_T, "stops_and"),
+]
+
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
 A07_ID = "A07-region-export-not-regenerated"
 
@@ -1197,8 +1275,9 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     c2 = {f"g{n:02d}" for n in range(1, 9)}  # patches 01 to 08 of session C2
     c3 = {f"h{n:02d}" for n in range(1, 10)}  # patches 01 to 09 of session C3 (10 is this sweep)
     c4 = {f"i{n:02d}" for n in range(1, 10)} - {"i05"}  # patches 01 to 09 of session C4; 05 (batch 3's second pass) was empty
-    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4, (
-        "every A1, A2, A3, B, C0, C1, C2, C3 and C4 item that changed something needs a mutant")
+    c5 = {f"j{n:02d}" for n in range(1, 8)} - {"j04"}  # patches 01 to 07 of session C5; 04 (CUC, a STOP) was empty
+    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5, (
+        "every A1, A2, A3, B, C0, C1, C2, C3, C4 and C5 item that changed something needs a mutant")
 
 
 def test_every_target_file_exists():
