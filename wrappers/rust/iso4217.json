@@ -7483,7 +7483,7 @@
         "replaced_by": null,
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Funds code for Spanish Peseta Account A. What became of it (2.0.0 C5): no text read names a successor or a rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 166.386, the euro rate of ESP, for a code ISO withdrew in 1978 to 1981, years before the euro."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Spanish Peseta\", entity SPAIN, withdrawn \"1978 to 1981\"; until 2.0.0 C5 this note called it \"Funds code for Spanish Peseta Account A\", which no text read states. The text read on the A and B accounts is the Orden of 23 January 1981 (Boletín Oficial del Estado, 27 January 1981, pp. 1869-1870), which ended the split of convertible peseta accounts into accounts A and B: under its fourth point those accounts \"adquirirán la condición de cuentas extranjeras en pesetas convertibles\"; it does not name ESA. What became of it (2.0.0 C5): no text read names a successor or a rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 166.386, the euro rate of ESP, for a code ISO withdrew in 1978 to 1981, years before the euro."
       },
       {
         "code": "ESB",
@@ -7507,7 +7507,7 @@
         "replaced_by": null,
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Funds code for Spanish Peseta Account B. What became of it (2.0.0 C5): no text read names a successor or a rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 166.386, the euro rate of ESP, for a code ISO withdrew in 1994-12, years before the euro. Not legal tender (2.0.0 C4): ISO List Three (SIX, published 2026-01-01) names it \"\"A\" Account (convertible Peseta Account)\", entity SPAIN: an account, not notes or coins; legal_tender_end_source is List Three."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"\"A\" Account (convertible Peseta Account)\", entity SPAIN, withdrawn 1994-12; until 2.0.0 C5 this note said \"Account B\", which List Three does not. The account it names was regulated by the Orden of 23 January 1981 (Boletín Oficial del Estado, 27 January 1981, pp. 1869-1870), which ended the split of convertible peseta accounts into accounts A and B: under its fourth point those accounts \"adquirirán la condición de cuentas extranjeras en pesetas convertibles\". What became of it (2.0.0 C5): no text read names a successor or a rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 166.386, the euro rate of ESP, for a code ISO withdrew in 1994-12, years before the euro. Not legal tender (2.0.0 C4): ISO List Three (SIX, published 2026-01-01) names it \"\"A\" Account (convertible Peseta Account)\", entity SPAIN: an account, not notes or coins; legal_tender_end_source is List Three."
       },
       {
         "code": "ILP",

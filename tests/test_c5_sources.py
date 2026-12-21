@@ -8,6 +8,8 @@ One section per patch:
       and conversion_rate are null; the Banque Nationale de Belgique's text on the end of the dual exchange market
       (5 March 1990) is quoted for the four Belgian and Luxembourg codes. The false "Withdrawn alongside ... adopted
       the Euro" sentences go.
+  02  ESA and ESB: the notes say only what List Three (S2) or the P1 text (the Orden of 23 January 1981) says; ESB's
+      "Account B" and ESA's "Account A" go.
 """
 
 from __future__ import annotations
@@ -71,3 +73,28 @@ class TestNoSuccessorBeforeItExisted:
     def test_esb_stays_never_cash(self):
         assert WITHDRAWN["ESB"]["legal_tender_applicable"] is False
         assert "Not legal tender (2.0.0 C4): " in WITHDRAWN["ESB"]["note"]
+
+
+# --- 02: ESA and ESB notes from List Three (owner decision P2) -----------------------------------------------------------
+
+ORDEN = '"adquirirán la condición de cuentas extranjeras en pesetas convertibles"'
+
+
+class TestTheSpanishNotesFromListThree:
+    def test_esa_says_what_list_three_says(self):
+        note = WITHDRAWN["ESA"]["note"]
+        assert note.startswith('ISO List Three (SIX, published 2026-01-01) names it "Spanish Peseta", entity SPAIN, '
+                               'withdrawn "1978 to 1981"; until 2.0.0 C5 this note called it "Funds code for Spanish '
+                               'Peseta Account A", which no text read states.')
+        assert "it does not name ESA" in note and ORDEN in note
+
+    def test_esb_says_what_list_three_says(self):
+        note = WITHDRAWN["ESB"]["note"]
+        assert note.startswith('ISO List Three (SIX, published 2026-01-01) names it ""A" Account (convertible Peseta '
+                               'Account)", entity SPAIN, withdrawn 1994-12; until 2.0.0 C5 this note said "Account B", '
+                               'which List Three does not.')
+        assert ORDEN in note and "Boletín Oficial del Estado, 27 January 1981, pp. 1869-1870" in note
+
+    def test_no_note_claims_an_account_letter_list_three_does_not_give(self):
+        assert "Funds code for Spanish Peseta Account" not in WITHDRAWN["ESA"]["note"].replace('called it "Funds code for Spanish Peseta Account A"', "")
+        assert "Account B" not in WITHDRAWN["ESB"]["note"].replace('said "Account B"', "")
