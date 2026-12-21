@@ -5916,10 +5916,10 @@
         "iso_entries": [
           {"entity": "BELGIUM", "numeric": "993", "text": "1990-03"}
         ],
-        "replaced_by": "EUR",
-        "conversion_rate": 40.3399,
+        "replaced_by": null,
+        "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Funds code used for international trade settlements. Pegged 1:1 to BEF. Withdrawn alongside BEF when Belgium adopted the Euro. Conversion rate mirrors the irrevocable BEF-EUR fixing rate."
+        "note": "Funds code used for international trade settlements. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des changes,\"; \"L'écart de cotation du franc entre les marchés libre et réglementé avait en effet pratiquement disparu\". The text names no successor and no rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 40.3399, the euro rate of BEF, for a code ISO withdrew in 1990-03, nine years before the euro."
       },
       {
         "code": "BEL",
@@ -5940,10 +5940,10 @@
         "iso_entries": [
           {"entity": "BELGIUM", "numeric": "992", "text": "1990-03"}
         ],
-        "replaced_by": "EUR",
-        "conversion_rate": 40.3399,
+        "replaced_by": null,
+        "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Funds code used for domestic financial transactions. Pegged 1:1 to BEF. Withdrawn alongside BEF when Belgium adopted the Euro. Conversion rate mirrors the irrevocable BEF-EUR fixing rate."
+        "note": "Funds code used for domestic financial transactions. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des changes,\"; \"L'écart de cotation du franc entre les marchés libre et réglementé avait en effet pratiquement disparu\". The text names no successor and no rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 40.3399, the euro rate of BEF, for a code ISO withdrew in 1990-03, nine years before the euro."
       },
       {
         "code": "ECS",
@@ -6757,10 +6757,10 @@
         "iso_entries": [
           {"entity": "LUXEMBOURG", "numeric": "989", "text": "1990-03"}
         ],
-        "replaced_by": "EUR",
-        "conversion_rate": 40.3399,
+        "replaced_by": null,
+        "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Funds code pegged 1:1 to LUF. Withdrawn alongside LUF when Luxembourg adopted the Euro."
+        "note": "Funds code. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des changes,\"; \"L'écart de cotation du franc entre les marchés libre et réglementé avait en effet pratiquement disparu\". The text names no successor and no rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 40.3399, the euro rate of LUF, for a code ISO withdrew in 1990-03, nine years before the euro."
       },
       {
         "code": "LUL",
@@ -6781,10 +6781,10 @@
         "iso_entries": [
           {"entity": "LUXEMBOURG", "numeric": "988", "text": "1990-03"}
         ],
-        "replaced_by": "EUR",
-        "conversion_rate": 40.3399,
+        "replaced_by": null,
+        "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Funds code pegged 1:1 to LUF. Withdrawn alongside LUF when Luxembourg adopted the Euro."
+        "note": "Funds code. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des changes,\"; \"L'écart de cotation du franc entre les marchés libre et réglementé avait en effet pratiquement disparu\". The text names no successor and no rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 40.3399, the euro rate of LUF, for a code ISO withdrew in 1990-03, nine years before the euro."
       },
       {
         "code": "LVR",
@@ -7480,10 +7480,10 @@
         "iso_entries": [
           {"entity": "SPAIN", "numeric": "996", "text": "1978 to 1981"}
         ],
-        "replaced_by": "EUR",
-        "conversion_rate": 166.386,
+        "replaced_by": null,
+        "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Funds code for Spanish Peseta Account A. Withdrawn alongside ESP when Spain adopted the Euro."
+        "note": "Funds code for Spanish Peseta Account A. What became of it (2.0.0 C5): no text read names a successor or a rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 166.386, the euro rate of ESP, for a code ISO withdrew in 1978 to 1981, years before the euro."
       },
       {
         "code": "ESB",
@@ -7504,10 +7504,10 @@
         "iso_entries": [
           {"entity": "SPAIN", "numeric": "995", "text": "1994-12"}
         ],
-        "replaced_by": "EUR",
-        "conversion_rate": 166.386,
+        "replaced_by": null,
+        "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Funds code for Spanish Peseta Account B. Withdrawn alongside ESP when Spain adopted the Euro. Not legal tender (2.0.0 C4): ISO List Three (SIX, published 2026-01-01) names it \"\"A\" Account (convertible Peseta Account)\", entity SPAIN: an account, not notes or coins; legal_tender_end_source is List Three."
+        "note": "Funds code for Spanish Peseta Account B. What became of it (2.0.0 C5): no text read names a successor or a rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 166.386, the euro rate of ESP, for a code ISO withdrew in 1994-12, years before the euro. Not legal tender (2.0.0 C4): ISO List Three (SIX, published 2026-01-01) names it \"\"A\" Account (convertible Peseta Account)\", entity SPAIN: an account, not notes or coins; legal_tender_end_source is List Three."
       },
       {
         "code": "ILP",

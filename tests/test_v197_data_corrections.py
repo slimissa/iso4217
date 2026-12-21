@@ -81,8 +81,12 @@ class TestUSS:
     def test_replaced_by_usd_one_for_one_as_a_funds_code(self):
         uss = WITHDRAWN["USS"]
         assert (uss["replaced_by"], uss["conversion_rate"]) == ("USD", 1.0)
-        # The precedent the rate follows: a withdrawn funds code carries its currency's rate.
-        assert WITHDRAWN["BEC"]["conversion_rate"] == WITHDRAWN["BEF"]["conversion_rate"]
+        # The rule the rate follows is ADR 0018's own ("a funds code of the same currency (USS to USD)"). The precedent
+        # this test also named, BEC carrying BEF's euro rate, was withdrawn in 2.0.0 C5 (owner decision P1): BEC ended in
+        # 1990, before the euro, so it has no euro successor and no rate.
+        adr = (Path(__file__).resolve().parent.parent / "docs" / "decisions" / "withdrawal-dates.md").read_text(encoding="utf-8")
+        assert "where the code is a funds code of the same currency (USS to USD)" in adr
+        assert (WITHDRAWN["BEC"]["replaced_by"], WITHDRAWN["BEC"]["conversion_rate"]) == (None, None)
 
     def test_the_identity_fields_are_those_it_had_as_active(self):
         uss = WITHDRAWN["USS"]

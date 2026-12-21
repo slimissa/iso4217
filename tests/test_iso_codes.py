@@ -364,8 +364,9 @@ class TestWithdrawn:
         for c in r["currencies"]["withdrawn"]:
             assert "replaced_by" in c, f"{c['code']} has no replaced_by key"
             if c["replaced_by"] is None:
-                # v2.0.0 (schema 1.7.0, owner decision O1): only AYM, which List Three lists without a replacement.
-                assert c["code"] == "AYM", f"{c['code']} has replaced_by null"
+                # v2.0.0 (schema 1.7.0, owner decision O1): AYM, which List Three lists without a replacement; since
+                # 2.0.0 C5 (owner decision P1) the six funds codes withdrawn before the euro, whose successor no text names.
+                assert c["code"] in {"AYM", "BEC", "BEL", "LUC", "LUL", "ESA", "ESB"}, f"{c['code']} has replaced_by null"
                 continue
             assert c.get("replaced_by"), (
                 f"{c['code']} has no replaced_by field"

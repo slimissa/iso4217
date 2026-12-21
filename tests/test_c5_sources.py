@@ -1,0 +1,73 @@
+"""
+2.0.0 session C5: "No successor before it existed."
+
+One section per patch:
+
+  01  BEC, BEL, LUC, LUL, ESA and ESB lose the euro as successor (owner decision P1): ISO withdrew them in 1990-03,
+      1978 to 1981 and 1994-12, before the euro. No tier 1-3 text read names a successor or a rate, so replaced_by
+      and conversion_rate are null; the Banque Nationale de Belgique's text on the end of the dual exchange market
+      (5 March 1990) is quoted for the four Belgian and Luxembourg codes. The false "Withdrawn alongside ... adopted
+      the Euro" sentences go.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
+WITHDRAWN = {r["code"]: r for r in REGISTRY["currencies"]["withdrawn"]}
+HISTORICAL = {r["code"]: r for r in REGISTRY["historical_non_iso"]}
+RECHECK = "2027-06-30"
+sys.path.insert(0, str(ROOT / "tools"))
+import validate  # noqa: E402,F401
+
+
+# --- 01: the pre-euro funds codes lose their euro successor (owner decision P1) -----------------------------------------
+
+PRE_EURO = {"BEC": "1990-03", "BEL": "1990-03", "LUC": "1990-03", "LUL": "1990-03", "ESA": "1981-12", "ESB": "1994-12"}
+NBB_QUOTE = ('"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des '
+             'changes,"')
+
+
+class TestNoSuccessorBeforeItExisted:
+    @pytest.mark.parametrize("code", sorted(PRE_EURO))
+    def test_no_successor_and_no_rate(self, code):
+        r = WITHDRAWN[code]
+        assert (r["replaced_by"], r["conversion_rate"], r["conversion_rate_source"]) == (None, None, None)
+        assert r["code_lifetime"]["to"] == PRE_EURO[code] == r["iso_withdrawn"]["to"]  # List Three's month stays
+
+    @pytest.mark.parametrize("code", sorted(PRE_EURO))
+    def test_the_false_sentences_are_gone_and_the_note_says_why(self, code):
+        note = WITHDRAWN[code]["note"]
+        assert "adopted the Euro" not in note and "mirrors the irrevocable" not in note and "Pegged" not in note
+        assert "pegged 1:1" not in note
+        assert "What became of it (2.0.0 C5): " in note and "replaced_by is null and conversion_rate is null" in note
+
+    @pytest.mark.parametrize("code", ["BEC", "BEL", "LUC", "LUL"])
+    def test_the_nbb_text_on_the_dual_market_is_quoted(self, code):
+        note = WITHDRAWN[code]["note"]
+        assert "Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17" in note
+        assert NBB_QUOTE in note and "pratiquement disparu" in note
+
+    @pytest.mark.parametrize("code,old_rate", [("BEC", "40.3399"), ("ESA", "166.386"), ("ESB", "166.386")])
+    def test_the_old_values_are_recorded(self, code, old_rate):
+        assert f"until 2.0.0 C5 they read EUR and {old_rate}" in WITHDRAWN[code]["note"]
+
+    def test_their_currencies_keep_the_euro(self):
+        for currency in ("BEF", "LUF", "ESP"):
+            assert WITHDRAWN[currency]["replaced_by"] == "EUR"
+
+    def test_every_successor_existed_when_the_code_ended(self):
+        # The euro (1999-01) is the successor only of codes whose ISO withdrawal is not earlier than 1999.
+        for r in list(WITHDRAWN.values()):
+            if r["replaced_by"] == "EUR":
+                assert r["iso_withdrawn"]["to"] >= "1999-01", r["code"]
+
+    def test_esb_stays_never_cash(self):
+        assert WITHDRAWN["ESB"]["legal_tender_applicable"] is False
+        assert "Not legal tender (2.0.0 C4): " in WITHDRAWN["ESB"]["note"]

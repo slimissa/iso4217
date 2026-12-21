@@ -30,6 +30,10 @@ NULL_TARGET_REMOVED = {"YUR"}
 # Null because the rate was derived, not stated (2.0.0 C2, owner decision P2): MCF's 6.55957 was the French franc's rate
 # applied at par; Council Regulation (EC) No 2866/98 has no line for Monaco.
 NULL_DERIVED = {"MCF"}
+# Null because the code had no successor when it ended (2.0.0 C5, owner decision P1): ISO withdrew these funds codes in
+# 1990 (BEC, BEL, LUC, LUL), 1978 to 1981 (ESA) and 1994 (ESB), before the euro; their EUR rates were the euro rates of
+# BEF, LUF and ESP, and no text read names another successor or rate.
+NULL_NO_SUCCESSOR = {"BEC", "BEL", "LUC", "LUL", "ESA", "ESB"}
 
 
 def test_only_the_justified_rates_of_one_remain():
@@ -37,10 +41,10 @@ def test_only_the_justified_rates_of_one_remain():
 
 
 def test_the_nulls_are_exactly_the_former_placeholders():
-    assert {c for c, r in RECORDS.items() if r["conversion_rate"] is None} == NULLED | NULL_FROM_THE_START | NULL_TARGET_REMOVED | NULL_DERIVED
+    assert {c for c, r in RECORDS.items() if r["conversion_rate"] is None} == NULLED | NULL_FROM_THE_START | NULL_TARGET_REMOVED | NULL_DERIVED | NULL_NO_SUCCESSOR
 
 
-@pytest.mark.parametrize("code", sorted(NULLED | NULL_FROM_THE_START | NULL_TARGET_REMOVED | NULL_DERIVED))
+@pytest.mark.parametrize("code", sorted(NULLED | NULL_FROM_THE_START | NULL_TARGET_REMOVED | NULL_DERIVED | NULL_NO_SUCCESSOR))
 def test_each_null_says_why(code):
     assert "conversion_rate is null" in RECORDS[code]["note"]
 
@@ -51,10 +55,14 @@ def test_the_two_known_placeholders_say_no_official_rate(code):
     assert "No official rate" in note and "placeholder indicating" not in note
 
 
-def test_funds_codes_of_the_same_currency_keep_their_currencys_rate():
-    # The precedent ADR 0018 cites: BEC/BEL, LUC/LUL and ESA/ESB carry their currency's rate, not 1.0.
-    for fund, currency in (("BEC", "BEF"), ("BEL", "BEF"), ("LUC", "LUF"), ("LUL", "LUF")):
-        assert RECORDS[fund]["conversion_rate"] == RECORDS[currency]["conversion_rate"], fund
+def test_funds_codes_withdrawn_before_the_euro_have_no_euro_successor():
+    # Until 2.0.0 C5 BEC/BEL, LUC/LUL and ESA/ESB carried replaced_by EUR and their currency's euro rate. ISO withdrew them
+    # in 1990, 1978 to 1981 and 1994, before the euro existed (owner decision P1, 2.0.0 C5): a successor must exist on the
+    # day the code ended, and no text read names one, so both are null.
+    for fund, currency in (("BEC", "BEF"), ("BEL", "BEF"), ("LUC", "LUF"), ("LUL", "LUF"), ("ESA", "ESP"), ("ESB", "ESP")):
+        assert (RECORDS[fund]["replaced_by"], RECORDS[fund]["conversion_rate"]) == (None, None), fund
+        assert RECORDS[currency]["replaced_by"] == "EUR", currency
+        assert RECORDS[fund]["iso_withdrawn"]["to"] < "1999-01", fund
 
 
 def test_every_other_rate_is_positive():
