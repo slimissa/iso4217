@@ -6193,10 +6193,10 @@
           {"entity": "ZIMBABWE", "numeric": "716", "text": "2006-08"},
           {"entity": "ZIMBABWE", "numeric": "716", "text": "2008-08"}
         ],
-        "replaced_by": "ZWN",
-        "conversion_rate": 1000.0,
+        "replaced_by": "ZWR",
+        "conversion_rate": 10000000000.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 1000:1 into the Zimbabwean Dollar (ZWN) on 2006-08-01. Part of the Zimbabwe currency chain: ZWD → ZWN → ZWR → ZWL → multi-currency → ZWG."
+        "note": "ISO List Three (SIX, published 2026-01-01) lists ZWD twice for ZIMBABWE: \"Zimbabwe Dollar (old)\", withdrawn 2006-08, and \"Zimbabwe Dollar\", withdrawn 2008-08. Successor (2.0.0 C6): the dollar was redenominated in August 2006 (three zeros removed) but kept its code: ISO 4217 amendment 133 (SIX, 5 September 2006) withdrew ZWN, the code assigned to the redenominated dollar, because the Reserve Bank of Zimbabwe could not adopt it, and \"ZWD will remain the valid currency code for the time being\". ISO 4217 amendment 141 (SIX, 31 July 2008) adds ZWR 935, effective 1 August 2008, \"(the exchange factor to be pegged at ZWD 10,000,000,000 :ZWR 1)\", and moves ZWD to Table A.3. So replaced_by is ZWR and conversion_rate 10,000,000,000, the factor SIX states; no text of the Reserve Bank of Zimbabwe was read, so conversion_rate_source is null and succession is not established. Until 2.0.0 C6 this record read replaced_by ZWN and conversion_rate 1000, from a note that said ZWD was \"Revalued at 1000:1 into the Zimbabwean Dollar (ZWN) on 2006-08-01\"."
       },
       {
         "code": "ZWN",
@@ -6210,18 +6210,18 @@
         "symbol": "Z$",
         "entity": "Zimbabwe",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "renaming",
         "legal_tender_end": null,
-        "legal_tender_end_source": null,
+        "legal_tender_end_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_133.pdf",
         "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "2006-09", "from": "2006-09", "to": "2006-09", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ZIMBABWE", "numeric": "942", "text": "2006-09"}
         ],
-        "replaced_by": "ZWR",
-        "conversion_rate": 10000000000.0,
-        "conversion_rate_source": null,
-        "note": "Revalued at 10000000000:1 (10 billion to 1) into the Zimbabwean Dollar (ZWR) on 2008-08-01 due to hyperinflation."
+        "replaced_by": "ZWD",
+        "conversion_rate": 1.0,
+        "conversion_rate_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_133.pdf",
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Zimbabwe Dollar (new)\", entity ZIMBABWE, withdrawn 2006-09. Renamed (2.0.0 C6): ISO 4217 amendment 133 (SIX, 5 September 2006) removes \"Zimbabwe Dollar ZWN 942\" from Table A.1, puts ZWD 716 back in it and moves ZWN to Table A.3. The redenomination of August 2006 (three zeros removed) had required a new code, ZWN; the Reserve Bank of Zimbabwe could not adopt it, ZWN was to expire unused, and \"ZWD will remain the valid currency code for the time being\", for the redenominated amount. ZWN never had notes of its own: the redenominated dollar carried on under ZWD. So succession is renaming, replaced_by ZWD, conversion_rate 1 and legal_tender_end null. Until 2.0.0 C6 this note said ZWN was \"Revalued at 10000000000:1 (10 billion to 1) into the Zimbabwean Dollar (ZWR) on 2008-08-01\"; ISO 4217 amendment 141 (SIX, 31 July 2008) shows that the 2008 redenomination was from ZWD to ZWR."
       },
       {
         "code": "ZWR",
@@ -6735,18 +6735,18 @@
         "symbol": "GH₵",
         "entity": "Ghana",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "renaming",
         "legal_tender_end": null,
-        "legal_tender_end_source": null,
+        "legal_tender_end_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_139.pdf",
         "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "2007-06", "from": "2007-06", "to": "2007-06", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "GHANA", "numeric": "939", "text": "2007-06"}
         ],
         "replaced_by": "GHS",
-        "conversion_rate": 10000.0,
-        "conversion_rate_source": null,
-        "note": "Alternative code for the old Ghanaian Cedi during the 2007 transition period. Same revaluation as GHC."
+        "conversion_rate": 1.0,
+        "conversion_rate_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_139.pdf",
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Ghana Cedi\", entity GHANA, withdrawn 2007-06. Renamed (2.0.0 C6): ISO 4217 amendment 139 (SIX, 18 June 2007) adds \"Ghana Cedi GHS 936\" to Table A.1, effective 1 July 2007, with the remark \"(15/06/07 - The Bank of Ghana requested that we change the alpha code from GHP to GHS)\", and moves \"Ghana Cedi GHP 939\" to Table A.3 \"effective immediately\". GHP was the first code of the new cedi, changed to GHS before GHS took effect: the same currency under a new code, and GHP never had notes of its own. So succession is renaming, replaced_by GHS, conversion_rate 1 and legal_tender_end null. Until 2.0.0 C6 this note called GHP an \"Alternative code for the old Ghanaian Cedi during the 2007 transition period\" with the \"Same revaluation as GHC\", and conversion_rate was 10000; amendment 139 shows neither: the old cedi is GHC."
       },
       {
         "code": "GQE",

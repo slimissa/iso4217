@@ -85,6 +85,7 @@ RECHECK = "2027-06-30"
 # there is none; legal_tender_end_source is the text that shows what each code is. USS's 2014-03-28 (amendment 158's
 # date) was ISO's removal of the code, not a legal-tender day.
 LIST_THREE = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-three.xml"
+SIX_AMENDMENTS = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/"
 NEVER = {"USS": A158, "XRE": LIST_THREE, "XFU": LIST_THREE, "CHC": LIST_THREE, "ESB": LIST_THREE,
          "ZAL": "https://www.resbank.co.za/en/home/about-us/history"}
 
@@ -125,7 +126,24 @@ def test_every_other_record_was_cash():
     assert {c for c, r in WITHDRAWN.items() if r["legal_tender_applicable"] is False} == set(NEVER)
 
 
-@pytest.mark.parametrize("code", sorted(set(WITHDRAWN) - set(SOURCED) - set(NEVER)))
+# 2.0.0 C6 (owner decision D2): renamings. No day, because the notes did not stop being legal tender; the source is the
+# text that shows the renaming.
+RENAMED = {"GHP": SIX_AMENDMENTS + "dl_currency_iso_amendment_139.pdf",
+           "ZWN": SIX_AMENDMENTS + "dl_currency_iso_amendment_133.pdf"}
+
+
+@pytest.mark.parametrize("code", sorted(RENAMED))
+def test_a_renaming_has_no_day_and_a_source(code):
+    rec = WITHDRAWN[code]
+    assert (rec["succession"], rec["legal_tender_applicable"], rec["legal_tender_end"], rec["legal_tender_end_source"],
+            rec["recheck_date"]) == ("renaming", True, None, RENAMED[code], RECHECK)
+
+
+def test_every_other_record_is_not_a_renaming():
+    assert {c for c, r in WITHDRAWN.items() if r["succession"] == "renaming"} == set(RENAMED)
+
+
+@pytest.mark.parametrize("code", sorted(set(WITHDRAWN) - set(SOURCED) - set(NEVER) - set(RENAMED)))
 def test_an_unsourced_day_is_null_with_a_recheck_date(code):
     rec = WITHDRAWN[code]
     assert (rec["legal_tender_end"], rec["legal_tender_end_source"], rec["recheck_date"]) == (None, None, RECHECK)

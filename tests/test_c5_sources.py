@@ -160,7 +160,8 @@ class TestBatchC5LegalTender:
         assert (others[0], others[-1]) == ("1993-01", "1995-05")
 
     # 2.0.0 C6: TMM's day is sourced since owner decision D1 (amendment 142 quotes the issuer); tests/test_c6_sources.py.
-    @pytest.mark.parametrize("code", [c for c in BATCH if c not in ("RUR", "TMM")])
+    # 2.0.0 C6: GHP is a renaming (decision D2): a source with no day; tests/test_c6_sources.py.
+    @pytest.mark.parametrize("code", [c for c in BATCH if c not in ("RUR", "TMM", "GHP")])
     def test_the_other_eleven_keep_a_null_day(self, code):
         r = WITHDRAWN[code]
         assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == (None, None, RECHECK)
@@ -195,7 +196,7 @@ class TestBatchC5Rates:
         for code in BATCH:
             r = WITHDRAWN[code]
             assert r["minor_units_source"] is None, code
-            if code not in ("RUR", "VEB"):
+            if code not in ("RUR", "VEB", "GHP"):  # GHP: 2.0.0 C6, a renaming's rate of 1 (amendment 139)
                 assert r["conversion_rate_source"] is None, code
 
     def test_the_rate_sources_pass_the_validator(self):
@@ -224,7 +225,7 @@ class TestTheReadmeRecordsC5:
         sourced = [r for r in rated if r["conversion_rate_source"] is not None]
         assert f"sourced on {len(days)} of the {len(WITHDRAWN)} withdrawn records" in README
         assert f"set on {len(sourced)} of the {len(rated)} records with a rate" in README
-        assert (len(days), len(sourced), len(rated)) == (30, 30, 97)  # 2.0.0 C6: + TMM's day
+        assert (len(days), len(sourced), len(rated)) == (30, 32, 97)  # 2.0.0 C6: + TMM's day; + GHP, ZWN (renamings)
 
 
     def test_adr_and_provenance_record_decision_p1(self):

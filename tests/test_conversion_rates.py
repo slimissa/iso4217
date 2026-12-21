@@ -19,6 +19,9 @@ ONE_FOR_ONE = {
     "USS": "a funds code of the US dollar (ADR 0018's own example)",
     "ANG": "CBCS: 'The exchange rate between the Netherlands-Antillean guilder and the Caribbean guilder is 1:1.'",
     "CHC": "WIR Franc (for electronic) to WIR Franc (CHW, a List One funds code): a funds code of the same currency",
+    # 2.0.0 C6 (owner decision D2): renamings, the same currency under a new code (ISO 4217 amendments 139 and 133).
+    "GHP": "renamed GHS at the Bank of Ghana's request (amendment 139)",
+    "ZWN": "never adopted; the redenominated dollar kept ZWD (amendment 133)",
 }
 NULLED = {"BRN", "YUM", "AOK", "CSK", "CSJ", "GNE", "GWE", "GNS", "ECV", "ZWL", "ZWC", "BUK", "DDM", "TPE", "VNC", "CSD",
           "MTP", "MVQ", "MZE", "RHD", "SUR", "ZAL", "ALK", "ISJ", "LSM", "XEU", "XFO", "XFU", "XRE"}

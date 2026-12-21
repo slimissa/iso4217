@@ -269,6 +269,7 @@ RATE_SOURCES.update({
 })
 # Filled by later patches of this session (batch 3, patch 08); listed here so this section stays exact.
 LATER = {"TRL", "MZM", "ZMK", "SLL", "AZM", "RUR", "VEB"}  # AZM: 2.0.0 C4 (P3); RUR, VEB: 2.0.0 C5 (B3)
+LATER |= {"GHP", "ZWN"}  # 2.0.0 C6 (decision D2): renamings, a rate of 1 from the amendment that shows the code change
 
 
 class TestTheQuotedRateSources:

@@ -225,7 +225,7 @@ FIM;246;Finnish Markka;2;mk;Finland;withdrawn;false;;;;2002-03;2002-03;2002-03;2
 FRF;250;French Franc;2;F;France;withdrawn;false;;;;2002-03;2002-03;2002-03;2002-02-17;https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000409970;2027-06-30;2002-03;EUR;6.55957;French Franc;https://eur-lex.europa.eu/eli/reg/1998/2866/oj;true;replacement
 GEK;268;Georgian Kuponi;0;GEK;Georgia;withdrawn;false;;;;1995-10;1995-10;1995-10;;;2027-06-30;1995-10;GEL;1000000.0;Georgian Coupon;;true;
 GHC;288;Ghanaian Cedi (old);2;GH₵;Ghana;withdrawn;false;;;;2008-01;2008-01;2008-01;;;2027-06-30;2008-01;GHS;10000.0;Cedi;;true;
-GHP;939;Ghanaian Cedi (transitional);2;GH₵;Ghana;withdrawn;false;;;;2007-06;2007-06;2007-06;;;2027-06-30;2007-06;GHS;10000.0;Ghana Cedi;;true;
+GHP;939;Ghanaian Cedi (transitional);2;GH₵;Ghana;withdrawn;false;;;;2007-06;2007-06;2007-06;;https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_139.pdf;2027-06-30;2007-06;GHS;1.0;Ghana Cedi;https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_139.pdf;true;renaming
 GNE;324;Guinean Syli;0;S;Guinea;withdrawn;false;;;;1989-12;1989-12;1989-12;;;2027-06-30;1989-12;GNF;;Syli;;true;
 GNS;324;Guinean Syli (alternative code);0;S;Guinea;withdrawn;false;;;;1986-02;1986-02;1986-02;;;2027-06-30;1986-02;GNF;;Syli;;true;
 GQE;226;Equatorial Guinean Ekwele;0;E;Equatorial Guinea;withdrawn;false;;;;1986-06;1986-06;1986-06;;;2027-06-30;1986-06;XAF;4.0;Ekwele;;true;
@@ -302,9 +302,9 @@ ZMK;894;Zambian Kwacha (1968);2;ZK;Zambia;withdrawn;false;;;;2012-12;2012-12;201
 ZRN;180;Zairean New Zaire;2;NZ;Democratic Republic of the Congo;withdrawn;false;;;;1999-06;1999-06;1999-06;;;2027-06-30;1999-06;CDF;100000.0;New Zaire;;true;
 ZRZ;180;Zairean Zaire;2;Z;Democratic Republic of the Congo;withdrawn;false;;;;1994-02;1994-02;1994-02;;;2027-06-30;1994-02;ZRN;3000000.0;Zaire;;true;
 ZWC;716;Rhodesian Dollar;2;R$;Zimbabwe;withdrawn;false;;;;1989-12;1989-12;1989-12;;;2027-06-30;1989-12;ZWD;;Rhodesian Dollar;;true;
-ZWD;716;Zimbabwean Dollar (1980);2;Z$;Zimbabwe;withdrawn;false;;;;2008-08;2008-08;2008-08;;;2027-06-30;2008-08;ZWN;1000.0;Zimbabwe Dollar;;true;
+ZWD;716;Zimbabwean Dollar (1980);2;Z$;Zimbabwe;withdrawn;false;;;;2008-08;2008-08;2008-08;;;2027-06-30;2008-08;ZWR;10000000000.0;Zimbabwe Dollar;;true;
 ZWL;932;Zimbabwean Dollar (2009);2;Z$;Zimbabwe;withdrawn;false;;;;2024-09;2024-09;2024-09;;;2027-06-30;2024-09;USD;;Zimbabwe Dollar;;true;
-ZWN;942;Zimbabwean Dollar (2006);2;Z$;Zimbabwe;withdrawn;false;;;;2006-09;2006-09;2006-09;;;2027-06-30;2006-09;ZWR;10000000000.0;Zimbabwe Dollar (new);;true;
+ZWN;942;Zimbabwean Dollar (2006);2;Z$;Zimbabwe;withdrawn;false;;;;2006-09;2006-09;2006-09;;https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_133.pdf;2027-06-30;2006-09;ZWD;1.0;Zimbabwe Dollar (new);https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_133.pdf;true;renaming
 ZWR;935;Zimbabwean Dollar (2008);2;Z$;Zimbabwe;withdrawn;false;;;;2009-06;2009-06;2009-06;;;2027-06-30;2009-06;ZWL;1000000000000.0;Zimbabwe Dollar;;true;
 ARL;032;Argentine Peso Ley;2;$L;Argentina;historical_non_iso;false;;;;;;;;;2027-06-30;1983-06-01;ARP;10000.0;;;true;
 ARM;032;Argentine Peso Moneda Nacional;2;m$n;Argentina;historical_non_iso;false;;;;;;;;;2027-06-30;1970-01-01;ARL;100.0;;;true;

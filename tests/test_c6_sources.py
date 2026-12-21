@@ -14,6 +14,9 @@ One section per patch:
       text that fixes the ratio (conversion_rate_source: 30 records), null elsewhere.
   04  succession in the four wrappers (a nullable string), the fixture, the CLI and every export, appended after
       legal_tender_applicable (SQL 20 columns, CSV and Parquet 24); null on active rows.
+  05  The renamings found: GHP (amendment 139, the Bank of Ghana had the code changed to GHS) and ZWN (amendment 133,
+      ZWD stayed the code of the redenominated dollar). ZWD's successor is ZWR (amendment 141), in the same commit so
+      that no ZWD -> ZWN -> ZWD loop exists between two commits. YUM, CSD, MGF, RHD, ZWC and AOK stay null (SPEC.md).
 """
 
 from __future__ import annotations
@@ -325,3 +328,57 @@ class TestTheExportsCarrySuccession:
         reg = CurrencyRegistry()
         assert reg.currency("DEM").succession == "replacement"
         assert reg.currency("GHC").succession is None and reg.currency("USD").succession is None
+
+
+# --- 05: the renamings found ----------------------------------------------------------------------------------------------
+
+A139 = SIX_AMENDMENTS + "dl_currency_iso_amendment_139.pdf"
+A133 = SIX_AMENDMENTS + "dl_currency_iso_amendment_133.pdf"
+
+
+class TestTheRenamings:
+    @pytest.mark.parametrize("code,new,src", [("GHP", "GHS", A139), ("ZWN", "ZWD", A133)])
+    def test_each_is_a_renaming_with_every_part(self, code, new, src):
+        r = WITHDRAWN[code]
+        assert (r["succession"], r["replaced_by"], r["conversion_rate"], r["conversion_rate_source"]) == \
+            ("renaming", new, 1.0, src)
+        assert (r["legal_tender_applicable"], r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == \
+            (True, None, src, RECHECK)
+        assert "Renamed (2.0.0 C6): ISO 4217 amendment" in r["note"]
+
+    def test_ghp_quotes_amendment_139_and_drops_the_false_sentences(self):
+        note = WITHDRAWN["GHP"]["note"]
+        assert '"(15/06/07 - The Bank of Ghana requested that we change the alpha code from GHP to GHS)"' in note
+        assert '"Ghana Cedi GHP 939" to Table A.3 "effective immediately"' in note
+        assert note.startswith("ISO List Three (SIX, published 2026-01-01) names it \"Ghana Cedi\", entity GHANA")
+        assert 'Until 2.0.0 C6 this note called GHP an "Alternative code for the old Ghanaian Cedi' in note
+        assert "conversion_rate was 10000" in note
+
+    def test_zwn_quotes_amendment_133(self):
+        note = WITHDRAWN["ZWN"]["note"]
+        assert '"ZWD will remain the valid currency code for the time being"' in note
+        assert "ZWN never had notes of its own" in note
+        assert "amendment 141 (SIX, 31 July 2008) shows that the 2008 redenomination was from ZWD to ZWR" in note
+
+    def test_zwd_is_followed_by_zwr_at_the_factor_six_states(self):
+        r = WITHDRAWN["ZWD"]
+        assert (r["replaced_by"], r["conversion_rate"], r["conversion_rate_source"], r["succession"]) == \
+            ("ZWR", 1e10, None, None)
+        assert '"(the exchange factor to be pegged at ZWD 10,000,000,000 :ZWR 1)"' in r["note"]
+        assert "Until 2.0.0 C6 this record read replaced_by ZWN and conversion_rate 1000" in r["note"]
+
+    def test_no_successor_chain_loops(self):
+        for code in ALL:
+            seen, cur = set(), code
+            while cur in ALL and ALL[cur]["replaced_by"] is not None:
+                assert cur not in seen, (code, cur)
+                seen.add(cur)
+                cur = ALL[cur]["replaced_by"]
+
+    @pytest.mark.parametrize("code", ["YUM", "CSD", "MGF", "RHD", "ZWC", "AOK"])
+    def test_the_other_candidates_stay_not_established(self, code):
+        assert WITHDRAWN[code]["succession"] is None
+
+    def test_the_counts(self):
+        kinds = [r["succession"] for r in ALL.values()]
+        assert (kinds.count("renaming"), kinds.count("replacement"), kinds.count(None)) == (2, 30, 103)
