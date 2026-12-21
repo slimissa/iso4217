@@ -74,6 +74,9 @@ SOURCED.update({
     "ZMK": ("2013-06-30", "https://www.parliament.gov.zm/node/3128"),  # 2.0.0 C4 (P2): the National Assembly
     "AZM": ("2006-12-31", "https://e-qanun.az/framework/7363"),  # 2.0.0 C4 (P3): Presidential Decree No. 189
     "RUR": ("1998-12-31", "https://www.cbr.ru/Collection/Collection/File/7815/ar_1998.pdf"),  # 2.0.0 C5: Bank of Russia
+    # 2.0.0 C6 (owner decision D1): amendment 142 quotes the issuer's transition rules with the day.
+    "TMM": ("2009-12-31", "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/"
+                          "amendments/dl_currency_iso_amendment_142.pdf"),
     "SLL": ("2023-12-31", "https://www.six-group.com/dam/download/banking-services/interbank-clearing/en/news/"
                           "public-notice-redenomination-leone.pdf"),  # 2.0.0 C4 (P1): the BSL notice
 })

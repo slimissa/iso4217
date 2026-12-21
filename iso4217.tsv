@@ -277,7 +277,7 @@ SRG	740	Surinamese Guilder	2	SRG	Suriname	withdrawn	false				2003-12	2003-12	200
 STD	678	São Tomé and Príncipe Dobra (old)	2	Db	São Tomé and Príncipe	withdrawn	false				2017-12	2017-12	2017-12			2027-06-30	2017-12	STN	1000.0	Dobra		true
 SUR	810	Soviet Union Ruble	0	SUR	Russia	withdrawn	false				1990-12	1990-12	1990-12			2027-06-30	1990-12	RUR		Rouble		true
 TJR	762	Tajikistani Ruble	0	TJR	Tajikistan	withdrawn	false				2001-04	2001-04	2001-04			2027-06-30	2001-04	TJS	1000.0	Tajik Ruble		true
-TMM	795	Turkmenistani Manat (old)	2	m	Turkmenistan	withdrawn	false				2009-01	2009-01	2009-01			2027-06-30	2009-01	TMT	5000.0	Turkmenistan Manat		true
+TMM	795	Turkmenistani Manat (old)	2	m	Turkmenistan	withdrawn	false				2009-01	2009-01	2009-01	2009-12-31	https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_142.pdf	2027-06-30	2009-01	TMT	5000.0	Turkmenistan Manat		true
 TPE	626	Portuguese Timorese Escudo	0	$	East Timor	withdrawn	false				2002-11	2002-11	2002-11			2027-06-30	2002-11	USD		Timor Escudo		true
 TRL	792	Turkish Lira (old)	0	TL	Turkey	withdrawn	false				2005-12	2005-12	2005-12	2005-12-31	https://www3.tcmb.gov.tr/ytlkampanya/ytlsitedokuman/tcmb/YTLHUKUKIBOYUTDokuman.pdf	2027-06-30	2005-12	TRY	1000000.0	Old Turkish Lira	https://www3.tcmb.gov.tr/ytlkampanya/ytlsitedokuman/tcmb/YTLHUKUKIBOYUTDokuman.pdf	true
 UAK	804	Ukrainian Karbovanets	2	UAK	Ukraine	withdrawn	false				1996-09	1996-09	1996-09			2027-06-30	1996-09	UAH	100000.0	Karbovanet		true

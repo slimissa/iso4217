@@ -7,6 +7,8 @@ One section per patch:
       quotes the issuer's text with that day. validate.py checks the two dated markers both ways. CUC's amendment 178
       paraphrases, so it no longer sources the day; the Gaceta Oficial's own copy of Decreto-Ley 37/2021 (No. 51
       Extraordinaria, 21 June 2021, Artículo 2) does. SLL's notice is the issuer's text that SIX hosts.
+  02  TMM: ISO 4217 amendment 142 quotes, in quotation marks, the transition rules of the Central Bank of Turkmenistan
+      ("will cease to be legal tender after 31 December 2009"): legal_tender_end 2009-12-31, source the amendment.
 """
 
 from __future__ import annotations
@@ -136,4 +138,34 @@ class TestSllIsTheIssuersText:
 def test_every_day_sourced_on_six_was_checked():
     six_days = sorted(c for c, r in {**WITHDRAWN, **HISTORICAL}.items()
                       if r.get("legal_tender_end") and "six-group.com" in (r.get("legal_tender_end_source") or ""))
-    assert six_days == ["SLL"]
+    assert six_days == ["SLL", "TMM"]
+
+
+# --- 02: TMM under the SIX rule ------------------------------------------------------------------------------------------
+
+A142 = SIX_AMENDMENTS + "dl_currency_iso_amendment_142.pdf"
+
+
+class TestTmmUnderTheSixRule:
+    def test_the_day_from_amendment_142(self):
+        r = WITHDRAWN["TMM"]
+        assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == ("2009-12-31", A142, RECHECK)
+
+    def test_the_note_quotes_the_issuer_under_the_marker_and_names_it(self):
+        note = WITHDRAWN["TMM"]["note"]
+        assert "Issuer's text, as SIX quotes it (2.0.0 C6): ISO 4217 amendment 142 (SIX, 27 October 2008)" in note
+        assert '"Banknotes of the outstanding currency will continue to be the legal tender in parallel with the new ' \
+               'series currency until 31 December 2009. The outstanding banknotes and coins will cease to be legal ' \
+               'tender after 31 December 2009"' in note
+        assert "without naming whose text it is" in note and "the Central Bank of Turkmenistan" in note
+        assert "found, it replaces the amendment as the source" in note
+
+    def test_without_the_marker_the_validator_refuses_it(self):
+        note = WITHDRAWN["TMM"]["note"].split(" Issuer's text, as SIX quotes it")[0]
+        assert _codes(_with("TMM", note=note), validate.validate_six_legal_tender_day) == ["SIX_DAY_NOT_ISSUER_QUOTED"]
+
+    def test_the_counts_follow(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        days = [r for r in WITHDRAWN.values() if r["legal_tender_end"] is not None]
+        assert len(days) == 30 and f"sourced on {len(days)} of the 129 withdrawn records" in readme
+        assert "since 2.0.0 C6 TMM, from ISO 4217 amendment 142" in readme

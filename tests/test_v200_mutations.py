@@ -752,7 +752,7 @@ MUTANTS += [
       "python3 tools/sync_wrappers.py --check", kind="shell"),
     # f08: the docs.
     M("F24-readme-count-stale", "f08", "the README still says 3 sourced days",
-      [("README.md", "`legal_tender_end` (a sourced day on 29, null on 100)", "`legal_tender_end` (a sourced day on 3, null on 126)")],
+      [("README.md", "`legal_tender_end` (a sourced day on 30, null on 99)", "`legal_tender_end` (a sourced day on 3, null on 126)")],
       C1_T, "readme_counts"),
     M("F25-provenance-ecb-again", "f08", "PROVENANCE calls 2866/98 the ECB's again",
       [("docs/PROVENANCE.md", "| Eurozone irrevocable conversion rates | Council Regulation (EC) No 2866/98, Article 1,",
@@ -871,7 +871,7 @@ MUTANTS += [
         "SIT, CYP, SKK, LTL, HRK and BGN: their central banks or gazettes), null on 131.")],
       C2_T, "minor_unit_counts"),
     M("G27-provenance-count-stale", "g08", "PROVENANCE still says 15 sourced days",
-      [("docs/PROVENANCE.md", "left the field). Sourced on 29 records", "left the field). Sourced on 15 records")],
+      [("docs/PROVENANCE.md", "left the field). Sourced on 30 records", "left the field). Sourced on 15 records")],
       C2_T, "progress"),
 ]
 
@@ -1168,10 +1168,12 @@ MUTANTS += [
     M("J11-rur-circulation-read-as-legal-tender", "j05", "RUR's note no longer says the report speaks of circulation",
       [(REG, 'The report speaks of circulation (обращение), not of legal tender in those words. ', '')],
       C5_T, "rur_from"),
-    M("J12-tmm-day-from-six", "j05", "TMM gets amendment 142's day, which this session may not use",
-      [(REG, '"entity": "Turkmenistan",\n        "legal_tender_applicable": true,\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,',
-        '"entity": "Turkmenistan",\n        "legal_tender_applicable": true,\n        "legal_tender_end": "2009-12-31",\n        "legal_tender_end_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_142.pdf",')],
-      C5_T, "other_eleven"),
+    # 2.0.0 C6 re-anchored: owner decision D1 lets amendment 142 source TMM's day (it quotes the issuer); the mutant
+    # takes the day away again.
+    M("J12-tmm-day-from-six", "j05", "TMM loses amendment 142's day, which decision D1 allows",
+      [(REG, '"entity": "Turkmenistan",\n        "legal_tender_applicable": true,\n        "legal_tender_end": "2009-12-31",\n        "legal_tender_end_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_142.pdf",',
+        '"entity": "Turkmenistan",\n        "legal_tender_applicable": true,\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,')],
+      LTE_T, "sourced_day"),
     # j06: batch C5, rates.
     M("J13-veb-rate-unquoted", "j06", "VEB's rate source has no quoting passage",
       [(REG, ' Conversion rate (2.0.0 C5): Banco Central de Venezuela, Comunicado', ' Banco Central de Venezuela, Comunicado')],

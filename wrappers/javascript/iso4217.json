@@ -6415,8 +6415,8 @@
         "symbol": "m",
         "entity": "Turkmenistan",
         "legal_tender_applicable": true,
-        "legal_tender_end": null,
-        "legal_tender_end_source": null,
+        "legal_tender_end": "2009-12-31",
+        "legal_tender_end_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_142.pdf",
         "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "2009-01", "from": "2009-01", "to": "2009-01", "list_published": "2026-01-01"},
         "iso_entries": [
@@ -6425,7 +6425,7 @@
         "replaced_by": "TMT",
         "conversion_rate": 5000.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 5000:1 into the Turkmenistani Manat (TMT) on 2009-01-01. TMT remains Turkmenistan's current currency."
+        "note": "Revalued at 5000:1 into the Turkmenistani Manat (TMT) on 2009-01-01. TMT remains Turkmenistan's current currency. Issuer's text, as SIX quotes it (2.0.0 C6): ISO 4217 amendment 142 (SIX, 27 October 2008), which adds TMT and moves TMM to Table A.3 effective 1 January 2009, quotes in quotation marks, without naming whose text it is, the transition rules of the new manat's issuer, the Central Bank of Turkmenistan: \"Banknotes of the outstanding currency will continue to be the legal tender in parallel with the new series currency until 31 December 2009. The outstanding banknotes and coins will cease to be legal tender after 31 December 2009\"; the first sentence makes 31 December 2009 the last day, and the second agrees. No text of the Central Bank of Turkmenistan itself was found (one search, 2.0.0 C6); found, it replaces the amendment as the source (ADR 0018, amendment of 2026-12-21, decision D1)."
       },
       {
         "code": "TPE",
