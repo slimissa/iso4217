@@ -32,7 +32,11 @@ ratio, i04 TRL and CUC (CUC's mirror said), i06 legal_tender_applicable in the s
 the exports and the wrappers, i08 the six codes that were never notes or coins, i09 the docs; i05 (batch 3's second pass)
 changed nothing, so it has no mutant. C5 items ("no successor before it existed"): j01 the pre-euro funds codes lose
 their euro successor, j02 ESA's and ESB's notes from List Three, j03 STD keeps null with both texts quoted, j05 RUR's
-day, j06 RUR's and VEB's rates, j07 the docs; j04 (CUC) was a STOP and changed nothing.
+day, j06 RUR's and VEB's rates, j07 the docs; j04 (CUC) was a STOP and changed nothing. C6 items ("meaning lives in
+fields, not in sentences"): k01 the SIX rule in ADR 0018 and the validator (both ways), with CUC's and SLL's data, k02
+TMM's day under it, k03 succession in the schema and the validator (both ways), k04 in the exports and the wrappers, k05
+the renamings (GHP, ZWN, and ZWD's successor), k06 ESA's and ESB's names, k08 batch C6's successors and rates (ZWL,
+MGF), k09 the docs; k07 (batch C6's days) changed nothing, so it has no mutant.
 
 Kinds: "pytest" (a test file, optionally -k), "shell" (a command run from the copy's root), "go" (go test -run in
 wrappers/go) and "cargo" (cargo test --lib with a name filter in wrappers/rust). The machinery is the v1.9.6
@@ -1198,6 +1202,130 @@ MUTANTS += [
       C5_T, "stops_and"),
 ]
 
+# Session C6 (k01 to k09; k07, batch C6's days, changed nothing, so it has no mutant)
+C6_T = "tests/test_c6_sources.py"
+VALIDATE = "python3 tools/validate.py"
+MUTANTS += [
+    # k01: the SIX rule, its validator, CUC and SLL.
+    M("K01-six-check-unwired", "k01", "validate() never calls validate_six_legal_tender_day",
+      [(VAL, "    result.errors.extend(validate_six_legal_tender_day(registry))\n", "")],
+      C6_T, "main_validation_runs_the_check"),
+    M("K02-paraphrase-passes", "k01", "the SIX marker passes with no quotation after it",
+      [(VAL, "                if not quotes or '\"' not in note[quotes.end():]:", "                if not quotes:")],
+      C6_T, "needs_a_quotation_after_it"),
+    M("K03-marker-one-way-only", "k01", "a marker without a SIX-sourced day passes",
+      [(VAL, "            if (quotes or hosts) and not six:", "            if False:")],
+      C6_T, "marker_without_a_six_day"),
+    M("K04-cuc-count-unsaid", "k01", "CUC's note no longer says day 180 is 29 or 30 June by counting",
+      [(REG, " (day 180 is 29 or 30 June by counting)", "")],
+      C6_T, "quotes_both_decrees"),
+    M("K05-sll-hosted-unsaid", "k01", "SLL's note no longer says its source is the issuer's text that SIX hosts",
+      [(REG, "Issuer's text, as SIX hosts it (2.0.0 C6): the notice quoted above", "The notice quoted above")],
+      VALIDATE, kind="shell"),
+    M("K06-adr-old-wording-unquoted", "k01", "ADR 0018's amendment no longer quotes the wording it replaces",
+      [(ADR18, '"The issuer: a central bank, an', "The issuer: a central bank, an")],
+      C6_T, "quotes_the_old_wording"),
+    # k02: TMM's day from amendment 142.
+    M("K07-tmm-unmarked", "k02", "TMM's day from amendment 142 without the issuer marker",
+      [(REG, "Issuer's text, as SIX quotes it (2.0.0 C6): ISO 4217 amendment 142", "ISO 4217 amendment 142")],
+      VALIDATE, kind="shell"),
+    M("K08-tmm-first-day-without", "k02", "TMM's day is 1 January 2010, the first day without",
+      [(REG, '"legal_tender_end": "2009-12-31",', '"legal_tender_end": "2010-01-01",')],
+      LTE_T, "sourced_day"),
+    M("K09-readme-day-count-stale", "k02", "the README still says 29 sourced days",
+      [("README.md", "sourced on 30 of the 129 withdrawn records", "sourced on 29 of the 129 withdrawn records")],
+      C6_T, "counts_follow"),
+    # k03: succession in the schema and the validator.
+    M("K10-succession-optional", "k03", "the withdrawn schema no longer requires succession",
+      [(SCHEMA, '        "legal_tender_applicable",\n        "succession",\n        "legal_tender_end",\n',
+        '        "legal_tender_applicable",\n        "legal_tender_end",\n')],
+      C6_T, "a_required_key"),
+    M("K11-historical-enum-loose", "k03", "historical_non_iso accepts a fourth succession value",
+      [(SCHEMA, '"succession": {"oneOf": [{"type": "null"}, {"type": "string", "enum": ["replacement", "renaming"]}], "description"',
+        '"succession": {"oneOf": [{"type": "null"}, {"type": "string", "enum": ["replacement", "renaming", "merger"]}], "description"')],
+      C6_T, "a_required_key"),
+    M("K12-renaming-any-rate", "k03", "validate.py lets a renaming carry a rate other than 1",
+      [(VAL, "                if isinstance(rate, bool) or rate != 1:", "                if False:")],
+      C6_T, "renaming_needs_every_part"),
+    M("K13-renamed-passage-one-way", "k03", "a \"Renamed (\" passage passes on a record that is not a renaming",
+      [(VAL, "            elif _RENAMED_PASSAGE.search(note):", "            elif False:")],
+      C6_T, "renamed_passage_needs_the_field"),
+    M("K14-replacement-by-default", "k03", "validate.py lets \"replacement\" stand without the quoted ratio",
+      [(VAL, '                if rec.get("conversion_rate_source") is None:\n                    err("REPLACEMENT_UNSOURCED"',
+        '                if False:\n                    err("REPLACEMENT_UNSOURCED"')],
+      C6_T, "replacement_needs"),
+    M("K15-c4-exception-removed", "k03", "the C4 source-without-a-day error no longer exempts a renaming",
+      [(VAL, ' and rec.get("succession") != "renaming":', ":")],
+      VALIDATE, kind="shell"),
+    M("K16-ghc-replacement-by-default", "k03", "GHC is set to replacement with no quoted ratio",
+      [(REG, '"entity": "Ghana",\n        "legal_tender_applicable": true,\n        "succession": null,',
+        '"entity": "Ghana",\n        "legal_tender_applicable": true,\n        "succession": "replacement",')],
+      VALIDATE, kind="shell"),
+    M("K17-succession-check-unwired", "k03", "validate() never calls validate_succession",
+      [(VAL, "    result.errors.extend(validate_succession(registry))\n", "")],
+      C6_T, "main_validation_runs_the_check"),
+    # k04: the exports and the four wrappers carry it.
+    M("K18-go-misreads-succession", "k04", "Go reads succession from a misspelt key",
+      [(GOW, '`json:"succession"`', '`json:"successions"`')],
+      "TestADR0018FieldsFixture", kind="go"),
+    M("K19-rust-drops-succession", "k04", "Rust's Currency never carries succession",
+      [(RSW, "            succession: raw.succession,\n", "            succession: None,\n")],
+      "adr0018_fields", kind="cargo"),
+    M("K20-javascript-loses-succession", "k04", "the JavaScript wrapper's succession is always null",
+      [(JSW, "    return typeof this._data.succession === 'string' ? this._data.succession : null;", "    return null;")],
+      FIELDS_T, "javascript"),
+    M("K21-python-loses-succession", "k04", "the Python wrapper's succession is always None",
+      [(PYW, '        return self._data.get("succession")', "        return None")],
+      FIELDS_T, "Python"),
+    M("K22-sql-writes-null-succession", "k04", "export_sql.py writes NULL for every succession",
+      [(ESQL, "                                                                    text(row.succession)]",
+        '                                                                    "NULL"]')],
+      "python3 tools/export_sql.py --check", kind="shell"),
+    M("K23-csv-accepts-any-succession", "k04", "export_csv.py writes a succession outside the three",
+      [(ECSV, '    if value not in (None, "replacement", "renaming"):', "    if False:")],
+      C6_T, "refuses_a_value_outside"),
+    M("K24-fixture-succession-unpinned", "k04", "the adr0018_fields group no longer reads succession",
+      [(FIXTURE, '      "legal_tender_applicable",\n      "succession"\n    ],', '      "legal_tender_applicable"\n    ],')],
+      C6_T, "four_wrappers_the_fixture"),
+    # k05: the renamings.
+    M("K25-ghp-old-rate", "k05", "GHP keeps the rate of 10000 it never had",
+      [(REG, '"replaced_by": "GHS",\n        "conversion_rate": 1.0,', '"replaced_by": "GHS",\n        "conversion_rate": 10000.0,')],
+      VALIDATE, kind="shell"),
+    M("K26-zwn-unmarked", "k05", "ZWN is a renaming with no \"Renamed (\" passage",
+      [(REG, "Renamed (2.0.0 C6): ISO 4217 amendment 133", "ISO 4217 amendment 133")],
+      VALIDATE, kind="shell"),
+    M("K27-zwd-loops-back", "k05", "ZWD's successor is ZWN again, a loop with ZWN -> ZWD",
+      [(REG, '"replaced_by": "ZWR",\n        "conversion_rate": 10000000000.0,',
+        '"replaced_by": "ZWN",\n        "conversion_rate": 10000000000.0,')],
+      C6_T, "no_successor_chain_loops"),
+    # k06: ESA's and ESB's names.
+    M("K28-esb-account-b-again", "k06", "ESB's name says Account B again",
+      [(REG, '"name": "\\"A\\" Account (convertible Peseta Account)",', '"name": "Spanish Peseta (Account B)",')],
+      C6_T, "spanish_names"),
+    # k08: batch C6's successors and rates.
+    M("K29-zwl-usd-again", "k08", "ZWL's successor is USD again",
+      [(REG, '"replaced_by": "ZWG",\n        "conversion_rate": 2498.7242,', '"replaced_by": "USD",\n        "conversion_rate": 2498.7242,')],
+      C6_T, "zwl_is_followed_by_zwg"),
+    M("K30-mgf-rate-unquoted", "k08", "MGF's rate source has no quoting passage",
+      [(REG, " Conversion rate (2.0.0 C6): Loi n° 94-004", " Loi n° 94-004")],
+      VALIDATE, kind="shell"),
+    M("K31-mgf-forced-replacement", "k08", "MGF is set to replacement, though no text shows an exchange",
+      [(REG, '"entity": "Madagascar",\n        "legal_tender_applicable": true,\n        "succession": null,',
+        '"entity": "Madagascar",\n        "legal_tender_applicable": true,\n        "succession": "replacement",')],
+      C6_T, "mgf_rate_from_its_law"),
+    # k09: the docs.
+    M("K32-readme-succession-count-stale", "k09", "the README counts no renaming",
+      [("README.md", '"renaming" on 2 and "replacement" on 30 of the 129', '"renaming" on 0 and "replacement" on 30 of the 129')],
+      C6_T, "succession_counts"),
+    M("K33-readme-replaced-by-claim-stale", "k09", "the README says again replaced_by is null only for AYM",
+      [("README.md", "(null for AYM, which List Three gives none, and since 2.0.0 C5 for BEC, BEL, LUC, LUL, ESA and ESB, "
+                     "which ISO withdrew before the euro)", "(null only for AYM, which List Three gives none)")],
+      C6_T, "replaced_by_claim"),
+    M("K34-readme-renamings-unsourced", "k09", "the README counts the two renamings as null and unsourced again",
+      [("README.md", "records; 97 of the 135 are null and unsourced", "records; 99 of the 135 are null and unsourced")],
+      C6_T, "null_and_unsourced_count"),
+]
+
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
 A07_ID = "A07-region-export-not-regenerated"
 
@@ -1283,8 +1411,9 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     c3 = {f"h{n:02d}" for n in range(1, 10)}  # patches 01 to 09 of session C3 (10 is this sweep)
     c4 = {f"i{n:02d}" for n in range(1, 10)} - {"i05"}  # patches 01 to 09 of session C4; 05 (batch 3's second pass) was empty
     c5 = {f"j{n:02d}" for n in range(1, 8)} - {"j04"}  # patches 01 to 07 of session C5; 04 (CUC, a STOP) was empty
-    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5, (
-        "every A1, A2, A3, B, C0, C1, C2, C3, C4 and C5 item that changed something needs a mutant")
+    c6 = {f"k{n:02d}" for n in range(1, 10)} - {"k07"}  # patches 01 to 09 of session C6; 07 (batch C6's days) was empty
+    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6, (
+        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5 and C6 item that changed something needs a mutant")
 
 
 def test_every_target_file_exists():
