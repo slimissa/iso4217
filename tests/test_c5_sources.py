@@ -19,6 +19,7 @@ One section per patch:
       a STOP: it is the new cedi's first code, renamed GHS, not the old cedi).
   06  Batch C5, rates: RUR (the same report, p. 129) and VEB (a Comunicado of the Banco Central de Venezuela). No
       minor unit of the batch was sourced.
+  07  The README records C5, and its counts are the registry's; ADR 0018 records decision P1, PROVENANCE its rule.
 """
 
 from __future__ import annotations
@@ -198,3 +199,35 @@ class TestBatchC5Rates:
 
     def test_the_rate_sources_pass_the_validator(self):
         assert validate.validate_conversion_rate_source(REGISTRY) == []
+
+
+# --- 07: the README records C5 --------------------------------------------------------------------------------------------
+
+README = (ROOT / "README.md").read_text(encoding="utf-8")
+
+
+class TestTheReadmeRecordsC5:
+    def test_the_batch_is_named_with_what_it_sourced(self):
+        assert ("Batch C5 (the twelve 1998-2018 redenominations: " + ", ".join(BATCH) + ") sourced RUR's day and rate") in README
+        assert "the other ten wait for a central bank or gazette text, and GHP for an owner decision" in README
+
+    def test_the_stops_and_the_corrections_are_stated(self):
+        assert "CUC's day, from SIX amendment 178, waits for an owner decision" in README
+        assert "STD's note quotes the two texts of its central bank that give two last days (29 or 30 June 2018)" in README
+        assert "BEC, BEL, LUC, LUL, ESA and ESB have no successor and no rate" in README
+
+    def test_the_counts_are_the_registrys(self):
+        recs = list(WITHDRAWN.values()) + list(HISTORICAL.values())
+        days = [r for r in WITHDRAWN.values() if r["legal_tender_end"] is not None]
+        rated = [r for r in recs if r["conversion_rate"] is not None]
+        sourced = [r for r in rated if r["conversion_rate_source"] is not None]
+        assert f"sourced on {len(days)} of the {len(WITHDRAWN)} withdrawn records" in README
+        assert f"set on {len(sourced)} of the {len(rated)} records with a rate" in README
+        assert (len(days), len(sourced), len(rated)) == (29, 30, 97)
+
+
+    def test_adr_and_provenance_record_decision_p1(self):
+        adr = (ROOT / "docs" / "decisions" / "withdrawal-dates.md").read_text(encoding="utf-8")
+        assert "## Amendment (2026-12-21): no successor before it existed" in adr
+        prov = (ROOT / "docs" / "PROVENANCE.md").read_text(encoding="utf-8")
+        assert "the replacement existed on the day the code ended" in prov

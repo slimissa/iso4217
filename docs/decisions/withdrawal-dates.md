@@ -255,3 +255,18 @@ approved, and this amendment replaces that one sentence.
    active records, which have no such field, and a plain boolean would read `false` ("never cash") for USD. Null on an
    active record means the question does not arise. The exports write it null on active rows. This records the column;
    it does not accept the Proposed "Exports" amendment above.
+
+## Amendment (2026-12-21): no successor before it existed
+
+**Status:** decided by the owner on 2026-12-15 (decision P1); written in 2.0.0, session C5. It adds a rule on
+`replaced_by` and changes nothing else above.
+
+1. **The rule.** A withdrawn record's `replaced_by` names a currency that existed on the day the code ended (ISO's
+   month, `iso_withdrawn`, at the latest). The euro, introduced on 1 January 1999, is no successor of a code ISO withdrew
+   before 1999.
+2. **What it changed.** BEC, BEL, LUC and LUL (withdrawn 1990-03), ESA (1978 to 1981) and ESB (1994-12) carried
+   `replaced_by` EUR and the euro rates of BEF, LUF and ESP. No text read names another successor or a rate, so both are
+   null and the note says so; a successor sourced later (BEF, LUF, ESP), with the rate its text gives (1 where it says the
+   account or market merged at par), would replace the null.
+3. **USS.** ADR 0018's own rule for a rate of 1.0 ("where the code is a funds code of the same currency (USS to USD)")
+   stands; it never rested on BEC.
