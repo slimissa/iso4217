@@ -5820,7 +5820,7 @@
         "replaced_by": "GNF",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Revalued at 1:1 into the Guinean Franc (GNF) on 1986-01-01. The Syli was introduced in 1971 to replace the CFA Franc; Guinea later rejoined the Franc Zone in 1985. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 C9; GNE and GNS carry the same passage): the Banque Centrale de la République de Guinée's review on the currency, timeline (pp. 6-7): \"2 Octobre 1972 Le Syli remplace le franc guinéen\"; \"1985 - 1986 Le nouveau franc guinéen remplace le Syli\". Its pages on the 1986 reform (pp. 28-29) could not be read in a quotable form, so no text read gives the syli's last day and legal_tender_end is null."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Syli\", entity GUINEA, numeric 324, withdrawn 1989-12; GNS has the same name and numeric (withdrawn 1986-02). Legal tender (2.0.0 C9; GNE and GNS carry the same passage): the Banque Centrale de la République de Guinée's review on the currency, timeline (pp. 6-7): \"2 Octobre 1972 Le Syli remplace le franc guinéen\"; \"1985 - 1986 Le nouveau franc guinéen remplace le Syli\". Its pages on the 1986 reform (pp. 28-29) could not be read in a quotable form, so no text read gives the syli's last day and legal_tender_end is null. Successor (2.0.0 C9; GNE and GNS carry the same passage): List Three gives two codes for the syli, both \"Syli\" with numeric 324: GNS, withdrawn 1986-02, and GNE, withdrawn 1989-12. The Banque Centrale's timeline (above) names the nouveau franc guinéen as the syli's replacement, so both records have replaced_by GNF. It names no ISO code, so it cannot tell GNE from GNS, and neither List Three month decides; no ratio was read in a quotable form, so neither a renaming nor a replacement is established: conversion_rate is null and succession is null. Until 2.0.0 C9 this note began \"Revalued at 1:1 into the Guinean Franc (GNF) on 1986-01-01. The Syli was introduced in 1971 to replace the CFA Franc; Guinea later rejoined the Franc Zone in 1985.\", claims no text read supports: the Banque Centrale's timeline gives 2 October 1972 and the franc guinéen as the currency the syli replaced, and no text read says Guinea rejoined the franc zone."
       },
       {
         "code": "GWP",
@@ -5845,7 +5845,7 @@
         "replaced_by": "XOF",
         "conversion_rate": 65.0,
         "conversion_rate_source": null,
-        "note": "Replaced at 65:1 by the West African CFA Franc (XOF) on 1997-05-02 when Guinea-Bissau joined the West African Economic and Monetary Union (UEMOA). Legal tender (2.0.0 C9): the BCEAO's annual report for 1997 did not answer, and its history of the UMOA (Tome II, \"L'adhésion de la Guinée-Bissau\", p. 554) could not be read to that page, so no text read gives the peso's last day and legal_tender_end is null."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Guinea-Bissau Peso\", entity GUINEA-BISSAU, numeric 624, withdrawn 1997-05. Legal tender (2.0.0 C9): the BCEAO's annual report for 1997 did not answer, and its history of the UMOA (Tome II, \"L'adhésion de la Guinée-Bissau\", p. 554) could not be read to that page, so no text read gives the peso's last day and legal_tender_end is null. Successor (2.0.0 C9): no BCEAO text on Guinea-Bissau's accession was read (above), so replaced_by XOF and conversion_rate 65 have no source and succession is null. Until 2.0.0 C9 this note began \"Replaced at 65:1 by the West African CFA Franc (XOF) on 1997-05-02 when Guinea-Bissau joined the West African Economic and Monetary Union (UEMOA).\", a day no text read gives."
       },
       {
         "code": "GWE",
@@ -5870,7 +5870,7 @@
         "replaced_by": "GWP",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Replaced at 1:1 by the Guinea-Bissau Peso (GWP) on 1975-01-01 after independence from Portugal. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 C9): no text of the issuer or the Boletim Oficial on the end of the escudo in Guinea-Bissau was read, so legal_tender_end is null."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Guinea Escudo\", entity GUINEA-BISSAU, numeric 624, withdrawn \"1978 to 1981\". Legal tender (2.0.0 C9): no text of the issuer or the Boletim Oficial on the end of the escudo in Guinea-Bissau was read, so legal_tender_end is null. Successor (2.0.0 C9): no text read states what replaced the escudo in Guinea-Bissau or at what ratio; replaced_by GWP rests only on List Three's two entries for GUINEA-BISSAU with numeric 624, and conversion_rate is null and succession is null. Until 2.0.0 C9 this note began \"Replaced at 1:1 by the Guinea-Bissau Peso (GWP) on 1975-01-01 after independence from Portugal.\", a ratio and a day no text read gives."
       },
       {
         "code": "GNS",
@@ -5895,7 +5895,7 @@
         "replaced_by": "GNF",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Alternative ISO 4217 code for the Guinean Syli (GNE). Same currency, different code in earlier ISO editions. Withdrawn alongside GNE on 1985-12-31. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 C9; GNE and GNS carry the same passage): the Banque Centrale de la République de Guinée's review on the currency, timeline (pp. 6-7): \"2 Octobre 1972 Le Syli remplace le franc guinéen\"; \"1985 - 1986 Le nouveau franc guinéen remplace le Syli\". Its pages on the 1986 reform (pp. 28-29) could not be read in a quotable form, so no text read gives the syli's last day and legal_tender_end is null."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Syli\", entity GUINEA, numeric 324, withdrawn 1986-02; GNE has the same name and numeric (withdrawn 1989-12). Legal tender (2.0.0 C9; GNE and GNS carry the same passage): the Banque Centrale de la République de Guinée's review on the currency, timeline (pp. 6-7): \"2 Octobre 1972 Le Syli remplace le franc guinéen\"; \"1985 - 1986 Le nouveau franc guinéen remplace le Syli\". Its pages on the 1986 reform (pp. 28-29) could not be read in a quotable form, so no text read gives the syli's last day and legal_tender_end is null. Successor (2.0.0 C9; GNE and GNS carry the same passage): List Three gives two codes for the syli, both \"Syli\" with numeric 324: GNS, withdrawn 1986-02, and GNE, withdrawn 1989-12. The Banque Centrale's timeline (above) names the nouveau franc guinéen as the syli's replacement, so both records have replaced_by GNF. It names no ISO code, so it cannot tell GNE from GNS, and neither List Three month decides; no ratio was read in a quotable form, so neither a renaming nor a replacement is established: conversion_rate is null and succession is null. Until 2.0.0 C9 this note began \"Alternative ISO 4217 code for the Guinean Syli (GNE). Same currency, different code in earlier ISO editions. Withdrawn alongside GNE on 1985-12-31.\", claims no text read supports: List Three withdrew GNS in 1986-02 and GNE in 1989-12."
       },
       {
         "code": "BYB",
@@ -6321,7 +6321,7 @@
         "replaced_by": "ZRN",
         "conversion_rate": 3000000.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 3000000:1 into the New Zaire (ZRN) on 1993-11-01. Part of the Zairean currency chain: ZRZ → ZRN → CDF. Legal tender (2.0.0 C9): no text of the Banque du Zaïre or the Journal officiel on the end of the zaïre's notes was read, so legal_tender_end is null."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Zaire\", entity ZAIRE, numeric 180, withdrawn 1994-02. Legal tender (2.0.0 C9): no text of the Banque du Zaïre or the Journal officiel on the end of the zaïre's notes was read, so legal_tender_end is null. Successor (2.0.0 C9): no text of the Banque du Zaïre or the Journal officiel stating the nouveau zaïre or its ratio was read, so replaced_by ZRN and conversion_rate 3000000 have no source and succession is null. Until 2.0.0 C9 this note began \"Revalued at 3000000:1 into the New Zaire (ZRN) on 1993-11-01. Part of the Zairean currency chain: ZRZ → ZRN → CDF.\", a day no text read gives."
       },
       {
         "code": "ZRN",
@@ -6346,7 +6346,7 @@
         "replaced_by": "CDF",
         "conversion_rate": 100000.0,
         "conversion_rate_source": null,
-        "note": "Replaced at 100000:1 by the Congolese Franc (CDF) on 1997-07-01 when Zaire became the Democratic Republic of the Congo. CDF remains the DRC's current currency. Legal tender (2.0.0 C9): no text of the Banque Centrale du Congo or an official copy of the Journal officiel giving a last day for the nouveau zaïre was read, so legal_tender_end is null."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"New Zaire\", entity ZAIRE, numeric 180, withdrawn 1999-06. Legal tender (2.0.0 C9): no text of the Banque Centrale du Congo or an official copy of the Journal officiel giving a last day for the nouveau zaïre was read, so legal_tender_end is null. Successor (2.0.0 C9): the Décret-loi of 17 June 1998 (Journal officiel, numéro spécial of 30 June 1998), Article 1, sets one franc congolais at 100,000 nouveaux zaïres in the copy read, but that copy is a private mirror, not an official one, and no text of the Banque Centrale du Congo was read; so replaced_by CDF and conversion_rate 100000 have no source and succession is null. Until 2.0.0 C9 this note began \"Replaced at 100000:1 by the Congolese Franc (CDF) on 1997-07-01 when Zaire became the Democratic Republic of the Congo. CDF remains the DRC's current currency.\", a day no text read gives (the Décret-loi read on a mirror is of 17 June 1998)."
       },
       {
         "code": "ZMK",
@@ -6771,7 +6771,7 @@
         "replaced_by": "XAF",
         "conversion_rate": 4.0,
         "conversion_rate_source": null,
-        "note": "Replaced at 4:1 by the Central African CFA Franc (XAF) on 1985-01-02 when Equatorial Guinea joined the CFA zone. Legal tender (2.0.0 C9): the BEAC's brochure on its notes and coins for its thirtieth anniversary: \"Le 1er janvier 1985, la République de Guinée Équatoriale adhère aux Accords de Brazzaville\" (p. 17); \"Le Bipkwele émis de 1979 à 1985 par « Banco de Guinea Ecuatorial »\" (p. 61). It gives no day on which the national notes stopped being legal tender, so legal_tender_end is null."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Ekwele\", entity EQUATORIAL GUINEA, numeric 226, withdrawn 1986-06. Legal tender (2.0.0 C9): the BEAC's brochure on its notes and coins for its thirtieth anniversary: \"Le 1er janvier 1985, la République de Guinée Équatoriale adhère aux Accords de Brazzaville\" (p. 17); \"Le Bipkwele émis de 1979 à 1985 par « Banco de Guinea Ecuatorial »\" (p. 61). It gives no day on which the national notes stopped being legal tender, so legal_tender_end is null. Successor (2.0.0 C9): the BEAC's brochure (above) puts Equatorial Guinea in the BEAC's zone of issue from 1 January 1985, so replaced_by XAF stands on it; it gives no ratio, so conversion_rate 4 has no source and succession is null. The brochure names three national currencies (p. 58), the last two \"L'Ekuele émis de 1975 à 1978 par « Banco Popular »\" (p. 60) and the bipkwele (p. 61, above); List Three calls GQE \"Ekwele\", and nothing read says whether GQE stood for the ekuele or the bipkwele. Until 2.0.0 C9 this note began \"Replaced at 4:1 by the Central African CFA Franc (XAF) on 1985-01-02 when Equatorial Guinea joined the CFA zone.\", a day the BEAC's brochure contradicts (it gives 1 January 1985)."
       },
       {
         "code": "HRD",
@@ -6946,7 +6946,7 @@
         "replaced_by": "XOF",
         "conversion_rate": 2.0,
         "conversion_rate_source": null,
-        "note": "Replaced at 2:1 by the West African CFA Franc (XOF) on 1984-01-02 when Mali rejoined the CFA zone. Legal tender (2.0.0 C9): the BCEAO's annual report for 1984 did not answer, and its history of the UMOA (Tome II, \"L'adhésion du Mali\", p. 537) could not be read to that page, so no text read gives the Mali franc's last day and legal_tender_end is null."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Mali Franc\", entity MALI, numeric 466, withdrawn 1984-11. Legal tender (2.0.0 C9): the BCEAO's annual report for 1984 did not answer, and its history of the UMOA (Tome II, \"L'adhésion du Mali\", p. 537) could not be read to that page, so no text read gives the Mali franc's last day and legal_tender_end is null. Successor (2.0.0 C9): no BCEAO text on Mali's accession was read (above), so replaced_by XOF and conversion_rate 2 have no source and succession is null. Until 2.0.0 C9 this note began \"Replaced at 2:1 by the West African CFA Franc (XOF) on 1984-01-02 when Mali rejoined the CFA zone.\", a day no text read gives."
       },
       {
         "code": "MTP",
@@ -7021,7 +7021,7 @@
         "replaced_by": "MZM",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Replaced at 1:1 by the Mozambican Metical (MZM) on 1980-06-16 after independence from Portugal. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 C9): the Banco de Moçambique's page for the metical's 43rd anniversary: \"The Metical was created by Law No. 2/80, of June 16, to replace the Portuguese Escudo\"; it gives no last day for the escudo, and Lei n.º 2/80 was found only in a private archive, so legal_tender_end is null."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Mozambique Escudo\", entity MOZAMBIQUE, numeric 508, withdrawn \"1978 to 1981\". Legal tender (2.0.0 C9): the Banco de Moçambique's page for the metical's 43rd anniversary: \"The Metical was created by Law No. 2/80, of June 16, to replace the Portuguese Escudo\"; it gives no last day for the escudo, and Lei n.º 2/80 was found only in a private archive, so legal_tender_end is null. Successor (2.0.0 C9): the Banco de Moçambique's page (above) names the metical as the escudo's replacement, so replaced_by MZM stands on it; it gives no ratio, so conversion_rate is null and succession is null. Until 2.0.0 C9 this note began \"Replaced at 1:1 by the Mozambican Metical (MZM) on 1980-06-16 after independence from Portugal.\", a ratio no text read gives; the day is that of Lei n.º 2/80, which the Banco de Moçambique names (above)."
       },
       {
         "code": "MZM",
@@ -7321,7 +7321,7 @@
         "replaced_by": "UGX",
         "conversion_rate": 100.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 100:1 into the Ugandan Shilling (UGX) on 1987-05-15. Legal tender (2.0.0 C9; UGS and UGW carry the same passage): the Bank of Uganda's history of the currency: \"A new government came in place in 1986. New currency with a completely different design was introduced\"; it gives no last day for the shilling that currency replaced. Its \"on December 31, 2000, Notes of Uganda Shilling 5, 10, 20, 50, 100, 200 and 500 cease to be legal tender\" names notes by denomination without saying which shilling, so it is not taken as a day for either code, and legal_tender_end is null."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Uganda Shilling\", entity UGANDA, numeric 800, withdrawn 1987-05; UGW has the same numeric (withdrawn \"1989 to 1990\"). Legal tender (2.0.0 C9; UGS and UGW carry the same passage): the Bank of Uganda's history of the currency: \"A new government came in place in 1986. New currency with a completely different design was introduced\"; it gives no last day for the shilling that currency replaced. Its \"on December 31, 2000, Notes of Uganda Shilling 5, 10, 20, 50, 100, 200 and 500 cease to be legal tender\" names notes by denomination without saying which shilling, so it is not taken as a day for either code, and legal_tender_end is null. Successor (2.0.0 C9; UGS and UGW carry the same passage): List Three gives two codes for a shilling of UGANDA with numeric 800: UGS \"Uganda Shilling\", withdrawn 1987-05, and UGW \"Old Shilling\", withdrawn \"1989 to 1990\". The Bank of Uganda's history (above) gives no ratio and no ISO code, so it cannot tell UGS from UGW, and neither List Three month decides: both records have replaced_by UGX and conversion_rate 100 with no source, and succession null. Until 2.0.0 C9 this note began \"Revalued at 100:1 into the Ugandan Shilling (UGX) on 1987-05-15.\", a day no text read gives."
       },
       {
         "code": "UGW",
@@ -7346,7 +7346,7 @@
         "replaced_by": "UGX",
         "conversion_rate": 100.0,
         "conversion_rate_source": null,
-        "note": "Alternative code for the old Ugandan Shilling (UGS). Same revaluation event. Legal tender (2.0.0 C9; UGS and UGW carry the same passage): the Bank of Uganda's history of the currency: \"A new government came in place in 1986. New currency with a completely different design was introduced\"; it gives no last day for the shilling that currency replaced. Its \"on December 31, 2000, Notes of Uganda Shilling 5, 10, 20, 50, 100, 200 and 500 cease to be legal tender\" names notes by denomination without saying which shilling, so it is not taken as a day for either code, and legal_tender_end is null."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Old Shilling\", entity UGANDA, numeric 800, withdrawn \"1989 to 1990\"; UGS has the same numeric (withdrawn 1987-05). Legal tender (2.0.0 C9; UGS and UGW carry the same passage): the Bank of Uganda's history of the currency: \"A new government came in place in 1986. New currency with a completely different design was introduced\"; it gives no last day for the shilling that currency replaced. Its \"on December 31, 2000, Notes of Uganda Shilling 5, 10, 20, 50, 100, 200 and 500 cease to be legal tender\" names notes by denomination without saying which shilling, so it is not taken as a day for either code, and legal_tender_end is null. Successor (2.0.0 C9; UGS and UGW carry the same passage): List Three gives two codes for a shilling of UGANDA with numeric 800: UGS \"Uganda Shilling\", withdrawn 1987-05, and UGW \"Old Shilling\", withdrawn \"1989 to 1990\". The Bank of Uganda's history (above) gives no ratio and no ISO code, so it cannot tell UGS from UGW, and neither List Three month decides: both records have replaced_by UGX and conversion_rate 100 with no source, and succession null. Until 2.0.0 C9 this note began \"Alternative code for the old Ugandan Shilling (UGS). Same revaluation event.\", claims no text read supports: List Three withdrew UGS in 1987-05 and UGW in \"1989 to 1990\"."
       },
       {
         "code": "UYN",
@@ -7724,7 +7724,7 @@
         "replaced_by": "LSL",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Replaced at 1:1 by the Lesotho Loti (LSL) on 1985-01-02. LSL remains Lesotho's current currency, pegged 1:1 to ZAR. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 C9): no text of the Central Bank of Lesotho or the Lesotho Government Gazette on LSM was read, so legal_tender_end is null."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Loti\", entity LESOTHO, numeric 426, withdrawn 1985-05. Legal tender (2.0.0 C9): no text of the Central Bank of Lesotho or the Lesotho Government Gazette on LSM was read, so legal_tender_end is null. Successor (2.0.0 C9): List Three names LSM \"Loti\", the name List One gives LSL, both with numeric 426; no text of the Central Bank of Lesotho says whether LSL replaced LSM or renamed it, so replaced_by LSL has no source, conversion_rate is null and succession is null. Until 2.0.0 C9 this note began \"Replaced at 1:1 by the Lesotho Loti (LSL) on 1985-01-02. LSL remains Lesotho's current currency, pegged 1:1 to ZAR.\", a ratio and a day no text read gives."
       },
       {
         "code": "ROK",
