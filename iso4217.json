@@ -5745,7 +5745,7 @@
         "replaced_by": "ARA",
         "conversion_rate": 1000.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 1000:1 into the Austral (ARA) on 1985-06-15."
+        "note": "Revalued at 1000:1 into the Austral (ARA) on 1985-06-15. Legal tender (2.0.0 C7): the Banco Central de la República Argentina's page on earlier issues of notes and coins gives, for each peso argentino note and coin, a \"Cese curso legal\" date (the latest: 30/11/1987 for notes, 31/07/1991 for the 5, 10 and 50 $a coins) without saying whether it is the last day of legal tender or the first day without; a day for the currency would be derived from the latest row, so legal_tender_end is null."
       },
       {
         "code": "ARA",
@@ -5770,7 +5770,7 @@
         "replaced_by": "ARS",
         "conversion_rate": 10000.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 10000:1 into the Peso (ARS) on 1992-01-01. ARS remains Argentina's current currency."
+        "note": "Revalued at 10000:1 into the Peso (ARS) on 1992-01-01. ARS remains Argentina's current currency. Legal tender (2.0.0 C7): the Banco Central de la República Argentina's page on earlier issues of notes and coins gives, for each austral note and coin, a \"Cese curso legal\" date (the latest: 02/01/1993 for the 50.000, 100.000 and 500.000 A notes, 31/10/1993 for the 100, 500 and 1000 A coins) without saying whether it is the last day of legal tender or the first day without; Decreto 2128/1991 sets no end for the austral. A day for the currency would be derived from the latest row, so legal_tender_end is null."
       },
       {
         "code": "ARY",
@@ -6095,7 +6095,7 @@
         "replaced_by": "PEN",
         "conversion_rate": 1000000.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 1000000:1 into the Nuevo Sol (PEN) on 1991-07-01. PEN remains Peru's current currency."
+        "note": "Revalued at 1000000:1 into the Nuevo Sol (PEN) on 1991-07-01. PEN remains Peru's current currency. Legal tender (2.0.0 C7): the Banco Central de Reserva del Perú's communiqué of 18 June 1991, citing Artículo 4 of Ley 25295: inti notes and coins remain \"de aceptación forzosa para el pago de toda obligación monetaria pública o privada\" \"hasta que el instituto emisor disponga su retiro\"; its Regulación Nuevo Sol No. 001-91-EF/90 of 29 January 1991, Artículo 8, says they continue to be of forced acceptance. No text read orders that withdrawal, so legal_tender_end is null. Minor unit: the Banco Central's book on the notes it issued (p. 186) says the inti was \"Divisible en 100 céntimos\", which does not match minor_units 0; minor_units stays as it is, with minor_units_source null, until an owner decides."
       },
       {
         "code": "PES",
@@ -8001,7 +8001,7 @@
     "replaced_by": "ARP",
     "conversion_rate": 10000.0,
     "conversion_rate_source": null,
-    "note": "Revalued at 10000:1 into the Peso Argentino (ARP) on 1983-06-01. Part of the Argentine currency chain: ARL → ARP → ARA → ARS."
+    "note": "Revalued at 10000:1 into the Peso Argentino (ARP) on 1983-06-01. Part of the Argentine currency chain: ARL → ARP → ARA → ARS. Legal tender (2.0.0 C7): Ley 22.707 of 6 January 1983 (Boletín Oficial No. 25087, 11 January 1983, p. 2), Artículo 4: the pesos (ley 18.188) in circulation \"mantendrán su curso legal en todo el territorio nacional\" for their equivalent in pesos argentinos \"hasta tanto se disponga su oportuno canje por el Banco Central de la República Argentina\", \"en el plazo y forma que este último determinase\". The Banco Central de la República Argentina's page on earlier issues of notes and coins gives 19/07/1985 as the latest \"Cese curso legal\" of the peso ley notes, without saying whether it is the last day or the first day without. No day, so legal_tender_end is null."
   },
   {
     "code": "ARM",
@@ -8023,7 +8023,7 @@
     "replaced_by": "ARL",
     "conversion_rate": 100.0,
     "conversion_rate_source": null,
-    "note": "Revalued at 100:1 into the Peso Ley (ARL) on 1970-01-01. Predecessor of the Argentine currency chain: ARM → ARL → ARP → ARA → ARS."
+    "note": "Revalued at 100:1 into the Peso Ley (ARL) on 1970-01-01. Predecessor of the Argentine currency chain: ARM → ARL → ARP → ARA → ARS. Legal tender (2.0.0 C7): the Banco Central de la República Argentina's page on earlier issues of notes and coins gives dates for each peso moneda nacional note and coin (the latest rows 01/07/1975 and 29/03/1978) in columns it does not define as the last day or the first day without; a day for the currency would be derived from them, so legal_tender_end is null."
   },
   {
     "code": "MKN",
