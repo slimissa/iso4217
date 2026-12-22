@@ -198,7 +198,7 @@ BGJ;100;Bulgarian Lev (1962);0;лв;Bulgaria;withdrawn;false;;;;1989 to 1990;198
 BGK;100;Bulgarian Lev (1997);0;лв;Bulgaria;withdrawn;false;;;;1989 to 1990;1989-01;1990-12;;;2027-06-30;1990-12;BGL;1000.0;Lev A/62;;true;
 BGL;100;Bulgarian Lev (1999);2;лв;Bulgaria;withdrawn;false;;;;2003-11;2003-11;2003-11;;;2027-06-30;2003-11;BGN;1000.0;Lev;;true;
 BGN;975;Bulgarian Lev;2;лв;Bulgaria;withdrawn;false;;;;2026-01;2026-01;2026-01;2026-01-31;https://www.ecb.europa.eu/euro/changeover/bulgaria/html/index.en.html;;2026-01;EUR;1.95583;Bulgarian Lev;https://eur-lex.europa.eu/eli/reg/2025/1409/oj;true;replacement
-BOP;068;Bolivian Peso;2;b$;Bolivia;withdrawn;false;;;;1987-02;1987-02;1987-02;;;2027-06-30;1987-02;BOB;1000000.0;Peso boliviano;;true;
+BOP;068;Bolivian Peso;2;b$;Bolivia;withdrawn;false;;;;1987-02;1987-02;1987-02;;;2027-06-30;1987-02;BOB;1000000.0;Peso boliviano;https://www.bcb.gob.bo/webdocs/normativa/leyes/1986/LEY901.pdf;true;replacement
 BRB;076;Brazilian Cruzeiro;2;Cr$;Brazil;withdrawn;false;;;;1986-03;1986-03;1986-03;;;2027-06-30;1986-03;BRC;1000.0;Cruzeiro;https://www.planalto.gov.br/ccivil_03/decreto-lei/del2284.htm;true;replacement
 BRC;076;Brazilian Cruzado;2;Cz$;Brazil;withdrawn;false;;;;1989-02;1989-02;1989-02;;;2027-06-30;1989-02;BRN;1000.0;Cruzado;https://www.bcb.gov.br/pre/normativos/res/1989/pdf/res_1565_v2_l.pdf;true;replacement
 BRE;076;Brazilian Cruzeiro (1990);2;Cr$;Brazil;withdrawn;false;;;;1993-03;1993-03;1993-03;;;2027-06-30;1993-03;BRR;1000.0;Cruzeiro;https://normativos.bcb.gov.br/Lists/Normativos/Attachments/43582/Res_2010_v2_L.pdf;true;replacement
@@ -254,7 +254,7 @@ MRO;478;Mauritanian Ouguiya (old);2;UM;Mauritania;withdrawn;false;;;;2017-12;201
 MTL;470;Maltese Lira;2;Lm;Malta;withdrawn;false;;;;2008-01;2008-01;2008-01;2008-01-31;https://www.ecb.europa.eu/euro/changeover/malta/html/index.en.html;2027-06-30;2008-01;EUR;0.4293;Maltese Lira;https://eur-lex.europa.eu/eli/reg/2007/1134/oj;true;replacement
 MTP;470;Maltese Pound;0;£M;Malta;withdrawn;false;;;;1983-06;1983-06;1983-06;;;2027-06-30;1983-06;MTL;;Maltese Pound;;true;
 MVQ;462;Maldivian Rupee;0;MRF;Maldives;withdrawn;false;;;;1989-12;1989-12;1989-12;;;2027-06-30;1989-12;MVR;;Maldive Rupee;;true;
-MXP;484;Mexican Peso (pre-1993);0;$;Mexico;withdrawn;false;;;;1993-01;1993-01;1993-01;;;2027-06-30;1993-01;MXN;1000.0;Mexican Peso;;true;
+MXP;484;Mexican Peso (pre-1993);0;$;Mexico;withdrawn;false;;;;1993-01;1993-01;1993-01;;;2027-06-30;1993-01;MXN;1000.0;Mexican Peso;https://www.banxico.org.mx/billetes-y-monedas/d/%7BDCC42A73-34E2-0488-6A0E-008B43768CA9%7D.pdf;true;replacement
 MZE;508;Mozambican Escudo;2;MZE;Mozambique;withdrawn;false;;;;1978 to 1981;1978-01;1981-12;;;2027-06-30;1981-12;MZM;;Mozambique Escudo;;true;
 MZM;508;Mozambican Metical (old);2;MT;Mozambique;withdrawn;false;;;;2006-06;2006-06;2006-06;2012-12-31;https://www.bancomoc.mz/media/uz3lu15c/aviso_3_ggbm_2006.pdf;2027-06-30;2006-06;MZN;1000.0;Mozambique Metical;https://bancomoc.mz/media/plzfseox/14_21_tb1_pt_lei_7_2005_taxa-de-conversao-metical-nova-familia.pdf;true;replacement
 NIC;558;Nicaraguan Córdoba (1988);2;C$;Nicaragua;withdrawn;false;;;;1990-10;1990-10;1990-10;;;2027-06-30;1990-10;NIO;5000000.0;Cordoba;;true;
@@ -284,8 +284,8 @@ UAK;804;Ukrainian Karbovanets;2;UAK;Ukraine;withdrawn;false;;;;1996-09;1996-09;1
 UGS;800;Ugandan Shilling (old);0;UGS;Uganda;withdrawn;false;;;;1987-05;1987-05;1987-05;;;2027-06-30;1987-05;UGX;100.0;Uganda Shilling;;true;
 UGW;800;Ugandan Shilling (old, alternative);0;UGW;Uganda;withdrawn;false;;;;1989 to 1990;1989-01;1990-12;;;2027-06-30;1990-12;UGX;100.0;Old Shilling;;true;
 USS;998;US Dollar (same day);2;USS;United States;withdrawn;false;;;;2014-03;2014-03;2014-03;;https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf;2027-06-30;2014-03;USD;1.0;US Dollar (Same day);;false;
-UYN;858;Uruguayan Peso (old);2;UYN;Uruguay;withdrawn;false;;;;1989-12;1989-12;1989-12;;;2027-06-30;1989-12;UYP;1000.0;Old Uruguay Peso;;true;
-UYP;858;Uruguayan New Peso;0;UYP;Uruguay;withdrawn;false;;;;1993-03;1993-03;1993-03;;;2027-06-30;1993-03;UYU;1000.0;Uruguayan Peso;;true;
+UYN;858;Uruguayan Peso (old);2;UYN;Uruguay;withdrawn;false;;;;1989-12;1989-12;1989-12;;;2027-06-30;1989-12;UYP;1000.0;Old Uruguay Peso;https://www.impo.com.uy/bases/decretos-ley/14316-1974;true;replacement
+UYP;858;Uruguayan New Peso;0;UYP;Uruguay;withdrawn;false;;;;1993-03;1993-03;1993-03;;;2027-06-30;1993-03;UYU;1000.0;Uruguayan Peso;https://www.impo.com.uy/bases/decretos/636-1992;true;replacement
 VEB;862;Venezuelan Bolívar (old);2;Bs;Venezuela;withdrawn;false;;;;2008-01;2008-01;2008-01;;;2027-06-30;2008-01;VEF;1000.0;Bolivar;https://bcv.org.ve/system/files/documentos/avisopibi080307.pdf;true;replacement
 VEF;937;Venezuelan Bolívar Fuerte;2;Bs.F;Venezuela;withdrawn;false;;;;2018-08;2018-08;2018-08;;;2027-06-30;2018-08;VES;100000.0;Bolívar;;true;
 VNC;704;Vietnamese Dong (old);0;₫;Vietnam;withdrawn;false;;;;1989-1990;1989-01;1990-12;;;2027-06-30;1990-12;VND;;Old Dong;;true;
@@ -310,5 +310,5 @@ ARL;032;Argentine Peso Ley;2;$L;Argentina;historical_non_iso;false;;;;;;;;;2027-
 ARM;032;Argentine Peso Moneda Nacional;2;m$n;Argentina;historical_non_iso;false;;;;;;;;;2027-06-30;1970-01-01;ARL;100.0;;https://www.bcra.gob.ar/billetes-y-monedas-emisiones-anteriores/;true;replacement
 MCF;250;Monégasque Franc;2;F;France;historical_non_iso;false;;;;;;;;;2027-06-30;2002-02-17;EUR;;;;true;
 MKN;807;Macedonian Denar (old);0;MKN;North Macedonia;historical_non_iso;false;;;;;;;;;2027-06-30;1993-05-20;MKD;100.0;;;true;
-MXN_OLD;484;Mexican Peso (pre-1993);2;MXP;Mexico;historical_non_iso;false;;;;;;;;;2027-06-30;;MXN;1000.0;;;true;
+MXN_OLD;484;Mexican Peso (pre-1993);2;MXP;Mexico;historical_non_iso;false;;;;;;;;;2027-06-30;;MXN;1000.0;;https://www.banxico.org.mx/billetes-y-monedas/d/%7BDCC42A73-34E2-0488-6A0E-008B43768CA9%7D.pdf;true;replacement
 YUR;890;Yugoslav Reformed Dinar;2;din.;Yugoslavia;historical_non_iso;false;;;;;;;;;2027-06-30;1993-10-01;;;;;true;

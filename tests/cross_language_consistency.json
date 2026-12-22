@@ -1893,9 +1893,9 @@
           "origin_source": "https://github.com/slimissa/iso4217/blob/main/docs/decisions/withdrawn-codes.md",
           "iso_name": null,
           "numeric": "484",
-          "conversion_rate_source": null,
+          "conversion_rate_source": "https://www.banxico.org.mx/billetes-y-monedas/d/%7BDCC42A73-34E2-0488-6A0E-008B43768CA9%7D.pdf",
           "legal_tender_applicable": true,
-          "succession": null
+          "succession": "replacement"
         }
       },
       {

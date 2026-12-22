@@ -254,5 +254,6 @@ class TestTheDocsRecordC7:
 
     def test_the_provenance_rate_sources(self):
         sourced = [r for r in ALL.values() if r["conversion_rate_source"] is not None]
-        assert len(sourced) == 43 and "Sourced on 43 records since 2.0.0 C3:" in self.PROVENANCE
+        # 2.0.0 C8: + UYN, UYP, BOP, MXP, MXN_OLD (tests/test_c8_sources.py).
+        assert len(sourced) == 48 and "Sourced on 48 records since 2.0.0 C3:" in self.PROVENANCE
         assert "and since 2.0.0 C7 BRB (Decreto-Lei 2.284)" in self.PROVENANCE

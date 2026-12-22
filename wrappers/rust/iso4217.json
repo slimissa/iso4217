@@ -6159,7 +6159,7 @@
         "symbol": "$",
         "entity": "Mexico",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
@@ -6169,8 +6169,8 @@
         ],
         "replaced_by": "MXN",
         "conversion_rate": 1000.0,
-        "conversion_rate_source": null,
-        "note": "Revalued at 1000:1 into the Nuevo Peso (MXN) on 1993-01-01. MXN remains Mexico's current currency. The numeric code 484 was reused by MXN after the revaluation. Legal tender (2.0.0 C8): the Banco de México's \"Familias de monedas\" reproduces the Decreto of 22 June 1992 (Diario Oficial), whose transitory articles keep the old unit's notes and coins legal tender until they are demonetised (\"hasta que sean desmonetizados\", p. 40), and the Diario Oficial notice of 15 November 1995 by which the old-unit coins of families AA and A \"dejarán de tener poder liberatorio a partir de la fecha de publicación de este aviso\" (pp. 37-38). That notice covers coins only; no demonetisation date for the old-unit notes was read, so legal_tender_end is null."
+        "conversion_rate_source": "https://www.banxico.org.mx/billetes-y-monedas/d/%7BDCC42A73-34E2-0488-6A0E-008B43768CA9%7D.pdf",
+        "note": "Revalued at 1000:1 into the Nuevo Peso (MXN) on 1993-01-01. MXN remains Mexico's current currency. The numeric code 484 was reused by MXN after the revaluation. Legal tender (2.0.0 C8): the Banco de México's \"Familias de monedas\" reproduces the Decreto of 22 June 1992 (Diario Oficial), whose transitory articles keep the old unit's notes and coins legal tender until they are demonetised (\"hasta que sean desmonetizados\", p. 40), and the Diario Oficial notice of 15 November 1995 by which the old-unit coins of families AA and A \"dejarán de tener poder liberatorio a partir de la fecha de publicación de este aviso\" (pp. 37-38). That notice covers coins only; no demonetisation date for the old-unit notes was read, so legal_tender_end is null. Conversion rate (2.0.0 C8): the Banco de México's \"Familias de monedas\", p. 9: \"El 1º de enero de 1993 entró en vigor, con las monedas B, una nueva unidad del Sistema Monetario de los Estados Unidos Mexicanos, equivalente a 1,000 pesos de la unidad anterior\"; the Decreto of 22 June 1992 it reproduces (p. 39): \"equivalente a mil pesos actuales\". So conversion_rate is 1000 and succession is replacement."
       },
       {
         "code": "ZWD",
@@ -6610,7 +6610,7 @@
         "symbol": "b$",
         "entity": "Bolivia",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
@@ -6620,8 +6620,8 @@
         ],
         "replaced_by": "BOB",
         "conversion_rate": 1000000.0,
-        "conversion_rate_source": null,
-        "note": "Revalued at 1000000:1 into the Boliviano (BOB) on 1987-01-01. Legal tender (2.0.0 C8): Ley 901 of 28 November 1986 (the Banco Central de Bolivia's copy), Artículo 10: the Banco Central exchanges pesos bolivianos \"hasta el 31 de diciembre de 1987\" and \"El peso boliviano, dejará de tener curso legal a partir del primero de enero de 1988\", which would make 31 December 1987 the last day. Ley 956 of 5 November 1987 and Ley 1033 of 28 November 1988, read only on unofficial copies, extend that term, the second to 31 December 1989 with legal tender ending \"a partir del 1° de enero de 1990\"; the Gaceta Oficial de Bolivia's copy of Decreto Supremo 22400 of 4 January 1990, which recites both, did not answer. Two readings (31 December 1987 under Ley 901 as enacted, 31 December 1989 as extended) and no official copy of the extensions, so legal_tender_end is null."
+        "conversion_rate_source": "https://www.bcb.gob.bo/webdocs/normativa/leyes/1986/LEY901.pdf",
+        "note": "Revalued at 1000000:1 into the Boliviano (BOB) on 1987-01-01. Legal tender (2.0.0 C8): Ley 901 of 28 November 1986 (the Banco Central de Bolivia's copy), Artículo 10: the Banco Central exchanges pesos bolivianos \"hasta el 31 de diciembre de 1987\" and \"El peso boliviano, dejará de tener curso legal a partir del primero de enero de 1988\", which would make 31 December 1987 the last day. Ley 956 of 5 November 1987 and Ley 1033 of 28 November 1988, read only on unofficial copies, extend that term, the second to 31 December 1989 with legal tender ending \"a partir del 1° de enero de 1990\"; the Gaceta Oficial de Bolivia's copy of Decreto Supremo 22400 of 4 January 1990, which recites both, did not answer. Two readings (31 December 1987 under Ley 901 as enacted, 31 December 1989 as extended) and no official copy of the extensions, so legal_tender_end is null. Conversion rate (2.0.0 C8): Ley 901 of 28 November 1986 (the Banco Central de Bolivia's copy), Artículo 1: the boliviano circulates \"con calidad de curso legal y forzoso, a partir del primero de enero de 1987\" and \"Un BOLIVIANO tendrá una paridad equivalente a un millón de pesos bolivianos ($b. 1.000.000.-)\". So conversion_rate is 1000000 and succession is replacement."
       },
       {
         "code": "CHC",
@@ -7360,7 +7360,7 @@
         "symbol": "UYN",
         "entity": "Uruguay",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
@@ -7370,8 +7370,8 @@
         ],
         "replaced_by": "UYP",
         "conversion_rate": 1000.0,
-        "conversion_rate_source": null,
-        "note": "Revalued at 1000:1 into the Uruguayan New Peso (UYP) on 1975-07-01. Legal tender (2.0.0 C8): Decreto-Ley 14.316 of 16 December 1974 (IMPO, the official legal database), Artículo 9: \"Mientras el Banco Central del Uruguay no disponga el canje de los billetes y monedas en circulación\", \"éstos mantendrán su curso legal en todo el país por su equivalente en \"nuevos pesos\"\". No order of that exchange was read, so legal_tender_end is null."
+        "conversion_rate_source": "https://www.impo.com.uy/bases/decretos-ley/14316-1974",
+        "note": "Revalued at 1000:1 into the Uruguayan New Peso (UYP) on 1975-07-01. Legal tender (2.0.0 C8): Decreto-Ley 14.316 of 16 December 1974 (IMPO, the official legal database), Artículo 9: \"Mientras el Banco Central del Uruguay no disponga el canje de los billetes y monedas en circulación\", \"éstos mantendrán su curso legal en todo el país por su equivalente en \"nuevos pesos\"\". No order of that exchange was read, so legal_tender_end is null. Conversion rate (2.0.0 C8): Decreto-Ley 14.316 of 16 December 1974 (IMPO), Artículo 1: the nuevo peso \"equivalente a $ 1.000 (mil pesos)\", and \"A partir del 1° de julio de 1975 el Banco Central del Uruguay emitirá billetes y monedas\" in nuevos pesos; the old notes kept legal tender at their equivalent (Artículo 9). So conversion_rate is 1000 and succession is replacement (ADR 0018, amendment of 2026-12-22)."
       },
       {
         "code": "UYP",
@@ -7385,7 +7385,7 @@
         "symbol": "UYP",
         "entity": "Uruguay",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
@@ -7395,8 +7395,8 @@
         ],
         "replaced_by": "UYU",
         "conversion_rate": 1000.0,
-        "conversion_rate_source": null,
-        "note": "Revalued at 1000:1 into the Uruguayan Peso (UYU) on 1993-01-01. UYU remains Uruguay's current currency. Legal tender (2.0.0 C8): Ley 16.226 of 29 October 1991 (IMPO), Artículo 498: \"Mientras el Banco Central del Uruguay no disponga el canje de los billetes y monedas en circulación\", the nuevo peso notes and coins keep legal tender nationwide at their equivalent in pesos uruguayos; Decreto 636/992 sets no end for them. No order of that exchange was read, so legal_tender_end is null."
+        "conversion_rate_source": "https://www.impo.com.uy/bases/decretos/636-1992",
+        "note": "Revalued at 1000:1 into the Uruguayan Peso (UYU) on 1993-01-01. UYU remains Uruguay's current currency. Legal tender (2.0.0 C8): Ley 16.226 of 29 October 1991 (IMPO), Artículo 498: \"Mientras el Banco Central del Uruguay no disponga el canje de los billetes y monedas en circulación\", the nuevo peso notes and coins keep legal tender nationwide at their equivalent in pesos uruguayos; Decreto 636/992 sets no end for them. No order of that exchange was read, so legal_tender_end is null. Conversion rate (2.0.0 C8): Decreto 636/992 of 22 December 1992 (IMPO, published 4 January 1993), Artículo 1: \"A partir del 1º de marzo de 1993 la unidad monetaria nacional será el \"peso uruguayo\", equivalente a N$ 1.000 (mil nuevos pesos)\"; Ley 16.226, Artículo 498, which it regulates, gives the same equivalence. So conversion_rate is 1000 and succession is replacement."
       },
       {
         "code": "VEB",
@@ -8082,14 +8082,14 @@
     "iso_equivalent": "MXP",
     "origin": {"text": "A synthetic identifier this registry made up for the pre-1993 Mexican peso, which ISO lists as MXP (ADR 0001)", "source": "https://github.com/slimissa/iso4217/blob/main/docs/decisions/withdrawn-codes.md"},
     "legal_tender_applicable": true,
-    "succession": null,
+    "succession": "replacement",
     "legal_tender_end": null,
     "legal_tender_end_source": null,
     "recheck_date": "2027-06-30",
     "replaced_by": "MXN",
     "conversion_rate": 1000,
-    "conversion_rate_source": null,
-    "note": "The code MXN was reintroduced; this entry refers to the pre-1993 peso. Numeric code 484 was reused by MXN after the 1993 revaluation. Do not use numeric code as a unique key across active + withdrawn. Legal tender (2.0.0 C8): as for MXP, the same peso: the Banco de México's \"Familias de monedas\" gives the demonetisation of the old-unit coins (Diario Oficial notice of 15 November 1995) and no date for the old-unit notes, so legal_tender_end is null."
+    "conversion_rate_source": "https://www.banxico.org.mx/billetes-y-monedas/d/%7BDCC42A73-34E2-0488-6A0E-008B43768CA9%7D.pdf",
+    "note": "The code MXN was reintroduced; this entry refers to the pre-1993 peso. Numeric code 484 was reused by MXN after the 1993 revaluation. Do not use numeric code as a unique key across active + withdrawn. Legal tender (2.0.0 C8): as for MXP, the same peso: the Banco de México's \"Familias de monedas\" gives the demonetisation of the old-unit coins (Diario Oficial notice of 15 November 1995) and no date for the old-unit notes, so legal_tender_end is null. Conversion rate (2.0.0 C8): the Banco de México's \"Familias de monedas\", p. 9: \"El 1º de enero de 1993 entró en vigor, con las monedas B, una nueva unidad del Sistema Monetario de los Estados Unidos Mexicanos, equivalente a 1,000 pesos de la unidad anterior\"; the Decreto of 22 June 1992 it reproduces (p. 39): \"equivalente a mil pesos actuales\". So conversion_rate is 1000 and succession is replacement, as on MXP, the ISO code of the same peso."
   }
   ],
   "non_iso": {
