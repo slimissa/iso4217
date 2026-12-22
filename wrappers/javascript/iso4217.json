@@ -6020,7 +6020,7 @@
         "replaced_by": "USD",
         "conversion_rate": 25000.0,
         "conversion_rate_source": null,
-        "note": "Replaced at 25000:1 by the US Dollar on 2000-03-13 when Ecuador dollarized. The Sucre had been Ecuador's currency since 1884. USD remains Ecuador's official currency."
+        "note": "Replaced at 25000:1 by the US Dollar on 2000-03-13 when Ecuador dollarized. The Sucre had been Ecuador's currency since 1884. USD remains Ecuador's official currency. Legal tender (2.0.0 C8): no text of the Banco Central del Ecuador and no copy of the Registro Oficial was read for the end of the sucre. The Ley para la Transformación Económica del Ecuador (Registro Oficial, Suplemento 34, 13 March 2000) was read only in a copy on a ministry's site that reproduces a commercial publisher's text, a lead; the Banco Central's later exchange period is not the end of legal tender. So legal_tender_end is null."
       },
       {
         "code": "ECV",
@@ -6145,7 +6145,7 @@
         "replaced_by": "NIO",
         "conversion_rate": 5000000.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 5000000:1 into the Córdoba Oro (NIO) on 1991-05-01. NIO remains Nicaragua's current currency."
+        "note": "Revalued at 5000000:1 into the Córdoba Oro (NIO) on 1991-05-01. NIO remains Nicaragua's current currency. Legal tender (2.0.0 C8): the Banco Central de Nicaragua's table of official exchange rates for 1990 notes that \"El 1 de mayo/90 se introdujo como \"Unidad de Cuenta\" el córdoba oro equivalente a USD1.00\" and that \"El córdoba oro comenzó a circular el 13 de agosto/90, el cual reemplazó al córdoba viejo\". It gives no last day of legal tender for the córdoba, and no other text of the Banco Central or La Gaceta was read, so legal_tender_end is null."
       },
       {
         "code": "MXP",
@@ -6170,7 +6170,7 @@
         "replaced_by": "MXN",
         "conversion_rate": 1000.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 1000:1 into the Nuevo Peso (MXN) on 1993-01-01. MXN remains Mexico's current currency. The numeric code 484 was reused by MXN after the revaluation."
+        "note": "Revalued at 1000:1 into the Nuevo Peso (MXN) on 1993-01-01. MXN remains Mexico's current currency. The numeric code 484 was reused by MXN after the revaluation. Legal tender (2.0.0 C8): the Banco de México's \"Familias de monedas\" reproduces the Decreto of 22 June 1992 (Diario Oficial), whose transitory articles keep the old unit's notes and coins legal tender until they are demonetised (\"hasta que sean desmonetizados\", p. 40), and the Diario Oficial notice of 15 November 1995 by which the old-unit coins of families AA and A \"dejarán de tener poder liberatorio a partir de la fecha de publicación de este aviso\" (pp. 37-38). That notice covers coins only; no demonetisation date for the old-unit notes was read, so legal_tender_end is null."
       },
       {
         "code": "ZWD",
@@ -6621,7 +6621,7 @@
         "replaced_by": "BOB",
         "conversion_rate": 1000000.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 1000000:1 into the Boliviano (BOB) on 1987-01-01."
+        "note": "Revalued at 1000000:1 into the Boliviano (BOB) on 1987-01-01. Legal tender (2.0.0 C8): Ley 901 of 28 November 1986 (the Banco Central de Bolivia's copy), Artículo 10: the Banco Central exchanges pesos bolivianos \"hasta el 31 de diciembre de 1987\" and \"El peso boliviano, dejará de tener curso legal a partir del primero de enero de 1988\", which would make 31 December 1987 the last day. Ley 956 of 5 November 1987 and Ley 1033 of 28 November 1988, read only on unofficial copies, extend that term, the second to 31 December 1989 with legal tender ending \"a partir del 1° de enero de 1990\"; the Gaceta Oficial de Bolivia's copy of Decreto Supremo 22400 of 4 January 1990, which recites both, did not answer. Two readings (31 December 1987 under Ley 901 as enacted, 31 December 1989 as extended) and no official copy of the extensions, so legal_tender_end is null."
       },
       {
         "code": "CHC",
@@ -7371,7 +7371,7 @@
         "replaced_by": "UYP",
         "conversion_rate": 1000.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 1000:1 into the Uruguayan New Peso (UYP) on 1975-07-01."
+        "note": "Revalued at 1000:1 into the Uruguayan New Peso (UYP) on 1975-07-01. Legal tender (2.0.0 C8): Decreto-Ley 14.316 of 16 December 1974 (IMPO, the official legal database), Artículo 9: \"Mientras el Banco Central del Uruguay no disponga el canje de los billetes y monedas en circulación\", \"éstos mantendrán su curso legal en todo el país por su equivalente en \"nuevos pesos\"\". No order of that exchange was read, so legal_tender_end is null."
       },
       {
         "code": "UYP",
@@ -7396,7 +7396,7 @@
         "replaced_by": "UYU",
         "conversion_rate": 1000.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 1000:1 into the Uruguayan Peso (UYU) on 1993-01-01. UYU remains Uruguay's current currency."
+        "note": "Revalued at 1000:1 into the Uruguayan Peso (UYU) on 1993-01-01. UYU remains Uruguay's current currency. Legal tender (2.0.0 C8): Ley 16.226 of 29 October 1991 (IMPO), Artículo 498: \"Mientras el Banco Central del Uruguay no disponga el canje de los billetes y monedas en circulación\", the nuevo peso notes and coins keep legal tender nationwide at their equivalent in pesos uruguayos; Decreto 636/992 sets no end for them. No order of that exchange was read, so legal_tender_end is null."
       },
       {
         "code": "VEB",
@@ -8089,7 +8089,7 @@
     "replaced_by": "MXN",
     "conversion_rate": 1000,
     "conversion_rate_source": null,
-    "note": "The code MXN was reintroduced; this entry refers to the pre-1993 peso. Numeric code 484 was reused by MXN after the 1993 revaluation. Do not use numeric code as a unique key across active + withdrawn."
+    "note": "The code MXN was reintroduced; this entry refers to the pre-1993 peso. Numeric code 484 was reused by MXN after the 1993 revaluation. Do not use numeric code as a unique key across active + withdrawn. Legal tender (2.0.0 C8): as for MXP, the same peso: the Banco de México's \"Familias de monedas\" gives the demonetisation of the old-unit coins (Diario Oficial notice of 15 November 1995) and no date for the old-unit notes, so legal_tender_end is null."
   }
   ],
   "non_iso": {
