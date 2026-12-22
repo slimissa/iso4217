@@ -366,8 +366,8 @@ class TestWithdrawn:
             if c["replaced_by"] is None:
                 # v2.0.0 (schema 1.7.0, owner decision O1): AYM, which List Three lists without a replacement; since
                 # 2.0.0 C5 (owner decision P1) the six funds codes withdrawn before the euro, whose successor no text names;
-                # since 2.0.0 C7 ARY (its former successor ARP had ended first) and PEH (the inti replaced PES's sol).
-                assert c["code"] in {"AYM", "BEC", "BEL", "LUC", "LUL", "ESA", "ESB", "ARY", "PEH"}, f"{c['code']} has replaced_by null"
+                # since 2.0.0 C7 ARY (its former successor ARP had ended first); PEH's null of C7 was withdrawn in C9 (P2).
+                assert c["code"] in {"AYM", "BEC", "BEL", "LUC", "LUL", "ESA", "ESB", "ARY"}, f"{c['code']} has replaced_by null"
                 continue
             assert c.get("replaced_by"), (
                 f"{c['code']} has no replaced_by field"

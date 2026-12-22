@@ -231,7 +231,8 @@ class TestTheReadmeRecordsC5:
         # 2.0.0 C6: + TMM's day; + GHP, ZWN (renamings), MGF (its law); ZWL gets SIX's factor, unsourced.
         # 2.0.0 C7: + BRB, BRC, BRN, BRE, BRR, ARP, ARA, PEI, ARL, ARM sourced; BRN rated (1); ARY, PEH no longer rated.
         # 2.0.0 C8: + UYN, UYP, BOP, MXP, MXN_OLD sourced.
-        assert (len(days), len(sourced), len(rated)) == (30, 48, 97)
+        # 2.0.0 C9 (owner decision P2): PEH rated again (1000, unsourced, as PES).
+        assert (len(days), len(sourced), len(rated)) == (30, 48, 98)
 
 
     def test_adr_and_provenance_record_decision_p1(self):

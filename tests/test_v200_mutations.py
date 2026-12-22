@@ -990,7 +990,7 @@ MUTANTS += [
       C3_T, "ratio_equals"),
     # h09: the docs.
     M("H24-readme-rate-count-stale", "h09", "the README still counts 103 records with a rate (before C5)",
-      [("README.md", "set on 48 of the 97 records with a rate", "set on 43 of the 102 records with a rate")],
+      [("README.md", "set on 48 of the 98 records with a rate", "set on 43 of the 102 records with a rate")],
       C3_T, "docs_state or rate_source_counts"),
     M("H25-contributing-field-unnamed", "h09", "CONTRIBUTING no longer names conversion_rate_source",
       [("CONTRIBUTING.md", "`conversion_rate_source` (since 2.0.0 C3)", "the rate's source")],
@@ -1194,7 +1194,7 @@ MUTANTS += [
       C5_T, "rur_rate"),
     # j07: the docs.
     M("J15-readme-rate-count-stale", "j07", "the README still says 28 of 97 rates are sourced",
-      [("README.md", "set on 48 of the 97 records with a rate", "set on 43 of the 97 records with a rate")],
+      [("README.md", "set on 48 of the 98 records with a rate", "set on 43 of the 98 records with a rate")],
       C5_T, "counts_are"),
     M("J16-readme-batch-unrecorded", "j07", "the README does not say what batch C5 sourced",
       [("README.md", ") sourced RUR's day and rate (the Bank of Russia's Annual Report 1998)", ") sourced nothing")],
@@ -1325,7 +1325,7 @@ MUTANTS += [
       C6_T, "succession_counts"),
     M("K33-readme-replaced-by-claim-stale", "k09", "the README says again replaced_by is null only for AYM",
       [("README.md", "(null for AYM, which List Three gives none, and since 2.0.0 C5 for BEC, BEL, LUC, LUL, ESA and ESB, "
-                     "which ISO withdrew before the euro, and since 2.0.0 C7 for ARY and PEH, whose former successors do not fit)",
+                     "which ISO withdrew before the euro, and since 2.0.0 C7 for ARY, whose former successor does not fit)",
        "(null only for AYM, which List Three gives none)")],
       C6_T, "replaced_by_claim"),
     M("K34-readme-renamings-unsourced", "k09", "the README counts the two renamings as null and unsourced again",
@@ -1376,9 +1376,10 @@ MUTANTS += [
       [(REG, '{"entity": "ARGENTINA", "numeric": "032", "text": "1989 to 1990"}\n        ],\n        "replaced_by": null,',
         '{"entity": "ARGENTINA", "numeric": "032", "text": "1989 to 1990"}\n        ],\n        "replaced_by": "ARP",')],
       C7_T, "TestSuccessorsAndRates"),
-    M("L11-peh-back-to-pei", "l04", "PEH's successor is PEI again",
-      [(REG, '{"entity": "PERU", "numeric": "604", "text": "1989 to 1990"}\n        ],\n        "replaced_by": null,',
-        '{"entity": "PERU", "numeric": "604", "text": "1989 to 1990"}\n        ],\n        "replaced_by": "PEI",')],
+    # 2.0.0 C9 (P2): PEH's successor is PEI again; the mutant now takes it away.
+    M("L11-peh-back-to-pei", "l04", "PEH loses the successor PES has (C7's null, withdrawn in C9)",
+      [(REG, '{"entity": "PERU", "numeric": "604", "text": "1989 to 1990"}\n        ],\n        "replaced_by": "PEI",',
+        '{"entity": "PERU", "numeric": "604", "text": "1989 to 1990"}\n        ],\n        "replaced_by": null,')],
       C7_T, "TestSuccessorsAndRates"),
     M("L12-ara-rate-misread", "l04", "ARA's rate is 1000, not Decreto 2128's 10000",
       [(REG, '"replaced_by": "ARS",\n        "conversion_rate": 10000.0,', '"replaced_by": "ARS",\n        "conversion_rate": 1000.0,')],
@@ -1438,7 +1439,8 @@ MUTANTS += [
       C8_T, "TestOwnerDecisions"),
     # m03: P5, PES.
     M("M07-pes-chosen-by-month", "m03", "PES's note chooses PEI by List Three's months again",
-      [(REG, "replaced_by is not chosen by List Three's months.", "PES's withdrawal follows a year later, so replaced_by stays PEI.")],
+      [(REG, "(Artículo 11 sets no end). Until 2.0.0 C8 this note said",
+        "(Artículo 11 sets no end). PES's withdrawal follows a year later, so replaced_by stays PEI. Until 2.0.0 C8 this note said")],
       C8_T, "TestPesFromTheInti"),
     M("M08-pes-rate-sourced-by-s4", "m03", "PES's rate is sourced from S4, which gives no ratio",
       [(REG, '{"entity": "PERU", "numeric": "604", "text": "1986-02"}\n        ],\n        "replaced_by": "PEI",\n        "conversion_rate": 1000.0,\n        "conversion_rate_source": null,',

@@ -43,8 +43,9 @@ NULL_DERIVED = {"MCF"}
 # BEF, LUF and ESP, and no text read names another successor or rate.
 NULL_NO_SUCCESSOR = {"BEC", "BEL", "LUC", "LUL", "ESA", "ESB"}
 # Null because the former successor does not fit (2.0.0 C7): ARP ended in 1985-07, before ARY's "1989 to 1990"; the
-# inti replaced one sol, and List Three's months point at PES, not PEH.
-NULL_NO_FIT = {"ARY", "PEH"}
+# inti replaced one sol, and List Three's months point at PES, not PEH. 2.0.0 C9 (owner decision P2) withdrew PEH's:
+# PES and PEH share one story, replaced_by PEI and an unsourced 1000.
+NULL_NO_FIT = {"ARY"}
 
 
 def test_only_the_justified_rates_of_one_remain():

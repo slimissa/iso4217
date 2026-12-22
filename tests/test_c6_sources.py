@@ -484,7 +484,7 @@ class TestTheReadmeRecordsC6:
 
     def test_the_replaced_by_claim_is_true(self):
         nulls = sorted(c for c, r in WITHDRAWN.items() if r["replaced_by"] is None)
-        assert nulls == ["ARY", "AYM", "BEC", "BEL", "ESA", "ESB", "LUC", "LUL", "PEH"]  # ARY, PEH: 2.0.0 C7
+        assert nulls == ["ARY", "AYM", "BEC", "BEL", "ESA", "ESB", "LUC", "LUL"]  # ARY: 2.0.0 C7; PEH left in C9 (P2)
         assert "null for AYM, which List Three gives none, and since 2.0.0 C5 for BEC, BEL, LUC, LUL, ESA and ESB" \
             in self.README
 

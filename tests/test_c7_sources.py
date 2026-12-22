@@ -172,13 +172,20 @@ class TestSuccessorsAndRates:
         note = WITHDRAWN["BRN"]["note"].replace("Renamed (2.0.0 C7): ", "")
         assert "RENAMING_NOT_QUOTED" in _codes(_with("BRN", note=note), validate.validate_succession)
 
-    @pytest.mark.parametrize("code, former", [("ARY", "ARP"), ("PEH", "PEI")])
+    @pytest.mark.parametrize("code, former", [("ARY", "ARP")])  # PEH: 2.0.0 C9 (P2), the test below
     def test_the_successors_that_did_not_fit_are_null(self, code, former):
         r = WITHDRAWN[code]
         assert (r["replaced_by"], r["conversion_rate"], r["conversion_rate_source"], r["succession"]) == \
             (None, None, None, None)
         assert f"until C7 this record read replaced_by {former}" in r["note"]
         assert "replaced_by is null and conversion_rate is null" in r["note"]
+
+    def test_peh_has_the_inti_again_as_pes(self):
+        # 2.0.0 C9 (owner decision P2): C7's null for PEH was withdrawn; PES and PEH share one story.
+        for code in ("PES", "PEH"):
+            r = WITHDRAWN[code]
+            assert (r["replaced_by"], r["conversion_rate"], r["conversion_rate_source"], r["succession"]) == \
+                ("PEI", 1000.0, None, None)
 
     def test_pes_keeps_the_inti_unsourced(self):
         r = WITHDRAWN["PES"]
