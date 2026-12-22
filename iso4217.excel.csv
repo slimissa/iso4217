@@ -227,7 +227,7 @@ GEK,268,Georgian Kuponi,0,GEK,Georgia,withdrawn,false,,,,1995-10,1995-10,1995-10
 GHC,288,Ghanaian Cedi (old),2,GH₵,Ghana,withdrawn,false,,,,2008-01,2008-01,2008-01,,,2027-06-30,2008-01,GHS,10000.0,Cedi,,true,
 GHP,939,Ghanaian Cedi (transitional),2,GH₵,Ghana,withdrawn,false,,,,2007-06,2007-06,2007-06,,https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_139.pdf,2027-06-30,2007-06,GHS,1.0,Ghana Cedi,https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_139.pdf,true,renaming
 GNE,324,Guinean Syli,0,S,Guinea,withdrawn,false,,,,1989-12,1989-12,1989-12,,,2027-06-30,1989-12,GNF,,Syli,,true,
-GNS,324,Guinean Syli (alternative code),0,S,Guinea,withdrawn,false,,,,1986-02,1986-02,1986-02,,,2027-06-30,1986-02,GNF,,Syli,,true,
+GNS,324,Syli,0,S,Guinea,withdrawn,false,,,,1986-02,1986-02,1986-02,,,2027-06-30,1986-02,GNF,,Syli,,true,
 GQE,226,Equatorial Guinean Ekwele,0,E,Equatorial Guinea,withdrawn,false,,,,1986-06,1986-06,1986-06,,,2027-06-30,1986-06,XAF,4.0,Ekwele,,true,
 GRD,300,Greek Drachma,0,Δρχ,Greece,withdrawn,false,,,,2002-03,2002-03,2002-03,2002-02-28,https://www.ecb.europa.eu/press/key/date/2002/html/sp020228.en.html,2027-06-30,2002-03,EUR,340.75,Drachma,https://eur-lex.europa.eu/eli/reg/2000/1478/oj,true,replacement
 GWE,624,Guinean Escudo,0,GWE,Guinea-Bissau,withdrawn,false,,,,1978 to 1981,1978-01,1981-12,,,2027-06-30,1981-12,GWP,,Guinea Escudo,,true,
@@ -282,7 +282,7 @@ TPE,626,Portuguese Timorese Escudo,0,$,East Timor,withdrawn,false,,,,2002-11,200
 TRL,792,Turkish Lira (old),0,TL,Turkey,withdrawn,false,,,,2005-12,2005-12,2005-12,2005-12-31,https://www3.tcmb.gov.tr/ytlkampanya/ytlsitedokuman/tcmb/YTLHUKUKIBOYUTDokuman.pdf,2027-06-30,2005-12,TRY,1000000.0,Old Turkish Lira,https://www3.tcmb.gov.tr/ytlkampanya/ytlsitedokuman/tcmb/YTLHUKUKIBOYUTDokuman.pdf,true,replacement
 UAK,804,Ukrainian Karbovanets,2,UAK,Ukraine,withdrawn,false,,,,1996-09,1996-09,1996-09,,,2027-06-30,1996-09,UAH,100000.0,Karbovanet,,true,
 UGS,800,Ugandan Shilling (old),0,UGS,Uganda,withdrawn,false,,,,1987-05,1987-05,1987-05,,,2027-06-30,1987-05,UGX,100.0,Uganda Shilling,,true,
-UGW,800,"Ugandan Shilling (old, alternative)",0,UGW,Uganda,withdrawn,false,,,,1989 to 1990,1989-01,1990-12,,,2027-06-30,1990-12,UGX,100.0,Old Shilling,,true,
+UGW,800,Old Shilling,0,UGW,Uganda,withdrawn,false,,,,1989 to 1990,1989-01,1990-12,,,2027-06-30,1990-12,UGX,100.0,Old Shilling,,true,
 USS,998,US Dollar (same day),2,USS,United States,withdrawn,false,,,,2014-03,2014-03,2014-03,,https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf,2027-06-30,2014-03,USD,1.0,US Dollar (Same day),,false,
 UYN,858,Uruguayan Peso (old),2,UYN,Uruguay,withdrawn,false,,,,1989-12,1989-12,1989-12,,,2027-06-30,1989-12,UYP,1000.0,Old Uruguay Peso,https://www.impo.com.uy/bases/decretos-ley/14316-1974,true,replacement
 UYP,858,Uruguayan New Peso,0,UYP,Uruguay,withdrawn,false,,,,1993-03,1993-03,1993-03,,,2027-06-30,1993-03,UYU,1000.0,Uruguayan Peso,https://www.impo.com.uy/bases/decretos/636-1992,true,replacement
