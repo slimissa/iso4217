@@ -213,7 +213,7 @@ class TestSuccessionTheField:
         replacement = {c for c, r in ALL.items() if r["succession"] == "replacement"}
         assert replacement == {c for c, r in ALL.items() if r["conversion_rate_source"] is not None
                                and r["succession"] != "renaming" and c != "MGF"}
-        assert len(replacement) == 30
+        assert len(replacement) == 39  # 2.0.0 C7: + BRB, BRC, BRE, BRR, ARP, ARA, PEI, ARL, ARM
 
     def test_the_schema_refuses_a_value_outside_the_three(self):
         import jsonschema
@@ -389,7 +389,8 @@ class TestTheRenamings:
 
     def test_the_counts(self):
         kinds = [r["succession"] for r in ALL.values()]
-        assert (kinds.count("renaming"), kinds.count("replacement"), kinds.count(None)) == (2, 30, 103)
+        # 2.0.0 C7: BRN renamed; nine replacements (tests/test_c7_sources.py).
+        assert (kinds.count("renaming"), kinds.count("replacement"), kinds.count(None)) == (3, 39, 93)
 
 
 # --- 06: C5's leftovers ---------------------------------------------------------------------------------------------------
@@ -474,18 +475,19 @@ class TestTheReadmeRecordsC6:
 
     def test_the_succession_counts_are_the_registrys(self):
         w = [r["succession"] for r in WITHDRAWN.values()]
-        assert (w.count("renaming"), w.count("replacement"), w.count(None)) == (2, 30, 97)
-        assert all(r["succession"] is None for r in HISTORICAL.values())
-        assert ('`succession` ("renaming" on 2 and "replacement" on 30 of the 129, null on the other 97; null on the 6 '
-                '`historical_non_iso` records)') in self.README
+        assert (w.count("renaming"), w.count("replacement"), w.count(None)) == (3, 37, 89)  # 2.0.0 C7
+        assert {c for c, r in HISTORICAL.items() if r["succession"] is not None} == {"ARL", "ARM"}  # 2.0.0 C7
+        assert all(HISTORICAL[c]["succession"] == "replacement" for c in ("ARL", "ARM"))
+        assert ('`succession` ("renaming" on 3 and "replacement" on 37 of the 129, null on the other 89; "replacement" '
+                'on 2 of the 6 `historical_non_iso` records, null on the other 4)') in self.README
 
     def test_the_replaced_by_claim_is_true(self):
         nulls = sorted(c for c, r in WITHDRAWN.items() if r["replaced_by"] is None)
-        assert nulls == ["AYM", "BEC", "BEL", "ESA", "ESB", "LUC", "LUL"]
+        assert nulls == ["ARY", "AYM", "BEC", "BEL", "ESA", "ESB", "LUC", "LUL", "PEH"]  # ARY, PEH: 2.0.0 C7
         assert "null for AYM, which List Three gives none, and since 2.0.0 C5 for BEC, BEL, LUC, LUL, ESA and ESB" \
             in self.README
 
     def test_the_null_and_unsourced_count_is_the_registrys(self):
         recs = list(WITHDRAWN.values()) + list(HISTORICAL.values())
         n = sum(1 for r in recs if r["legal_tender_end"] is None and r["legal_tender_end_source"] is None)
-        assert n == 97 and f"records; {n} of the 135 are null and unsourced" in self.README
+        assert n == 96 and f"records; {n} of the 135 are null and unsourced" in self.README  # 2.0.0 C7: BRN renamed

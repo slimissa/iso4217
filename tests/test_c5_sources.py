@@ -229,7 +229,8 @@ class TestTheReadmeRecordsC5:
         assert f"sourced on {len(days)} of the {len(WITHDRAWN)} withdrawn records" in README
         assert f"set on {len(sourced)} of the {len(rated)} records with a rate" in README
         # 2.0.0 C6: + TMM's day; + GHP, ZWN (renamings), MGF (its law); ZWL gets SIX's factor, unsourced.
-        assert (len(days), len(sourced), len(rated)) == (30, 33, 98)
+        # 2.0.0 C7: + BRB, BRC, BRN, BRE, BRR, ARP, ARA, PEI, ARL, ARM sourced; BRN rated (1); ARY, PEH no longer rated.
+        assert (len(days), len(sourced), len(rated)) == (30, 43, 97)
 
 
     def test_adr_and_provenance_record_decision_p1(self):

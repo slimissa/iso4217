@@ -129,7 +129,9 @@ def test_every_other_record_was_cash():
 # 2.0.0 C6 (owner decision D2): renamings. No day, because the notes did not stop being legal tender; the source is the
 # text that shows the renaming.
 RENAMED = {"GHP": SIX_AMENDMENTS + "dl_currency_iso_amendment_139.pdf",
-           "ZWN": SIX_AMENDMENTS + "dl_currency_iso_amendment_133.pdf"}
+           "ZWN": SIX_AMENDMENTS + "dl_currency_iso_amendment_133.pdf",
+           # 2.0.0 C7: Lei 8.024 and the Banco Central do Brasil's Resolução 1.689 (the notes carried on as cruzeiros).
+           "BRN": "https://www.bcb.gov.br/pre/normativos/res/1990/pdf/res_1689_v2_l.pdf"}
 
 
 @pytest.mark.parametrize("code", sorted(RENAMED))

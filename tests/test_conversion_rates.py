@@ -22,10 +22,13 @@ ONE_FOR_ONE = {
     # 2.0.0 C6 (owner decision D2): renamings, the same currency under a new code (ISO 4217 amendments 139 and 133).
     "GHP": "renamed GHS at the Bank of Ghana's request (amendment 139)",
     "ZWN": "never adopted; the redenominated dollar kept ZWD (amendment 133)",
+    # 2.0.0 C7: a renaming (Lei 8.024, art. 1 § 2; Resolução 1.689, art. 1).
+    "BRN": "\"O cruzeiro corresponde a um cruzado novo.\" (Lei 8.024)",
 }
 # 2.0.0 C6: ZWL left NULLED: ISO 4217 amendment 177 names its successor, ZWG, and the factor 2498.7242
 # (test_zwl_has_the_factor_six_states_not_the_placeholder).
-NULLED = {"BRN", "YUM", "AOK", "CSK", "CSJ", "GNE", "GWE", "GNS", "ECV", "ZWC", "BUK", "DDM", "TPE", "VNC", "CSD",
+# 2.0.0 C7: BRN left NULLED (a renaming, ONE_FOR_ONE).
+NULLED = {"YUM", "AOK", "CSK", "CSJ", "GNE", "GWE", "GNS", "ECV", "ZWC", "BUK", "DDM", "TPE", "VNC", "CSD",
           "MTP", "MVQ", "MZE", "RHD", "SUR", "ZAL", "ALK", "ISJ", "LSM", "XEU", "XFO", "XFU", "XRE"}
 # A2 also nulled YUG and YUO; A3 removed both records (owner decision O3, no source for their existence).
 # Null from the start, not a former placeholder: v2.0.0 (A3) adds AYM with List Three's facts only (owner decision O1).
@@ -39,6 +42,9 @@ NULL_DERIVED = {"MCF"}
 # 1990 (BEC, BEL, LUC, LUL), 1978 to 1981 (ESA) and 1994 (ESB), before the euro; their EUR rates were the euro rates of
 # BEF, LUF and ESP, and no text read names another successor or rate.
 NULL_NO_SUCCESSOR = {"BEC", "BEL", "LUC", "LUL", "ESA", "ESB"}
+# Null because the former successor does not fit (2.0.0 C7): ARP ended in 1985-07, before ARY's "1989 to 1990"; the
+# inti replaced one sol, and List Three's months point at PES, not PEH.
+NULL_NO_FIT = {"ARY", "PEH"}
 
 
 def test_only_the_justified_rates_of_one_remain():
@@ -46,10 +52,10 @@ def test_only_the_justified_rates_of_one_remain():
 
 
 def test_the_nulls_are_exactly_the_former_placeholders():
-    assert {c for c, r in RECORDS.items() if r["conversion_rate"] is None} == NULLED | NULL_FROM_THE_START | NULL_TARGET_REMOVED | NULL_DERIVED | NULL_NO_SUCCESSOR
+    assert {c for c, r in RECORDS.items() if r["conversion_rate"] is None} == NULLED | NULL_FROM_THE_START | NULL_TARGET_REMOVED | NULL_DERIVED | NULL_NO_SUCCESSOR | NULL_NO_FIT
 
 
-@pytest.mark.parametrize("code", sorted(NULLED | NULL_FROM_THE_START | NULL_TARGET_REMOVED | NULL_DERIVED | NULL_NO_SUCCESSOR))
+@pytest.mark.parametrize("code", sorted(NULLED | NULL_FROM_THE_START | NULL_TARGET_REMOVED | NULL_DERIVED | NULL_NO_SUCCESSOR | NULL_NO_FIT))
 def test_each_null_says_why(code):
     assert "conversion_rate is null" in RECORDS[code]["note"]
 

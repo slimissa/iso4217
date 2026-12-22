@@ -5334,7 +5334,7 @@
         "symbol": "Cr$",
         "entity": "Brazil",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
@@ -5344,8 +5344,8 @@
         ],
         "replaced_by": "BRC",
         "conversion_rate": 1000.0,
-        "conversion_rate_source": null,
-        "note": "Revalued at 1000:1 into the Cruzado (BRC) on 1986-02-28. Part of the Brazilian currency chain: BRB → BRC → BRN → BRE → BRR → BRL. Legal tender (2.0.0 C7): Decreto-Lei 2.284 of 10 March 1986, which revoked and restated Decreto-Lei 2.283, Art. 2 § 2: \"No prazo de doze meses, a partir da vigência deste decreto-lei, os cruzeiros perderão o valor liberatório\", and § 3 lets the Conselho Monetário Nacional extend that term. The Banco Central do Brasil's Carta-Circular 1.424 of 24 June 1986, item 5, keeps cruzeiro notes legal tender \"pelo prazo de 12(doze) meses\", and its Resolução 1.565 of 16 January 1989, item XV, says that some cruzeiro notes \"permanecem possuindo poder liberatório e curso legal até 31 de dezembro de 1989\". A term of twelve months names no day (the last day is either the day before the anniversary of the decree's entry into force or the anniversary itself), the term could be extended, and \"até 31 de dezembro de 1989\" covers some notes only and may name the last day or the first day without; so legal_tender_end is null."
+        "conversion_rate_source": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2284.htm",
+        "note": "Revalued at 1000:1 into the Cruzado (BRC) on 1986-02-28. Part of the Brazilian currency chain: BRB → BRC → BRN → BRE → BRR → BRL. Legal tender (2.0.0 C7): Decreto-Lei 2.284 of 10 March 1986, which revoked and restated Decreto-Lei 2.283, Art. 2 § 2: \"No prazo de doze meses, a partir da vigência deste decreto-lei, os cruzeiros perderão o valor liberatório\", and § 3 lets the Conselho Monetário Nacional extend that term. The Banco Central do Brasil's Carta-Circular 1.424 of 24 June 1986, item 5, keeps cruzeiro notes legal tender \"pelo prazo de 12(doze) meses\", and its Resolução 1.565 of 16 January 1989, item XV, says that some cruzeiro notes \"permanecem possuindo poder liberatório e curso legal até 31 de dezembro de 1989\". A term of twelve months names no day (the last day is either the day before the anniversary of the decree's entry into force or the anniversary itself), the term could be extended, and \"até 31 de dezembro de 1989\" covers some notes only and may name the last day or the first day without; so legal_tender_end is null. Conversion rate (2.0.0 C7): Decreto-Lei 2.284 of 10 March 1986 (Diário Oficial da União, 11 March 1986), Art. 1 § 1: \"O cruzeiro corresponde a um milésimo do cruzado.\"; Art. 2 § 1: \"seu valor paritário será de mil cruzeiros por um cruzado.\" So conversion_rate is 1000 and succession is replacement."
       },
       {
         "code": "BRC",
@@ -5359,7 +5359,7 @@
         "symbol": "Cz$",
         "entity": "Brazil",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
@@ -5369,8 +5369,8 @@
         ],
         "replaced_by": "BRN",
         "conversion_rate": 1000.0,
-        "conversion_rate_source": null,
-        "note": "Revalued at 1000:1 into the Cruzado Novo (BRN) on 1989-01-15. Legal tender (2.0.0 C7): the Banco Central do Brasil's Resolução 1.565 of 16 January 1989 keeps the cruzado notes legal tender (items IV and V) without an end date, and ends that of some notes and coins \"a partir de 16 de janeiro de 1989\" (items XIII and XIV). No text read names the last day of the cruzado notes, so legal_tender_end is null."
+        "conversion_rate_source": "https://www.bcb.gov.br/pre/normativos/res/1989/pdf/res_1565_v2_l.pdf",
+        "note": "Revalued at 1000:1 into the Cruzado Novo (BRN) on 1989-01-15. Legal tender (2.0.0 C7): the Banco Central do Brasil's Resolução 1.565 of 16 January 1989 keeps the cruzado notes legal tender (items IV and V) without an end date, and ends that of some notes and coins \"a partir de 16 de janeiro de 1989\" (items XIII and XIV). No text read names the last day of the cruzado notes, so legal_tender_end is null. Conversion rate (2.0.0 C7): the Banco Central do Brasil's Resolução 1.565 of 16 January 1989, item I: the monetary unit \"passa a denominar-se \"cruzado novo\", equivalente a Cz$ 1.000,00 (mil cruzados)\". So conversion_rate is 1000 and succession is replacement."
       },
       {
         "code": "BRN",
@@ -5384,18 +5384,18 @@
         "symbol": "NCz$",
         "entity": "Brazil",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "renaming",
         "legal_tender_end": null,
-        "legal_tender_end_source": null,
+        "legal_tender_end_source": "https://www.bcb.gov.br/pre/normativos/res/1990/pdf/res_1689_v2_l.pdf",
         "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "1990-03", "from": "1990-03", "to": "1990-03", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "BRAZIL", "numeric": "076", "text": "1990-03"}
         ],
         "replaced_by": "BRE",
-        "conversion_rate": null,
-        "conversion_rate_source": null,
-        "note": "Revalued at 1:1 into the Cruzeiro (BRE) on 1990-03-15. The 1:1 rate reflects the name change without denomination. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 C7): Lei 8.024 of 1990, art. 2 § 1: \"As cédulas e moedas em cruzados novos circularão simultaneamente ao cruzeiro\"; § 2: they \"perderão poder liberatório e não mais terão curso legal nos prazos estabelecidos pelo Banco Central do Brasil\". No text read sets those terms, so legal_tender_end is null."
+        "conversion_rate": 1.0,
+        "conversion_rate_source": "https://www.bcb.gov.br/pre/normativos/res/1990/pdf/res_1689_v2_l.pdf",
+        "note": "Revalued at 1:1 into the Cruzeiro (BRE) on 1990-03-15. Renamed (2.0.0 C7): Lei 8.024 of 1990, art. 1: \"Passa a denominar-se cruzeiro a moeda nacional\"; § 2: \"O cruzeiro corresponde a um cruzado novo.\"; the Banco Central do Brasil's Resolução 1.689 of 18 March 1990, art. 1: \"A partir de 16 de março de 1990, a unidade do Sistema Monetário Brasileiro passa a denominar-se \"cruzeiro\", correspondendo a NCZ$ 1,00 (um cruzado novo).\"; art. 2: \"Permanecem possuindo poder liberatório e curso legal:\" the cruzado novo notes, \"agora equivalentes a\" cruzeiros. The notes were not exchanged: they carried on as cruzeiros. So succession is renaming, replaced_by BRE, conversion_rate 1 (conversion_rate_source and legal_tender_end_source: Resolução 1.689) and legal_tender_end null. Until 2.0.0 C7 this note said \"No source in the registry states a conversion rate, so conversion_rate is null\". Legal tender (2.0.0 C7): Lei 8.024 of 1990, art. 2 § 1: \"As cédulas e moedas em cruzados novos circularão simultaneamente ao cruzeiro\"; § 2: they \"perderão poder liberatório e não mais terão curso legal nos prazos estabelecidos pelo Banco Central do Brasil\". No text read sets those terms, so legal_tender_end is null."
       },
       {
         "code": "BRE",
@@ -5409,7 +5409,7 @@
         "symbol": "Cr$",
         "entity": "Brazil",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
@@ -5419,8 +5419,8 @@
         ],
         "replaced_by": "BRR",
         "conversion_rate": 1000.0,
-        "conversion_rate_source": null,
-        "note": "Revalued at 1000:1 into the Cruzeiro Real (BRR) on 1993-08-01. Legal tender (2.0.0 C7): Lei 8.697 of 1993 (Diário Oficial da União, 28 August 1993), art. 3: the cruzeiro notes \"permanecem circulando normalmente\"; art. 5 leaves to the Banco Central do Brasil, after 180 days, the dates on which they lose poder liberatório. No text read sets those dates, so legal_tender_end is null."
+        "conversion_rate_source": "https://normativos.bcb.gov.br/Lists/Normativos/Attachments/43582/Res_2010_v2_L.pdf",
+        "note": "Revalued at 1000:1 into the Cruzeiro Real (BRR) on 1993-08-01. Legal tender (2.0.0 C7): Lei 8.697 of 1993 (Diário Oficial da União, 28 August 1993), art. 3: the cruzeiro notes \"permanecem circulando normalmente\"; art. 5 leaves to the Banco Central do Brasil, after 180 days, the dates on which they lose poder liberatório. No text read sets those dates, so legal_tender_end is null. Conversion rate (2.0.0 C7): the Banco Central do Brasil's Resolução 2.010 of 28 July 1993, art. 1: \"A partir de 01.08.93, a nova unidade\" of the monetary system \"é o \"cruzeiro real\", que circulará com equivalência a cr$1.000,00 (mil cruzeiros)\"; Lei 8.697 of 1993, art. 1 § 1: \"A nova unidade equivale a mil cruzeiros\". So conversion_rate is 1000 and succession is replacement."
       },
       {
         "code": "BRR",
@@ -5434,7 +5434,7 @@
         "symbol": "CR$",
         "entity": "Brazil",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
@@ -5444,8 +5444,8 @@
         ],
         "replaced_by": "BRL",
         "conversion_rate": 2750.0,
-        "conversion_rate_source": null,
-        "note": "Revalued at 2750:1 into the Real (BRL) on 1994-07-01. The Real remains Brazil's current currency. Legal tender (2.0.0 C7): Lei 9.069 of 1995, art. 2, keeps the cruzeiro real notes in circulation as a means of payment \"pelo prazo de 30 (trinta) dias\", which the Banco Central do Brasil may extend; its Circular 2.471 of 24 August 1994 (Diário Oficial da União, 29 August 1994, p. 12.953): \"As cédulas e moedas de cruzeiro real permanecem em circulação como meios de pagamento até 15.09.94.\" \"Até 15.09.94\" may name the last day (15 September 1994) or the first day without (last day 14 September), and the circular speaks of means of payment, not of curso legal; so legal_tender_end is null."
+        "conversion_rate_source": "https://www.bcb.gov.br/ingles/museu-espacos/refmone-i.asp?frame=1",
+        "note": "Revalued at 2750:1 into the Real (BRL) on 1994-07-01. The Real remains Brazil's current currency. Legal tender (2.0.0 C7): Lei 9.069 of 1995, art. 2, keeps the cruzeiro real notes in circulation as a means of payment \"pelo prazo de 30 (trinta) dias\", which the Banco Central do Brasil may extend; its Circular 2.471 of 24 August 1994 (Diário Oficial da União, 29 August 1994, p. 12.953): \"As cédulas e moedas de cruzeiro real permanecem em circulação como meios de pagamento até 15.09.94.\" \"Até 15.09.94\" may name the last day (15 September 1994) or the first day without (last day 14 September), and the circular speaks of means of payment, not of curso legal; so legal_tender_end is null. Conversion rate (2.0.0 C7): the Banco Central do Brasil's page on the Brazilian monetary standard (English) says the real took effect on 1 July 1994 \"with equivalence of CR$ 2.750,00 (two thousand, seven hundred and fifty \"cruzeiros reais\")\" and heads its table \"CR$ 2.750 = R$ 1\"; Lei 9.069 of 1995, art. 1 § 3, ties the parity to the URV rate fixed for 30 June 1994 without stating it. So conversion_rate is 2750 and succession is replacement."
       },
       {
         "code": "YUD",
@@ -5730,11 +5730,11 @@
         "name": "Argentine Peso Argentino",
         "iso_name": "Peso Argentino",
         "minor_units": 2,
-        "minor_units_source": null,
+        "minor_units_source": "https://www.argentina.gob.ar/normativa/nacional/norma-266066/texto",
         "symbol": "$a",
         "entity": "Argentina",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
@@ -5744,8 +5744,8 @@
         ],
         "replaced_by": "ARA",
         "conversion_rate": 1000.0,
-        "conversion_rate_source": null,
-        "note": "Revalued at 1000:1 into the Austral (ARA) on 1985-06-15. Legal tender (2.0.0 C7): the Banco Central de la República Argentina's page on earlier issues of notes and coins gives, for each peso argentino note and coin, a \"Cese curso legal\" date (the latest: 30/11/1987 for notes, 31/07/1991 for the 5, 10 and 50 $a coins) without saying whether it is the last day of legal tender or the first day without; a day for the currency would be derived from the latest row, so legal_tender_end is null."
+        "conversion_rate_source": "https://www.bcra.gob.ar/billetes-y-monedas-emisiones-anteriores/",
+        "note": "Revalued at 1000:1 into the Austral (ARA) on 1985-06-15. Legal tender (2.0.0 C7): the Banco Central de la República Argentina's page on earlier issues of notes and coins gives, for each peso argentino note and coin, a \"Cese curso legal\" date (the latest: 30/11/1987 for notes, 31/07/1991 for the 5, 10 and 50 $a coins) without saying whether it is the last day of legal tender or the first day without; a day for the currency would be derived from the latest row, so legal_tender_end is null. Conversion rate (2.0.0 C7): the Banco Central de la República Argentina's page on earlier issues of notes and coins: \"Mediante el Decreto PEN 1096 del 14 de junio de 1985, se establece como unidad monetaria argentina el AUSTRAL (A), vigente a partir del 15 de junio de 1985\", and the relation to the line before it \"fue de 1 A = 1000 $a\" ($a is the peso argentino; the page names that line \"PESO Ley\"). Decreto 1096/1985 itself was not read. So conversion_rate is 1000 and succession is replacement. Minor unit (2.0.0 C7): Ley 22.707 of 6 January 1983, Artículo 1: \"La centésima parte del peso argentino se denominará 'centavo'\", so minor_units 2 has that law as minor_units_source."
       },
       {
         "code": "ARA",
@@ -5759,7 +5759,7 @@
         "symbol": "₳",
         "entity": "Argentina",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
@@ -5769,8 +5769,8 @@
         ],
         "replaced_by": "ARS",
         "conversion_rate": 10000.0,
-        "conversion_rate_source": null,
-        "note": "Revalued at 10000:1 into the Peso (ARS) on 1992-01-01. ARS remains Argentina's current currency. Legal tender (2.0.0 C7): the Banco Central de la República Argentina's page on earlier issues of notes and coins gives, for each austral note and coin, a \"Cese curso legal\" date (the latest: 02/01/1993 for the 50.000, 100.000 and 500.000 A notes, 31/10/1993 for the 100, 500 and 1000 A coins) without saying whether it is the last day of legal tender or the first day without; Decreto 2128/1991 sets no end for the austral. A day for the currency would be derived from the latest row, so legal_tender_end is null."
+        "conversion_rate_source": "https://www.argentina.gob.ar/normativa/nacional/decreto-2128-1991-7384/texto",
+        "note": "Revalued at 10000:1 into the Peso (ARS) on 1992-01-01. ARS remains Argentina's current currency. Legal tender (2.0.0 C7): the Banco Central de la República Argentina's page on earlier issues of notes and coins gives, for each austral note and coin, a \"Cese curso legal\" date (the latest: 02/01/1993 for the 50.000, 100.000 and 500.000 A notes, 31/10/1993 for the 100, 500 and 1000 A coins) without saying whether it is the last day of legal tender or the first day without; Decreto 2128/1991 sets no end for the austral. A day for the currency would be derived from the latest row, so legal_tender_end is null. Conversion rate (2.0.0 C7): Decreto 2128/1991 of 10 October 1991 (Boletín Oficial No. 27243, 17 October 1991, p. 2), Art. 2: \"Establécese la paridad de UN PESO ($1) equivalente a DIEZ MIL AUSTRALES (A 10.000).\"; Art. 1 gives legal tender to the new peso notes and coins \"A partir del 1 ° de enero de 1992\". So conversion_rate is 10000 and succession is replacement."
       },
       {
         "code": "ARY",
@@ -5792,10 +5792,10 @@
         "iso_entries": [
           {"entity": "ARGENTINA", "numeric": "032", "text": "1989 to 1990"}
         ],
-        "replaced_by": "ARP",
-        "conversion_rate": 10000.0,
+        "replaced_by": null,
+        "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Alternative ISO 4217 code for the Peso Ley (ARL). Same currency, different numeric formatting in early ISO editions. Withdrawn alongside ARL."
+        "note": "Alternative ISO 4217 code for the Peso Ley (ARL). Same currency, different numeric formatting in early ISO editions. Withdrawn alongside ARL. Successor (2.0.0 C7): until C7 this record read replaced_by ARP and conversion_rate 10000, with no source. List Three withdrew ARY in \"1989 to 1990\" and ARP in 1985-07, so ARP no longer existed when ARY ended, and no text read names what replaced ARY: replaced_by is null and conversion_rate is null."
       },
       {
         "code": "GNE",
@@ -6067,10 +6067,10 @@
         "iso_entries": [
           {"entity": "PERU", "numeric": "604", "text": "1989 to 1990"}
         ],
-        "replaced_by": "PEI",
-        "conversion_rate": 1000.0,
+        "replaced_by": null,
+        "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Revalued at 1000:1 into the Inti (PEI) on 1985-02-01. Part of the Peruvian currency chain: PEH → PEI → PEN."
+        "note": "Revalued at 1000:1 into the Inti (PEI) on 1985-02-01. Part of the Peruvian currency chain: PEH → PEI → PEN. Successor (2.0.0 C7): until C7 this record read replaced_by PEI and conversion_rate 1000, with no source. Ley 24064 of 12 January 1985 made the inti the monetary unit from 1 February 1985 (the Banco Central de Reserva del Perú's book on the notes it issued, p. 186). List Three has two codes named \"Sol\" with numeric 604, PES withdrawn 1986-02 and PEH withdrawn \"1989 to 1990\", and the inti replaced one sol at most once; PES's withdrawal follows the inti by a year, and nothing read ties PEH to the inti. So replaced_by is null and conversion_rate is null."
       },
       {
         "code": "PEI",
@@ -6084,7 +6084,7 @@
         "symbol": "I/.",
         "entity": "Peru",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
@@ -6094,8 +6094,8 @@
         ],
         "replaced_by": "PEN",
         "conversion_rate": 1000000.0,
-        "conversion_rate_source": null,
-        "note": "Revalued at 1000000:1 into the Nuevo Sol (PEN) on 1991-07-01. PEN remains Peru's current currency. Legal tender (2.0.0 C7): the Banco Central de Reserva del Perú's communiqué of 18 June 1991, citing Artículo 4 of Ley 25295: inti notes and coins remain \"de aceptación forzosa para el pago de toda obligación monetaria pública o privada\" \"hasta que el instituto emisor disponga su retiro\"; its Regulación Nuevo Sol No. 001-91-EF/90 of 29 January 1991, Artículo 8, says they continue to be of forced acceptance. No text read orders that withdrawal, so legal_tender_end is null. Minor unit: the Banco Central's book on the notes it issued (p. 186) says the inti was \"Divisible en 100 céntimos\", which does not match minor_units 0; minor_units stays as it is, with minor_units_source null, until an owner decides."
+        "conversion_rate_source": "https://www.bcrp.gob.pe/docs/Transparencia/Normas-Legales/regulaciones/comunicado-18-IV-91.pdf",
+        "note": "Revalued at 1000000:1 into the Nuevo Sol (PEN) on 1991-07-01. PEN remains Peru's current currency. Legal tender (2.0.0 C7): the Banco Central de Reserva del Perú's communiqué of 18 June 1991, citing Artículo 4 of Ley 25295: inti notes and coins remain \"de aceptación forzosa para el pago de toda obligación monetaria pública o privada\" \"hasta que el instituto emisor disponga su retiro\"; its Regulación Nuevo Sol No. 001-91-EF/90 of 29 January 1991, Artículo 8, says they continue to be of forced acceptance. No text read orders that withdrawal, so legal_tender_end is null. Minor unit: the Banco Central's book on the notes it issued (p. 186) says the inti was \"Divisible en 100 céntimos\", which does not match minor_units 0; minor_units stays as it is, with minor_units_source null, until an owner decides. Conversion rate (2.0.0 C7): the Banco Central de Reserva del Perú's communiqué of 18 June 1991 (its file name reads 18-IV-91): from 1 July 1991 the monetary unit is the Nuevo Sol, \"equivalente a un millón de intis\". So conversion_rate is 1000000 and succession is replacement."
       },
       {
         "code": "PES",
@@ -7994,14 +7994,14 @@
     "iso_equivalent": null,
     "origin": {"text": "Unicode CLDR currency code, not ISO 4217", "source": "https://github.com/unicode-org/cldr/blob/release-49/common/bcp47/currency.xml#L30", "cldr": {"description": "Argentine Peso Ley (1970-1983)", "region": "AR", "from": "1970-01-01", "to": "1983-06-01", "dates_source": "https://github.com/unicode-org/cldr/blob/release-49/common/supplemental/supplementalData.xml#L172"}},
     "legal_tender_applicable": true,
-    "succession": null,
+    "succession": "replacement",
     "legal_tender_end": null,
     "legal_tender_end_source": null,
     "recheck_date": "2027-06-30",
     "replaced_by": "ARP",
     "conversion_rate": 10000.0,
-    "conversion_rate_source": null,
-    "note": "Revalued at 10000:1 into the Peso Argentino (ARP) on 1983-06-01. Part of the Argentine currency chain: ARL → ARP → ARA → ARS. Legal tender (2.0.0 C7): Ley 22.707 of 6 January 1983 (Boletín Oficial No. 25087, 11 January 1983, p. 2), Artículo 4: the pesos (ley 18.188) in circulation \"mantendrán su curso legal en todo el territorio nacional\" for their equivalent in pesos argentinos \"hasta tanto se disponga su oportuno canje por el Banco Central de la República Argentina\", \"en el plazo y forma que este último determinase\". The Banco Central de la República Argentina's page on earlier issues of notes and coins gives 19/07/1985 as the latest \"Cese curso legal\" of the peso ley notes, without saying whether it is the last day or the first day without. No day, so legal_tender_end is null."
+    "conversion_rate_source": "https://www.argentina.gob.ar/normativa/nacional/norma-266066/texto",
+    "note": "Revalued at 10000:1 into the Peso Argentino (ARP) on 1983-06-01. Part of the Argentine currency chain: ARL → ARP → ARA → ARS. Legal tender (2.0.0 C7): Ley 22.707 of 6 January 1983 (Boletín Oficial No. 25087, 11 January 1983, p. 2), Artículo 4: the pesos (ley 18.188) in circulation \"mantendrán su curso legal en todo el territorio nacional\" for their equivalent in pesos argentinos \"hasta tanto se disponga su oportuno canje por el Banco Central de la República Argentina\", \"en el plazo y forma que este último determinase\". The Banco Central de la República Argentina's page on earlier issues of notes and coins gives 19/07/1985 as the latest \"Cese curso legal\" of the peso ley notes, without saying whether it is the last day or the first day without. No day, so legal_tender_end is null. Conversion rate (2.0.0 C7): Ley 22.707 of 6 January 1983, Artículo 1, creates the peso argentino \"sobre la paridad de un (1) 'peso argentino' equivalente a diez mil (10.000) pesos (ley 18.188)\". So conversion_rate is 10000 and succession is replacement."
   },
   {
     "code": "ARM",
@@ -8016,14 +8016,14 @@
     "iso_equivalent": null,
     "origin": {"text": "Unicode CLDR currency code, not ISO 4217", "source": "https://github.com/unicode-org/cldr/blob/release-49/common/bcp47/currency.xml#L31", "cldr": {"description": "Argentine Peso (1881-1970)", "region": "AR", "from": "1881-11-05", "to": "1970-01-01", "dates_source": "https://github.com/unicode-org/cldr/blob/release-49/common/supplemental/supplementalData.xml#L173"}},
     "legal_tender_applicable": true,
-    "succession": null,
+    "succession": "replacement",
     "legal_tender_end": null,
     "legal_tender_end_source": null,
     "recheck_date": "2027-06-30",
     "replaced_by": "ARL",
     "conversion_rate": 100.0,
-    "conversion_rate_source": null,
-    "note": "Revalued at 100:1 into the Peso Ley (ARL) on 1970-01-01. Predecessor of the Argentine currency chain: ARM → ARL → ARP → ARA → ARS. Legal tender (2.0.0 C7): the Banco Central de la República Argentina's page on earlier issues of notes and coins gives dates for each peso moneda nacional note and coin (the latest rows 01/07/1975 and 29/03/1978) in columns it does not define as the last day or the first day without; a day for the currency would be derived from them, so legal_tender_end is null."
+    "conversion_rate_source": "https://www.bcra.gob.ar/billetes-y-monedas-emisiones-anteriores/",
+    "note": "Revalued at 100:1 into the Peso Ley (ARL) on 1970-01-01. Predecessor of the Argentine currency chain: ARM → ARL → ARP → ARA → ARS. Legal tender (2.0.0 C7): the Banco Central de la República Argentina's page on earlier issues of notes and coins gives dates for each peso moneda nacional note and coin (the latest rows 01/07/1975 and 29/03/1978) in columns it does not define as the last day or the first day without; a day for the currency would be derived from them, so legal_tender_end is null. Conversion rate (2.0.0 C7): the Banco Central de la República Argentina's page on earlier issues of notes and coins gives the relation between the peso ley and the peso moneda nacional as \"1 $Ley = 100 m$n\"; Ley 18.188 itself was not read. So conversion_rate is 100 and succession is replacement."
   },
   {
     "code": "MKN",

@@ -271,6 +271,8 @@ RATE_SOURCES.update({
 LATER = {"TRL", "MZM", "ZMK", "SLL", "AZM", "RUR", "VEB"}  # AZM: 2.0.0 C4 (P3); RUR, VEB: 2.0.0 C5 (B3)
 LATER |= {"GHP", "ZWN"}  # 2.0.0 C6 (decision D2): renamings, a rate of 1 from the amendment that shows the code change
 LATER |= {"MGF"}  # 2.0.0 C6 (batch C6): Loi n° 94-004, Article 7, the ariary worth five francs
+# 2.0.0 C7 (batch C7): Brazil (BRN a renaming), Argentina (ARL and ARM in historical_non_iso) and Peru; tests/test_c7_sources.py.
+LATER |= {"BRB", "BRC", "BRN", "BRE", "BRR", "ARP", "ARA", "ARL", "ARM", "PEI"}
 
 
 class TestTheQuotedRateSources:
