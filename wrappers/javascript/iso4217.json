@@ -5345,7 +5345,7 @@
         "replaced_by": "BRC",
         "conversion_rate": 1000.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 1000:1 into the Cruzado (BRC) on 1986-02-28. Part of the Brazilian currency chain: BRB → BRC → BRN → BRE → BRR → BRL."
+        "note": "Revalued at 1000:1 into the Cruzado (BRC) on 1986-02-28. Part of the Brazilian currency chain: BRB → BRC → BRN → BRE → BRR → BRL. Legal tender (2.0.0 C7): Decreto-Lei 2.284 of 10 March 1986, which revoked and restated Decreto-Lei 2.283, Art. 2 § 2: \"No prazo de doze meses, a partir da vigência deste decreto-lei, os cruzeiros perderão o valor liberatório\", and § 3 lets the Conselho Monetário Nacional extend that term. The Banco Central do Brasil's Carta-Circular 1.424 of 24 June 1986, item 5, keeps cruzeiro notes legal tender \"pelo prazo de 12(doze) meses\", and its Resolução 1.565 of 16 January 1989, item XV, says that some cruzeiro notes \"permanecem possuindo poder liberatório e curso legal até 31 de dezembro de 1989\". A term of twelve months names no day (the last day is either the day before the anniversary of the decree's entry into force or the anniversary itself), the term could be extended, and \"até 31 de dezembro de 1989\" covers some notes only and may name the last day or the first day without; so legal_tender_end is null."
       },
       {
         "code": "BRC",
@@ -5370,7 +5370,7 @@
         "replaced_by": "BRN",
         "conversion_rate": 1000.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 1000:1 into the Cruzado Novo (BRN) on 1989-01-15."
+        "note": "Revalued at 1000:1 into the Cruzado Novo (BRN) on 1989-01-15. Legal tender (2.0.0 C7): the Banco Central do Brasil's Resolução 1.565 of 16 January 1989 keeps the cruzado notes legal tender (items IV and V) without an end date, and ends that of some notes and coins \"a partir de 16 de janeiro de 1989\" (items XIII and XIV). No text read names the last day of the cruzado notes, so legal_tender_end is null."
       },
       {
         "code": "BRN",
@@ -5395,7 +5395,7 @@
         "replaced_by": "BRE",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Revalued at 1:1 into the Cruzeiro (BRE) on 1990-03-15. The 1:1 rate reflects the name change without denomination. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
+        "note": "Revalued at 1:1 into the Cruzeiro (BRE) on 1990-03-15. The 1:1 rate reflects the name change without denomination. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 C7): Lei 8.024 of 1990, art. 2 § 1: \"As cédulas e moedas em cruzados novos circularão simultaneamente ao cruzeiro\"; § 2: they \"perderão poder liberatório e não mais terão curso legal nos prazos estabelecidos pelo Banco Central do Brasil\". No text read sets those terms, so legal_tender_end is null."
       },
       {
         "code": "BRE",
@@ -5420,7 +5420,7 @@
         "replaced_by": "BRR",
         "conversion_rate": 1000.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 1000:1 into the Cruzeiro Real (BRR) on 1993-08-01."
+        "note": "Revalued at 1000:1 into the Cruzeiro Real (BRR) on 1993-08-01. Legal tender (2.0.0 C7): Lei 8.697 of 1993 (Diário Oficial da União, 28 August 1993), art. 3: the cruzeiro notes \"permanecem circulando normalmente\"; art. 5 leaves to the Banco Central do Brasil, after 180 days, the dates on which they lose poder liberatório. No text read sets those dates, so legal_tender_end is null."
       },
       {
         "code": "BRR",
@@ -5445,7 +5445,7 @@
         "replaced_by": "BRL",
         "conversion_rate": 2750.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 2750:1 into the Real (BRL) on 1994-07-01. The Real remains Brazil's current currency."
+        "note": "Revalued at 2750:1 into the Real (BRL) on 1994-07-01. The Real remains Brazil's current currency. Legal tender (2.0.0 C7): Lei 9.069 of 1995, art. 2, keeps the cruzeiro real notes in circulation as a means of payment \"pelo prazo de 30 (trinta) dias\", which the Banco Central do Brasil may extend; its Circular 2.471 of 24 August 1994 (Diário Oficial da União, 29 August 1994, p. 12.953): \"As cédulas e moedas de cruzeiro real permanecem em circulação como meios de pagamento até 15.09.94.\" \"Até 15.09.94\" may name the last day (15 September 1994) or the first day without (last day 14 September), and the circular speaks of means of payment, not of curso legal; so legal_tender_end is null."
       },
       {
         "code": "YUD",
