@@ -5395,7 +5395,7 @@
         "replaced_by": "BRE",
         "conversion_rate": 1.0,
         "conversion_rate_source": "https://www.bcb.gov.br/pre/normativos/res/1990/pdf/res_1689_v2_l.pdf",
-        "note": "ISO List Three (SIX, published 2026-01-01) names it \"New Cruzado\", entity BRAZIL, numeric 076, withdrawn 1990-03. From 16 March 1990 (Resolução 1.689, art. 1) the unit is called cruzeiro (BRE), one cruzeiro to one cruzado novo (below). Renamed (2.0.0 C7): Lei 8.024 of 1990, art. 1: \"Passa a denominar-se cruzeiro a moeda nacional\"; § 2: \"O cruzeiro corresponde a um cruzado novo.\"; the Banco Central do Brasil's Resolução 1.689 of 18 March 1990, art. 1: \"A partir de 16 de março de 1990, a unidade do Sistema Monetário Brasileiro passa a denominar-se \"cruzeiro\", correspondendo a NCZ$ 1,00 (um cruzado novo).\"; art. 2: \"Permanecem possuindo poder liberatório e curso legal:\" the cruzado novo notes, \"agora equivalentes a\" cruzeiros. The notes were not exchanged: they carried on as cruzeiros. So succession is renaming, replaced_by BRE, conversion_rate 1 (conversion_rate_source and legal_tender_end_source: Resolução 1.689) and legal_tender_end null. Until 2.0.0 C7 this note said \"No source in the registry states a conversion rate, so conversion_rate is null\". Legal tender (2.0.0 C7): Lei 8.024 of 1990, art. 2 § 1: \"As cédulas e moedas em cruzados novos circularão simultaneamente ao cruzeiro\"; § 2: they \"perderão poder liberatório e não mais terão curso legal nos prazos estabelecidos pelo Banco Central do Brasil\". No text read sets those terms, so legal_tender_end is null. Until 2.0.0 C7 this note began \"Revalued at 1:1 into the Cruzeiro (BRE) on 1990-03-15\", the date of Medida Provisória 168 (the same page), while Resolução 1.689 gives 16 March 1990."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"New Cruzado\", entity BRAZIL, numeric 076, withdrawn 1990-03. From 16 March 1990 (Resolução 1.689, art. 1) the unit is called cruzeiro (BRE), one cruzeiro to one cruzado novo (below). Renamed (2.0.0 C7): Lei 8.024 of 1990, art. 1: \"Passa a denominar-se cruzeiro a moeda nacional\"; § 2: \"O cruzeiro corresponde a um cruzado novo.\"; the Banco Central do Brasil's Resolução 1.689 of 18 March 1990, art. 1: \"A partir de 16 de março de 1990, a unidade do Sistema Monetário Brasileiro passa a denominar-se \"cruzeiro\", correspondendo a NCZ$ 1,00 (um cruzado novo).\"; art. 2: \"Permanecem possuindo poder liberatório e curso legal:\" the cruzado novo notes, \"agora equivalentes a\" cruzeiros. The notes were not exchanged: they carried on as cruzeiros. So succession is renaming, replaced_by BRE, conversion_rate 1 (conversion_rate_source and legal_tender_end_source: Resolução 1.689) and legal_tender_end null. Until 2.0.0 C7 this note said \"No source in the registry states a conversion rate, so conversion_rate is null\". Renaming, the later loss of legal tender (2.0.0 C8, owner decision P1): when the cruzado novo notes lose legal tender under Lei 8.024, art. 2 § 2, that is an end for those notes as cruzeiros, not an end of BRN, which a renaming does not have. Legal tender (2.0.0 C7): Lei 8.024 of 1990, art. 2 § 1: \"As cédulas e moedas em cruzados novos circularão simultaneamente ao cruzeiro\"; § 2: they \"perderão poder liberatório e não mais terão curso legal nos prazos estabelecidos pelo Banco Central do Brasil\". No text read sets those terms, so legal_tender_end is null. Until 2.0.0 C7 this note began \"Revalued at 1:1 into the Cruzeiro (BRE) on 1990-03-15\", the date of Medida Provisória 168 (the same page), while Resolução 1.689 gives 16 March 1990."
       },
       {
         "code": "BRE",
@@ -5777,7 +5777,7 @@
         "code_lifetime": {"from": null, "to": "1990-12"},
         "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:ARY",
         "numeric": "032",
-        "name": "Argentine Peso Ley (alternative code)",
+        "name": "Peso",
         "iso_name": "Peso",
         "minor_units": 0,
         "minor_units_source": null,
@@ -6079,8 +6079,8 @@
         "numeric": "604",
         "name": "Peruvian Inti",
         "iso_name": "Inti",
-        "minor_units": 0,
-        "minor_units_source": null,
+        "minor_units": 2,
+        "minor_units_source": "https://www.bcrp.gob.pe/docs/Publicaciones/libros/billetes-emitidos/billetes-emitidos-por-el-bcrp-4.pdf",
         "symbol": "I/.",
         "entity": "Peru",
         "legal_tender_applicable": true,
@@ -6095,14 +6095,14 @@
         "replaced_by": "PEN",
         "conversion_rate": 1000000.0,
         "conversion_rate_source": "https://www.bcrp.gob.pe/docs/Transparencia/Normas-Legales/regulaciones/comunicado-18-IV-91.pdf",
-        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Inti\", entity PERU, numeric 604, withdrawn 1991-07. From 1 July 1991 the nuevo sol (PEN, called sol since 2015), Peru's current currency, replaced it at one million intis to 1 (below). Legal tender (2.0.0 C7): the Banco Central de Reserva del Perú's communiqué of 18 June 1991, citing Artículo 4 of Ley 25295: inti notes and coins remain \"de aceptación forzosa para el pago de toda obligación monetaria pública o privada\" \"hasta que el instituto emisor disponga su retiro\"; its Regulación Nuevo Sol No. 001-91-EF/90 of 29 January 1991, Artículo 8, says they continue to be of forced acceptance. No text read orders that withdrawal, so legal_tender_end is null. Minor unit: the Banco Central's book on the notes it issued (p. 186) says the inti was \"Divisible en 100 céntimos\", which does not match minor_units 0; minor_units stays as it is, with minor_units_source null, until an owner decides. Conversion rate (2.0.0 C7): the Banco Central de Reserva del Perú's communiqué of 18 June 1991 (its file name reads 18-IV-91): from 1 July 1991 the monetary unit is the Nuevo Sol, \"equivalente a un millón de intis\". So conversion_rate is 1000000 and succession is replacement."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Inti\", entity PERU, numeric 604, withdrawn 1991-07. From 1 July 1991 the nuevo sol (PEN, called sol since 2015), Peru's current currency, replaced it at one million intis to 1 (below). Legal tender (2.0.0 C7): the Banco Central de Reserva del Perú's communiqué of 18 June 1991, citing Artículo 4 of Ley 25295: inti notes and coins remain \"de aceptación forzosa para el pago de toda obligación monetaria pública o privada\" \"hasta que el instituto emisor disponga su retiro\"; its Regulación Nuevo Sol No. 001-91-EF/90 of 29 January 1991, Artículo 8, says they continue to be of forced acceptance. No text read orders that withdrawal, so legal_tender_end is null. Minor unit (2.0.0 C8, owner decision P3): the Banco Central de Reserva del Perú's book on the notes it issued (p. 186) says the inti was \"Divisible en 100 céntimos\", so minor_units is 2 with that book as minor_units_source; until 2.0.0 C8 minor_units was 0, with no source. Conversion rate (2.0.0 C7): the Banco Central de Reserva del Perú's communiqué of 18 June 1991 (its file name reads 18-IV-91): from 1 July 1991 the monetary unit is the Nuevo Sol, \"equivalente a un millón de intis\". So conversion_rate is 1000000 and succession is replacement."
       },
       {
         "code": "PES",
         "code_lifetime": {"from": null, "to": "1986-02"},
         "source_url": "https://www.iso.org/obp/ui/#iso:code:4217:PES",
         "numeric": "604",
-        "name": "Peruvian Sol (alternative code)",
+        "name": "Sol",
         "iso_name": "Sol",
         "minor_units": 2,
         "minor_units_source": null,

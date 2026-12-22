@@ -41,6 +41,7 @@ BCRA = "https://www.bcra.gob.ar/billetes-y-monedas-emisiones-anteriores/"
 L22707 = "https://www.argentina.gob.ar/normativa/nacional/norma-266066/texto"
 D2128 = "https://www.argentina.gob.ar/normativa/nacional/decreto-2128-1991-7384/texto"
 BCRP91 = "https://www.bcrp.gob.pe/docs/Transparencia/Normas-Legales/regulaciones/comunicado-18-IV-91.pdf"
+BCRP_BOOK = "https://www.bcrp.gob.pe/docs/Publicaciones/libros/billetes-emitidos/billetes-emitidos-por-el-bcrp-4.pdf"
 
 
 def _codes(registry, check):
@@ -128,10 +129,11 @@ class TestArgentinaPeruDays:
         note = WITHDRAWN["PEI"]["note"]
         assert '"hasta que el instituto emisor disponga su retiro"' in note
 
-    def test_pei_minor_unit_left_for_an_owner(self):
+    def test_pei_minor_unit_decided_by_the_owner(self):
+        # 2.0.0 C8 (owner decision P3): C7 left 0 for an owner; the owner chose the BCRP book's 100 céntimos.
         r = WITHDRAWN["PEI"]
-        assert (r["minor_units"], r["minor_units_source"]) == (0, None)
-        assert '"Divisible en 100 céntimos", which does not match minor_units 0' in r["note"]
+        assert (r["minor_units"], r["minor_units_source"]) == (2, BCRP_BOOK)
+        assert '"Divisible en 100 céntimos", so minor_units is 2' in r["note"]
 
 
 # --- 04: successors, rates and succession -----------------------------------------------------------------------------

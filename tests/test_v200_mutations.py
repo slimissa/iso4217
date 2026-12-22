@@ -875,8 +875,8 @@ MUTANTS += [
       C2_T, "minor_units or MinorUnits"),
     # g08: the docs.
     M("G26-readme-minor-null-count-stale", "g08", "the README still says the minor unit is null on 131",
-      [("README.md", "SIT, CYP, SKK, LTL, HRK and BGN: their central banks or gazettes; since 2.0.0 C7, ARP: Ley 22.707), null on 124.",
-        "SIT, CYP, SKK, LTL, HRK and BGN: their central banks or gazettes; since 2.0.0 C7, ARP: Ley 22.707), null on 131.")],
+      [("README.md", "since 2.0.0 C7, ARP: Ley 22.707; since 2.0.0 C8, PEI: the Banco Central de Reserva del Perú), null on 123.",
+        "since 2.0.0 C7, ARP: Ley 22.707; since 2.0.0 C8, PEI: the Banco Central de Reserva del Perú), null on 131.")],
       C2_T, "minor_unit_counts"),
     M("G27-provenance-count-stale", "g08", "PROVENANCE still says 15 sourced days",
       [("docs/PROVENANCE.md", "left the field). Sourced on 30 records", "left the field). Sourced on 15 records")],
@@ -1357,9 +1357,9 @@ MUTANTS += [
       [(REG, "hasta tanto se disponga su oportuno canje por el Banco Central de la República Argentina",
         "until the bank decides")],
       C7_T, "TestArgentinaPeruDays"),
-    M("L07-pei-minor-unit-changed", "l03", "PEI's minor unit is changed to 2 without an owner decision",
-      [(REG, '"name": "Peruvian Inti",\n        "iso_name": "Inti",\n        "minor_units": 0,',
-        '"name": "Peruvian Inti",\n        "iso_name": "Inti",\n        "minor_units": 2,')],
+    M("L07-pei-minor-unit-changed", "l03", "PEI's minor unit goes back to 0 against the owner's decision (C8 P3)",
+      [(REG, '"name": "Peruvian Inti",\n        "iso_name": "Inti",\n        "minor_units": 2,',
+        '"name": "Peruvian Inti",\n        "iso_name": "Inti",\n        "minor_units": 0,')],
       C7_T, "TestArgentinaPeruDays"),
     # l04: successors, rates and succession.
     M("L08-brn-rate-null-again", "l04", "BRN, a renaming, has its rate nulled again",

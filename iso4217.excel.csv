@@ -186,7 +186,7 @@ AON,024,Angolan Novo Kwanza,0,Kz,Angola,withdrawn,false,,,,2000-02,2000-02,2000-
 AOR,982,Angolan Kwanza Reajustado,0,Kz,Angola,withdrawn,false,,,,2000-02,2000-02,2000-02,,,2027-06-30,2000-02,AOA,1000000.0,Kwanza Reajustado,,true,
 ARA,032,Argentine Austral,2,₳,Argentina,withdrawn,false,,,,1992-01,1992-01,1992-01,,,2027-06-30,1992-01,ARS,10000.0,Austral,https://www.argentina.gob.ar/normativa/nacional/decreto-2128-1991-7384/texto,true,replacement
 ARP,032,Argentine Peso Argentino,2,$a,Argentina,withdrawn,false,,,,1985-07,1985-07,1985-07,,,2027-06-30,1985-07,ARA,1000.0,Peso Argentino,https://www.bcra.gob.ar/billetes-y-monedas-emisiones-anteriores/,true,replacement
-ARY,032,Argentine Peso Ley (alternative code),0,$L,Argentina,withdrawn,false,,,,1989 to 1990,1989-01,1990-12,,,2027-06-30,1990-12,,,Peso,,true,
+ARY,032,Peso,0,$L,Argentina,withdrawn,false,,,,1989 to 1990,1989-01,1990-12,,,2027-06-30,1990-12,,,Peso,,true,
 ATS,040,Austrian Schilling,2,S,Austria,withdrawn,false,,,,2002-03,2002-03,2002-03,2002-02-28,https://www.ris.bka.gv.at/Dokumente/BgblPdf/2000_72_1/2000_72_1.pdf,2027-06-30,2002-03,EUR,13.7603,Schilling,https://eur-lex.europa.eu/eli/reg/1998/2866/oj,true,replacement
 AYM,945,Azerbaijan Manat,,,Azerbaijan,withdrawn,false,,,,2005-10,2005-10,2005-10,,,2027-06-30,2005-10,,,Azerbaijan Manat,,true,
 AZM,031,Azerbaijani Manat (old),2,₼,Azerbaijan,withdrawn,false,,,,2005-12,2005-12,2005-12,2006-12-31,https://e-qanun.az/framework/7363,2027-06-30,2005-12,AZN,5000.0,Azerbaijanian Manat,https://e-qanun.az/framework/7363,true,replacement
@@ -260,8 +260,8 @@ MZM,508,Mozambican Metical (old),2,MT,Mozambique,withdrawn,false,,,,2006-06,2006
 NIC,558,Nicaraguan Córdoba (1988),2,C$,Nicaragua,withdrawn,false,,,,1990-10,1990-10,1990-10,,,2027-06-30,1990-10,NIO,5000000.0,Cordoba,,true,
 NLG,528,Dutch Guilder,2,ƒ,Netherlands,withdrawn,false,,,,2002-03,2002-03,2002-03,2002-01-27,https://zoek.officielebekendmakingen.nl/stb-2001-652.pdf,,2002-03,EUR,2.20371,Netherlands Guilder,https://eur-lex.europa.eu/eli/reg/1998/2866/oj,true,replacement
 PEH,604,Peruvian Sol de Oro,0,S/.,Peru,withdrawn,false,,,,1989 to 1990,1989-01,1990-12,,,2027-06-30,1990-12,,,Sol,,true,
-PEI,604,Peruvian Inti,0,I/.,Peru,withdrawn,false,,,,1991-07,1991-07,1991-07,,,2027-06-30,1991-07,PEN,1000000.0,Inti,https://www.bcrp.gob.pe/docs/Transparencia/Normas-Legales/regulaciones/comunicado-18-IV-91.pdf,true,replacement
-PES,604,Peruvian Sol (alternative code),2,S/.,Peru,withdrawn,false,,,,1986-02,1986-02,1986-02,,,2027-06-30,1986-02,PEI,1000.0,Sol,,true,
+PEI,604,Peruvian Inti,2,I/.,Peru,withdrawn,false,,,,1991-07,1991-07,1991-07,,,2027-06-30,1991-07,PEN,1000000.0,Inti,https://www.bcrp.gob.pe/docs/Transparencia/Normas-Legales/regulaciones/comunicado-18-IV-91.pdf,true,replacement
+PES,604,Sol,2,S/.,Peru,withdrawn,false,,,,1986-02,1986-02,1986-02,,,2027-06-30,1986-02,PEI,1000.0,Sol,,true,
 PLZ,616,Polish Zloty (old),2,PLZ,Poland,withdrawn,false,,,,1997-01,1997-01,1997-01,,,2027-06-30,1997-01,PLN,10000.0,Zloty,,true,
 PTE,620,Portuguese Escudo,0,$,Portugal,withdrawn,false,,,,2002-03,2002-03,2002-03,2002-02-28,https://www.bportugal.pt/sites/default/files/anexos/pdf-boletim/boletim_notas_e_moedas_2021_0.pdf,2027-06-30,2002-03,EUR,200.482,Portuguese Escudo,https://eur-lex.europa.eu/eli/reg/1998/2866/oj,true,replacement
 RHD,716,Rhodesian Dollar,2,R$,Zimbabwe,withdrawn,false,,,,1978 to 1981,1978-01,1981-12,,,2027-06-30,1981-12,ZWD,,Rhodesian Dollar,,true,
