@@ -254,7 +254,7 @@ MRO;478;Mauritanian Ouguiya (old);2;UM;Mauritania;withdrawn;false;;;;2017-12;201
 MTL;470;Maltese Lira;2;Lm;Malta;withdrawn;false;;;;2008-01;2008-01;2008-01;2008-01-31;https://www.ecb.europa.eu/euro/changeover/malta/html/index.en.html;2027-06-30;2008-01;EUR;0.4293;Maltese Lira;https://eur-lex.europa.eu/eli/reg/2007/1134/oj;true;replacement
 MTP;470;Maltese Pound;0;£M;Malta;withdrawn;false;;;;1983-06;1983-06;1983-06;;;2027-06-30;1983-06;MTL;;Maltese Pound;;true;
 MVQ;462;Maldivian Rupee;0;MRF;Maldives;withdrawn;false;;;;1989-12;1989-12;1989-12;;;2027-06-30;1989-12;MVR;;Maldive Rupee;;true;
-MXP;484;Mexican Peso (pre-1993);0;$;Mexico;withdrawn;false;;;;1993-01;1993-01;1993-01;;;2027-06-30;1993-01;MXN;1000.0;Mexican Peso;https://www.banxico.org.mx/billetes-y-monedas/d/%7BDCC42A73-34E2-0488-6A0E-008B43768CA9%7D.pdf;true;replacement
+MXP;484;Mexican Peso (pre-1993);;;Mexico;withdrawn;false;;;;1993-01;1993-01;1993-01;;;2027-06-30;1993-01;MXN;1000.0;Mexican Peso;https://www.banxico.org.mx/billetes-y-monedas/d/%7BDCC42A73-34E2-0488-6A0E-008B43768CA9%7D.pdf;true;replacement
 MZE;508;Mozambican Escudo;2;MZE;Mozambique;withdrawn;false;;;;1978 to 1981;1978-01;1981-12;;;2027-06-30;1981-12;MZM;;Mozambique Escudo;;true;
 MZM;508;Mozambican Metical (old);2;MT;Mozambique;withdrawn;false;;;;2006-06;2006-06;2006-06;2012-12-31;https://www.bancomoc.mz/media/uz3lu15c/aviso_3_ggbm_2006.pdf;2027-06-30;2006-06;MZN;1000.0;Mozambique Metical;https://bancomoc.mz/media/plzfseox/14_21_tb1_pt_lei_7_2005_taxa-de-conversao-metical-nova-familia.pdf;true;replacement
 NIC;558;Nicaraguan Córdoba (1988);2;C$;Nicaragua;withdrawn;false;;;;1990-10;1990-10;1990-10;;;2027-06-30;1990-10;NIO;5000000.0;Cordoba;;true;
@@ -310,5 +310,5 @@ ARL;032;Argentine Peso Ley;2;$L;Argentina;historical_non_iso;false;;;;;;;;;2027-
 ARM;032;Argentine Peso Moneda Nacional;2;m$n;Argentina;historical_non_iso;false;;;;;;;;;2027-06-30;1970-01-01;ARL;100.0;;https://www.bcra.gob.ar/billetes-y-monedas-emisiones-anteriores/;true;replacement
 MCF;250;Monégasque Franc;2;F;France;historical_non_iso;false;;;;;;;;;2027-06-30;2002-02-17;EUR;;;;true;
 MKN;807;Macedonian Denar (old);0;MKN;North Macedonia;historical_non_iso;false;;;;;;;;;2027-06-30;1993-05-20;MKD;100.0;;;true;
-MXN_OLD;484;Mexican Peso (pre-1993);2;MXP;Mexico;historical_non_iso;false;;;;;;;;;2027-06-30;;MXN;1000.0;;https://www.banxico.org.mx/billetes-y-monedas/d/%7BDCC42A73-34E2-0488-6A0E-008B43768CA9%7D.pdf;true;replacement
+MXN_OLD;484;Mexican Peso (pre-1993);;;Mexico;historical_non_iso;false;;;;;;;;;2027-06-30;;MXN;1000.0;;https://www.banxico.org.mx/billetes-y-monedas/d/%7BDCC42A73-34E2-0488-6A0E-008B43768CA9%7D.pdf;true;replacement
 YUR;890;Yugoslav Reformed Dinar;2;din.;Yugoslavia;historical_non_iso;false;;;;;;;;;2027-06-30;1993-10-01;;;;;true;

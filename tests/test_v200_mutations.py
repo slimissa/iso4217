@@ -1459,7 +1459,7 @@ MUTANTS += [
       [(REG, '"conversion_rate_source": "https://www.impo.com.uy/bases/decretos/636-1992",', '"conversion_rate_source": null,')],
       VALIDATE, kind="shell"),
     M("M12-mxn-old-rate-disagrees", "m06", "MXN_OLD's rate no longer matches MXP's",
-      [(REG, '\n    "replaced_by": "MXN",\n    "conversion_rate": 1000,', '\n    "replaced_by": "MXN",\n    "conversion_rate": 100,')],
+      [(REG, '\n    "replaced_by": "MXN",\n    "conversion_rate": 1000.0,', '\n    "replaced_by": "MXN",\n    "conversion_rate": 100.0,')],
       C8_T, "TestSuccessorsAndRates"),
     M("M13-bop-rate-misread", "m06", "BOP's rate is 100000, not Ley 901's million",
       [(REG, '"replaced_by": "BOB",\n        "conversion_rate": 1000000.0,', '"replaced_by": "BOB",\n        "conversion_rate": 100000.0,')],

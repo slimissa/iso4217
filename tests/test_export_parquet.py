@@ -1390,7 +1390,7 @@ class TestPandasRead:
         assert "int" in str(df["minor_units"].dtype).lower()
         # AYM and (2.0.0 C1) XFU, whose minor unit SIX amendment 157 gives as "---"; v2.0.0 B: the 13 X-codes List One
         # gives "N.A." for.
-        assert df["minor_units"].isna().sum() == 2 + 13
+        assert df["minor_units"].isna().sum() == 4 + 13  # 2.0.0 C9 (P3): + MXP, MXN_OLD
 
     def test_null_counts_match_registry(self):
         pd = pytest.importorskip("pandas")

@@ -1694,7 +1694,8 @@ class TestRealProjectDataIntegrity:
         # X-code List One gives "N.A." for.
         for r in self._all_rows():
             if r["minor_units"] == "":
-                assert r["status"] == "withdrawn" or r["code"] in X_CODES_NA_MINOR_UNITS, r["code"]
+                # 2.0.0 C9 (owner decision P3): MXN_OLD, the same peso as MXP, has no stated minor unit either.
+                assert r["status"] == "withdrawn" or r["code"] in X_CODES_NA_MINOR_UNITS | {"MXN_OLD"}, r["code"]
                 continue
             mu = int(r["minor_units"])
             assert 0 <= mu <= 18, (r["code"], mu)
@@ -1702,7 +1703,8 @@ class TestRealProjectDataIntegrity:
     def test_the_only_empty_minor_units_are_aym_xfu_and_list_ones_na_x_codes(self):
         # 2.0.0 C1: XFU joins AYM (SIX amendment 157 gives its minor unit as "---").
         empty = sorted(r["code"] for r in self._all_rows() if r["minor_units"] == "")
-        assert empty == sorted({"AYM", "XFU"} | X_CODES_NA_MINOR_UNITS)
+        # 2.0.0 C9 (owner decision P3): MXP and MXN_OLD, no text read stating the old peso's minor unit.
+        assert empty == sorted({"AYM", "XFU", "MXP", "MXN_OLD"} | X_CODES_NA_MINOR_UNITS)
 
     def test_all_peg_types_are_known_or_empty(self):
         for r in self._all_rows():

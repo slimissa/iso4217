@@ -1878,7 +1878,7 @@
         "section": "historical_non_iso",
         "why": "synthetic (ADR 0001), iso_equivalent MXP, code_lifetime.to null; found by currency() though it left withdrawn",
         "fields": {
-          "minor_units": 2,
+          "minor_units": null,
           "replaced_by": "MXN",
           "conversion_rate": 1000.0,
           "legal_tender_end": null,
