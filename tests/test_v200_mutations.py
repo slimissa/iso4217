@@ -39,7 +39,10 @@ the renamings (GHP, ZWN, and ZWD's successor), k06 ESA's and ESB's names, k08 ba
 MGF), k09 the docs; k07 (batch C6's days) changed nothing, so it has no mutant. C7 items ("one chain, every link
 sourced"): l01 CUC's decree articles as printed, l02 Brazil's null days and their readings, l03 Argentina's and Peru's
 null days and PEI's minor unit kept, l04 batch C7's successors, rates and succession (BRN a renaming; ARY's and PEH's
-successors nulled), l05 the notes without unsourced claims, l06 the docs.
+successors nulled), l05 the notes without unsourced claims, l06 the docs. C8 items ("every change traceable to a
+page"): m01 ADR 0018's amended "replacement" (P2), m02 BRN's note, PEI's minor unit, ARY's and PES's names (P1, P3,
+P4), m03 PES from the 1985 Inti regulation (P5), m05 batch C8's null days, m06 its successors and rates, m07 its notes,
+m08 the docs; m04 (ECV, P6) changed nothing, so it has no mutant.
 
 Kinds: "pytest" (a test file, optionally -k), "shell" (a command run from the copy's root), "go" (go test -run in
 wrappers/go) and "cargo" (cargo test --lib with a name filter in wrappers/rust). The machinery is the v1.9.6
@@ -1405,6 +1408,78 @@ MUTANTS += [
       C7_T, "TestTheDocsRecordC7"),
 ]
 
+# Session C8 (m01 to m08; m04 was empty)
+C8_T = "tests/test_c8_sources.py"
+ADR18_C8 = "docs/decisions/withdrawal-dates.md"
+MUTANTS += [
+    # m01: P2, the amended definition.
+    M("M01-adr-amendment-dropped", "m01", "ADR 0018 loses the dated amendment of 2026-12-22",
+      [(ADR18_C8, '## Amendment (2026-12-22): "replacement" covers notes carried on at a ratio',
+        '## Amendment (2026-12-22): replacement')],
+      C8_T, "TestReplacementDefinition"),
+    M("M02-schema-old-definition", "m01", "the schema description states the old definition again",
+      [("schema.json", '\\"replacement\\": a change of monetary unit at a ratio that a quoted text states, whether the old notes and coins were exchanged or carried on at the new value',
+        '\\"replacement\\": new notes and coins exchanged for the old ones, whether the old notes and coins were exchanged or carried on at the new value')],
+      C8_T, "TestReplacementDefinition"),
+    # m02: P1, P3, P4.
+    M("M03-brn-later-loss-unsaid", "m02", "BRN's note no longer says the later loss of legal tender is not an end of BRN",
+      [(REG, "that is an end for those notes as cruzeiros, not an end of BRN, which a renaming does not have",
+        "that is the end of BRN")],
+      C8_T, "TestOwnerDecisions"),
+    M("M04-pei-minor-unit-unsourced", "m02", "PEI's minor unit 2 loses the BCRP's book as its source",
+      [(REG, '"minor_units_source": "https://www.bcrp.gob.pe/docs/Publicaciones/libros/billetes-emitidos/billetes-emitidos-por-el-bcrp-4.pdf",',
+        '"minor_units_source": null,')],
+      C8_T, "TestOwnerDecisions"),
+    M("M05-ary-old-name", "m02", "ARY is named an alternative code again",
+      [(REG, '"name": "Peso",\n        "iso_name": "Peso",', '"name": "Argentine Peso Ley (alternative code)",\n        "iso_name": "Peso",')],
+      C8_T, "TestOwnerDecisions"),
+    M("M06-pes-old-name", "m02", "PES is named an alternative code again",
+      [(REG, '"name": "Sol",\n        "iso_name": "Sol",', '"name": "Peruvian Sol (alternative code)",\n        "iso_name": "Sol",')],
+      C8_T, "TestOwnerDecisions"),
+    # m03: P5, PES.
+    M("M07-pes-chosen-by-month", "m03", "PES's note chooses PEI by List Three's months again",
+      [(REG, "replaced_by is not chosen by List Three's months.", "PES's withdrawal follows a year later, so replaced_by stays PEI.")],
+      C8_T, "TestPesFromTheInti"),
+    M("M08-pes-rate-sourced-by-s4", "m03", "PES's rate is sourced from S4, which gives no ratio",
+      [(REG, '{"entity": "PERU", "numeric": "604", "text": "1986-02"}\n        ],\n        "replaced_by": "PEI",\n        "conversion_rate": 1000.0,\n        "conversion_rate_source": null,',
+        '{"entity": "PERU", "numeric": "604", "text": "1986-02"}\n        ],\n        "replaced_by": "PEI",\n        "conversion_rate": 1000.0,\n        "conversion_rate_source": "https://leyes.congreso.gob.pe/Documentos/Leyes/24064.pdf",')],
+      VALIDATE, kind="shell"),
+    # m05: batch C8's days.
+    M("M09-bop-day-from-ley-901", "m05", "BOP gets Ley 901's first day, which later laws moved",
+      [(REG, '"symbol": "b$",\n        "entity": "Bolivia",\n        "legal_tender_applicable": true,\n        "succession": "replacement",\n        "legal_tender_end": null,',
+        '"symbol": "b$",\n        "entity": "Bolivia",\n        "legal_tender_applicable": true,\n        "succession": "replacement",\n        "legal_tender_end": "1987-12-31",')],
+      C8_T, "TestBatchDays"),
+    M("M10-bop-one-reading", "m05", "BOP's note gives one reading",
+      [(REG, "Two readings (31 December 1987 under Ley 901 as enacted, 31 December 1989 as extended)", "One reading (31 December 1987)")],
+      C8_T, "TestBatchDays"),
+    # m06: successors and rates.
+    M("M11-uyp-replacement-unsourced", "m06", "UYP stays a replacement with no rate source",
+      [(REG, '"conversion_rate_source": "https://www.impo.com.uy/bases/decretos/636-1992",', '"conversion_rate_source": null,')],
+      VALIDATE, kind="shell"),
+    M("M12-mxn-old-rate-disagrees", "m06", "MXN_OLD's rate no longer matches MXP's",
+      [(REG, '\n    "replaced_by": "MXN",\n    "conversion_rate": 1000,', '\n    "replaced_by": "MXN",\n    "conversion_rate": 100,')],
+      C8_T, "TestSuccessorsAndRates"),
+    M("M13-bop-rate-misread", "m06", "BOP's rate is 100000, not Ley 901's million",
+      [(REG, '"replaced_by": "BOB",\n        "conversion_rate": 1000000.0,', '"replaced_by": "BOB",\n        "conversion_rate": 100000.0,')],
+      C8_T, "TestSuccessorsAndRates"),
+    # m07: the notes.
+    M("M14-uyp-lead-day-again", "m07", "UYP's note states the lead's day again",
+      [(REG, "From 1 March 1993 (Decreto 636/992, Artículo 1) the peso uruguayo",
+        "Revalued at 1000:1 on 1993-01-01; the peso uruguayo")],
+      C8_T, "TestNotesWithoutUnsourcedClaims"),
+    M("M15-mxn-old-reintroduced", "m07", "MXN_OLD's note says MXN was reintroduced again",
+      [(REG, "A synthetic identifier for the pre-1993 Mexican peso, which ISO List Three lists as MXP (ADR 0001);",
+        "The code MXN was reintroduced; a synthetic identifier for the pre-1993 Mexican peso, which ISO List Three lists as MXP (ADR 0001);")],
+      C8_T, "TestNotesWithoutUnsourcedClaims"),
+    # m08: the docs.
+    M("M16-readme-batch-unsaid", "m08", "the README does not name batch C8",
+      [("README.md", "Batch C8 (Uruguay, Bolivia, Nicaragua, Mexico and Ecuador:", "Batch C8 (Uruguay:")],
+      C8_T, "TestTheDocsRecordC8"),
+    M("M17-provenance-c8-sources-unsaid", "m08", "PROVENANCE does not name the C8 rate sources",
+      [("docs/PROVENANCE.md", "and since 2.0.0 C8 UYN (Decreto-Ley 14.316, IMPO)", "and UYN")],
+      C8_T, "TestTheDocsRecordC8"),
+]
+
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
 A07_ID = "A07-region-export-not-regenerated"
 
@@ -1492,8 +1567,9 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     c5 = {f"j{n:02d}" for n in range(1, 8)} - {"j04"}  # patches 01 to 07 of session C5; 04 (CUC, a STOP) was empty
     c6 = {f"k{n:02d}" for n in range(1, 10)} - {"k07"}  # patches 01 to 09 of session C6; 07 (batch C6's days) was empty
     c7 = {f"l{n:02d}" for n in range(1, 7)}  # patches 01 to 06 of session C7 (07 is this sweep)
-    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7, (
-        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6 and C7 item that changed something needs a mutant")
+    c8 = {f"m{n:02d}" for n in range(1, 9)} - {"m04"}  # patches 01 to 08 of session C8; 04 (ECV, P6) was empty
+    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8, (
+        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6, C7 and C8 item that changed something needs a mutant")
 
 
 def test_every_target_file_exists():
