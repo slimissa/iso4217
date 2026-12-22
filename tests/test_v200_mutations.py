@@ -42,7 +42,10 @@ null days and PEI's minor unit kept, l04 batch C7's successors, rates and succes
 successors nulled), l05 the notes without unsourced claims, l06 the docs. C8 items ("every change traceable to a
 page"): m01 ADR 0018's amended "replacement" (P2), m02 BRN's note, PEI's minor unit, ARY's and PES's names (P1, P3,
 P4), m03 PES from the 1985 Inti regulation (P5), m05 batch C8's null days, m06 its successors and rates, m07 its notes,
-m08 the docs; m04 (ECV, P6) changed nothing, so it has no mutant.
+m08 the docs; m04 (ECV, P6) changed nothing, so it has no mutant. C9 items ("two codes for one currency get one
+story"): n01 MGF's succession null, Loi n° 2003-004 unread (P1), n02 PES and PEH one story (P2), n03 MXP and MXN_OLD one
+story, minor unit and symbol null (P3), n04 no name calls a code an alternative (P4), n05 batch C9's null days, n07 its
+notes (one passage per pair), n08 the docs; n06 (batch C9's successors and rates) changed nothing, so it has no mutant.
 
 Kinds: "pytest" (a test file, optionally -k), "shell" (a command run from the copy's root), "go" (go test -run in
 wrappers/go) and "cargo" (cargo test --lib with a name filter in wrappers/rust). The machinery is the v1.9.6
@@ -1482,6 +1485,81 @@ MUTANTS += [
       C8_T, "TestTheDocsRecordC8"),
 ]
 
+# Session C9 (n01 to n08; n06 was empty)
+C9_T = "tests/test_c9_sources.py"
+MUTANTS += [
+    # n01: P1, MGF.
+    M("N01-mgf-replacement", "n01", "MGF is a replacement, though the 2005 change of unit was not read",
+      [(REG, '"entity": "Madagascar",\n        "legal_tender_applicable": true,\n        "succession": null,',
+        '"entity": "Madagascar",\n        "legal_tender_applicable": true,\n        "succession": "replacement",')],
+      C9_T, "TestMgf"),
+    M("N02-mgf-2003-law-read", "n01", "MGF's note says Loi n° 2003-004 was read",
+      [(REG, "the 2005 change of monetary unit is in Loi n° 2003-004, which was not read",
+        "the 2005 change of monetary unit is in Loi n° 2003-004, which was read")],
+      C9_T, "TestMgf"),
+    # n02: P2, PES and PEH.
+    M("N03-peh-rate-disagrees", "n02", "PEH's rate is not PES's",
+      [(REG, '{"entity": "PERU", "numeric": "604", "text": "1989 to 1990"}\n        ],\n        "replaced_by": "PEI",\n        "conversion_rate": 1000.0,',
+        '{"entity": "PERU", "numeric": "604", "text": "1989 to 1990"}\n        ],\n        "replaced_by": "PEI",\n        "conversion_rate": 100.0,')],
+      C9_T, "TestPesAndPeh"),
+    M("N04-peh-c7-argument-back", "n02", "PEH's note states C7's argument again",
+      [(REG, 'PES has the same name and numeric (withdrawn 1986-02). Successor (2.0.0 C9',
+        'PES has the same name and numeric (withdrawn 1986-02). Nothing read ties PEH to the inti. Successor (2.0.0 C9')],
+      C9_T, "TestPesAndPeh"),
+    M("N05-pes-passage-drifts", "n02", "PES's Successor passage is not PEH's",
+      [(REG, 'PEH has the same name and numeric (withdrawn \\"1989 to 1990\\"). Successor (2.0.0 C9, owner decision P2; PES and PEH carry the same passage): List Three gives two codes',
+        'PEH has the same name and numeric (withdrawn \\"1989 to 1990\\"). Successor (2.0.0 C9, owner decision P2; PES and PEH carry the same passage): List Three gives several codes')],
+      C9_T, "TestPesAndPeh"),
+    # n03: P3, MXP and MXN_OLD.
+    M("N06-mxp-minor-unit-back", "n03", "MXP's unsourced minor unit 0 is back",
+      [(REG, '"name": "Mexican Peso (pre-1993)",\n        "iso_name": "Mexican Peso",\n        "minor_units": null,',
+        '"name": "Mexican Peso (pre-1993)",\n        "iso_name": "Mexican Peso",\n        "minor_units": 0,')],
+      C9_T, "TestMxpAndMxnOld"),
+    M("N07-mxn-old-symbol-back", "n03", "MXN_OLD's symbol is the ISO code again",
+      [(REG, '\n    "minor_units_source": null,\n    "symbol": null,\n    "entity": "Mexico",',
+        '\n    "minor_units_source": null,\n    "symbol": "MXP",\n    "entity": "Mexico",')],
+      C9_T, "TestMxpAndMxnOld"),
+    M("N08-mxn-old-rate-an-integer", "n03", "MXN_OLD's rate is written 1000 again, MXP's 1000.0",
+      [(REG, '\n    "replaced_by": "MXN",\n    "conversion_rate": 1000.0,', '\n    "replaced_by": "MXN",\n    "conversion_rate": 1000,')],
+      C9_T, "TestMxpAndMxnOld"),
+    # n04: P4, names.
+    M("N09-gns-alternative-name", "n04", "GNS is named an alternative code again",
+      [(REG, '"name": "Syli",\n        "iso_name": "Syli",\n        "minor_units": 0,\n        "minor_units_source": null,\n        "symbol": "S",\n        "entity": "Guinea",\n        "legal_tender_applicable": true,\n        "succession": null,\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,\n        "recheck_date": "2027-06-30",\n        "iso_withdrawn": {"text": "1986-02"',
+        '"name": "Guinean Syli (alternative code)",\n        "iso_name": "Syli",\n        "minor_units": 0,\n        "minor_units_source": null,\n        "symbol": "S",\n        "entity": "Guinea",\n        "legal_tender_applicable": true,\n        "succession": null,\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,\n        "recheck_date": "2027-06-30",\n        "iso_withdrawn": {"text": "1986-02"')],
+      C9_T, "TestNames"),
+    M("N10-ugw-alternative-name", "n04", "UGW is named an alternative again",
+      [(REG, '"name": "Old Shilling",', '"name": "Ugandan Shilling (old, alternative)",')],
+      C9_T, "TestNames"),
+    # n05: batch C9's null days.
+    M("N11-gqe-day-from-the-accession", "n05", "GQE takes the accession day as a legal-tender end",
+      [(REG, '"entity": "Equatorial Guinea",\n        "legal_tender_applicable": true,\n        "succession": null,\n        "legal_tender_end": null,',
+        '"entity": "Equatorial Guinea",\n        "legal_tender_applicable": true,\n        "succession": null,\n        "legal_tender_end": "1985-01-01",')],
+      C9_T, "TestLegalTender"),
+    M("N12-ugw-legal-tender-drifts", "n05", "UGW's Legal tender passage is not UGS's",
+      [(REG, 'UGS has the same numeric (withdrawn 1987-05). Legal tender (2.0.0 C9; UGS and UGW carry the same passage): the Bank of Uganda',
+        'UGS has the same numeric (withdrawn 1987-05). Legal tender (2.0.0 C9; UGS and UGW carry the same passage): the central bank')],
+      C9_T, "TestLegalTender"),
+    # n07: batch C9's notes.
+    M("N13-gne-opening-back", "n07", "GNE's note opens with the unsourced revaluation again",
+      [(REG, 'ISO List Three (SIX, published 2026-01-01) names it \\"Syli\\", entity GUINEA, numeric 324, withdrawn 1989-12',
+        'Revalued at 1:1 into the Guinean Franc (GNF) on 1986-01-01. ISO List Three (SIX, published 2026-01-01) names it \\"Syli\\", entity GUINEA, numeric 324, withdrawn 1989-12')],
+      C9_T, "TestNotes"),
+    M("N14-gne-successor-drifts", "n07", "GNE's Successor passage is not GNS's",
+      [(REG, 'succession is null. Until 2.0.0 C9 this note began \\"Revalued at 1:1',
+        'succession is null for now. Until 2.0.0 C9 this note began \\"Revalued at 1:1')],
+      C9_T, "TestNotes"),
+    M("N15-gqe-ekwele-assumed", "n07", "GQE's note no longer says the BEAC names the bipkwele",
+      [(REG, "nothing read says whether GQE stood for the ekuele or the bipkwele", "GQE stood for the ekuele")],
+      C9_T, "TestNotes"),
+    # n08: the docs.
+    M("N16-readme-batch-unsaid", "n08", "the README does not name batch C9",
+      [("README.md", "Batch C9 (Africa: ZRZ, ZRN,", "Batch C9 (ZRZ, ZRN,")],
+      C9_T, "TestTheDocsRecordC9"),
+    M("N17-provenance-minor-unit-null-unsaid", "n08", "PROVENANCE does not say why MXP's and MXN_OLD's minor unit is null",
+      [("docs/PROVENANCE.md", "(AYM since v2.0.0; MXP and MXN_OLD since 2.0.0 C9, owner decision P3)", "(AYM since v2.0.0)")],
+      C9_T, "TestTheDocsRecordC9"),
+]
+
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
 A07_ID = "A07-region-export-not-regenerated"
 
@@ -1570,8 +1648,9 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     c6 = {f"k{n:02d}" for n in range(1, 10)} - {"k07"}  # patches 01 to 09 of session C6; 07 (batch C6's days) was empty
     c7 = {f"l{n:02d}" for n in range(1, 7)}  # patches 01 to 06 of session C7 (07 is this sweep)
     c8 = {f"m{n:02d}" for n in range(1, 9)} - {"m04"}  # patches 01 to 08 of session C8; 04 (ECV, P6) was empty
-    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8, (
-        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6, C7 and C8 item that changed something needs a mutant")
+    c9 = {f"n{n:02d}" for n in range(1, 9)} - {"n06"}  # patches 01 to 08 of session C9; 06 (batch C9's rates) was empty
+    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9, (
+        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6, C7, C8 and C9 item that changed something needs a mutant")
 
 
 def test_every_target_file_exists():
