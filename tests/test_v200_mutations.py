@@ -36,7 +36,10 @@ day, j06 RUR's and VEB's rates, j07 the docs; j04 (CUC) was a STOP and changed n
 fields, not in sentences"): k01 the SIX rule in ADR 0018 and the validator (both ways), with CUC's and SLL's data, k02
 TMM's day under it, k03 succession in the schema and the validator (both ways), k04 in the exports and the wrappers, k05
 the renamings (GHP, ZWN, and ZWD's successor), k06 ESA's and ESB's names, k08 batch C6's successors and rates (ZWL,
-MGF), k09 the docs; k07 (batch C6's days) changed nothing, so it has no mutant.
+MGF), k09 the docs; k07 (batch C6's days) changed nothing, so it has no mutant. C7 items ("one chain, every link
+sourced"): l01 CUC's decree articles as printed, l02 Brazil's null days and their readings, l03 Argentina's and Peru's
+null days and PEI's minor unit kept, l04 batch C7's successors, rates and succession (BRN a renaming; ARY's and PEH's
+successors nulled), l05 the notes without unsourced claims, l06 the docs.
 
 Kinds: "pytest" (a test file, optionally -k), "shell" (a command run from the copy's root), "go" (go test -run in
 wrappers/go) and "cargo" (cargo test --lib with a name filter in wrappers/rust). The machinery is the v1.9.6
@@ -1327,6 +1330,81 @@ MUTANTS += [
       C6_T, "null_and_unsourced_count"),
 ]
 
+# Session C7 (l01 to l06)
+C7_T = "tests/test_c7_sources.py"
+MUTANTS += [
+    # l01: CUC's decree articles as printed.
+    M("L01-cuc-cites-2-2-again", "l01", "CUC's note says Decreto-Ley 37/2021 cites Artículo 2.2",
+      [(REG, "Artículo 3.2 del Decreto-Ley 17", "Artículo 2.2 del Decreto-Ley 17")],
+      C7_T, "TestCucArticles"),
+    M("L02-cuc-mirror-unsaid", "l01", "CUC's note no longer says Decreto-Ley 17 was read only on a mirror",
+      [(REG, "Decreto-Ley 17 was read only on that mirror: the Gaceta answers 403 to its URL. ", "")],
+      C7_T, "TestCucArticles"),
+    # l02: Brazil, no last day.
+    M("L03-brr-until-is-the-last-day", "l02", "BRR gets 15 September 1994 from an \"até\"",
+      [(REG, '"symbol": "CR$",\n        "entity": "Brazil",\n        "legal_tender_applicable": true,\n        "succession": "replacement",\n        "legal_tender_end": null,',
+        '"symbol": "CR$",\n        "entity": "Brazil",\n        "legal_tender_applicable": true,\n        "succession": "replacement",\n        "legal_tender_end": "1994-09-15",')],
+      C7_T, "TestBrazilDays"),
+    M("L04-brr-one-reading", "l02", "BRR's note gives one reading of \"até 15.09.94\"",
+      [(REG, " or the first day without (last day 14 September)", "")],
+      C7_T, "TestBrazilDays"),
+    M("L05-brb-term-read-as-a-day", "l02", "BRB's note no longer says a twelve-month term names no day",
+      [(REG, "either the day before the anniversary of the decree's entry into force or the anniversary itself",
+        "the anniversary of the decree")],
+      C7_T, "TestBrazilDays"),
+    # l03: Argentina and Peru, no last day; PEI's minor unit kept.
+    M("L06-arl-exchange-unquoted", "l03", "ARL's note no longer quotes Ley 22.707's exchange clause",
+      [(REG, "hasta tanto se disponga su oportuno canje por el Banco Central de la República Argentina",
+        "until the bank decides")],
+      C7_T, "TestArgentinaPeruDays"),
+    M("L07-pei-minor-unit-changed", "l03", "PEI's minor unit is changed to 2 without an owner decision",
+      [(REG, '"name": "Peruvian Inti",\n        "iso_name": "Inti",\n        "minor_units": 0,',
+        '"name": "Peruvian Inti",\n        "iso_name": "Inti",\n        "minor_units": 2,')],
+      C7_T, "TestArgentinaPeruDays"),
+    # l04: successors, rates and succession.
+    M("L08-brn-rate-null-again", "l04", "BRN, a renaming, has its rate nulled again",
+      [(REG, '"replaced_by": "BRE",\n        "conversion_rate": 1.0,', '"replaced_by": "BRE",\n        "conversion_rate": null,')],
+      VALIDATE, kind="shell"),
+    M("L09-brn-called-replacement", "l04", "BRN is set to replacement though its notes carried on",
+      [(REG, '"symbol": "NCz$",\n        "entity": "Brazil",\n        "legal_tender_applicable": true,\n        "succession": "renaming",',
+        '"symbol": "NCz$",\n        "entity": "Brazil",\n        "legal_tender_applicable": true,\n        "succession": "replacement",')],
+      VALIDATE, kind="shell"),
+    M("L10-ary-back-to-arp", "l04", "ARY's successor is ARP again, a code that had already ended",
+      [(REG, '{"entity": "ARGENTINA", "numeric": "032", "text": "1989 to 1990"}\n        ],\n        "replaced_by": null,',
+        '{"entity": "ARGENTINA", "numeric": "032", "text": "1989 to 1990"}\n        ],\n        "replaced_by": "ARP",')],
+      C7_T, "TestSuccessorsAndRates"),
+    M("L11-peh-back-to-pei", "l04", "PEH's successor is PEI again",
+      [(REG, '{"entity": "PERU", "numeric": "604", "text": "1989 to 1990"}\n        ],\n        "replaced_by": null,',
+        '{"entity": "PERU", "numeric": "604", "text": "1989 to 1990"}\n        ],\n        "replaced_by": "PEI",')],
+      C7_T, "TestSuccessorsAndRates"),
+    M("L12-ara-rate-misread", "l04", "ARA's rate is 1000, not Decreto 2128's 10000",
+      [(REG, '"replaced_by": "ARS",\n        "conversion_rate": 10000.0,', '"replaced_by": "ARS",\n        "conversion_rate": 1000.0,')],
+      C7_T, "TestSuccessorsAndRates"),
+    M("L13-brr-replacement-unsourced", "l04", "BRR stays a replacement with no rate source",
+      [(REG, '"conversion_rate_source": "https://www.bcb.gov.br/ingles/museu-espacos/refmone-i.asp?frame=1",',
+        '"conversion_rate_source": null,')],
+      VALIDATE, kind="shell"),
+    M("L14-arp-minor-unit-unsourced", "l04", "ARP's minor unit loses Ley 22.707 as its source",
+      [(REG, '"minor_units_source": "https://www.argentina.gob.ar/normativa/nacional/norma-266066/texto",',
+        '"minor_units_source": null,')],
+      C7_T, "TestSuccessorsAndRates"),
+    # l05: the notes.
+    M("L15-ary-alternative-code-again", "l05", "ARY's note calls it an alternative code of ARL again",
+      [(REG, "; it does not say which peso.", ". Alternative ISO 4217 code for the Peso Ley (ARL).")],
+      C7_T, "TestNotesWithoutUnsourcedClaims"),
+    M("L16-brc-revalued-on-a-lead-day", "l05", "BRC's note states the lead's day again",
+      [(REG, "The cruzado novo (BRN) replaced it at 1000 cruzados to 1 (below).",
+        "Revalued at 1000:1 into the Cruzado Novo (BRN) on 1989-01-15.")],
+      C7_T, "TestNotesWithoutUnsourcedClaims"),
+    # l06: the docs.
+    M("L17-readme-batch-unsaid", "l06", "the README does not name batch C7's codes",
+      [("README.md", "Batch C7 (Brazil, Argentina and Peru: BRB, BRC, BRN, BRE, BRR,", "Batch C7 (Brazil: BRB, BRC, BRN, BRE, BRR,")],
+      C7_T, "TestTheDocsRecordC7"),
+    M("L18-provenance-rate-count-stale", "l06", "PROVENANCE still says 33 rate sources",
+      [("docs/PROVENANCE.md", "Sourced on 43 records since 2.0.0 C3:", "Sourced on 33 records since 2.0.0 C3:")],
+      C7_T, "TestTheDocsRecordC7"),
+]
+
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
 A07_ID = "A07-region-export-not-regenerated"
 
@@ -1413,8 +1491,9 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     c4 = {f"i{n:02d}" for n in range(1, 10)} - {"i05"}  # patches 01 to 09 of session C4; 05 (batch 3's second pass) was empty
     c5 = {f"j{n:02d}" for n in range(1, 8)} - {"j04"}  # patches 01 to 07 of session C5; 04 (CUC, a STOP) was empty
     c6 = {f"k{n:02d}" for n in range(1, 10)} - {"k07"}  # patches 01 to 09 of session C6; 07 (batch C6's days) was empty
-    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6, (
-        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5 and C6 item that changed something needs a mutant")
+    c7 = {f"l{n:02d}" for n in range(1, 7)}  # patches 01 to 06 of session C7 (07 is this sweep)
+    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7, (
+        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6 and C7 item that changed something needs a mutant")
 
 
 def test_every_target_file_exists():
