@@ -270,7 +270,7 @@ pub struct Currency {
     /// elsewhere (2.0.0 C4, ADR 0018).
     pub legal_tender_applicable: Option<bool>,
     /// `Some("renaming")` (the same currency under a new code, no exchange of notes and coins: `legal_tender_end` is
-    /// `None` and `conversion_rate` 1), `Some("replacement")` (new notes and coins exchanged, the ratio's text quoted) or
+    /// `None` and `conversion_rate` 1), `Some("replacement")` (a new unit at a quoted ratio, old notes exchanged or carried on) or
     /// `None`: not established. Withdrawn and historical_non_iso only; `None` elsewhere (2.0.0 C6, ADR 0018).
     pub succession: Option<String>,
     /// Type for non-ISO currencies ("cryptocurrency", "stablecoin", etc.).

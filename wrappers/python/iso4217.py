@@ -524,8 +524,8 @@ class Currency:
         """
         Withdrawn and historical_non_iso only (2.0.0 C6, ADR 0018): "renaming" (the same currency under a new code, no
         exchange of notes and coins: legal_tender_end is None because the notes did not stop being legal tender, and
-        conversion_rate is 1), "replacement" (new notes and coins exchanged; the note quotes the text that fixes the
-        ratio), or None: not established, and on active and non-ISO entries, which have no such field.
+        conversion_rate is 1), "replacement" (a new unit at a quoted ratio, the old notes exchanged or carried on; the note
+        quotes the text that fixes the ratio), or None: not established, and on active and non-ISO entries, which have no such field.
         """
         return self._data.get("succession")
 

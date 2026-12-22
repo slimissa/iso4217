@@ -222,7 +222,7 @@ type Currency struct {
 	// elsewhere (2.0.0 C4, ADR 0018).
 	LegalTenderApplicable *bool `json:"legal_tender_applicable,omitempty"`
 	// Succession is "renaming" (the same currency under a new code, no exchange of notes and coins: LegalTenderEnd
-	// is nil and ConversionRate 1), "replacement" (new notes and coins exchanged, the ratio's text quoted) or nil:
+	// is nil and ConversionRate 1), "replacement" (a new unit at a quoted ratio, old notes exchanged or carried on) or nil:
 	// not established. Withdrawn and historical_non_iso only; nil elsewhere (2.0.0 C6, ADR 0018).
 	Succession *string `json:"succession,omitempty"`
 	// IsoWithdrawn is what ISO's List Three says (ADR 0018, v2.0.0); nil for active, non-ISO and historical_non_iso

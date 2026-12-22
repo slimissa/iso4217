@@ -866,7 +866,8 @@ def validate_succession(registry: Dict) -> List[ValidationError]:
         needs a rule first). validate_legal_tender_applicable lets a renaming carry a source without a day, and
         validate_recheck_date counts its legal tender as sourced.
       - the other way: a "Renamed (" passage on a record that is not "renaming" (RENAMED_PASSAGE_WITHOUT_RENAMING).
-      - "replacement" (new notes and coins exchanged for the old ones): replaced_by set
+      - "replacement" (a change of monetary unit at a quoted ratio, the old notes exchanged or carried on at the new
+        value; ADR 0018, amendment of 2026-12-22): replaced_by set
         (REPLACEMENT_WITHOUT_SUCCESSOR) and a conversion_rate_source, the quoted text that fixes the ratio
         (REPLACEMENT_UNSOURCED). Null is the default: "not established".
     """

@@ -47,9 +47,10 @@ Withdrawn currencies must have been valid ISO 4217 codes. Include:
   shows what it is (ADR 0018, amendment of 2026-12-15, decision A); `true` otherwise
 - `succession` (since 2.0.0 C6): `"renaming"` only with a text that shows the same currency under a new code and no
   exchange of notes and coins (then `replaced_by`, `conversion_rate` 1 with its source, `legal_tender_end` null,
-  `legal_tender_end_source` that text, and a dated "Renamed (2.0.0 C6):" passage); `"replacement"` only where the
-  note quotes the text that fixes the ratio (`conversion_rate_source`); null otherwise, never `"replacement"` by
-  default (ADR 0018, amendment of 2026-12-21, decision D2)
+  `legal_tender_end_source` that text, and a dated "Renamed (2.0.0 C6):" passage); `"replacement"` (a change of monetary unit
+  at a ratio, whether the old notes and coins were exchanged or carried on at the new value) only where the note quotes
+  the text that fixes the ratio (`conversion_rate_source`); null otherwise, never `"replacement"` by default (ADR 0018,
+  amendments of 2026-12-21, decision D2, and 2026-12-22, decision P2)
 - `conversion_rate_source` (since 2.0.0 C3): the URL of the text that fixes that rate (EUR-Lex for an EU regulation,
   else the gazette or the central bank), quoted in the note's dated "Conversion rate (" passage; null where the rate
   is null, or with a `recheck_date` while no text is quoted (ADR 0018, amendment of 2026-12-15)

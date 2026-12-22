@@ -318,7 +318,9 @@ point 2 of the amendment of 2026-12-15 ("codes that were never notes or coins") 
    change), quoted in the note under a dated "Renamed (2.0.0 C6):" passage. The record counts as sourced for legal tender
    in the `recheck_date` rule. A renaming of a code that was never notes or coins (`legal_tender_applicable` false) is
    refused until a rule for it is written.
-3. **`"replacement"`**: new notes and coins exchanged for the old ones. Set only where the note already quotes a text
+3. **`"replacement"`**: new notes and coins exchanged for the old ones. (Amended 2026-12-22, see "replacement covers
+   notes carried on at a ratio" below: a change of monetary unit at a quoted ratio, whether the old notes were exchanged
+   or carried on at the new value.) Set only where the note already quotes a text
    that fixes the ratio between the old currency and its successor: the record's `conversion_rate_source` (C1 to C5:
    the 21 euro predecessors, CUC, ANG, TRL, MZM, ZMK, SLL, AZM, RUR, VEB). An exchange that no quoted text shows, or a
    text with no ratio, leaves null until its rate is sourced.
@@ -334,3 +336,24 @@ point 2 of the amendment of 2026-12-15 ("codes that were never notes or coins") 
    `string | null`, Go `*string`, Rust `Option<String>`): the record types are shared with active records, which have no
    such field. The exports write it null on active rows. This records the column; it does not accept the Proposed
    "Exports" amendment above.
+
+## Amendment (2026-12-22): "replacement" covers notes carried on at a ratio
+
+**Status:** decided by the owner on 2026-12-22 (decision P2); written in 2.0.0, session C8. It amends point 3 of the
+amendment of 2026-12-21 ("renamings, a field"), which reads: "**`"replacement"`**: new notes and coins exchanged for the
+old ones. Set only where the note already quotes a text that fixes the ratio between the old currency and its successor";
+that text is kept as approved, marked as amended.
+
+1. **The definition.** `"replacement"` is a change of monetary unit at a ratio that a quoted text states, whether the old
+   notes and coins were exchanged for new ones or carried on at the new value. Session C7's BRC (Resolução 1.565: the
+   cruzado notes stayed legal tender at one thousandth of a cruzado novo) and BRE (Lei 8.697, art. 3: the cruzeiro notes
+   "permanecem circulando normalmente") are of the second kind.
+2. **The condition stays.** Set only with the ratio quoted in the note and `conversion_rate_source` set
+   (`validate_succession`, REPLACEMENT_UNSOURCED); never by default. A renaming is still the same unit under a new code
+   (ratio 1, no new unit), and nothing here changes it.
+3. **What it changed.** No record changed value under this amendment: every record whose `succession` was already
+   `"replacement"` keeps it, and no record became one because of it. MGF, which session C6 left null because "no text
+   read shows an exchange of notes and coins", has a quoted ratio (Loi n° 94-004, Article 7) and a
+   `conversion_rate_source`, so it meets the amended definition; it is outside session C8's batch and stays null until
+   the owner decides it (2.0.0 C8 SPEC.md).
+

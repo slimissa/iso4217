@@ -1312,7 +1312,7 @@ MUTANTS += [
     M("K30-mgf-rate-unquoted", "k08", "MGF's rate source has no quoting passage",
       [(REG, " Conversion rate (2.0.0 C6): Loi n° 94-004", " Loi n° 94-004")],
       VALIDATE, kind="shell"),
-    M("K31-mgf-forced-replacement", "k08", "MGF is set to replacement, though no text shows an exchange",
+    M("K31-mgf-forced-replacement", "k08", "MGF is set to replacement without an owner decision (C8: it meets P2's definition; outside the batch)",
       [(REG, '"entity": "Madagascar",\n        "legal_tender_applicable": true,\n        "succession": null,',
         '"entity": "Madagascar",\n        "legal_tender_applicable": true,\n        "succession": "replacement",')],
       C6_T, "mgf_rate_from_its_law"),

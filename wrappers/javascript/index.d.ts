@@ -227,7 +227,7 @@ export declare class Currency {
 
   /**
    * `'renaming'` (the same currency under a new code, no exchange of notes and coins: `legalTenderEnd` is `null`,
-   * `conversionRate` 1), `'replacement'` (new notes and coins exchanged, the ratio's text quoted) or `null` (not
+   * `conversionRate` 1), `'replacement'` (a new unit at a quoted ratio, old notes exchanged or carried on) or `null` (not
    * established). Withdrawn and historical_non_iso only; `null` elsewhere (2.0.0 C6).
    */
   readonly succession: string | null;

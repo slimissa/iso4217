@@ -311,7 +311,7 @@ The tradeoff is binary size — the registry JSON is ~80KB uncompressed. With `o
 | `.replaced_by` | `Option<String>` | Replacement code (withdrawn only) |
 | `.conversion_rate` | `Option<f64>` | Conversion rate (withdrawn only) |
 | `.conversion_rate_source` | `Option<String>` | URL of the text that fixes that rate, or `None` (2.0.0 C3) |
-| `.succession` | `Option<String>` | `Some("renaming")` (same currency, new code, no exchange: no `legal_tender_end`, rate 1), `Some("replacement")` (notes exchanged, the ratio's text quoted) or `None` (not established); withdrawn and historical_non_iso only (2.0.0 C6) |
+| `.succession` | `Option<String>` | `Some("renaming")` (same currency, new code, no exchange: no `legal_tender_end`, rate 1), `Some("replacement")` (a new unit at a quoted ratio, the old notes exchanged or carried on) or `None` (not established); withdrawn and historical_non_iso only (2.0.0 C6) |
 | `.legal_tender_applicable` | `Option<bool>` | `Some(false)` for a code that was never notes or coins (its `legal_tender_end` is `None` because there is no such day); withdrawn and historical_non_iso only (2.0.0 C4) |
 | `.currency_type` | `Option<String>` | Type for non-ISO currencies |
 | `.market_cap_rank` | `Option<u32>` | Market cap rank (crypto/stablecoins) |
