@@ -109,7 +109,8 @@ class TestPesAndPeh:
 # --- 03: P3, MXP and MXN_OLD ---------------------------------------------------------------------------------------------
 
 class TestMxpAndMxnOld:
-    HEAD = "Minor unit and symbol (2.0.0 C9, owner decision P3; MXP and MXN_OLD carry the same passage)"
+    HEAD = ("Minor unit and symbol (2.0.0 C9, owner decision P3, the symbol amended in 2.0.0 C10, owner decision P2; "
+            "MXP and MXN_OLD carry the same passage)")
     # The fields ADR 0001 and ADR 0006 make differ: the code, ISO's listing (MXN_OLD has none), the synthetic marker.
     ALLOWED = {"code", "code_lifetime", "iso_entries", "iso_equivalent", "iso_name", "iso_withdrawn", "origin",
                "source_url", "synthetic", "note"}
@@ -117,10 +118,11 @@ class TestMxpAndMxnOld:
     @pytest.mark.parametrize("code", ["MXP", "MXN_OLD"])
     def test_null_with_the_reason(self, code):
         r = ALL[code]
-        assert (r["minor_units"], r["minor_units_source"], r["symbol"]) == (None, None, None)
-        assert "no text read states the old peso's minor unit or its sign" in r["note"]
+        # 2.0.0 C10 (owner decision P2): the symbol is "$" on both; the minor unit stays null.
+        assert (r["minor_units"], r["minor_units_source"], r["symbol"]) == (None, None, "$")
+        assert "no text read states the old peso's minor unit." in r["note"]
         assert 'se divide' not in r["note"] and 'dividirá en cien "centavos"."' in r["note"]
-        assert "So minor_units is null and symbol is null." in r["note"]
+        assert "So minor_units is null." in r["note"]
 
     def test_one_passage_and_no_other_difference(self):
         a, b = WITHDRAWN["MXP"], HISTORICAL["MXN_OLD"]
@@ -261,4 +263,4 @@ class TestTheDocsRecordC9:
 
     def test_provenance(self):
         assert "(AYM since v2.0.0; MXP and MXN_OLD since 2.0.0 C9, owner decision P3)" in self.PROV
-        assert "unknown is null; MXP and MXN_OLD since 2.0.0 C9, owner decision P3)" in self.PROV
+        assert "unknown is null; MXP and MXN_OLD were null from 2.0.0 C9 to C10" in self.PROV  # C10: P2

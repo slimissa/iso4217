@@ -1515,7 +1515,8 @@ MUTANTS += [
         '"name": "Mexican Peso (pre-1993)",\n        "iso_name": "Mexican Peso",\n        "minor_units": 0,')],
       C9_T, "TestMxpAndMxnOld"),
     M("N07-mxn-old-symbol-back", "n03", "MXN_OLD's symbol is the ISO code again",
-      [(REG, '\n    "minor_units_source": null,\n    "symbol": null,\n    "entity": "Mexico",',
+      # 2.0.0 C10 (P2): re-anchored on the sign "$".
+      [(REG, '\n    "minor_units_source": null,\n    "symbol": "$",\n    "entity": "Mexico",',
         '\n    "minor_units_source": null,\n    "symbol": "MXP",\n    "entity": "Mexico",')],
       C9_T, "TestMxpAndMxnOld"),
     M("N08-mxn-old-rate-an-integer", "n03", "MXN_OLD's rate is written 1000 again, MXP's 1000.0",

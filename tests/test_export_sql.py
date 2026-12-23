@@ -1074,8 +1074,9 @@ class TestRealProject:
         # v2.0.0: MXN_OLD left `withdrawn` for the top-level historical_non_iso list (ADR 0018). A3 brings that list
         # back into the same table, status historical_non_iso; MXP stays a withdrawn row.
         sql = (PROJECT_ROOT / "iso4217.sql").read_text(encoding="utf-8")
-        # 2.0.0 C9 (owner decision P3): no text read states the old peso's minor unit or sign, so both are NULL.
-        assert "VALUES ('MXN_OLD', '484', 'Mexican Peso (pre-1993)', NULL, NULL, 'Mexico', 'historical_non_iso'," in sql
+        # 2.0.0 C9 (owner decision P3): no text read states the old peso's minor unit, so it is NULL; 2.0.0 C10 (P2):
+        # the sign is '$', from the Decreto of 22 June 1992 ("continuará representándose con el símbolo").
+        assert "VALUES ('MXN_OLD', '484', 'Mexican Peso (pre-1993)', NULL, '$', 'Mexico', 'historical_non_iso'," in sql
         assert "VALUES ('MXP', '484'," in sql and "'withdrawn'" in sql
 
 # ---------------------------------------------------------------------------
