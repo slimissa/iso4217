@@ -232,7 +232,8 @@ class TestTheReadmeRecordsC5:
         # 2.0.0 C7: + BRB, BRC, BRN, BRE, BRR, ARP, ARA, PEI, ARL, ARM sourced; BRN rated (1); ARY, PEH no longer rated.
         # 2.0.0 C8: + UYN, UYP, BOP, MXP, MXN_OLD sourced.
         # 2.0.0 C9 (owner decision P2): PEH rated again (1000, unsourced, as PES).
-        assert (len(days), len(sourced), len(rated)) == (30, 48, 98)
+        # 2.0.0 C10 (owner decision P1): GNS and GNE rated and sourced (1, the BCRG's book).
+        assert (len(days), len(sourced), len(rated)) == (30, 50, 100)
 
 
     def test_adr_and_provenance_record_decision_p1(self):

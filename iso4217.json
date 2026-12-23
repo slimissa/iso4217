@@ -5804,12 +5804,12 @@
         "numeric": "324",
         "name": "Guinean Syli",
         "iso_name": "Syli",
-        "minor_units": 0,
-        "minor_units_source": null,
+        "minor_units": 2,
+        "minor_units_source": "https://www.bcrg-guinee.org/wp-content/uploads/2023/02/DIgital_Revue-Monnaie_BCRG_23-04-2022-4-2.pdf",
         "symbol": "S",
         "entity": "Guinea",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
@@ -5818,9 +5818,9 @@
           {"entity": "GUINEA", "numeric": "324", "text": "1989-12"}
         ],
         "replaced_by": "GNF",
-        "conversion_rate": null,
-        "conversion_rate_source": null,
-        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Syli\", entity GUINEA, numeric 324, withdrawn 1989-12; GNS has the same name and numeric (withdrawn 1986-02). Legal tender (2.0.0 C9; GNE and GNS carry the same passage): the Banque Centrale de la République de Guinée's review on the currency, timeline (pp. 6-7): \"2 Octobre 1972 Le Syli remplace le franc guinéen\"; \"1985 - 1986 Le nouveau franc guinéen remplace le Syli\". Its pages on the 1986 reform (pp. 28-29) could not be read in a quotable form, so no text read gives the syli's last day and legal_tender_end is null. Successor (2.0.0 C9; GNE and GNS carry the same passage): List Three gives two codes for the syli, both \"Syli\" with numeric 324: GNS, withdrawn 1986-02, and GNE, withdrawn 1989-12. The Banque Centrale's timeline (above) names the nouveau franc guinéen as the syli's replacement, so both records have replaced_by GNF. It names no ISO code, so it cannot tell GNE from GNS, and neither List Three month decides; no ratio was read in a quotable form, so neither a renaming nor a replacement is established: conversion_rate is null and succession is null. Until 2.0.0 C9 this note began \"Revalued at 1:1 into the Guinean Franc (GNF) on 1986-01-01. The Syli was introduced in 1971 to replace the CFA Franc; Guinea later rejoined the Franc Zone in 1985.\", claims no text read supports: the Banque Centrale's timeline gives 2 October 1972 and the franc guinéen as the currency the syli replaced, and no text read says Guinea rejoined the franc zone."
+        "conversion_rate": 1.0,
+        "conversion_rate_source": "https://www.bcrg-guinee.org/wp-content/uploads/2023/02/DIgital_Revue-Monnaie_BCRG_23-04-2022-4-2.pdf",
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Syli\", entity GUINEA, numeric 324, withdrawn 1989-12; GNS has the same name and numeric (withdrawn 1986-02). Legal tender (2.0.0 C10, owner decision P1; GNE and GNS carry the same passage): the Banque Centrale de la République de Guinée's book \"Histoire de la monnaie Guinéenne\" (read in full; it has a text layer) gives a reform start, an exchange window and an issue date, and no last legal-tender day for the syli. Printed p. 28: \"Une réforme monétaire d'envergure débute le 1er janvier 1986 et permet : • Le changement de signes monétaires du 02 au 28 janvier 1986 : le nouveau franc guinéen (GNF) remplace le syli sur la base de 1 syli = 1 GNF.\"; printed p. 29: \"Cette monnaie est émise au cours de la réforme du 6 janvier 1986.\" The book says \"cours légal\" only of the 1960 franc guinéen (printed p. 9), so legal_tender_end is null. Successor (2.0.0 C9, as amended in 2.0.0 C10; GNE and GNS carry the same passage): List Three gives two codes for the syli, both \"Syli\" with numeric 324: GNS, withdrawn 1986-02, and GNE, withdrawn 1989-12. The same book's timeline (printed pp. 6-7): \"2 Octobre 1972 Le Syli remplace le franc guinéen\"; \"1985 - 1986 Le nouveau franc guinéen remplace le Syli\". It names no ISO code, so it cannot tell GNE from GNS, and neither List Three month decides: both records have replaced_by GNF. Conversion rate (2.0.0 C10, owner decision P1): printed p. 29: \"L'échange se fait selon un principe de double parité: - Une parité interne égale : 1 GNF contre 1 Syli\"; with printed p. 28 (above), a new unit at a quoted ratio, new notes exchanged from 2 to 28 January 1986, so a replacement (ADR 0018, amendment of 2026-12-22): conversion_rate 1, conversion_rate_source the book, succession \"replacement\". Minor unit (2.0.0 C10, owner decision P1): printed p. 21: \"Le 2 Octobre 1972, le franc guinéen est remplacé par le « Syli » (divisé en 100 cauris)\"; printed p. 12: \"un syli sera ainsi divisé en 100 cauris en 1972\"; so minor_units is 2, the book as minor_units_source. Until 2.0.0 C10 this record had minor_units 0 with no source, and its Successor passage ended \"no ratio was read in a quotable form, so neither a renaming nor a replacement is established: conversion_rate is null and succession is null.\" Until 2.0.0 C9 this note began \"Revalued at 1:1 into the Guinean Franc (GNF) on 1986-01-01. The Syli was introduced in 1971 to replace the CFA Franc; Guinea later rejoined the Franc Zone in 1985.\", claims no text read supports: the Banque Centrale's timeline gives 2 October 1972 and the franc guinéen as the currency the syli replaced, and no text read says Guinea rejoined the franc zone."
       },
       {
         "code": "GWP",
@@ -5879,12 +5879,12 @@
         "numeric": "324",
         "name": "Syli",
         "iso_name": "Syli",
-        "minor_units": 0,
-        "minor_units_source": null,
+        "minor_units": 2,
+        "minor_units_source": "https://www.bcrg-guinee.org/wp-content/uploads/2023/02/DIgital_Revue-Monnaie_BCRG_23-04-2022-4-2.pdf",
         "symbol": "S",
         "entity": "Guinea",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
@@ -5893,9 +5893,9 @@
           {"entity": "GUINEA", "numeric": "324", "text": "1986-02"}
         ],
         "replaced_by": "GNF",
-        "conversion_rate": null,
-        "conversion_rate_source": null,
-        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Syli\", entity GUINEA, numeric 324, withdrawn 1986-02; GNE has the same name and numeric (withdrawn 1989-12). Legal tender (2.0.0 C9; GNE and GNS carry the same passage): the Banque Centrale de la République de Guinée's review on the currency, timeline (pp. 6-7): \"2 Octobre 1972 Le Syli remplace le franc guinéen\"; \"1985 - 1986 Le nouveau franc guinéen remplace le Syli\". Its pages on the 1986 reform (pp. 28-29) could not be read in a quotable form, so no text read gives the syli's last day and legal_tender_end is null. Successor (2.0.0 C9; GNE and GNS carry the same passage): List Three gives two codes for the syli, both \"Syli\" with numeric 324: GNS, withdrawn 1986-02, and GNE, withdrawn 1989-12. The Banque Centrale's timeline (above) names the nouveau franc guinéen as the syli's replacement, so both records have replaced_by GNF. It names no ISO code, so it cannot tell GNE from GNS, and neither List Three month decides; no ratio was read in a quotable form, so neither a renaming nor a replacement is established: conversion_rate is null and succession is null. Until 2.0.0 C9 this note began \"Alternative ISO 4217 code for the Guinean Syli (GNE). Same currency, different code in earlier ISO editions. Withdrawn alongside GNE on 1985-12-31.\", claims no text read supports: List Three withdrew GNS in 1986-02 and GNE in 1989-12."
+        "conversion_rate": 1.0,
+        "conversion_rate_source": "https://www.bcrg-guinee.org/wp-content/uploads/2023/02/DIgital_Revue-Monnaie_BCRG_23-04-2022-4-2.pdf",
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Syli\", entity GUINEA, numeric 324, withdrawn 1986-02; GNE has the same name and numeric (withdrawn 1989-12). Legal tender (2.0.0 C10, owner decision P1; GNE and GNS carry the same passage): the Banque Centrale de la République de Guinée's book \"Histoire de la monnaie Guinéenne\" (read in full; it has a text layer) gives a reform start, an exchange window and an issue date, and no last legal-tender day for the syli. Printed p. 28: \"Une réforme monétaire d'envergure débute le 1er janvier 1986 et permet : • Le changement de signes monétaires du 02 au 28 janvier 1986 : le nouveau franc guinéen (GNF) remplace le syli sur la base de 1 syli = 1 GNF.\"; printed p. 29: \"Cette monnaie est émise au cours de la réforme du 6 janvier 1986.\" The book says \"cours légal\" only of the 1960 franc guinéen (printed p. 9), so legal_tender_end is null. Successor (2.0.0 C9, as amended in 2.0.0 C10; GNE and GNS carry the same passage): List Three gives two codes for the syli, both \"Syli\" with numeric 324: GNS, withdrawn 1986-02, and GNE, withdrawn 1989-12. The same book's timeline (printed pp. 6-7): \"2 Octobre 1972 Le Syli remplace le franc guinéen\"; \"1985 - 1986 Le nouveau franc guinéen remplace le Syli\". It names no ISO code, so it cannot tell GNE from GNS, and neither List Three month decides: both records have replaced_by GNF. Conversion rate (2.0.0 C10, owner decision P1): printed p. 29: \"L'échange se fait selon un principe de double parité: - Une parité interne égale : 1 GNF contre 1 Syli\"; with printed p. 28 (above), a new unit at a quoted ratio, new notes exchanged from 2 to 28 January 1986, so a replacement (ADR 0018, amendment of 2026-12-22): conversion_rate 1, conversion_rate_source the book, succession \"replacement\". Minor unit (2.0.0 C10, owner decision P1): printed p. 21: \"Le 2 Octobre 1972, le franc guinéen est remplacé par le « Syli » (divisé en 100 cauris)\"; printed p. 12: \"un syli sera ainsi divisé en 100 cauris en 1972\"; so minor_units is 2, the book as minor_units_source. Until 2.0.0 C10 this record had minor_units 0 with no source, and its Successor passage ended \"no ratio was read in a quotable form, so neither a renaming nor a replacement is established: conversion_rate is null and succession is null.\" Until 2.0.0 C9 this note began \"Alternative ISO 4217 code for the Guinean Syli (GNE). Same currency, different code in earlier ISO editions. Withdrawn alongside GNE on 1985-12-31.\", claims no text read supports: List Three withdrew GNS in 1986-02 and GNE in 1989-12."
       },
       {
         "code": "BYB",

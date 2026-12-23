@@ -881,8 +881,7 @@ MUTANTS += [
       C2_T, "minor_units or MinorUnits"),
     # g08: the docs.
     M("G26-readme-minor-null-count-stale", "g08", "the README still says the minor unit is null on 131",
-      [("README.md", "since 2.0.0 C7, ARP: Ley 22.707; since 2.0.0 C8, PEI: the Banco Central de Reserva del Perú), null on 123.",
-        "since 2.0.0 C7, ARP: Ley 22.707; since 2.0.0 C8, PEI: the Banco Central de Reserva del Perú), null on 131.")],
+      [("README.md", "the syli \"divisé en 100 cauris\"), null on 121.", "the syli \"divisé en 100 cauris\"), null on 131.")],
       C2_T, "minor_unit_counts"),
     M("G27-provenance-count-stale", "g08", "PROVENANCE still says 15 sourced days",
       [("docs/PROVENANCE.md", "left the field). Sourced on 30 records", "left the field). Sourced on 15 records")],
@@ -993,7 +992,7 @@ MUTANTS += [
       C3_T, "ratio_equals"),
     # h09: the docs.
     M("H24-readme-rate-count-stale", "h09", "the README still counts 103 records with a rate (before C5)",
-      [("README.md", "set on 48 of the 98 records with a rate", "set on 43 of the 102 records with a rate")],
+      [("README.md", "set on 50 of the 100 records with a rate", "set on 43 of the 102 records with a rate")],
       C3_T, "docs_state or rate_source_counts"),
     M("H25-contributing-field-unnamed", "h09", "CONTRIBUTING no longer names conversion_rate_source",
       [("CONTRIBUTING.md", "`conversion_rate_source` (since 2.0.0 C3)", "the rate's source")],
@@ -1197,7 +1196,7 @@ MUTANTS += [
       C5_T, "rur_rate"),
     # j07: the docs.
     M("J15-readme-rate-count-stale", "j07", "the README still says 28 of 97 rates are sourced",
-      [("README.md", "set on 48 of the 98 records with a rate", "set on 43 of the 98 records with a rate")],
+      [("README.md", "set on 50 of the 100 records with a rate", "set on 43 of the 100 records with a rate")],
       C5_T, "counts_are"),
     M("J16-readme-batch-unrecorded", "j07", "the README does not say what batch C5 sourced",
       [("README.md", ") sourced RUR's day and rate (the Bank of Russia's Annual Report 1998)", ") sourced nothing")],
@@ -1324,7 +1323,7 @@ MUTANTS += [
       C6_T, "mgf_rate_from_its_law"),
     # k09: the docs.
     M("K32-readme-succession-count-stale", "k09", "the README counts no renaming",
-      [("README.md", '"renaming" on 3 and "replacement" on 41 of the 129', '"renaming" on 0 and "replacement" on 41 of the 129')],
+      [("README.md", '"renaming" on 3 and "replacement" on 43 of the 129', '"renaming" on 0 and "replacement" on 43 of the 129')],
       C6_T, "succession_counts"),
     M("K33-readme-replaced-by-claim-stale", "k09", "the README says again replaced_by is null only for AYM",
       [("README.md", "(null for AYM, which List Three gives none, and since 2.0.0 C5 for BEC, BEL, LUC, LUL, ESA and ESB, "
@@ -1408,7 +1407,7 @@ MUTANTS += [
       [("README.md", "Batch C7 (Brazil, Argentina and Peru: BRB, BRC, BRN, BRE, BRR,", "Batch C7 (Brazil: BRB, BRC, BRN, BRE, BRR,")],
       C7_T, "TestTheDocsRecordC7"),
     M("L18-provenance-rate-count-stale", "l06", "PROVENANCE still says 33 rate sources",
-      [("docs/PROVENANCE.md", "Sourced on 48 records since 2.0.0 C3:", "Sourced on 43 records since 2.0.0 C3:")],
+      [("docs/PROVENANCE.md", "Sourced on 50 records since 2.0.0 C3:", "Sourced on 43 records since 2.0.0 C3:")],
       C7_T, "TestTheDocsRecordC7"),
 ]
 
@@ -1524,8 +1523,9 @@ MUTANTS += [
       C9_T, "TestMxpAndMxnOld"),
     # n04: P4, names.
     M("N09-gns-alternative-name", "n04", "GNS is named an alternative code again",
-      [(REG, '"name": "Syli",\n        "iso_name": "Syli",\n        "minor_units": 0,\n        "minor_units_source": null,\n        "symbol": "S",\n        "entity": "Guinea",\n        "legal_tender_applicable": true,\n        "succession": null,\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,\n        "recheck_date": "2027-06-30",\n        "iso_withdrawn": {"text": "1986-02"',
-        '"name": "Guinean Syli (alternative code)",\n        "iso_name": "Syli",\n        "minor_units": 0,\n        "minor_units_source": null,\n        "symbol": "S",\n        "entity": "Guinea",\n        "legal_tender_applicable": true,\n        "succession": null,\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,\n        "recheck_date": "2027-06-30",\n        "iso_withdrawn": {"text": "1986-02"')],
+      # 2.0.0 C10 (P1): re-anchored on GNS's new minor unit and succession.
+      [(REG, '"name": "Syli",\n        "iso_name": "Syli",\n        "minor_units": 2,\n        "minor_units_source": "https://www.bcrg-guinee.org/wp-content/uploads/2023/02/DIgital_Revue-Monnaie_BCRG_23-04-2022-4-2.pdf",\n        "symbol": "S",\n        "entity": "Guinea",\n        "legal_tender_applicable": true,\n        "succession": "replacement",\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,\n        "recheck_date": "2027-06-30",\n        "iso_withdrawn": {"text": "1986-02"',
+        '"name": "Guinean Syli (alternative code)",\n        "iso_name": "Syli",\n        "minor_units": 2,\n        "minor_units_source": "https://www.bcrg-guinee.org/wp-content/uploads/2023/02/DIgital_Revue-Monnaie_BCRG_23-04-2022-4-2.pdf",\n        "symbol": "S",\n        "entity": "Guinea",\n        "legal_tender_applicable": true,\n        "succession": "replacement",\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,\n        "recheck_date": "2027-06-30",\n        "iso_withdrawn": {"text": "1986-02"')],
       C9_T, "TestNames"),
     M("N10-ugw-alternative-name", "n04", "UGW is named an alternative again",
       [(REG, '"name": "Old Shilling",', '"name": "Ugandan Shilling (old, alternative)",')],
@@ -1545,8 +1545,8 @@ MUTANTS += [
         'Revalued at 1:1 into the Guinean Franc (GNF) on 1986-01-01. ISO List Three (SIX, published 2026-01-01) names it \\"Syli\\", entity GUINEA, numeric 324, withdrawn 1989-12')],
       C9_T, "TestNotes"),
     M("N14-gne-successor-drifts", "n07", "GNE's Successor passage is not GNS's",
-      [(REG, 'succession is null. Until 2.0.0 C9 this note began \\"Revalued at 1:1',
-        'succession is null for now. Until 2.0.0 C9 this note began \\"Revalued at 1:1')],
+      [(REG, 'succession is null.\\" Until 2.0.0 C9 this note began \\"Revalued at 1:1',
+        'succession is null for now.\\" Until 2.0.0 C9 this note began \\"Revalued at 1:1')],
       C9_T, "TestNotes"),
     M("N15-gqe-ekwele-assumed", "n07", "GQE's note no longer says the BEAC names the bipkwele",
       [(REG, "nothing read says whether GQE stood for the ekuele or the bipkwele", "GQE stood for the ekuele")],

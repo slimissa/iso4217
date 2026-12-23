@@ -29,6 +29,12 @@ ALL = {**WITHDRAWN, **HISTORICAL}
 BATCH = ["ZRZ", "ZRN", "GWE", "GWP", "MZE", "MLF", "GQE", "GNS", "GNE", "LSM", "UGS", "UGW"]
 PAIRS = [("PES", "PEH"), ("GNS", "GNE"), ("UGS", "UGW")]
 RECHECK = "2027-06-30"
+# 2.0.0 C10 (owner decision P1): GNS and GNE are replacements at 1 with a C10 Legal tender passage.
+C10_GN = {"GNS", "GNE"}
+
+
+def lt_head(code):
+    return "Legal tender (2.0.0 C10" if code in C10_GN else "Legal tender (2.0.0 C9"
 
 MG94 = ("https://www.assemblee-nationale.mg/wp-content/uploads/2020/11/"
         "Loi-n°-94-004-PORTANT-STATUTS-DE-LA-BANQUE-CENTRALE-DE-MADAGASCAR.pdf")
@@ -42,7 +48,7 @@ def text(path):
 def stated(code):
     """The note without the quoted history at its end."""
     note = ALL[code]["note"]
-    for marker in ("Until 2.0.0 C9 this", "Until 2.0.0 C8 this", "Until 2.0.0 C7 this"):
+    for marker in ("Until 2.0.0 C10 this", "Until 2.0.0 C9 this", "Until 2.0.0 C8 this", "Until 2.0.0 C7 this"):
         note = note.split(marker)[0]
     return note
 
@@ -50,7 +56,9 @@ def stated(code):
 def passage(code, head):
     note = ALL[code]["note"]
     start = note.index(head)
-    ends = [i for i in (note.find(" Until 2.0.0", start), note.find(" Conversion rate (2.0.0 C8):", start)) if i != -1]
+    marks = (" Until 2.0.0 C9 this note", " Until 2.0.0 C9 this record", " Until 2.0.0 C8", " Until 2.0.0 C7",
+             " Conversion rate (2.0.0 C8):")  # 2.0.0 C10: not " Until 2.0.0 C10", which a shared passage quotes
+    ends = [i for i in (note.find(m, start) for m in marks) if i != -1]
     return note[start:min(ends)] if ends else note[start:]
 
 
@@ -148,7 +156,7 @@ class TestLegalTender:
         r = WITHDRAWN[code]
         assert (r["legal_tender_end"], r["legal_tender_end_source"], r["legal_tender_applicable"], r["recheck_date"]) == \
             (None, None, True, RECHECK)
-        assert "Legal tender (2.0.0 C9" in r["note"] and "legal_tender_end is null" in passage(code, "Legal tender (2.0.0 C9")
+        assert lt_head(code) in r["note"] and "legal_tender_end is null" in passage(code, lt_head(code))
 
     def test_the_quotes(self):
         assert '"Le 1er janvier 1985, la République de Guinée Équatoriale adhère aux Accords de Brazzaville" (p. 17)' \
@@ -163,7 +171,7 @@ class TestLegalTender:
 
     @pytest.mark.parametrize("a, b", [("GNS", "GNE"), ("UGS", "UGW")])
     def test_a_pair_carries_one_passage(self, a, b):
-        assert passage(a, "Legal tender (2.0.0 C9") == passage(b, "Legal tender (2.0.0 C9")
+        assert passage(a, lt_head(a)) == passage(b, lt_head(b))
 
 
 # --- 06: batch C9, what stays --------------------------------------------------------------------------------------------
@@ -173,12 +181,17 @@ KEPT = {  # replaced_by, conversion_rate, conversion_rate_source, succession: no
     "MZE": ("MZM", None), "MLF": ("XOF", 2.0), "GQE": ("XAF", 4.0), "GNS": ("GNF", None), "GNE": ("GNF", None),
     "LSM": ("LSL", None), "UGS": ("UGX", 100.0), "UGW": ("UGX", 100.0),
 }
+S4 = "https://www.bcrg-guinee.org/wp-content/uploads/2023/02/DIgital_Revue-Monnaie_BCRG_23-04-2022-4-2.pdf"
 
 
 class TestSuccessors:
     @pytest.mark.parametrize("code", BATCH)
     def test_kept_unsourced(self, code):
         r = WITHDRAWN[code]
+        if code in C10_GN:  # 2.0.0 C10 (owner decision P1)
+            assert (r["replaced_by"], r["conversion_rate"], r["conversion_rate_source"], r["succession"]) == \
+                ("GNF", 1.0, S4, "replacement")
+            return
         assert (r["replaced_by"], r["conversion_rate"], r["conversion_rate_source"], r["succession"]) == \
             (*KEPT[code], None, None)
 
@@ -229,7 +242,7 @@ class TestNotes:
     def test_gqe_names_the_bipkwele(self):
         assert "nothing read says whether GQE stood for the ekuele or the bipkwele" in WITHDRAWN["GQE"]["note"]
 
-    @pytest.mark.parametrize("code", ["GWE", "MZE", "GNS", "GNE", "LSM"])
+    @pytest.mark.parametrize("code", ["GWE", "MZE", "LSM"])  # GNS, GNE: rated in C10 (P1)
     def test_a_null_rate_says_why(self, code):
         assert "conversion_rate is null" in stated(code)
 

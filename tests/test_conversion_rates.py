@@ -24,11 +24,15 @@ ONE_FOR_ONE = {
     "ZWN": "never adopted; the redenominated dollar kept ZWD (amendment 133)",
     # 2.0.0 C7: a renaming (Lei 8.024, art. 1 § 2; Resolução 1.689, art. 1).
     "BRN": "\"O cruzeiro corresponde a um cruzado novo.\" (Lei 8.024)",
+    # 2.0.0 C10 (owner decision P1): replacements at 1, the BCRG's "Histoire de la monnaie Guinéenne", printed p. 29.
+    "GNS": "\"Une parité interne égale : 1 GNF contre 1 Syli\" (BCRG)",
+    "GNE": "\"Une parité interne égale : 1 GNF contre 1 Syli\" (BCRG)",
 }
 # 2.0.0 C6: ZWL left NULLED: ISO 4217 amendment 177 names its successor, ZWG, and the factor 2498.7242
 # (test_zwl_has_the_factor_six_states_not_the_placeholder).
 # 2.0.0 C7: BRN left NULLED (a renaming, ONE_FOR_ONE).
-NULLED = {"YUM", "AOK", "CSK", "CSJ", "GNE", "GWE", "GNS", "ECV", "ZWC", "BUK", "DDM", "TPE", "VNC", "CSD",
+# 2.0.0 C10: GNE and GNS left NULLED (ONE_FOR_ONE, sourced).
+NULLED = {"YUM", "AOK", "CSK", "CSJ", "GWE", "ECV", "ZWC", "BUK", "DDM", "TPE", "VNC", "CSD",
           "MTP", "MVQ", "MZE", "RHD", "SUR", "ZAL", "ALK", "ISJ", "LSM", "XEU", "XFO", "XFU", "XRE"}
 # A2 also nulled YUG and YUO; A3 removed both records (owner decision O3, no source for their existence).
 # Null from the start, not a former placeholder: v2.0.0 (A3) adds AYM with List Three's facts only (owner decision O1).

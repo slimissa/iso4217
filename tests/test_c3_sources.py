@@ -275,6 +275,8 @@ LATER |= {"MGF"}  # 2.0.0 C6 (batch C6): Loi n° 94-004, Article 7, the ariary w
 LATER |= {"BRB", "BRC", "BRN", "BRE", "BRR", "ARP", "ARA", "ARL", "ARM", "PEI"}
 # 2.0.0 C8 (batch C8): Uruguay, Bolivia and Mexico (MXN_OLD in historical_non_iso); tests/test_c8_sources.py.
 LATER |= {"UYN", "UYP", "BOP", "MXP", "MXN_OLD"}
+# 2.0.0 C10 (owner decision P1): GNS and GNE, the BCRG's book; tests/test_c10_sources.py.
+LATER |= {"GNS", "GNE"}
 
 
 class TestTheQuotedRateSources:
