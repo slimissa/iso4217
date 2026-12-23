@@ -277,6 +277,7 @@ LATER |= {"BRB", "BRC", "BRN", "BRE", "BRR", "ARP", "ARA", "ARL", "ARM", "PEI"}
 LATER |= {"UYN", "UYP", "BOP", "MXP", "MXN_OLD"}
 # 2.0.0 C10 (owner decision P1): GNS and GNE, the BCRG's book; tests/test_c10_sources.py.
 LATER |= {"GNS", "GNE"}
+LATER |= {"UAK", "LTT", "LVR", "PLZ"}  # 2.0.0 C10 (batch C10)
 
 
 class TestTheQuotedRateSources:

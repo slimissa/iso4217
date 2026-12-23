@@ -6811,7 +6811,7 @@
         "symbol": null,
         "entity": "Lithuania",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": "1993-07-20",
         "legal_tender_end_source": "https://www.lb.lt/lt/naujienos/litui-30-nacionalines-valiutos-ivedimo-istorija-ir-paslaptys",
         "recheck_date": "2027-06-30",
@@ -6821,8 +6821,8 @@
         ],
         "replaced_by": "LTL",
         "conversion_rate": 100.0,
-        "conversion_rate_source": null,
-        "note": "Replaced at 100:1 by the Lithuanian Litas (LTL) on 1993-06-25. The Talonas was Lithuania's transitional currency after independence. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"LTT\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Legal tender (2.0.0 C10): Lietuvos bankas, \"Litui 30\" (28 June 2023), on the Lito komitetas resolution of 14 June 1993: talonai \"turi būti pradedami išimti iš apyvartos 1993 m. birželio 25 d.\" (were to be withdrawn from circulation from 25 June 1993) and \"gali būti naudojami tik iki 1993 m. liepos 20 d. 24 val.\" (may be used only until 24:00 on 20 July 1993). The last day is 20 July 1993."
+        "conversion_rate_source": "https://www.lb.lt/lt/naujienos/litui-30-nacionalines-valiutos-ivedimo-istorija-ir-paslaptys",
+        "note": "Replaced at 100:1 by the Lithuanian Litas (LTL) on 1993-06-25. The Talonas was Lithuania's transitional currency after independence. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"LTT\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Legal tender (2.0.0 C10): Lietuvos bankas, \"Litui 30\" (28 June 2023), on the Lito komitetas resolution of 14 June 1993: talonai \"turi būti pradedami išimti iš apyvartos 1993 m. birželio 25 d.\" (were to be withdrawn from circulation from 25 June 1993) and \"gali būti naudojami tik iki 1993 m. liepos 20 d. 24 val.\" (may be used only until 24:00 on 20 July 1993). The last day is 20 July 1993. Conversion rate (2.0.0 C10): the same page: the resolution set \"vienas litas yra lygus 100 laikinųjų pinigų-talonų\" (one litas equal to 100 temporary money-talonai); a new unit at a quoted ratio, the talonai exchanged: conversion_rate 100, succession \"replacement\"."
       },
       {
         "code": "LUC",
@@ -6886,7 +6886,7 @@
         "symbol": "LVR",
         "entity": "Latvia",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": "1993-10-17",
         "legal_tender_end_source": "https://likumi.lv/ta/id/233443",
         "recheck_date": "2027-06-30",
@@ -6896,8 +6896,8 @@
         ],
         "replaced_by": "LVL",
         "conversion_rate": 200.0,
-        "conversion_rate_source": null,
-        "note": "Replaced at 200:1 by the Latvian Lats (LVL) on 1993-03-05. The Rublis was Latvia's transitional currency after independence. Symbol (2.0.0 C10, owner decision P3): Latvijas Banka, \"Transition from Latvian Ruble to Lats\": prices, tariffs and account balances \"were calculated in lats starting June 28, 1993, according to the rate 1 LVL = 200 LVR\"; the issuer writes the amount with the code, so symbol stays \"LVR\". Legal tender (2.0.0 C10): Latvijas Bankas rīkojums Nr. 11 of 14 September 1993 \"Par Latvijas rubļu pilnīgu izņemšanu no apgrozības\" (Latvijas Vēstnesis Nr. 74, 16 September 1993; likumi.lv, the official legal database): \"Latvijas banka paziņo, ka no 1993.gada 18.oktobra Latvijas rubļi nav\" a means of payment (\"maksāšanas līdzeklis\"); the bank goes on exchanging them for lats without limit after that day. From 18 October 1993 the rublis is no longer a means of payment, so the last day is 17 October 1993; the exchange after it is not legal tender."
+        "conversion_rate_source": "https://www.bank.lv/en/component/content/article/550-publications/3143-transition-from-latvian-ruble-to-lats",
+        "note": "Replaced at 200:1 by the Latvian Lats (LVL) on 1993-03-05. The Rublis was Latvia's transitional currency after independence. Symbol (2.0.0 C10, owner decision P3): Latvijas Banka, \"Transition from Latvian Ruble to Lats\": prices, tariffs and account balances \"were calculated in lats starting June 28, 1993, according to the rate 1 LVL = 200 LVR\"; the issuer writes the amount with the code, so symbol stays \"LVR\". Legal tender (2.0.0 C10): Latvijas Bankas rīkojums Nr. 11 of 14 September 1993 \"Par Latvijas rubļu pilnīgu izņemšanu no apgrozības\" (Latvijas Vēstnesis Nr. 74, 16 September 1993; likumi.lv, the official legal database): \"Latvijas banka paziņo, ka no 1993.gada 18.oktobra Latvijas rubļi nav\" a means of payment (\"maksāšanas līdzeklis\"); the bank goes on exchanging them for lats without limit after that day. From 18 October 1993 the rublis is no longer a means of payment, so the last day is 17 October 1993; the exchange after it is not legal tender. Conversion rate (2.0.0 C10): Latvijas Banka, \"Transition from Latvian Ruble to Lats\": \"This marked the gradual introduction of lats into circulation, with the conversion of 1 lats for 200 Latvian rubles.\"; a new unit at a quoted ratio, the rubļi exchanged: conversion_rate 200, succession \"replacement\"."
       },
       {
         "code": "MGF",
@@ -7086,7 +7086,7 @@
         "symbol": null,
         "entity": "Poland",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": "1996-12-31",
         "legal_tender_end_source": "https://eli.gov.pl/eli/DU/1994/386/ogl/pol/pdf",
         "recheck_date": "2027-06-30",
@@ -7096,8 +7096,8 @@
         ],
         "replaced_by": "PLN",
         "conversion_rate": 10000.0,
-        "conversion_rate_source": null,
-        "note": "Revalued at 10000:1 into the Polish Zloty (PLN) on 1995-01-01. PLN remains Poland's current currency. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"PLZ\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Legal tender (2.0.0 C10): Ustawa z dnia 7 lipca 1994 r. o denominacji złotego (Dziennik Ustaw 1994 Nr 84, poz. 386, pp. 1605-1606), art. 2 ust. 1: \"W okresie od wprowadzenia nowej jednostki pieniężnej do dnia 31 grudnia 1996 r. banknoty i monety, będące w obiegu przed dniem 1 stycznia 1995 r., zwane dalej „starymi złotymi\", zostaną stopniowo zastąpione\"; art. 3 ust. 1: \"W okresie, o którym mowa w art. 2 ust. 1, stare złote będą nadal bez żadnych ograniczeń prawnym środkiem płatniczym\"; art. 3 ust. 2: \"Stare złote przestaną być prawnymi środkami płatniczymi poczynając od dnia 1 stycznia 1997 r.\" The last day is 31 December 1996; the exchange until 31 December 2010 (the same paragraph) is not legal tender."
+        "conversion_rate_source": "https://eli.gov.pl/eli/DU/1994/386/ogl/pol/pdf",
+        "note": "Revalued at 10000:1 into the Polish Zloty (PLN) on 1995-01-01. PLN remains Poland's current currency. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"PLZ\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Legal tender (2.0.0 C10): Ustawa z dnia 7 lipca 1994 r. o denominacji złotego (Dziennik Ustaw 1994 Nr 84, poz. 386, pp. 1605-1606), art. 2 ust. 1: \"W okresie od wprowadzenia nowej jednostki pieniężnej do dnia 31 grudnia 1996 r. banknoty i monety, będące w obiegu przed dniem 1 stycznia 1995 r., zwane dalej „starymi złotymi\", zostaną stopniowo zastąpione\"; art. 3 ust. 1: \"W okresie, o którym mowa w art. 2 ust. 1, stare złote będą nadal bez żadnych ograniczeń prawnym środkiem płatniczym\"; art. 3 ust. 2: \"Stare złote przestaną być prawnymi środkami płatniczymi poczynając od dnia 1 stycznia 1997 r.\" The last day is 31 December 1996; the exchange until 31 December 2010 (the same paragraph) is not legal tender. Conversion rate (2.0.0 C10): the same Ustawa, art. 1 ust. 1: \"Poczynając od dnia 1 stycznia 1995 r. Narodowy Bank Polski dokona ekwiwalentnej denominacji złotego, wprowadzając do obrotu pieniężnego nową polską jednostkę pieniężną.\"; art. 2 ust. 2: \"Nowa jednostka pieniężna, o której mowa w art. 1, będzie miała wartość równą 10000 starych złotych.\" A new unit at a quoted ratio, the old złote exchanged: conversion_rate 10000, succession \"replacement\"."
       },
       {
         "code": "RHD",
@@ -7286,7 +7286,7 @@
         "symbol": null,
         "entity": "Ukraine",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": "1996-09-16",
         "legal_tender_end_source": "https://bank.gov.ua/en/archive-news/all/21195748-the-ukrainian-hryvnia-marks-its-19th-anniversary",
         "recheck_date": "2027-06-30",
@@ -7296,8 +7296,8 @@
         ],
         "replaced_by": "UAH",
         "conversion_rate": 100000.0,
-        "conversion_rate_source": null,
-        "note": "Replaced at 100000:1 by the Ukrainian Hryvnia (UAH) on 1996-09-02. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"UAK\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Legal tender (2.0.0 C10): the National Bank of Ukraine, \"The Ukrainian hryvnia marks its 19th anniversary\": \"The Ukrainian karbovanets were exchanged into hryvnias between September 2 and 16, 1996 (at the exchange rate 100 000 karbovanets for 1 hryvnia). During this period, the hryvnia and the karbovanets were allowed to circulate in parallel. After September 16, 1996, the hryvnia became Ukraine's sole legal tender.\" The last day is 16 September 1996."
+        "conversion_rate_source": "https://bank.gov.ua/en/archive-news/all/21195748-the-ukrainian-hryvnia-marks-its-19th-anniversary",
+        "note": "Replaced at 100000:1 by the Ukrainian Hryvnia (UAH) on 1996-09-02. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"UAK\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Legal tender (2.0.0 C10): the National Bank of Ukraine, \"The Ukrainian hryvnia marks its 19th anniversary\": \"The Ukrainian karbovanets were exchanged into hryvnias between September 2 and 16, 1996 (at the exchange rate 100 000 karbovanets for 1 hryvnia). During this period, the hryvnia and the karbovanets were allowed to circulate in parallel. After September 16, 1996, the hryvnia became Ukraine's sole legal tender.\" The last day is 16 September 1996. Conversion rate (2.0.0 C10): the same page: \"at the exchange rate 100 000 karbovanets for 1 hryvnia\"; a new unit at a quoted ratio, the karbovanets exchanged: conversion_rate 100000, succession \"replacement\"."
       },
       {
         "code": "UGS",
