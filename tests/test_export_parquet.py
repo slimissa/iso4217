@@ -1413,7 +1413,8 @@ class TestPandasRead:
         # C2: nine later adopters; C3: four of batch 3; C4: AZM, and USS's day leaves (a funds code, never cash).
         # C5: RUR (the Bank of Russia's Annual Report 1998).
         # C6: TMM (ISO 4217 amendment 142, which quotes the issuer: owner decision D1).
-        assert df["legal_tender_end"].isna().sum() == 313 - 3 - 12 - 9 - 4 - 1 + 1 - 1 - 1
+        # C10: UAK, LTT, LVR, PLZ (their central banks, Latvijas Banka's order and Poland's Ustawa).
+        assert df["legal_tender_end"].isna().sum() == 313 - 3 - 12 - 9 - 4 - 1 + 1 - 1 - 1 - 4
         # 2.0.0 C4: legal_tender_applicable is null on the 178 active rows only; false on six.
         assert df["legal_tender_applicable"].isna().sum() == 178
         assert sorted(df[df["legal_tender_applicable"] == False]["code"]) == ["CHC", "ESB", "USS", "XFU", "XRE", "ZAL"]  # noqa: E712

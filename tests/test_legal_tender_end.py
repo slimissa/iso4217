@@ -80,6 +80,13 @@ SOURCED.update({
     "SLL": ("2023-12-31", "https://www.six-group.com/dam/download/banking-services/interbank-clearing/en/news/"
                           "public-notice-redenomination-leone.pdf"),  # 2.0.0 C4 (P1): the BSL notice
 })
+# 2.0.0 C10 (batch C10): each quote is in the record's note and in tests/test_c10_sources.py.
+SOURCED.update({
+    "UAK": ("1996-09-16", "https://bank.gov.ua/en/archive-news/all/21195748-the-ukrainian-hryvnia-marks-its-19th-anniversary"),
+    "LTT": ("1993-07-20", "https://www.lb.lt/lt/naujienos/litui-30-nacionalines-valiutos-ivedimo-istorija-ir-paslaptys"),
+    "LVR": ("1993-10-17", "https://likumi.lv/ta/id/233443"),  # from 18 October 1993 no longer a means of payment
+    "PLZ": ("1996-12-31", "https://eli.gov.pl/eli/DU/1994/386/ogl/pol/pdf"),
+})
 RECHECK = "2027-06-30"
 # 2.0.0 C4 (owner decision A, ADR 0018 amendment of 2026-12-15): codes that were never notes or coins. No day, because
 # there is none; legal_tender_end_source is the text that shows what each code is. USS's 2014-03-28 (amendment 158's

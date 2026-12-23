@@ -354,7 +354,7 @@ class TestTheDocsRecordBatchTwo:
         # 2.0.0 C5: RUR in (the Bank of Russia's Annual Report 1998).
         # The legal_tender_end row's count; the conversion_rate_source row happens to say 28 too.
         # 2.0.0 C6: + TMM (decision D1), and CUC's source named.
-        assert "left the field). Sourced on 30 records: CUC (since 2.0.0 C6 from Decreto-Ley 37/2021" in PROVENANCE
+        assert "left the field). Sourced on 34 records: CUC (since 2.0.0 C6 from Decreto-Ley 37/2021" in PROVENANCE  # C10: + 4
 
     def test_the_recheck_rule_is_stated_as_decided(self):
         assert "set while any source field of the record" in README

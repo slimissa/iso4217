@@ -183,7 +183,7 @@ class TestTmmUnderTheSixRule:
     def test_the_counts_follow(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         days = [r for r in WITHDRAWN.values() if r["legal_tender_end"] is not None]
-        assert len(days) == 30 and f"sourced on {len(days)} of the 129 withdrawn records" in readme
+        assert len(days) == 34 and f"sourced on {len(days)} of the 129 withdrawn records" in readme  # C10: + 4
         assert "since 2.0.0 C6 TMM, from ISO 4217 amendment 142" in readme
 
 
@@ -491,4 +491,4 @@ class TestTheReadmeRecordsC6:
     def test_the_null_and_unsourced_count_is_the_registrys(self):
         recs = list(WITHDRAWN.values()) + list(HISTORICAL.values())
         n = sum(1 for r in recs if r["legal_tender_end"] is None and r["legal_tender_end_source"] is None)
-        assert n == 96 and f"records; {n} of the 135 are null and unsourced" in self.README  # 2.0.0 C7: BRN renamed
+        assert n == 92 and f"records; {n} of the 135 are null and unsourced" in self.README  # C10: - UAK, LTT, LVR, PLZ;  # 2.0.0 C7: BRN renamed
