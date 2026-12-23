@@ -528,6 +528,17 @@ test('malformed registry: a missing file stays a plain Error', () => {
   assert(error !== null && !(error instanceof RegistryDataError), String(error));
 });
 
+// 2.0.0 C10 (owner decision P3): a withdrawn code without a symbol formats with its code (the `withdrawn_format` group).
+test('withdrawn_format: a withdrawn code whose symbol is null formats with its code', () => {
+  for (const v of vectors.withdrawn_format.format) {
+    const c = registry.withdrawn(v.code);
+    assert(c !== null, `withdrawn('${v.code}') should not be null`);
+    assert(c.symbol === null, `${v.code}.symbol should be null, got ${JSON.stringify(c.symbol)}`);
+    const got = c.format(v.amount);
+    assert(got === v.formatted, `${v.code}.format(${v.amount}) = ${JSON.stringify(got)}, expected ${v.formatted}`);
+  }
+});
+
 // ---------------------------------------------------------------------------
 // Report and exit
 // ---------------------------------------------------------------------------

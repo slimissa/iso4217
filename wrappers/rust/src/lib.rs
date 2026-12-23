@@ -3017,3 +3017,40 @@ mod collection_order_fixture {
         println!("COLLECTION_ORDER rust vectors={}", vectors);
     }
 }
+
+// A withdrawn code without a symbol (2.0.0 C10, owner decision P3): the `withdrawn_format` group of
+// tests/cross_language_consistency.json. Its symbol is None and format() prints the code in its place (README). The same
+// group is read by the Python, JavaScript and Go suites.
+#[cfg(test)]
+mod withdrawn_format_fixture {
+    use super::*;
+    use serde_json::Value;
+
+    #[test]
+    fn withdrawn_format() {
+        let path = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../tests/cross_language_consistency.json"
+        );
+        let fixture: Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+        let g = fixture
+            .get("withdrawn_format")
+            .expect("tests/cross_language_consistency.json has no withdrawn_format group");
+        let r = CurrencyRegistry::load().unwrap();
+        let vectors = g["format"].as_array().unwrap();
+        assert!(!vectors.is_empty());
+        for v in vectors {
+            let code = v["code"].as_str().unwrap();
+            let c = r
+                .withdrawn(code)
+                .unwrap_or_else(|| panic!("{}: withdrawn() did not find it", code));
+            assert!(c.symbol.is_none(), "{}: symbol should be None", code);
+            assert_eq!(
+                c.format(v["amount"].as_f64().unwrap()),
+                v["formatted"].as_str().unwrap(),
+                "{}.format",
+                code
+            );
+        }
+    }
+}

@@ -154,3 +154,30 @@ class TestWithdrawnDateIsGone:
     def test_the_fixture_has_no_such_vector(self):
         assert "withdrawn_date" not in GROUP["fields"]
         assert all("withdrawn_date" not in r["fields"] for r in GROUP["records"])
+
+
+class TestAWithdrawnCodeWithoutASymbol:
+    """2.0.0 C10 (owner decision P3): the `withdrawn_format` group. A withdrawn code whose symbol is null formats with
+    its code in the symbol's place (README). The JavaScript, Go and Rust suites read the same group."""
+    WF = FIXTURE["withdrawn_format"]
+    WITHDRAWN = {r["code"]: r for r in json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))["currencies"]["withdrawn"]}
+
+    def test_the_fixture_is_the_registrys(self):
+        assert [v["code"] for v in self.WF["format"]] == ["PLZ", "GEK"]
+        for v in self.WF["format"]:
+            r = self.WITHDRAWN[v["code"]]
+            assert r["symbol"] is None and r["minor_units"] is not None
+
+    @pytest.mark.parametrize("v", FIXTURE["withdrawn_format"]["format"], ids=lambda v: v["code"])
+    def test_python_formats_with_the_code(self, v):
+        c = REG.withdrawn(v["code"])
+        assert c is not None and c.symbol is None
+        assert c.format(v["amount"]) == v["formatted"]
+
+    def test_every_other_runner_reads_the_group(self):
+        js = (ROOT / "wrappers" / "javascript" / "test.js").read_text(encoding="utf-8")
+        go = (ROOT / "wrappers" / "go" / "withdrawn_format_test.go").read_text(encoding="utf-8")
+        rs = (ROOT / "wrappers" / "rust" / "src" / "lib.rs").read_text(encoding="utf-8")
+        assert "vectors.withdrawn_format.format" in js
+        assert '`json:"withdrawn_format"`' in go and "func TestWithdrawnFormatFixture" in go
+        assert "mod withdrawn_format_fixture" in rs and '.get("withdrawn_format")' in rs
