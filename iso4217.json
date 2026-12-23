@@ -5236,7 +5236,7 @@
         "replaced_by": "EUR",
         "conversion_rate": 239.64,
         "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/2006/1086/oj",
-        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Slovenia (2007)\", section \"Key changeover dates at a glance\": \"14 January 2007: Last day on which tolar banknotes and coins were legal tender\". The page adds: \"Since 15 January 2007, only euro banknotes and coins can be used for payments in Slovenia.\" Conversion rate (2.0.0 C2): Council Regulation (EC) No 1086/2006 of 11 July 2006 (OJ L 195, 15.7.2006, p. 1), Article 1, inserts into Article 1 of Council Regulation (EC) No 2866/98 the line fixing 1 euro at 239,640; conversion_rate is that rate, units of this currency per euro. Minor unit (2.0.0 C2): Banka Slovenije, \"The Story of the Tolar\", section \"Payment notes\": \"Slovenia's currency between 8 October 1991 and 31 December 2006 was the tolar, which was divided into 100 stotins.\""
+        "note": "Legal tender (2.0.0 C2): European Central Bank, \"Slovenia (2007)\", section \"Key changeover dates at a glance\": \"14 January 2007: Last day on which tolar banknotes and coins were legal tender\". The page adds: \"Since 15 January 2007, only euro banknotes and coins can be used for payments in Slovenia.\" Conversion rate (2.0.0 C2): Council Regulation (EC) No 1086/2006 of 11 July 2006 (OJ L 195, 15.7.2006, p. 1), Article 1, inserts into Article 1 of Council Regulation (EC) No 2866/98 the line fixing 1 euro at 239,640; conversion_rate is that rate, units of this currency per euro. Minor unit (2.0.0 C2): Banka Slovenije, \"The Story of the Tolar\", section \"Payment notes\": \"Slovenia's currency between 8 October 1991 and 31 December 2006 was the tolar, which was divided into 100 stotins.\" Symbol (2.0.0 C10, owner decision P3): the issuer writes amounts with the code: Banka Slovenije, \"Slovenian tolar\": \"30 September 1992: SIT 1000 (issue from 15 January 1992), SIT 500 , SIT 100\"; so symbol stays \"SIT\"."
       },
       {
         "code": "ROL",
@@ -5260,7 +5260,8 @@
         ],
         "replaced_by": "RON",
         "conversion_rate": 10000,
-        "conversion_rate_source": null
+        "conversion_rate_source": null,
+        "note": "Symbol (2.0.0 C10, owner decision P3): the Banca Naţională a României, \"Coins and banknotes in circulation\": \"Symbol: RON (prev: ROL, 1 RON = 10,000 ROL)\"; the issuer calls ROL the leu's previous symbol and writes amounts with it, so symbol stays \"ROL\"."
       },
       {
         "code": "TRL",
@@ -5296,7 +5297,7 @@
         "iso_name": "Russian Ruble",
         "minor_units": 2,
         "minor_units_source": null,
-        "symbol": "RUR",
+        "symbol": null,
         "entity": "Russia",
         "legal_tender_applicable": true,
         "succession": "replacement",
@@ -5320,7 +5321,7 @@
         "replaced_by": "RUB",
         "conversion_rate": 1000,
         "conversion_rate_source": "https://www.cbr.ru/Collection/Collection/File/7815/ar_1998.pdf",
-        "note": "ISO List Three (SIX, published 2026-01-01) lists RUR for eleven entities; the RUSSIAN FEDERATION entry reads WthdrwlDt 2004-01, the other ten 1993-01 to 1995-05. Legal tender (2.0.0 C5): Bank of Russia, Annual Report 1998 (Годовой отчет 1998), section V.3 on the rouble's denomination, p. 132: the denomination \"предусматривала параллельное обращение на протяжении всего 1998 года денежных знаков старого и нового образцов\" (parallel circulation of the old and new notes and coins throughout 1998); p. 134: \"в связи с прекращением их обращения с 1 января 1999 года\" (their circulation ended from 1 January 1999). The last day, in the Russian Federation, is 31 December 1998. The report speaks of circulation (обращение), not of legal tender in those words. The other entities' last days are not sourced. Conversion rate (2.0.0 C5): the same report, p. 129: \"Ранее обращавшиеся денежные знаки образца 1993—1995 годов подлежали замене на новые в соотношении 1000:1.\" (the 1993-1995 notes and coins were to be exchanged for the new ones at 1000:1)."
+        "note": "ISO List Three (SIX, published 2026-01-01) lists RUR for eleven entities; the RUSSIAN FEDERATION entry reads WthdrwlDt 2004-01, the other ten 1993-01 to 1995-05. Legal tender (2.0.0 C5): Bank of Russia, Annual Report 1998 (Годовой отчет 1998), section V.3 on the rouble's denomination, p. 132: the denomination \"предусматривала параллельное обращение на протяжении всего 1998 года денежных знаков старого и нового образцов\" (parallel circulation of the old and new notes and coins throughout 1998); p. 134: \"в связи с прекращением их обращения с 1 января 1999 года\" (their circulation ended from 1 January 1999). The last day, in the Russian Federation, is 31 December 1998. The report speaks of circulation (обращение), not of legal tender in those words. The other entities' last days are not sourced. Conversion rate (2.0.0 C5): the same report, p. 129: \"Ранее обращавшиеся денежные знаки образца 1993—1995 годов подлежали замене на новые в соотношении 1000:1.\" (the 1993-1995 notes and coins were to be exchanged for the new ones at 1000:1). Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"RUR\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "BRB",
@@ -5856,7 +5857,7 @@
         "iso_name": "Guinea Escudo",
         "minor_units": 0,
         "minor_units_source": null,
-        "symbol": "GWE",
+        "symbol": null,
         "entity": "Guinea-Bissau",
         "legal_tender_applicable": true,
         "succession": null,
@@ -5870,7 +5871,7 @@
         "replaced_by": "GWP",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Guinea Escudo\", entity GUINEA-BISSAU, numeric 624, withdrawn \"1978 to 1981\". Legal tender (2.0.0 C9): no text of the issuer or the Boletim Oficial on the end of the escudo in Guinea-Bissau was read, so legal_tender_end is null. Successor (2.0.0 C9): no text read states what replaced the escudo in Guinea-Bissau or at what ratio; replaced_by GWP rests only on List Three's two entries for GUINEA-BISSAU with numeric 624, and conversion_rate is null and succession is null. Until 2.0.0 C9 this note began \"Replaced at 1:1 by the Guinea-Bissau Peso (GWP) on 1975-01-01 after independence from Portugal.\", a ratio and a day no text read gives."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Guinea Escudo\", entity GUINEA-BISSAU, numeric 624, withdrawn \"1978 to 1981\". Legal tender (2.0.0 C9): no text of the issuer or the Boletim Oficial on the end of the escudo in Guinea-Bissau was read, so legal_tender_end is null. Successor (2.0.0 C9): no text read states what replaced the escudo in Guinea-Bissau or at what ratio; replaced_by GWP rests only on List Three's two entries for GUINEA-BISSAU with numeric 624, and conversion_rate is null and succession is null. Until 2.0.0 C9 this note began \"Replaced at 1:1 by the Guinea-Bissau Peso (GWP) on 1975-01-01 after independence from Portugal.\", a ratio and a day no text read gives. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"GWE\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "GNS",
@@ -6457,7 +6458,7 @@
         "iso_name": "Tajik Ruble",
         "minor_units": 0,
         "minor_units_source": null,
-        "symbol": "TJR",
+        "symbol": null,
         "entity": "Tajikistan",
         "legal_tender_applicable": true,
         "succession": null,
@@ -6471,7 +6472,7 @@
         "replaced_by": "TJS",
         "conversion_rate": 1000.0,
         "conversion_rate_source": null,
-        "note": "Replaced at 1000:1 by the Tajikistani Somoni (TJS) on 2000-10-30. The Ruble was Tajikistan's transitional currency after independence from the Soviet Union."
+        "note": "Replaced at 1000:1 by the Tajikistani Somoni (TJS) on 2000-10-30. The Ruble was Tajikistan's transitional currency after independence from the Soviet Union. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"TJR\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "TMM",
@@ -6582,7 +6583,7 @@
         "iso_name": "Dinar",
         "minor_units": 2,
         "minor_units_source": null,
-        "symbol": "BAD",
+        "symbol": null,
         "entity": "Bosnia and Herzegovina",
         "legal_tender_applicable": true,
         "succession": null,
@@ -6596,7 +6597,7 @@
         "replaced_by": "BAM",
         "conversion_rate": 100.0,
         "conversion_rate_source": null,
-        "note": "Replaced at 100:1 by the Convertible Mark (BAM) on 1998-06-22 after the Dayton Agreement."
+        "note": "Replaced at 100:1 by the Convertible Mark (BAM) on 1998-06-22 after the Dayton Agreement. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"BAD\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "BOP",
@@ -6632,7 +6633,7 @@
         "iso_name": "WIR Franc (for electronic)",
         "minor_units": 2,
         "minor_units_source": null,
-        "symbol": "CHC",
+        "symbol": null,
         "entity": "Switzerland",
         "legal_tender_applicable": false,
         "succession": null,
@@ -6646,7 +6647,7 @@
         "replaced_by": "CHW",
         "conversion_rate": 1.0,
         "conversion_rate_source": null,
-        "note": "WIR Bank electronic currency code. Replaced at 1:1 by CHW in 2005. Pegged 1:1 to CHF. Not legal tender (2.0.0 C4): ISO List Three (SIX, published 2026-01-01) names it \"WIR Franc (for electronic)\", entity SWITZERLAND: the electronic WIR franc, not notes or coins; legal_tender_end_source is List Three. List Three does not flag it a fund; its name is the only text."
+        "note": "WIR Bank electronic currency code. Replaced at 1:1 by CHW in 2005. Pegged 1:1 to CHF. Not legal tender (2.0.0 C4): ISO List Three (SIX, published 2026-01-01) names it \"WIR Franc (for electronic)\", entity SWITZERLAND: the electronic WIR franc, not notes or coins; legal_tender_end_source is List Three. List Three does not flag it a fund; its name is the only text. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"CHC\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "CSD",
@@ -6657,7 +6658,7 @@
         "iso_name": "Serbian Dinar",
         "minor_units": 2,
         "minor_units_source": null,
-        "symbol": "CSD",
+        "symbol": null,
         "entity": "Yugoslavia",
         "legal_tender_applicable": true,
         "succession": null,
@@ -6671,7 +6672,7 @@
         "replaced_by": "RSD",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Replaced at 1:1 by the Serbian Dinar (RSD) on 2006-10-25 when Serbia and Montenegro split. Successor to YUM. Issued while the country was still named Yugoslavia (Serbia and Montenegro). No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
+        "note": "Replaced at 1:1 by the Serbian Dinar (RSD) on 2006-10-25 when Serbia and Montenegro split. Successor to YUM. Issued while the country was still named Yugoslavia (Serbia and Montenegro). No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"CSD\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "GEK",
@@ -6682,7 +6683,7 @@
         "iso_name": "Georgian Coupon",
         "minor_units": 0,
         "minor_units_source": null,
-        "symbol": "GEK",
+        "symbol": null,
         "entity": "Georgia",
         "legal_tender_applicable": true,
         "succession": null,
@@ -6696,7 +6697,7 @@
         "replaced_by": "GEL",
         "conversion_rate": 1000000.0,
         "conversion_rate_source": null,
-        "note": "Replaced at 1000000:1 by the Lari (GEL) on 1995-10-02. The Kuponi was Georgia's transitional currency after independence."
+        "note": "Replaced at 1000000:1 by the Lari (GEL) on 1995-10-02. The Kuponi was Georgia's transitional currency after independence. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"GEK\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "GHC",
@@ -6782,7 +6783,7 @@
         "iso_name": "Croatian Dinar",
         "minor_units": 0,
         "minor_units_source": null,
-        "symbol": "HRD",
+        "symbol": null,
         "entity": "Croatia",
         "legal_tender_applicable": true,
         "succession": null,
@@ -6796,7 +6797,7 @@
         "replaced_by": "HRK",
         "conversion_rate": 1000.0,
         "conversion_rate_source": null,
-        "note": "Replaced at 1000:1 by the Croatian Kuna (HRK) on 1994-05-30."
+        "note": "Replaced at 1000:1 by the Croatian Kuna (HRK) on 1994-05-30. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"HRD\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. The Hrvatska narodna banka names a collectors' \"Set of 12 Croatian Dinar Banknotes (HRD)\" but writes no amount with the code; a label is not a sign."
       },
       {
         "code": "LTT",
@@ -6807,7 +6808,7 @@
         "iso_name": "Talonas",
         "minor_units": 2,
         "minor_units_source": null,
-        "symbol": "LTT",
+        "symbol": null,
         "entity": "Lithuania",
         "legal_tender_applicable": true,
         "succession": null,
@@ -6821,7 +6822,7 @@
         "replaced_by": "LTL",
         "conversion_rate": 100.0,
         "conversion_rate_source": null,
-        "note": "Replaced at 100:1 by the Lithuanian Litas (LTL) on 1993-06-25. The Talonas was Lithuania's transitional currency after independence."
+        "note": "Replaced at 100:1 by the Lithuanian Litas (LTL) on 1993-06-25. The Talonas was Lithuania's transitional currency after independence. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"LTT\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "LUC",
@@ -6832,7 +6833,7 @@
         "iso_name": "Luxembourg Convertible Franc",
         "minor_units": 0,
         "minor_units_source": null,
-        "symbol": "LUC",
+        "symbol": null,
         "entity": "Luxembourg",
         "legal_tender_applicable": true,
         "succession": null,
@@ -6846,7 +6847,7 @@
         "replaced_by": null,
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Funds code. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des changes,\"; \"L'écart de cotation du franc entre les marchés libre et réglementé avait en effet pratiquement disparu\". The text names no successor and no rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 40.3399, the euro rate of LUF, for a code ISO withdrew in 1990-03, nine years before the euro."
+        "note": "Funds code. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des changes,\"; \"L'écart de cotation du franc entre les marchés libre et réglementé avait en effet pratiquement disparu\". The text names no successor and no rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 40.3399, the euro rate of LUF, for a code ISO withdrew in 1990-03, nine years before the euro. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"LUC\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "LUL",
@@ -6857,7 +6858,7 @@
         "iso_name": "Luxembourg Financial Franc",
         "minor_units": 0,
         "minor_units_source": null,
-        "symbol": "LUL",
+        "symbol": null,
         "entity": "Luxembourg",
         "legal_tender_applicable": true,
         "succession": null,
@@ -6871,7 +6872,7 @@
         "replaced_by": null,
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Funds code. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des changes,\"; \"L'écart de cotation du franc entre les marchés libre et réglementé avait en effet pratiquement disparu\". The text names no successor and no rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 40.3399, the euro rate of LUF, for a code ISO withdrew in 1990-03, nine years before the euro."
+        "note": "Funds code. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des changes,\"; \"L'écart de cotation du franc entre les marchés libre et réglementé avait en effet pratiquement disparu\". The text names no successor and no rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 40.3399, the euro rate of LUF, for a code ISO withdrew in 1990-03, nine years before the euro. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"LUL\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "LVR",
@@ -6896,7 +6897,7 @@
         "replaced_by": "LVL",
         "conversion_rate": 200.0,
         "conversion_rate_source": null,
-        "note": "Replaced at 200:1 by the Latvian Lats (LVL) on 1993-03-05. The Rublis was Latvia's transitional currency after independence."
+        "note": "Replaced at 200:1 by the Latvian Lats (LVL) on 1993-03-05. The Rublis was Latvia's transitional currency after independence. Symbol (2.0.0 C10, owner decision P3): Latvijas Banka, \"Transition from Latvian Ruble to Lats\": prices, tariffs and account balances \"were calculated in lats starting June 28, 1993, according to the rate 1 LVL = 200 LVR\"; the issuer writes the amount with the code, so symbol stays \"LVR\"."
       },
       {
         "code": "MGF",
@@ -6932,7 +6933,7 @@
         "iso_name": "Mali Franc",
         "minor_units": 0,
         "minor_units_source": null,
-        "symbol": "MLF",
+        "symbol": null,
         "entity": "Mali",
         "legal_tender_applicable": true,
         "succession": null,
@@ -6946,7 +6947,7 @@
         "replaced_by": "XOF",
         "conversion_rate": 2.0,
         "conversion_rate_source": null,
-        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Mali Franc\", entity MALI, numeric 466, withdrawn 1984-11. Legal tender (2.0.0 C9): the BCEAO's annual report for 1984 did not answer, and its history of the UMOA (Tome II, \"L'adhésion du Mali\", p. 537) could not be read to that page, so no text read gives the Mali franc's last day and legal_tender_end is null. Successor (2.0.0 C9): no BCEAO text on Mali's accession was read (above), so replaced_by XOF and conversion_rate 2 have no source and succession is null. Until 2.0.0 C9 this note began \"Replaced at 2:1 by the West African CFA Franc (XOF) on 1984-01-02 when Mali rejoined the CFA zone.\", a day no text read gives."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Mali Franc\", entity MALI, numeric 466, withdrawn 1984-11. Legal tender (2.0.0 C9): the BCEAO's annual report for 1984 did not answer, and its history of the UMOA (Tome II, \"L'adhésion du Mali\", p. 537) could not be read to that page, so no text read gives the Mali franc's last day and legal_tender_end is null. Successor (2.0.0 C9): no BCEAO text on Mali's accession was read (above), so replaced_by XOF and conversion_rate 2 have no source and succession is null. Until 2.0.0 C9 this note began \"Replaced at 2:1 by the West African CFA Franc (XOF) on 1984-01-02 when Mali rejoined the CFA zone.\", a day no text read gives. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"MLF\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "MTP",
@@ -7007,7 +7008,7 @@
         "iso_name": "Mozambique Escudo",
         "minor_units": 2,
         "minor_units_source": null,
-        "symbol": "MZE",
+        "symbol": null,
         "entity": "Mozambique",
         "legal_tender_applicable": true,
         "succession": null,
@@ -7021,7 +7022,7 @@
         "replaced_by": "MZM",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Mozambique Escudo\", entity MOZAMBIQUE, numeric 508, withdrawn \"1978 to 1981\". Legal tender (2.0.0 C9): the Banco de Moçambique's page for the metical's 43rd anniversary: \"The Metical was created by Law No. 2/80, of June 16, to replace the Portuguese Escudo\"; it gives no last day for the escudo, and Lei n.º 2/80 was found only in a private archive, so legal_tender_end is null. Successor (2.0.0 C9): the Banco de Moçambique's page (above) names the metical as the escudo's replacement, so replaced_by MZM stands on it; it gives no ratio, so conversion_rate is null and succession is null. Until 2.0.0 C9 this note began \"Replaced at 1:1 by the Mozambican Metical (MZM) on 1980-06-16 after independence from Portugal.\", a ratio no text read gives; the day is that of Lei n.º 2/80, which the Banco de Moçambique names (above)."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Mozambique Escudo\", entity MOZAMBIQUE, numeric 508, withdrawn \"1978 to 1981\". Legal tender (2.0.0 C9): the Banco de Moçambique's page for the metical's 43rd anniversary: \"The Metical was created by Law No. 2/80, of June 16, to replace the Portuguese Escudo\"; it gives no last day for the escudo, and Lei n.º 2/80 was found only in a private archive, so legal_tender_end is null. Successor (2.0.0 C9): the Banco de Moçambique's page (above) names the metical as the escudo's replacement, so replaced_by MZM stands on it; it gives no ratio, so conversion_rate is null and succession is null. Until 2.0.0 C9 this note began \"Replaced at 1:1 by the Mozambican Metical (MZM) on 1980-06-16 after independence from Portugal.\", a ratio no text read gives; the day is that of Lei n.º 2/80, which the Banco de Moçambique names (above). Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"MZE\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "MZM",
@@ -7082,7 +7083,7 @@
         "iso_name": "Zloty",
         "minor_units": 2,
         "minor_units_source": null,
-        "symbol": "PLZ",
+        "symbol": null,
         "entity": "Poland",
         "legal_tender_applicable": true,
         "succession": null,
@@ -7096,7 +7097,7 @@
         "replaced_by": "PLN",
         "conversion_rate": 10000.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 10000:1 into the Polish Zloty (PLN) on 1995-01-01. PLN remains Poland's current currency."
+        "note": "Revalued at 10000:1 into the Polish Zloty (PLN) on 1995-01-01. PLN remains Poland's current currency. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"PLZ\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "RHD",
@@ -7132,7 +7133,7 @@
         "iso_name": "Sudanese Dinar",
         "minor_units": 2,
         "minor_units_source": null,
-        "symbol": "SDD",
+        "symbol": null,
         "entity": "Sudan",
         "legal_tender_applicable": true,
         "succession": null,
@@ -7146,7 +7147,7 @@
         "replaced_by": "SDG",
         "conversion_rate": 100.0,
         "conversion_rate_source": null,
-        "note": "Replaced at 100:1 by the Sudanese Pound (SDG) on 2007-01-10."
+        "note": "Replaced at 100:1 by the Sudanese Pound (SDG) on 2007-01-10. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"SDD\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "SDP",
@@ -7157,7 +7158,7 @@
         "iso_name": "Sudanese Pound",
         "minor_units": 0,
         "minor_units_source": null,
-        "symbol": "SDP",
+        "symbol": null,
         "entity": "Sudan",
         "legal_tender_applicable": true,
         "succession": null,
@@ -7171,7 +7172,7 @@
         "replaced_by": "SDD",
         "conversion_rate": 10.0,
         "conversion_rate_source": null,
-        "note": "Replaced at 10:1 by the Sudanese Dinar (SDD) on 1992-01-09. SDP was Sudan's currency before the Dinar."
+        "note": "Replaced at 10:1 by the Sudanese Dinar (SDD) on 1992-01-09. SDP was Sudan's currency before the Dinar. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"SDP\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "SLL",
@@ -7207,7 +7208,7 @@
         "iso_name": "Surinam Guilder",
         "minor_units": 2,
         "minor_units_source": null,
-        "symbol": "SRG",
+        "symbol": null,
         "entity": "Suriname",
         "legal_tender_applicable": true,
         "succession": null,
@@ -7221,7 +7222,7 @@
         "replaced_by": "SRD",
         "conversion_rate": 1000.0,
         "conversion_rate_source": null,
-        "note": "Replaced at 1000:1 by the Surinamese Dollar (SRD) on 2004-01-01. SRD remains Suriname's current currency."
+        "note": "Replaced at 1000:1 by the Surinamese Dollar (SRD) on 2004-01-01. SRD remains Suriname's current currency. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"SRG\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "STD",
@@ -7257,7 +7258,7 @@
         "iso_name": "Rouble",
         "minor_units": 0,
         "minor_units_source": null,
-        "symbol": "SUR",
+        "symbol": null,
         "entity": "Russia",
         "legal_tender_applicable": true,
         "succession": null,
@@ -7271,7 +7272,7 @@
         "replaced_by": "RUR",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Replaced at 1:1 by the Russian Ruble (RUR) on 1991-12-26 after the dissolution of the Soviet Union. Each former Soviet republic later issued its own transitional currency. Part of the Soviet/Russian ruble chain: SUR → RUR → RUB. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
+        "note": "Replaced at 1:1 by the Russian Ruble (RUR) on 1991-12-26 after the dissolution of the Soviet Union. Each former Soviet republic later issued its own transitional currency. Part of the Soviet/Russian ruble chain: SUR → RUR → RUB. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"SUR\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "UAK",
@@ -7282,7 +7283,7 @@
         "iso_name": "Karbovanet",
         "minor_units": 2,
         "minor_units_source": null,
-        "symbol": "UAK",
+        "symbol": null,
         "entity": "Ukraine",
         "legal_tender_applicable": true,
         "succession": null,
@@ -7296,7 +7297,7 @@
         "replaced_by": "UAH",
         "conversion_rate": 100000.0,
         "conversion_rate_source": null,
-        "note": "Replaced at 100000:1 by the Ukrainian Hryvnia (UAH) on 1996-09-02."
+        "note": "Replaced at 100000:1 by the Ukrainian Hryvnia (UAH) on 1996-09-02. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"UAK\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "UGS",
@@ -7307,7 +7308,7 @@
         "iso_name": "Uganda Shilling",
         "minor_units": 0,
         "minor_units_source": null,
-        "symbol": "UGS",
+        "symbol": null,
         "entity": "Uganda",
         "legal_tender_applicable": true,
         "succession": null,
@@ -7321,7 +7322,7 @@
         "replaced_by": "UGX",
         "conversion_rate": 100.0,
         "conversion_rate_source": null,
-        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Uganda Shilling\", entity UGANDA, numeric 800, withdrawn 1987-05; UGW has the same numeric (withdrawn \"1989 to 1990\"). Legal tender (2.0.0 C9; UGS and UGW carry the same passage): the Bank of Uganda's history of the currency: \"A new government came in place in 1986. New currency with a completely different design was introduced\"; it gives no last day for the shilling that currency replaced. Its \"on December 31, 2000, Notes of Uganda Shilling 5, 10, 20, 50, 100, 200 and 500 cease to be legal tender\" names notes by denomination without saying which shilling, so it is not taken as a day for either code, and legal_tender_end is null. Successor (2.0.0 C9; UGS and UGW carry the same passage): List Three gives two codes for a shilling of UGANDA with numeric 800: UGS \"Uganda Shilling\", withdrawn 1987-05, and UGW \"Old Shilling\", withdrawn \"1989 to 1990\". The Bank of Uganda's history (above) gives no ratio and no ISO code, so it cannot tell UGS from UGW, and neither List Three month decides: both records have replaced_by UGX and conversion_rate 100 with no source, and succession null. Until 2.0.0 C9 this note began \"Revalued at 100:1 into the Ugandan Shilling (UGX) on 1987-05-15.\", a day no text read gives."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Uganda Shilling\", entity UGANDA, numeric 800, withdrawn 1987-05; UGW has the same numeric (withdrawn \"1989 to 1990\"). Legal tender (2.0.0 C9; UGS and UGW carry the same passage): the Bank of Uganda's history of the currency: \"A new government came in place in 1986. New currency with a completely different design was introduced\"; it gives no last day for the shilling that currency replaced. Its \"on December 31, 2000, Notes of Uganda Shilling 5, 10, 20, 50, 100, 200 and 500 cease to be legal tender\" names notes by denomination without saying which shilling, so it is not taken as a day for either code, and legal_tender_end is null. Successor (2.0.0 C9; UGS and UGW carry the same passage): List Three gives two codes for a shilling of UGANDA with numeric 800: UGS \"Uganda Shilling\", withdrawn 1987-05, and UGW \"Old Shilling\", withdrawn \"1989 to 1990\". The Bank of Uganda's history (above) gives no ratio and no ISO code, so it cannot tell UGS from UGW, and neither List Three month decides: both records have replaced_by UGX and conversion_rate 100 with no source, and succession null. Until 2.0.0 C9 this note began \"Revalued at 100:1 into the Ugandan Shilling (UGX) on 1987-05-15.\", a day no text read gives. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"UGS\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "UGW",
@@ -7332,7 +7333,7 @@
         "iso_name": "Old Shilling",
         "minor_units": 0,
         "minor_units_source": null,
-        "symbol": "UGW",
+        "symbol": null,
         "entity": "Uganda",
         "legal_tender_applicable": true,
         "succession": null,
@@ -7346,7 +7347,7 @@
         "replaced_by": "UGX",
         "conversion_rate": 100.0,
         "conversion_rate_source": null,
-        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Old Shilling\", entity UGANDA, numeric 800, withdrawn \"1989 to 1990\"; UGS has the same numeric (withdrawn 1987-05). Legal tender (2.0.0 C9; UGS and UGW carry the same passage): the Bank of Uganda's history of the currency: \"A new government came in place in 1986. New currency with a completely different design was introduced\"; it gives no last day for the shilling that currency replaced. Its \"on December 31, 2000, Notes of Uganda Shilling 5, 10, 20, 50, 100, 200 and 500 cease to be legal tender\" names notes by denomination without saying which shilling, so it is not taken as a day for either code, and legal_tender_end is null. Successor (2.0.0 C9; UGS and UGW carry the same passage): List Three gives two codes for a shilling of UGANDA with numeric 800: UGS \"Uganda Shilling\", withdrawn 1987-05, and UGW \"Old Shilling\", withdrawn \"1989 to 1990\". The Bank of Uganda's history (above) gives no ratio and no ISO code, so it cannot tell UGS from UGW, and neither List Three month decides: both records have replaced_by UGX and conversion_rate 100 with no source, and succession null. Until 2.0.0 C9 this note began \"Alternative code for the old Ugandan Shilling (UGS). Same revaluation event.\", claims no text read supports: List Three withdrew UGS in 1987-05 and UGW in \"1989 to 1990\"."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Old Shilling\", entity UGANDA, numeric 800, withdrawn \"1989 to 1990\"; UGS has the same numeric (withdrawn 1987-05). Legal tender (2.0.0 C9; UGS and UGW carry the same passage): the Bank of Uganda's history of the currency: \"A new government came in place in 1986. New currency with a completely different design was introduced\"; it gives no last day for the shilling that currency replaced. Its \"on December 31, 2000, Notes of Uganda Shilling 5, 10, 20, 50, 100, 200 and 500 cease to be legal tender\" names notes by denomination without saying which shilling, so it is not taken as a day for either code, and legal_tender_end is null. Successor (2.0.0 C9; UGS and UGW carry the same passage): List Three gives two codes for a shilling of UGANDA with numeric 800: UGS \"Uganda Shilling\", withdrawn 1987-05, and UGW \"Old Shilling\", withdrawn \"1989 to 1990\". The Bank of Uganda's history (above) gives no ratio and no ISO code, so it cannot tell UGS from UGW, and neither List Three month decides: both records have replaced_by UGX and conversion_rate 100 with no source, and succession null. Until 2.0.0 C9 this note began \"Alternative code for the old Ugandan Shilling (UGS). Same revaluation event.\", claims no text read supports: List Three withdrew UGS in 1987-05 and UGW in \"1989 to 1990\". Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"UGW\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "UYN",
@@ -7357,7 +7358,7 @@
         "iso_name": "Old Uruguay Peso",
         "minor_units": 2,
         "minor_units_source": null,
-        "symbol": "UYN",
+        "symbol": null,
         "entity": "Uruguay",
         "legal_tender_applicable": true,
         "succession": "replacement",
@@ -7371,7 +7372,7 @@
         "replaced_by": "UYP",
         "conversion_rate": 1000.0,
         "conversion_rate_source": "https://www.impo.com.uy/bases/decretos-ley/14316-1974",
-        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Old Uruguay Peso\", entity URUGUAY, numeric 858, withdrawn 1989-12. From 1 July 1975 (Decreto-Ley 14.316, Artículo 1) the Banco Central del Uruguay issued nuevos pesos (UYP), one for 1000 pesos (below). Legal tender (2.0.0 C8): Decreto-Ley 14.316 of 16 December 1974 (IMPO, the official legal database), Artículo 9: \"Mientras el Banco Central del Uruguay no disponga el canje de los billetes y monedas en circulación\", \"éstos mantendrán su curso legal en todo el país por su equivalente en \"nuevos pesos\"\". No order of that exchange was read, so legal_tender_end is null. Conversion rate (2.0.0 C8): Decreto-Ley 14.316 of 16 December 1974 (IMPO), Artículo 1: the nuevo peso \"equivalente a $ 1.000 (mil pesos)\", and \"A partir del 1° de julio de 1975 el Banco Central del Uruguay emitirá billetes y monedas\" in nuevos pesos; the old notes kept legal tender at their equivalent (Artículo 9). So conversion_rate is 1000 and succession is replacement (ADR 0018, amendment of 2026-12-22)."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Old Uruguay Peso\", entity URUGUAY, numeric 858, withdrawn 1989-12. From 1 July 1975 (Decreto-Ley 14.316, Artículo 1) the Banco Central del Uruguay issued nuevos pesos (UYP), one for 1000 pesos (below). Legal tender (2.0.0 C8): Decreto-Ley 14.316 of 16 December 1974 (IMPO, the official legal database), Artículo 9: \"Mientras el Banco Central del Uruguay no disponga el canje de los billetes y monedas en circulación\", \"éstos mantendrán su curso legal en todo el país por su equivalente en \"nuevos pesos\"\". No order of that exchange was read, so legal_tender_end is null. Conversion rate (2.0.0 C8): Decreto-Ley 14.316 of 16 December 1974 (IMPO), Artículo 1: the nuevo peso \"equivalente a $ 1.000 (mil pesos)\", and \"A partir del 1° de julio de 1975 el Banco Central del Uruguay emitirá billetes y monedas\" in nuevos pesos; the old notes kept legal tender at their equivalent (Artículo 9). So conversion_rate is 1000 and succession is replacement (ADR 0018, amendment of 2026-12-22). Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"UYN\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "UYP",
@@ -7382,7 +7383,7 @@
         "iso_name": "Uruguayan Peso",
         "minor_units": 0,
         "minor_units_source": null,
-        "symbol": "UYP",
+        "symbol": null,
         "entity": "Uruguay",
         "legal_tender_applicable": true,
         "succession": "replacement",
@@ -7396,7 +7397,7 @@
         "replaced_by": "UYU",
         "conversion_rate": 1000.0,
         "conversion_rate_source": "https://www.impo.com.uy/bases/decretos/636-1992",
-        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Uruguayan Peso\", entity URUGUAY, numeric 858, withdrawn 1993-03: the nuevo peso of 1975. From 1 March 1993 (Decreto 636/992, Artículo 1) the peso uruguayo (UYU), Uruguay's current currency, replaced it at 1000 nuevos pesos to 1 (below). Legal tender (2.0.0 C8): Ley 16.226 of 29 October 1991 (IMPO), Artículo 498: \"Mientras el Banco Central del Uruguay no disponga el canje de los billetes y monedas en circulación\", the nuevo peso notes and coins keep legal tender nationwide at their equivalent in pesos uruguayos; Decreto 636/992 sets no end for them. No order of that exchange was read, so legal_tender_end is null. Conversion rate (2.0.0 C8): Decreto 636/992 of 22 December 1992 (IMPO, published 4 January 1993), Artículo 1: \"A partir del 1º de marzo de 1993 la unidad monetaria nacional será el \"peso uruguayo\", equivalente a N$ 1.000 (mil nuevos pesos)\"; Ley 16.226, Artículo 498, which it regulates, gives the same equivalence. So conversion_rate is 1000 and succession is replacement. Until 2.0.0 C8 this note began \"Revalued at 1000:1 into the Uruguayan Peso (UYU) on 1993-01-01. UYU remains Uruguay's current currency\", a day that Decreto 636/992 contradicts: it gives 1 March 1993."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Uruguayan Peso\", entity URUGUAY, numeric 858, withdrawn 1993-03: the nuevo peso of 1975. From 1 March 1993 (Decreto 636/992, Artículo 1) the peso uruguayo (UYU), Uruguay's current currency, replaced it at 1000 nuevos pesos to 1 (below). Legal tender (2.0.0 C8): Ley 16.226 of 29 October 1991 (IMPO), Artículo 498: \"Mientras el Banco Central del Uruguay no disponga el canje de los billetes y monedas en circulación\", the nuevo peso notes and coins keep legal tender nationwide at their equivalent in pesos uruguayos; Decreto 636/992 sets no end for them. No order of that exchange was read, so legal_tender_end is null. Conversion rate (2.0.0 C8): Decreto 636/992 of 22 December 1992 (IMPO, published 4 January 1993), Artículo 1: \"A partir del 1º de marzo de 1993 la unidad monetaria nacional será el \"peso uruguayo\", equivalente a N$ 1.000 (mil nuevos pesos)\"; Ley 16.226, Artículo 498, which it regulates, gives the same equivalence. So conversion_rate is 1000 and succession is replacement. Until 2.0.0 C8 this note began \"Revalued at 1000:1 into the Uruguayan Peso (UYU) on 1993-01-01. UYU remains Uruguay's current currency\", a day that Decreto 636/992 contradicts: it gives 1 March 1993. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"UYP\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "VEB",
@@ -7459,7 +7460,7 @@
         "iso_name": "Financial Rand",
         "minor_units": 2,
         "minor_units_source": null,
-        "symbol": "ZAL",
+        "symbol": null,
         "entity": "South Africa",
         "legal_tender_applicable": false,
         "succession": null,
@@ -7474,7 +7475,7 @@
         "replaced_by": "ZAR",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Funds code for the Financial Rand. Withdrawn on 1995-03-13 when South Africa unified its dual exchange rate system. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Not legal tender (2.0.0 C4): the South African Reserve Bank's history page (\"1985: The dual rand system\") gives the financial rand as \"another rate for capital account payments for non-residents\", says \"foreign investments in South Africa could only be sold for financial rand\", and \"The dual rand system was abolished in 1995.\" An exchange rate for non-residents' capital, never notes or coins; legal_tender_end_source is that page."
+        "note": "Funds code for the Financial Rand. Withdrawn on 1995-03-13 when South Africa unified its dual exchange rate system. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Not legal tender (2.0.0 C4): the South African Reserve Bank's history page (\"1985: The dual rand system\") gives the financial rand as \"another rate for capital account payments for non-residents\", says \"foreign investments in South Africa could only be sold for financial rand\", and \"The dual rand system was abolished in 1995.\" An exchange rate for non-residents' capital, never notes or coins; legal_tender_end_source is that page. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"ZAL\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "ADP",
@@ -7635,7 +7636,7 @@
         "iso_name": "Pound",
         "minor_units": 0,
         "minor_units_source": null,
-        "symbol": "ILP",
+        "symbol": null,
         "entity": "Israel",
         "legal_tender_applicable": true,
         "succession": null,
@@ -7649,7 +7650,7 @@
         "replaced_by": "ILR",
         "conversion_rate": 10.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 10:1 into the Israeli Shekel (ILR) on 1980-02-24."
+        "note": "Revalued at 10:1 into the Israeli Shekel (ILR) on 1980-02-24. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"ILP\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "ILR",
@@ -7785,7 +7786,7 @@
         "iso_name": "US Dollar (Same day)",
         "minor_units": 2,
         "minor_units_source": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf",
-        "symbol": "USS",
+        "symbol": null,
         "entity": "United States",
         "legal_tender_applicable": false,
         "succession": null,
@@ -7799,7 +7800,7 @@
         "replaced_by": "USD",
         "conversion_rate": 1.0,
         "conversion_rate_source": null,
-        "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2014-03. ISO 4217 amendment 158 (SIX, 28 March 2014), with immediate effect, removed USS 998 from Tables A.1 and A.2 and added it to Table A.3: \"The US Dollar (Same day) is no longer in use and therefore will be removed from the ISO 4217 lists.\" USS was a funds code for same-day settlement of the US dollar, not a separate currency: one USS was one USD, so conversion_rate is 1.0, as for the funds codes BEC, BEL, LUC, LUL, ESA and ESB, whose rate is their currency's. Minor unit (2.0.0 C1): amendment 158's row reads \"UNITED STATES  US Dollar (Same day)  USS  998  2\", minor unit 2; minor_units_source names it. Not legal tender (2.0.0 C4): amendment 158 removes USS from \"Table A.2 – Funds codes registered with the Maintenance Agency\", the table of funds codes: USS was a funds code, never notes or coins, so it has no last legal-tender day; legal_tender_end_source names the amendment. Until 2.0.0 C4 legal_tender_end read 2014-03-28, the amendment's date: that is the day ISO removed the code, with immediate effect, and not a legal-tender day."
+        "note": "ISO List Three (SIX, published 2026-01-01): WthdrwlDt 2014-03. ISO 4217 amendment 158 (SIX, 28 March 2014), with immediate effect, removed USS 998 from Tables A.1 and A.2 and added it to Table A.3: \"The US Dollar (Same day) is no longer in use and therefore will be removed from the ISO 4217 lists.\" USS was a funds code for same-day settlement of the US dollar, not a separate currency: one USS was one USD, so conversion_rate is 1.0, as for the funds codes BEC, BEL, LUC, LUL, ESA and ESB, whose rate is their currency's. Minor unit (2.0.0 C1): amendment 158's row reads \"UNITED STATES  US Dollar (Same day)  USS  998  2\", minor unit 2; minor_units_source names it. Not legal tender (2.0.0 C4): amendment 158 removes USS from \"Table A.2 – Funds codes registered with the Maintenance Agency\", the table of funds codes: USS was a funds code, never notes or coins, so it has no last legal-tender day; legal_tender_end_source names the amendment. Until 2.0.0 C4 legal_tender_end read 2014-03-28, the amendment's date: that is the day ISO removed the code, with immediate effect, and not a legal-tender day. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"USS\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "ANG",
@@ -7863,7 +7864,7 @@
         "iso_name": "Gold-Franc",
         "minor_units": 0,
         "minor_units_source": null,
-        "symbol": "XFO",
+        "symbol": null,
         "entity": "Bank for International Settlements",
         "legal_tender_applicable": true,
         "succession": null,
@@ -7877,7 +7878,7 @@
         "replaced_by": "EUR",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "ISO List Three (SIX, published 2026-01-01) lists XFO once: entity \"ZZ01_Gold-Franc\", name \"Gold-Franc\", no numeric code, WthdrwlDt 2006-10. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Numeric 955 is not in List Three; unsourced; candidate question to the ISO 4217 Maintenance Agency."
+        "note": "ISO List Three (SIX, published 2026-01-01) lists XFO once: entity \"ZZ01_Gold-Franc\", name \"Gold-Franc\", no numeric code, WthdrwlDt 2006-10. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"XFO\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Numeric 955 is not in List Three; unsourced; candidate question to the ISO 4217 Maintenance Agency."
       },
       {
         "code": "XFU",
@@ -7915,7 +7916,7 @@
         "iso_name": "RINET Funds Code",
         "minor_units": 0,
         "minor_units_source": null,
-        "symbol": "XRE",
+        "symbol": null,
         "entity": "RINET",
         "legal_tender_applicable": false,
         "succession": null,
@@ -7929,7 +7930,7 @@
         "replaced_by": "EUR",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Reinsurance and insurance network settlement currency. Withdrawn from ISO 4217. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Not legal tender (2.0.0 C4): ISO List Three (SIX, published 2026-01-01) flags it a fund, <CcyNm IsFund=\"WAHR\">RINET Funds Code</CcyNm> (\"WAHR\", German for true), under the entity \"ZZ02_RINET Funds Code\": a funds code, never notes or coins; legal_tender_end_source is List Three. Numeric 957 is not in List Three; unsourced; candidate question to the ISO 4217 Maintenance Agency."
+        "note": "Reinsurance and insurance network settlement currency. Withdrawn from ISO 4217. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Not legal tender (2.0.0 C4): ISO List Three (SIX, published 2026-01-01) flags it a fund, <CcyNm IsFund=\"WAHR\">RINET Funds Code</CcyNm> (\"WAHR\", German for true), under the entity \"ZZ02_RINET Funds Code\": a funds code, never notes or coins; legal_tender_end_source is List Three. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"XRE\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Numeric 957 is not in List Three; unsourced; candidate question to the ISO 4217 Maintenance Agency."
       },
       {
         "code": "AYM",
@@ -8032,7 +8033,7 @@
     "name": "Macedonian Denar (old)",
     "minor_units": 0,
     "minor_units_source": null,
-    "symbol": "MKN",
+    "symbol": null,
     "entity": "North Macedonia",
     "synthetic": false,
     "iso_equivalent": null,
@@ -8045,7 +8046,7 @@
     "replaced_by": "MKD",
     "conversion_rate": 100.0,
     "conversion_rate_source": null,
-    "note": "Replaced at 100:1 by the Macedonian Denar (MKD) on 1993-05-05."
+    "note": "Replaced at 100:1 by the Macedonian Denar (MKD) on 1993-05-05. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"MKN\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
   },
   {
     "code": "YUR",
