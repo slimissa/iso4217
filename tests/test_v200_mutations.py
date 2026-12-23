@@ -46,6 +46,9 @@ m08 the docs; m04 (ECV, P6) changed nothing, so it has no mutant. C9 items ("two
 story"): n01 MGF's succession null, Loi n° 2003-004 unread (P1), n02 PES and PEH one story (P2), n03 MXP and MXN_OLD one
 story, minor unit and symbol null (P3), n04 no name calls a code an alternative (P4), n05 batch C9's null days, n07 its
 notes (one passage per pair), n08 the docs; n06 (batch C9's successors and rates) changed nothing, so it has no mutant.
+C10 items ("a code is not a symbol"): o01 GNS and GNE from the BCRG's book (P1), o02 MXP's and MXN_OLD's "$" (P2), o03
+the symbol sweep (P3), o04 the withdrawn_format fixture (P3), o05 batch C10's days, o06 its rates and replacements, o07
+its notes, o08 the docs.
 
 Kinds: "pytest" (a test file, optionally -k), "shell" (a command run from the copy's root), "go" (go test -run in
 wrappers/go) and "cargo" (cargo test --lib with a name filter in wrappers/rust). The machinery is the v1.9.6
@@ -1561,6 +1564,74 @@ MUTANTS += [
       C9_T, "TestTheDocsRecordC9"),
 ]
 
+# Session C10 (o01 to o08)
+C10_T = "tests/test_c10_sources.py"
+MUTANTS += [
+    # o01: P1, GNS and GNE.
+    M("O01-gne-rate-not-one", "o01", "GNE's rate is not the book's 1:1",
+      [(REG, '"conversion_rate": 1.0,\n        "conversion_rate_source": "https://www.bcrg-guinee.org/wp-content/uploads/2023/02/DIgital_Revue-Monnaie_BCRG_23-04-2022-4-2.pdf",\n        "note": "ISO List Three (SIX, published 2026-01-01) names it \\"Syli\\", entity GUINEA, numeric 324, withdrawn 1989-12',
+        '"conversion_rate": 1000.0,\n        "conversion_rate_source": "https://www.bcrg-guinee.org/wp-content/uploads/2023/02/DIgital_Revue-Monnaie_BCRG_23-04-2022-4-2.pdf",\n        "note": "ISO List Three (SIX, published 2026-01-01) names it \\"Syli\\", entity GUINEA, numeric 324, withdrawn 1989-12')],
+      C10_T, "TestGuinea"),
+    M("O02-gns-minor-unit-back-to-zero", "o01", "GNS's unsourced minor unit 0 is back",
+      [(REG, '"name": "Syli",\n        "iso_name": "Syli",\n        "minor_units": 2,', '"name": "Syli",\n        "iso_name": "Syli",\n        "minor_units": 0,')],
+      C10_T, "TestGuinea"),
+    M("O03-gne-no-ratio-stated-again", "o01", "GNE's note states again that no ratio was read",
+      [(REG, 'withdrawn 1989-12; GNS has the same name and numeric (withdrawn 1986-02). Legal tender',
+        'withdrawn 1989-12; GNS has the same name and numeric (withdrawn 1986-02). no ratio was read in a quotable form. Legal tender')],
+      C10_T, "TestGuinea"),
+    # o02: P2, the Mexican sign.
+    M("O04-mxp-sign-null-again", "o02", "MXP's sign is null again",
+      [(REG, '"iso_name": "Mexican Peso",\n        "minor_units": null,\n        "minor_units_source": null,\n        "symbol": "$",',
+        '"iso_name": "Mexican Peso",\n        "minor_units": null,\n        "minor_units_source": null,\n        "symbol": null,')],
+      C10_T, "TestTheMexicanSign"),
+    M("O05-mxn-old-minor-unit-guessed", "o02", "MXN_OLD gets a minor unit no text states",
+      [(REG, '\n    "minor_units": null,\n    "minor_units_source": null,\n    "symbol": "$",\n    "entity": "Mexico",',
+        '\n    "minor_units": 2,\n    "minor_units_source": null,\n    "symbol": "$",\n    "entity": "Mexico",')],
+      C10_T, "TestTheMexicanSign"),
+    # o03: P3, the sweep.
+    M("O06-sit-symbol-dropped", "o03", "SIT loses the sign its issuer writes",
+      [(REG, '"symbol": "SIT",', '"symbol": null,')], C10_T, "TestTheSymbolSweep"),
+    M("O07-hrd-code-as-symbol-again", "o03", "HRD's code is its symbol again",
+      [(REG, '"symbol": null,\n        "entity": "Croatia",', '"symbol": "HRD",\n        "entity": "Croatia",')],
+      C10_T, "TestTheSymbolSweep"),
+    M("O08-lvr-kept-without-its-text", "o03", "LVR keeps its code without saying why",
+      [(REG, 'the issuer writes the amount with the code, so symbol stays \\"LVR\\".', 'the issuer writes the amount with the code.')],
+      C10_T, "TestTheSymbolSweep"),
+    # o04: P3, format.
+    M("O09-fixture-format-with-a-space", "o04", "the fixture formats GEK with a space",
+      [("tests/cross_language_consistency.json", '{"code": "GEK", "amount": 500, "formatted": "GEK500"}',
+        '{"code": "GEK", "amount": 500, "formatted": "GEK 500"}')],
+      C10_T, "TestFormatPrintsTheCode"),
+    # o05: batch C10's days.
+    M("O10-uak-day-is-the-start", "o05", "UAK's last day is the exchange's first",
+      [(REG, '"legal_tender_end": "1996-09-16",', '"legal_tender_end": "1996-09-02",')], C10_T, "TestLegalTender"),
+    M("O11-lvr-first-day-without", "o05", "LVR's day is the first day without, not the last",
+      [(REG, '"legal_tender_end": "1993-10-17",', '"legal_tender_end": "1993-10-18",')], C10_T, "TestLegalTender"),
+    M("O12-tjr-reading-chosen", "o05", "TJR takes one of two readings as its day",
+      [(REG, '"entity": "Tajikistan",\n        "legal_tender_applicable": true,\n        "succession": null,\n        "legal_tender_end": null,',
+        '"entity": "Tajikistan",\n        "legal_tender_applicable": true,\n        "succession": null,\n        "legal_tender_end": "2000-10-29",')],
+      C10_T, "TestLegalTender"),
+    # o06: batch C10's successors and rates.
+    M("O13-plz-not-a-replacement", "o06", "PLZ is not marked a replacement",
+      [(REG, '"entity": "Poland",\n        "legal_tender_applicable": true,\n        "succession": "replacement",',
+        '"entity": "Poland",\n        "legal_tender_applicable": true,\n        "succession": null,')],
+      C10_T, "TestSuccessors"),
+    M("O14-gek-rate-changed", "o06", "GEK's unsourced rate changes",
+      [(REG, '"replaced_by": "GEL",\n        "conversion_rate": 1000000.0,', '"replaced_by": "GEL",\n        "conversion_rate": 1000.0,')],
+      C10_T, "TestSuccessors"),
+    # o07: batch C10's notes.
+    M("O15-ltt-opening-back", "o07", "LTT's note opens with the unsourced sentence again",
+      [(REG, '"note": "ISO List Three (SIX, published 2026-01-01) names it \\"Talonas\\"',
+        '"note": "Replaced at 100:1 by the Lithuanian Litas (LTL) on 1993-06-25. ISO List Three (SIX, published 2026-01-01) names it \\"Talonas\\"')],
+      C10_T, "TestNotes"),
+    # o08: the docs.
+    M("O16-readme-batch-unsaid", "o08", "the README does not name batch C10",
+      [("README.md", "Batch C10 (the Soviet successor states and Poland:", "Batch C10 (")], C10_T, "TestTheDocsRecordC10"),
+    M("O17-provenance-p3-unsaid", "o08", "PROVENANCE does not state the P3 rule",
+      [("docs/PROVENANCE.md", "since 2.0.0 C10, owner decision P3, a code is not a symbol", "since 2.0.0 C10")],
+      C10_T, "TestTheDocsRecordC10"),
+]
+
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
 A07_ID = "A07-region-export-not-regenerated"
 
@@ -1650,8 +1721,9 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     c7 = {f"l{n:02d}" for n in range(1, 7)}  # patches 01 to 06 of session C7 (07 is this sweep)
     c8 = {f"m{n:02d}" for n in range(1, 9)} - {"m04"}  # patches 01 to 08 of session C8; 04 (ECV, P6) was empty
     c9 = {f"n{n:02d}" for n in range(1, 9)} - {"n06"}  # patches 01 to 08 of session C9; 06 (batch C9's rates) was empty
-    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9, (
-        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6, C7, C8 and C9 item that changed something needs a mutant")
+    c10 = {f"o{n:02d}" for n in range(1, 9)}  # patches 01 to 08 of session C10
+    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9 | c10, (
+        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6, C7, C8, C9 and C10 item that changed something needs a mutant")
 
 
 def test_every_target_file_exists():
