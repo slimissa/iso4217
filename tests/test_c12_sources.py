@@ -72,7 +72,8 @@ class TestLegalTender:
 SOURCED = {"ILP": ("ILR", 10.0, BOI_SYS, '"From February 24, 1980: One Sheqel (IS) = 10 Israeli pounds"'),
            "ILR": ("ILS", 1000.0, BOI_NIS, '"equal to 1,000 old sheqalim"'),
            "ISJ": ("ISK", 100.0, IS35, '"Frá og með 1. janúar 1981 hundraðfaldast verðgildi krónunnar. Jafngildir þá '
-                                       'ein ný króna eitt hundrað gömlum krónum"')}
+                                       'ein ný króna eitt hundrað gömlum krónum, og á sama hátt jafngildir einn eyrir '
+                                       'nýrrar krónu einni gamalli krónu."')}  # 2.0.0 R1 (P2): the full sentence
 UNSOURCED = {"LAJ": ("LAK", 100.0), "YDD": ("YER", 26.0)}
 NO_RATE = {"BUK": "MMK", "VNC": "VND", "MVQ": "MVR", "TPE": "USD", "MCF": "EUR"}
 
