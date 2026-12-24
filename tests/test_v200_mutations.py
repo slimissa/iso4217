@@ -980,8 +980,8 @@ MUTANTS += [
       [(REG, '"legal_tender_end": "2013-06-30",', '"legal_tender_end": "2013-07-01",')],
       C3_T, "each_day_its_source"),
     M("H21-rol-guessed", "h07", "ROL gets a day and a source from a search snippet, with no document read",
-      [(REG, '"iso_name": "Old Leu",\n        "minor_units": 2,\n        "minor_units_source": null,\n        "symbol": "ROL",\n        "entity": "Romania",\n        "legal_tender_applicable": true,\n        "succession": null,\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,',
-        '"iso_name": "Old Leu",\n        "minor_units": 2,\n        "minor_units_source": null,\n        "symbol": "ROL",\n        "entity": "Romania",\n        "legal_tender_applicable": true,\n        "succession": null,\n        "legal_tender_end": "2006-12-31",\n        "legal_tender_end_source": "https://bnro.ro/apage.aspx?pid=2785",')],
+      [(REG, '"iso_name": "Old Leu",\n        "minor_units": 2,\n        "minor_units_source": null,\n        "symbol": null,\n        "entity": "Romania",\n        "legal_tender_applicable": true,\n        "succession": null,\n        "legal_tender_end": null,\n        "legal_tender_end_source": null,',
+        '"iso_name": "Old Leu",\n        "minor_units": 2,\n        "minor_units_source": null,\n        "symbol": null,\n        "entity": "Romania",\n        "legal_tender_applicable": true,\n        "succession": null,\n        "legal_tender_end": "2006-12-31",\n        "legal_tender_end_source": "https://bnro.ro/apage.aspx?pid=2785",')],
       C3_T, "six_without_a_document"),
     # h08: batch 3's ratios.
     M("H22-mzm-ratio-off", "h08", "MZM's ratio is ten times Lei 7/2005's",
@@ -1594,8 +1594,9 @@ MUTANTS += [
     M("O07-hrd-code-as-symbol-again", "o03", "HRD's code is its symbol again",
       [(REG, '"symbol": null,\n        "entity": "Croatia",', '"symbol": "HRD",\n        "entity": "Croatia",')],
       C10_T, "TestTheSymbolSweep"),
-    M("O08-lvr-kept-without-its-text", "o03", "LVR keeps its code without saying why",
-      [(REG, 'the issuer writes the amount with the code, so symbol stays \\"LVR\\".', 'the issuer writes the amount with the code.')],
+    # O08 re-anchored in 2.0.0 C11: since C11 (P1) LVR's symbol is null, so the mutant puts its code back.
+    M("O08-lvr-kept-without-its-text", "o03", "LVR's code is its symbol again",
+      [(REG, '"symbol": null,\n        "entity": "Latvia",', '"symbol": "LVR",\n        "entity": "Latvia",')],
       C10_T, "TestTheSymbolSweep"),
     # o04: P3, format.
     M("O09-fixture-format-with-a-space", "o04", "the fixture formats GEK with a space",

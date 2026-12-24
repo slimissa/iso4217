@@ -163,7 +163,8 @@ class TestAWithdrawnCodeWithoutASymbol:
     WITHDRAWN = {r["code"]: r for r in json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))["currencies"]["withdrawn"]}
 
     def test_the_fixture_is_the_registrys(self):
-        assert [v["code"] for v in self.WF["format"]] == ["PLZ", "GEK"]
+        # 2.0.0 C11 (P1): LVR and ROL joined PLZ and GEK.
+        assert [v["code"] for v in self.WF["format"]] == ["PLZ", "GEK", "LVR", "ROL"]
         for v in self.WF["format"]:
             r = self.WITHDRAWN[v["code"]]
             assert r["symbol"] is None and r["minor_units"] is not None

@@ -2060,10 +2060,12 @@
     "vector_count": 60
   },
   "withdrawn_format": {
-    "description": "Withdrawn codes without a symbol (2.0.0 C10, owner decision P3): README says `symbol` is null where no source states one, and `format` then prints the code in its place. Each record is found by withdrawn(), its symbol is null (None/null/nil/None), and format(amount) gives `formatted`: the code, no space, then the amount with the record's minor unit (PLZ 2, comma groups; GEK 0, ungrouped). Read by the Python (tests/test_wrapper_adr0018_fields.py), JavaScript (test.js), Go (withdrawn_format_test.go) and Rust (`withdrawn_format_fixture` in src/lib.rs) suites.",
+    "description": "Withdrawn codes without a symbol (2.0.0 C10, owner decision P3): README says `symbol` is null where no source states one, and `format` then prints the code in its place. Each record is found by withdrawn(), its symbol is null (None/null/nil/None), and format(amount) gives `formatted`: the code, no space, then the amount with the record's minor unit (PLZ 2, comma groups; GEK 0, ungrouped). LVR and ROL joined in 2.0.0 C11 (P1: the code their issuers write is a code, not a sign; both 2, comma groups). Read by the Python (tests/test_wrapper_adr0018_fields.py), JavaScript (test.js), Go (withdrawn_format_test.go) and Rust (`withdrawn_format_fixture` in src/lib.rs) suites.",
     "format": [
       {"code": "PLZ", "amount": 1000.5, "formatted": "PLZ1,000.50"},
-      {"code": "GEK", "amount": 500, "formatted": "GEK500"}
+      {"code": "GEK", "amount": 500, "formatted": "GEK500"},
+      {"code": "LVR", "amount": 1000.5, "formatted": "LVR1,000.50"},
+      {"code": "ROL", "amount": 10000, "formatted": "ROL10,000.00"}
     ]
   }
 }

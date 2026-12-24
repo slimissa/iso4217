@@ -4,7 +4,8 @@ of the C10 patch set lists the documents and URLs).
 
   01  P1: GNS and GNE, from the BCRG's "Histoire de la monnaie Guinéenne": replacements at 1, minor unit 2, no day.
   02  P2: MXP and MXN_OLD keep the sign "$" (the Decreto of 22 June 1992: "continuará representándose"); minor unit null.
-  03  P3: of 32 withdrawn and historical records whose symbol was their own code, 29 are null; SIT, ROL, LVR keep it.
+  03  P3: of 32 withdrawn and historical records whose symbol was their own code, 29 are null; SIT, ROL, LVR kept it
+      (2.0.0 C11, P1: ROL and LVR are null too, the code their issuers write being a code, not a sign; SIT keeps it).
   04  P3: `format` prints the code where a withdrawn symbol is null (the `withdrawn_format` fixture group).
   05  Batch C10: four days (UAK, LTT, LVR, PLZ); GEK, TJR, BYB, SUR null, each note saying why.
   06  Batch C10: four rates sourced and four replacements; GEK, TJR, BYB keep theirs unsourced, SUR null.
@@ -104,9 +105,11 @@ class TestTheMexicanSign:
 
 SWEEP = ["BAD", "CHC", "CSD", "GEK", "GWE", "HRD", "ILP", "LTT", "LUC", "LUL", "LVR", "MKN", "MLF", "MZE", "PLZ", "ROL",
          "RUR", "SDD", "SDP", "SIT", "SRG", "SUR", "TJR", "UAK", "UGS", "UGW", "USS", "UYN", "UYP", "XFO", "XRE", "ZAL"]
-KEPT = {"SIT": '"30 September 1992: SIT 1000 (issue from 15 January 1992), SIT 500 , SIT 100"',
-        "ROL": '"Symbol: RON (prev: ROL, 1 RON = 10,000 ROL)"',
-        "LVR": '"were calculated in lats starting June 28, 1993, according to the rate 1 LVL = 200 LVR"'}
+KEPT = {"SIT": '"30 September 1992: SIT 1000 (issue from 15 January 1992), SIT 500 , SIT 100"'}
+# 2.0.0 C11 (P1): C10 kept ROL and LVR on these quotes; the codes in them are ISO codes, not signs, so both are null.
+# The quote stays in the note, with the C11 reason (tests/test_c11_sources.py checks the C11 passage).
+KEPT_UNTIL_C11 = {"ROL": '"Symbol: RON (prev: ROL, 1 RON = 10,000 ROL)"',
+                  "LVR": '"were calculated in lats starting June 28, 1993, according to the rate 1 LVL = 200 LVR"'}
 OUT_OF_SCOPE_ACTIVE = {"CHF", "BOV", "CHE", "CHW", "CLF", "COU", "MXV", "USN", "UYI", "UYW", "VED"}
 
 
@@ -114,7 +117,7 @@ class TestTheSymbolSweep:
     def test_no_other_withdrawn_symbol_is_its_code(self):
         assert sorted(c for c, r in ALL.items() if r["symbol"] == c) == sorted(KEPT)
 
-    @pytest.mark.parametrize("code", sorted(set(SWEEP) - set(KEPT)))
+    @pytest.mark.parametrize("code", sorted(set(SWEEP) - set(KEPT) - set(KEPT_UNTIL_C11)))
     def test_null_with_the_reason(self, code):
         r = ALL[code]
         assert r["symbol"] is None
@@ -127,6 +130,13 @@ class TestTheSymbolSweep:
         assert r["symbol"] == code and KEPT[code] in r["note"]
         assert f'so symbol stays "{code}"' in r["note"]
 
+    @pytest.mark.parametrize("code", sorted(KEPT_UNTIL_C11))
+    def test_kept_until_c11_then_null_with_the_quote(self, code):
+        r = ALL[code]
+        assert r["symbol"] is None and KEPT_UNTIL_C11[code] in r["note"]
+        assert f'Symbol (2.0.0 C11, P1): until 2.0.0 C11 symbol was "{code}", the code itself, kept in 2.0.0 C10 on' in r["note"]
+        assert f'so symbol stays "{code}"' not in r["note"]
+
     def test_active_codes_are_out_of_scope(self):
         assert {c for c, r in ACTIVE.items() if r.get("symbol") == c} == OUT_OF_SCOPE_ACTIVE
 
@@ -136,8 +146,10 @@ class TestTheSymbolSweep:
 class TestFormatPrintsTheCode:
     def test_the_fixture_group(self):
         g = FIXTURE["withdrawn_format"]
-        assert g["format"] == [{"code": "PLZ", "amount": 1000.5, "formatted": "PLZ1,000.50"},
-                               {"code": "GEK", "amount": 500, "formatted": "GEK500"}]
+        # 2.0.0 C11 (P1) adds LVR and ROL after C10's two; C10's two are unchanged.
+        assert g["format"][:2] == [{"code": "PLZ", "amount": 1000.5, "formatted": "PLZ1,000.50"},
+                                   {"code": "GEK", "amount": 500, "formatted": "GEK500"}]
+        assert [v["code"] for v in g["format"]] == ["PLZ", "GEK", "LVR", "ROL"]
         assert all(WITHDRAWN[v["code"]]["symbol"] is None for v in g["format"])
 
 

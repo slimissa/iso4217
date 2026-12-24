@@ -5247,7 +5247,7 @@
         "iso_name": "Old Leu",
         "minor_units": 2,
         "minor_units_source": null,
-        "symbol": "ROL",
+        "symbol": null,
         "entity": "Romania",
         "legal_tender_applicable": true,
         "succession": null,
@@ -5261,7 +5261,7 @@
         "replaced_by": "RON",
         "conversion_rate": 10000,
         "conversion_rate_source": null,
-        "note": "Symbol (2.0.0 C10, owner decision P3): the Banca Naţională a României, \"Coins and banknotes in circulation\": \"Symbol: RON (prev: ROL, 1 RON = 10,000 ROL)\"; the issuer calls ROL the leu's previous symbol and writes amounts with it, so symbol stays \"ROL\"."
+        "note": "Symbol (2.0.0 C11, P1): until 2.0.0 C11 symbol was \"ROL\", the code itself, kept in 2.0.0 C10 on the Banca Naţională a României, \"Coins and banknotes in circulation\": \"Symbol: RON (prev: ROL, 1 RON = 10,000 ROL)\". There the issuer writes ISO codes under the label \"Symbol\", not signs (the registry gives the leu the sign \"lei\", not \"RON\"); an ISO code written by an issuer is a code, not a sign, so symbol is null (README: null where no source states one) and format prints the code in its place."
       },
       {
         "code": "TRL",
@@ -6883,7 +6883,7 @@
         "iso_name": "Latvian Ruble",
         "minor_units": 2,
         "minor_units_source": null,
-        "symbol": "LVR",
+        "symbol": null,
         "entity": "Latvia",
         "legal_tender_applicable": true,
         "succession": "replacement",
@@ -6897,7 +6897,7 @@
         "replaced_by": "LVL",
         "conversion_rate": 200.0,
         "conversion_rate_source": "https://www.bank.lv/en/component/content/article/550-publications/3143-transition-from-latvian-ruble-to-lats",
-        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Latvian Ruble\", entity LATVIA, numeric 428, withdrawn 1994-12. Legal tender (2.0.0 C10): Latvijas Bankas rīkojums Nr. 11 of 14 September 1993 \"Par Latvijas rubļu pilnīgu izņemšanu no apgrozības\" (Latvijas Vēstnesis Nr. 74, 16 September 1993; likumi.lv, the official legal database): \"Latvijas banka paziņo, ka no 1993.gada 18.oktobra Latvijas rubļi nav\" a means of payment (\"maksāšanas līdzeklis\"); the bank goes on exchanging them for lats without limit after that day. From 18 October 1993 the rublis is no longer a means of payment, so the last day is 17 October 1993; the exchange after it is not legal tender. Conversion rate (2.0.0 C10): Latvijas Banka, \"Transition from Latvian Ruble to Lats\": \"This marked the gradual introduction of lats into circulation, with the conversion of 1 lats for 200 Latvian rubles.\"; a new unit at a quoted ratio, the rubļi exchanged: conversion_rate 200, succession \"replacement\". Symbol (2.0.0 C10, owner decision P3): Latvijas Banka, \"Transition from Latvian Ruble to Lats\": prices, tariffs and account balances \"were calculated in lats starting June 28, 1993, according to the rate 1 LVL = 200 LVR\"; the issuer writes the amount with the code, so symbol stays \"LVR\". Until 2.0.0 C10 this note began \"Replaced at 200:1 by the Latvian Lats (LVL) on 1993-03-05. The Rublis was Latvia's transitional currency after independence.\", a ratio Latvijas Banka now states (above) and a day it does not: 5 March 1993 is not in any text read, and the rublis stayed a means of payment until 17 October 1993."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Latvian Ruble\", entity LATVIA, numeric 428, withdrawn 1994-12. Legal tender (2.0.0 C10): Latvijas Bankas rīkojums Nr. 11 of 14 September 1993 \"Par Latvijas rubļu pilnīgu izņemšanu no apgrozības\" (Latvijas Vēstnesis Nr. 74, 16 September 1993; likumi.lv, the official legal database): \"Latvijas banka paziņo, ka no 1993.gada 18.oktobra Latvijas rubļi nav\" a means of payment (\"maksāšanas līdzeklis\"); the bank goes on exchanging them for lats without limit after that day. From 18 October 1993 the rublis is no longer a means of payment, so the last day is 17 October 1993; the exchange after it is not legal tender. Conversion rate (2.0.0 C10): Latvijas Banka, \"Transition from Latvian Ruble to Lats\": \"This marked the gradual introduction of lats into circulation, with the conversion of 1 lats for 200 Latvian rubles.\"; a new unit at a quoted ratio, the rubļi exchanged: conversion_rate 200, succession \"replacement\". Symbol (2.0.0 C11, P1): until 2.0.0 C11 symbol was \"LVR\", the code itself, kept in 2.0.0 C10 on Latvijas Banka, \"Transition from Latvian Ruble to Lats\": prices, tariffs and account balances \"were calculated in lats starting June 28, 1993, according to the rate 1 LVL = 200 LVR\". In \"1 LVL = 200 LVR\" the issuer writes the ISO codes of both currencies, not their signs (the registry gives the lats the sign \"Ls\", not \"LVL\"); an ISO code written by an issuer is a code, not a sign, so symbol is null (README: null where no source states one) and format prints the code in its place. Until 2.0.0 C10 this note began \"Replaced at 200:1 by the Latvian Lats (LVL) on 1993-03-05. The Rublis was Latvia's transitional currency after independence.\", a ratio Latvijas Banka now states (above) and a day it does not: 5 March 1993 is not in any text read, and the rublis stayed a means of payment until 17 October 1993."
       },
       {
         "code": "MGF",
