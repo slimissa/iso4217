@@ -213,7 +213,7 @@ class TestSuccessionTheField:
         replacement = {c for c, r in ALL.items() if r["succession"] == "replacement"}
         assert replacement == {c for c, r in ALL.items() if r["conversion_rate_source"] is not None
                                and r["succession"] != "renaming" and c != "MGF"}
-        assert len(replacement) == 52  # 2.0.0 C11: + HRD, MKN (batch C11). 2.0.0 C10: + GNS, GNE (P1), UAK, LTT, LVR, PLZ (batch C10); 2.0.0 C7: + BRB, BRC, BRE, BRR, ARP, ARA, PEI, ARL, ARM; C8: + UYN, UYP, BOP, MXP, MXN_OLD
+        assert len(replacement) == 55  # 2.0.0 C12: + ILP, ILR, ISJ (batch C12). 2.0.0 C11: + HRD, MKN (batch C11). 2.0.0 C10: + GNS, GNE (P1), UAK, LTT, LVR, PLZ (batch C10); 2.0.0 C7: + BRB, BRC, BRE, BRR, ARP, ARA, PEI, ARL, ARM; C8: + UYN, UYP, BOP, MXP, MXN_OLD
 
     def test_the_schema_refuses_a_value_outside_the_three(self):
         import jsonschema
@@ -391,7 +391,7 @@ class TestTheRenamings:
         kinds = [r["succession"] for r in ALL.values()]
         # 2.0.0 C7: BRN renamed; nine replacements (tests/test_c7_sources.py).
         # 2.0.0 C8: five more replacements (tests/test_c8_sources.py).
-        assert (kinds.count("renaming"), kinds.count("replacement"), kinds.count(None)) == (3, 52, 80)  # 2.0.0 C10: GNS, GNE, UAK, LTT, LVR, PLZ replacements; C11: HRD, MKN
+        assert (kinds.count("renaming"), kinds.count("replacement"), kinds.count(None)) == (4, 55, 76)  # 2.0.0 C10: GNS, GNE, UAK, LTT, LVR, PLZ replacements; C11: HRD, MKN; C12: ILP, ILR, ISJ, MTP renamed
 
 
 # --- 06: C5's leftovers ---------------------------------------------------------------------------------------------------
@@ -476,10 +476,10 @@ class TestTheReadmeRecordsC6:
 
     def test_the_succession_counts_are_the_registrys(self):
         w = [r["succession"] for r in WITHDRAWN.values()]
-        assert (w.count("renaming"), w.count("replacement"), w.count(None)) == (3, 48, 78)  # 2.0.0 C7, C8, C10 (GNS, GNE, UAK, LTT, LVR, PLZ), C11 (HRD)
+        assert (w.count("renaming"), w.count("replacement"), w.count(None)) == (4, 51, 74)  # 2.0.0 C7, C8, C10 (GNS, GNE, UAK, LTT, LVR, PLZ), C11 (HRD), C12 (ILP, ILR, ISJ; MTP renamed)
         assert {c for c, r in HISTORICAL.items() if r["succession"] is not None} == {"ARL", "ARM", "MXN_OLD", "MKN"}  # C7, C8, C11
         assert all(HISTORICAL[c]["succession"] == "replacement" for c in ("ARL", "ARM", "MXN_OLD", "MKN"))
-        assert ('`succession` ("renaming" on 3 and "replacement" on 48 of the 129, null on the other 78; "replacement" '  # C11
+        assert ('`succession` ("renaming" on 4 and "replacement" on 51 of the 129, null on the other 74; "replacement" '  # C12
                 'on 4 of the 6 `historical_non_iso` records, null on the other 2)') in self.README
 
     def test_the_replaced_by_claim_is_true(self):
@@ -491,4 +491,4 @@ class TestTheReadmeRecordsC6:
     def test_the_null_and_unsourced_count_is_the_registrys(self):
         recs = list(WITHDRAWN.values()) + list(HISTORICAL.values())
         n = sum(1 for r in recs if r["legal_tender_end"] is None and r["legal_tender_end_source"] is None)
-        assert n == 92 and f"records; {n} of the 135 are null and unsourced" in self.README  # C10: - UAK, LTT, LVR, PLZ;  # 2.0.0 C7: BRN renamed
+        assert n == 91 and f"records; {n} of the 135 are null and unsourced" in self.README  # 2.0.0 C12: MTP renamed;  # C10: - UAK, LTT, LVR, PLZ;  # 2.0.0 C7: BRN renamed

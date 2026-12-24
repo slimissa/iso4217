@@ -138,7 +138,10 @@ def test_every_other_record_was_cash():
 RENAMED = {"GHP": SIX_AMENDMENTS + "dl_currency_iso_amendment_139.pdf",
            "ZWN": SIX_AMENDMENTS + "dl_currency_iso_amendment_133.pdf",
            # 2.0.0 C7: Lei 8.024 and the Banco Central do Brasil's Resolução 1.689 (the notes carried on as cruzeiros).
-           "BRN": "https://www.bcb.gov.br/pre/normativos/res/1990/pdf/res_1689_v2_l.pdf"}
+           "BRN": "https://www.bcb.gov.br/pre/normativos/res/1990/pdf/res_1689_v2_l.pdf",
+           # 2.0.0 C12: Malta's Act No. XIII of 1983, a change in the English name of the currency only.
+           "MTP": ("https://parlament.mt/api/v1/media/2337691d-1f33-4c10-b70c-c2e714c19906/"
+                   "act-13-of-1983-central-bank-of-malta-amendment-act.pdf")}
 
 
 @pytest.mark.parametrize("code", sorted(RENAMED))

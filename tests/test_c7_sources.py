@@ -256,12 +256,13 @@ class TestTheDocsRecordC7:
     def test_the_readme(self):
         assert "Batch C7 (Brazil, Argentina and Peru: BRB, BRC, BRN, BRE, BRR, ARP, ARA, ARY, PES, PEH, PEI, and in " \
                "`historical_non_iso` ARL and ARM) found no last day" in self.README
-        assert "(since 2.0.0 C6, GHP and ZWN are renamings, and since 2.0.0 C7 BRN: no day," in self.README
+        assert "(since 2.0.0 C6, GHP and ZWN are renamings, and since 2.0.0 C7 BRN and since 2.0.0 C12 MTP: no day," in self.README
         assert "Decreto-Ley 37/2021 cites Artículo 3.2 of Decreto-Ley 17" in self.README
 
     def test_the_provenance_rate_sources(self):
         sourced = [r for r in ALL.values() if r["conversion_rate_source"] is not None]
         # 2.0.0 C8: + UYN, UYP, BOP, MXP, MXN_OLD (tests/test_c8_sources.py).
         # 2.0.0 C10: + GNS, GNE, UAK, LTT, LVR, PLZ; C11: + HRD, MKN (tests/test_c11_sources.py).
-        assert len(sourced) == 56 and "Sourced on 56 records since 2.0.0 C3:" in self.PROVENANCE
+        # 2.0.0 C12: + ILP, ILR, ISJ, MTP (tests/test_c12_sources.py).
+        assert len(sourced) == 60 and "Sourced on 60 records since 2.0.0 C3:" in self.PROVENANCE
         assert "and since 2.0.0 C7 BRB (Decreto-Lei 2.284)" in self.PROVENANCE

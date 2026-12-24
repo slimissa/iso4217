@@ -998,7 +998,7 @@ MUTANTS += [
       C3_T, "ratio_equals"),
     # h09: the docs.
     M("H24-readme-rate-count-stale", "h09", "the README still counts 103 records with a rate (before C5)",
-      [("README.md", "set on 56 of the 100 records with a rate", "set on 43 of the 102 records with a rate")],
+      [("README.md", "set on 60 of the 102 records with a rate", "set on 43 of the 102 records with a rate")],
       C3_T, "docs_state or rate_source_counts"),
     M("H25-contributing-field-unnamed", "h09", "CONTRIBUTING no longer names conversion_rate_source",
       [("CONTRIBUTING.md", "`conversion_rate_source` (since 2.0.0 C3)", "the rate's source")],
@@ -1202,7 +1202,7 @@ MUTANTS += [
       C5_T, "rur_rate"),
     # j07: the docs.
     M("J15-readme-rate-count-stale", "j07", "the README still says 28 of 97 rates are sourced",
-      [("README.md", "set on 56 of the 100 records with a rate", "set on 43 of the 100 records with a rate")],
+      [("README.md", "set on 60 of the 102 records with a rate", "set on 43 of the 100 records with a rate")],
       C5_T, "counts_are"),
     M("J16-readme-batch-unrecorded", "j07", "the README does not say what batch C5 sourced",
       [("README.md", ") sourced RUR's day and rate (the Bank of Russia's Annual Report 1998)", ") sourced nothing")],
@@ -1329,7 +1329,7 @@ MUTANTS += [
       C6_T, "mgf_rate_from_its_law"),
     # k09: the docs.
     M("K32-readme-succession-count-stale", "k09", "the README counts no renaming",
-      [("README.md", '"renaming" on 3 and "replacement" on 48 of the 129', '"renaming" on 0 and "replacement" on 48 of the 129')],
+      [("README.md", '"renaming" on 4 and "replacement" on 51 of the 129', '"renaming" on 0 and "replacement" on 51 of the 129')],
       C6_T, "succession_counts"),
     M("K33-readme-replaced-by-claim-stale", "k09", "the README says again replaced_by is null only for AYM",
       [("README.md", "(null for AYM, which List Three gives none, and since 2.0.0 C5 for BEC, BEL, LUC, LUL, ESA and ESB, "
@@ -1337,7 +1337,7 @@ MUTANTS += [
        "(null only for AYM, which List Three gives none)")],
       C6_T, "replaced_by_claim"),
     M("K34-readme-renamings-unsourced", "k09", "the README counts the two renamings as null and unsourced again",
-      [("README.md", "records; 92 of the 135 are null and unsourced", "records; 98 of the 135 are null and unsourced")],
+      [("README.md", "records; 91 of the 135 are null and unsourced", "records; 98 of the 135 are null and unsourced")],
       C6_T, "null_and_unsourced_count"),
 ]
 
@@ -1413,7 +1413,7 @@ MUTANTS += [
       [("README.md", "Batch C7 (Brazil, Argentina and Peru: BRB, BRC, BRN, BRE, BRR,", "Batch C7 (Brazil: BRB, BRC, BRN, BRE, BRR,")],
       C7_T, "TestTheDocsRecordC7"),
     M("L18-provenance-rate-count-stale", "l06", "PROVENANCE still says 33 rate sources",
-      [("docs/PROVENANCE.md", "Sourced on 56 records since 2.0.0 C3:", "Sourced on 43 records since 2.0.0 C3:")],
+      [("docs/PROVENANCE.md", "Sourced on 60 records since 2.0.0 C3:", "Sourced on 43 records since 2.0.0 C3:")],
       C7_T, "TestTheDocsRecordC7"),
 ]
 

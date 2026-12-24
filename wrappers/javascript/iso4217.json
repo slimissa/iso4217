@@ -6961,18 +6961,18 @@
         "symbol": "£M",
         "entity": "Malta",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "renaming",
         "legal_tender_end": null,
-        "legal_tender_end_source": null,
+        "legal_tender_end_source": "https://parlament.mt/api/v1/media/2337691d-1f33-4c10-b70c-c2e714c19906/act-13-of-1983-central-bank-of-malta-amendment-act.pdf",
         "recheck_date": "2027-06-30",
         "iso_withdrawn": {"text": "1983-06", "from": "1983-06", "to": "1983-06", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "MALTA", "numeric": "470", "text": "1983-06"}
         ],
         "replaced_by": "MTL",
-        "conversion_rate": null,
-        "conversion_rate_source": null,
-        "note": "Replaced at 1:1 by the Maltese Lira (MTL) on 1972-05-31. MTL was later replaced by EUR in 2008. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 C12): a renaming has no last day (Renamed, below); the Central Bank of Malta (Amendment) Act, 1971 (Act No. XX of 1971), which decimalised the pound, keeps old notes and coins legal tender \"until they are called in\", a decimalisation within one unit, not an end of MTP."
+        "conversion_rate": 1.0,
+        "conversion_rate_source": "https://parlament.mt/api/v1/media/2337691d-1f33-4c10-b70c-c2e714c19906/act-13-of-1983-central-bank-of-malta-amendment-act.pdf",
+        "note": "Replaced at 1:1 by the Maltese Lira (MTL) on 1972-05-31. MTL was later replaced by EUR in 2008. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 C12): a renaming has no last day (Renamed, below); the Central Bank of Malta (Amendment) Act, 1971 (Act No. XX of 1971), which decimalised the pound, keeps old notes and coins legal tender \"until they are called in\", a decimalisation within one unit, not an end of MTP. Renamed (2.0.0 C12): the Central Bank of Malta (Amendment) Act, 1983 (Act No. XIII of 1983, published 15 July 1983; Parliament of Malta), section 4: \"The unit of currency in Malta shall be the Maltese lira\"; section 5(2): the change \"shall have effect only as a change in the English name of the said currency\" (fragments returned by a reading tool from a text layer of the scanned Act). The same unit under a new name: the Act of 1971 had kept the Malta pound as the unit when it decimalised it (\"The unit of currency will remain the Malta pound\", Bill No. 9, Objects and Reasons). So succession is renaming, replaced_by MTL, conversion_rate 1 (conversion_rate_source and legal_tender_end_source: Act No. XIII of 1983) and legal_tender_end null."
       },
       {
         "code": "MVQ",
@@ -7639,7 +7639,7 @@
         "symbol": null,
         "entity": "Israel",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
@@ -7649,8 +7649,8 @@
         ],
         "replaced_by": "ILR",
         "conversion_rate": 10.0,
-        "conversion_rate_source": null,
-        "note": "Revalued at 10:1 into the Israeli Shekel (ILR) on 1980-02-24. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"ILP\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Legal tender (2.0.0 C12): the Bank of Israel, \"Sheqel Series\": \"On February 22, 1980 the sheqel was declared legal tender, and the first notes went into circulation on February 24, 1980.\" That is the sheqel's first day; no text of the Bank of Israel or of Reshumot read states the pound's last day, so legal_tender_end is null."
+        "conversion_rate_source": "https://boi.org.il/en/economic-roles/coins/currency-system/",
+        "note": "Revalued at 10:1 into the Israeli Shekel (ILR) on 1980-02-24. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"ILP\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Legal tender (2.0.0 C12): the Bank of Israel, \"Sheqel Series\": \"On February 22, 1980 the sheqel was declared legal tender, and the first notes went into circulation on February 24, 1980.\" That is the sheqel's first day; no text of the Bank of Israel or of Reshumot read states the pound's last day, so legal_tender_end is null. Conversion rate (2.0.0 C12): the Bank of Israel, \"The Israeli currency system\": \"From February 24, 1980: One Sheqel (IS) = 10 Israeli pounds\"; a new unit at a quoted ratio: conversion_rate 10, succession \"replacement\"."
       },
       {
         "code": "ILR",
@@ -7664,7 +7664,7 @@
         "symbol": "IS",
         "entity": "Israel",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
@@ -7674,8 +7674,8 @@
         ],
         "replaced_by": "ILS",
         "conversion_rate": 1000.0,
-        "conversion_rate_source": null,
-        "note": "Revalued at 1000:1 into the Israeli New Shekel (ILS) on 1986-01-01. ILS remains Israel's current currency. Legal tender (2.0.0 C12): the Bank of Israel, \"First Series of the New Sheqel\": \"On September 4, 1985 the new sheqel, equal to 1,000 old sheqalim, became the currency of Israel.\" That is the new sheqel's first day; no text of the Bank of Israel or of Reshumot read states the old sheqel's last day, so legal_tender_end is null."
+        "conversion_rate_source": "https://boi.org.il/en/economic-roles/notes/first-series-of-the-new-sheqel",
+        "note": "Revalued at 1000:1 into the Israeli New Shekel (ILS) on 1986-01-01. ILS remains Israel's current currency. Legal tender (2.0.0 C12): the Bank of Israel, \"First Series of the New Sheqel\": \"On September 4, 1985 the new sheqel, equal to 1,000 old sheqalim, became the currency of Israel.\" That is the new sheqel's first day; no text of the Bank of Israel or of Reshumot read states the old sheqel's last day, so legal_tender_end is null. Conversion rate (2.0.0 C12): the same page as above: the new sheqel \"equal to 1,000 old sheqalim\"; a new unit at a quoted ratio: conversion_rate 1000, succession \"replacement\"."
       },
       {
         "code": "ISJ",
@@ -7689,7 +7689,7 @@
         "symbol": "kr",
         "entity": "Iceland",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
@@ -7698,9 +7698,9 @@
           {"entity": "ICELAND", "numeric": "352", "text": "1989 to 1990"}
         ],
         "replaced_by": "ISK",
-        "conversion_rate": null,
-        "conversion_rate_source": null,
-        "note": "Replaced at 1:1 by the Icelandic Króna (ISK) on 1981-01-01. ISK remains Iceland's current currency. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 C12): Lög um breytt verðgildi íslensks gjaldmiðils, nr. 35/1979 (Lagasafn, Alþingi's official legal database), 7. gr.: the old notes and coins \"halda gildi sínu og vera lögeyrir í allar greiðslur hér á landi í sex mánuði eftir gildistöku laganna\" (keep their value and are legal tender for six months after the law takes effect, 1 January 1981), and then \"hætta að vera lögmætur gjaldmiðill í lögskiptum manna\" (cease to be lawful currency). Both phrases were read as fragments returned by reading tools (the PDF refuses this sandbox's shell); the day on which they cease, 1 July 1981, was returned only in paraphrase. The 1978 bill (Alþingi, þingskjal 225), 7. gr., reads \"Frá og með 1. júlí 198[0] skulu seðlar þeir og mynt [...] hætta að vera lögmætur gjaldmiðill\", a year earlier. Until the enacted 7. gr. is read in full, legal_tender_end is null; if it reads \"Frá og með 1. júlí 1981\", the last day is 1981-06-30."
+        "conversion_rate": 100.0,
+        "conversion_rate_source": "https://www.althingi.is/lagasafn/pdf/122b/1979035.pdf",
+        "note": "Replaced at 1:1 by the Icelandic Króna (ISK) on 1981-01-01. ISK remains Iceland's current currency. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 C12): Lög um breytt verðgildi íslensks gjaldmiðils, nr. 35/1979 (Lagasafn, Alþingi's official legal database), 7. gr.: the old notes and coins \"halda gildi sínu og vera lögeyrir í allar greiðslur hér á landi í sex mánuði eftir gildistöku laganna\" (keep their value and are legal tender for six months after the law takes effect, 1 January 1981), and then \"hætta að vera lögmætur gjaldmiðill í lögskiptum manna\" (cease to be lawful currency). Both phrases were read as fragments returned by reading tools (the PDF refuses this sandbox's shell); the day on which they cease, 1 July 1981, was returned only in paraphrase. The 1978 bill (Alþingi, þingskjal 225), 7. gr., reads \"Frá og með 1. júlí 198[0] skulu seðlar þeir og mynt [...] hætta að vera lögmætur gjaldmiðill\", a year earlier. Until the enacted 7. gr. is read in full, legal_tender_end is null; if it reads \"Frá og með 1. júlí 1981\", the last day is 1981-06-30. Conversion rate (2.0.0 C12): Lög nr. 35/1979, 2. gr.: \"Frá og með 1. janúar 1981 hundraðfaldast verðgildi krónunnar. Jafngildir þá ein ný króna eitt hundrað gömlum krónum\" (from and including 1 January 1981 the króna's value is multiplied by one hundred; one new króna equals one hundred old ones; read in a search extract of the PDF); 7. gr. counts each old note \"einn hundraðasti hluti af ákvæðisverði\" (one hundredth of its face value) while it stays legal tender: the old notes carried on at the new value (ADR 0018, amendment of 2026-12-22). conversion_rate 100, succession \"replacement\"; the 1:1 this note gave was false."
       },
       {
         "code": "LSM",
