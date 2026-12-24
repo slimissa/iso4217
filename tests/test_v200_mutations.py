@@ -48,7 +48,10 @@ story, minor unit and symbol null (P3), n04 no name calls a code an alternative 
 notes (one passage per pair), n08 the docs; n06 (batch C9's successors and rates) changed nothing, so it has no mutant.
 C10 items ("a code is not a symbol"): o01 GNS and GNE from the BCRG's book (P1), o02 MXP's and MXN_OLD's "$" (P2), o03
 the symbol sweep (P3), o04 the withdrawn_format fixture (P3), o05 batch C10's days, o06 its rates and replacements, o07
-its notes, o08 the docs.
+its notes, o08 the docs. C11 items ("pin to what will still exist"): p01 the rust-toolchain pin on `master` and its
+manual check (O1-O3), p02 the apply.sh template's scratch pass (O4), p03 LVR's and ROL's symbols null (P1), p04 batch
+C11's null days and their readings, p05 its two sourced rates (HRD, MKN) and DDM's two ratios, p06 its notes, p07 the
+docs.
 
 Kinds: "pytest" (a test file, optionally -k), "shell" (a command run from the copy's root), "go" (go test -run in
 wrappers/go) and "cargo" (cargo test --lib with a name filter in wrappers/rust). The machinery is the v1.9.6
@@ -1633,6 +1636,73 @@ MUTANTS += [
       C10_T, "TestTheDocsRecordC10"),
 ]
 
+# Session C11 (p01 to p07)
+C11_T = "tests/test_c11_sources.py"
+SUPPLY_T = "tests/test_ci_supply_chain.py"
+RT_NEW = "d915a31d3cb64096b97269d1c7dd6373c82e7d31"
+RT_OLD = "686976e191b89faba57d3206551f0f330d8cb249"
+MUTANTS += [
+    # p01: O1 to O3, the rust-toolchain pin (the four mutants the C11 brief names, and the manual check).
+    M("P01-rust-toolchain-old-sha-back", "p01", "validate-wrappers pins the commit `stable` no longer keeps",
+      [(WF, f"uses: dtolnay/rust-toolchain@{RT_NEW} # master\n        with:\n          components: rustfmt",
+        f"uses: dtolnay/rust-toolchain@{RT_OLD} # master\n        with:\n          components: rustfmt")],
+      SUPPLY_T, "PinnedCommitsStayOnABranch"),
+    M("P02-rust-toolchain-stable-comment", "p01", "validate-sql-dialects' pin says `# stable` again",
+      [(WF, f"{RT_NEW} # master\n        with:\n          # 2.0.0 C3: see validate-wrappers.",
+        f"{RT_NEW} # stable\n        with:\n          # 2.0.0 C3: see validate-wrappers.")],
+      SUPPLY_T, "PinnedCommitsStayOnABranch"),
+    M("P03-rust-toolchain-input-removed", "p01", "a rust-toolchain step without `toolchain:` (the action's required input)",
+      [(WF, "          # 2.0.0 C3: see validate-wrappers.\n          toolchain: 1.100.1\n",
+        "          # 2.0.0 C3: see validate-wrappers.\n")],
+      SUPPLY_T, "PinnedCommitsStayOnABranch"),
+    M("P04-rust-toolchain-input-stable", "p01", "a rust-toolchain step installs `stable` again",
+      [(WF, "          # 2.0.0 C3: see validate-wrappers.\n          toolchain: 1.100.1\n",
+        "          # 2.0.0 C3: see validate-wrappers.\n          toolchain: stable\n")],
+      SUPPLY_T, "PinnedCommitsStayOnABranch"),
+    M("P05-manual-branch-check-unwritten", "p01", "CONTRIBUTING no longer gives the gh api command for `master`",
+      [("CONTRIBUTING.md", "gh api repos/dtolnay/rust-toolchain/branches/master --jq .commit.sha\n", "")],
+      SUPPLY_T, "manual_check"),
+    # p02: O4, the apply.sh template.
+    M("P06-apply-template-no-scratch-pass", "p02", "the template no longer adds a scratch worktree",
+      [("CONTRIBUTING.md", 'git worktree add -q --detach "$tmp" HEAD', 'mkdir -p "$tmp"')],
+      C11_T, "TestTheApplyTemplate"),
+    M("P07-apply-template-sets-an-identity", "p02", "the template commits under an identity of its own",
+      [("CONTRIBUTING.md", 'git -C "$dir" commit -q -F "$HERE/commit-messages/$nn.txt"',
+        'git -C "$dir" -c user.name=bundle commit -q -F "$HERE/commit-messages/$nn.txt"')],
+      C11_T, "TestTheApplyTemplate"),
+    # p03: P1, LVR and ROL.
+    M("P08-rol-code-as-symbol-again", "p03", "ROL's code is its symbol again",
+      [(REG, '"iso_name": "Old Leu",\n        "minor_units": 2,\n        "minor_units_source": null,\n        "symbol": null,',
+        '"iso_name": "Old Leu",\n        "minor_units": 2,\n        "minor_units_source": null,\n        "symbol": "ROL",')],
+      C11_T, "TestP1TheCodesWereCodes"),
+    M("P09-fixture-lvr-with-a-space", "p03", "the fixture formats LVR with a space",
+      [("tests/cross_language_consistency.json", '{"code": "LVR", "amount": 1000.5, "formatted": "LVR1,000.50"}',
+        '{"code": "LVR", "amount": 1000.5, "formatted": "LVR 1,000.50"}')],
+      C11_T, "TestP1TheCodesWereCodes"),
+    # p04: batch C11's legal tender.
+    M("P10-hrd-reading-chosen", "p04", "HRD takes one of its two readings as its day",
+      [(REG, '"entity": "Croatia",\n        "legal_tender_applicable": true,\n        "succession": "replacement",\n        "legal_tender_end": null,',
+        '"entity": "Croatia",\n        "legal_tender_applicable": true,\n        "succession": "replacement",\n        "legal_tender_end": "1994-06-05",')],
+      C11_T, "TestLegalTender"),
+    M("P11-mkn-reading-dropped", "p04", "MKN's note no longer holds both readings",
+      [(REG, "both readings (1993-11-29, 1993-11-30)", "one reading (1993-11-30)")], C11_T, "TestLegalTender"),
+    # p05: batch C11's successors and rates.
+    M("P12-mkn-rate-unsourced", "p05", "MKN's rate loses the report that states it",
+      [(REG, '"conversion_rate_source": "https://www.nbrm.mk/WBStorage/Files/annual_report_1993.pdf"',
+        '"conversion_rate_source": null')], C11_T, "TestSuccessors"),
+    M("P13-ddm-one-ratio", "p05", "DDM gets a single 1:1 rate the Vertrag does not give",
+      [(REG, '"replaced_by": "DEM",\n        "conversion_rate": null,', '"replaced_by": "DEM",\n        "conversion_rate": 1.0,')],
+      C11_T, "TestSuccessors"),
+    # p06: batch C11's notes.
+    M("P14-bgj-opening-back", "p06", "BGJ's note opens with the unsourced sentence again",
+      [(REG, '"note": "ISO List Three (SIX, published 2026-01-01) names it \\"Lev A/52\\"',
+        '"note": "Revalued at 1000:1 into the Lev (BGK) on 1997-07-05. ISO List Three (SIX, published 2026-01-01) names it \\"Lev A/52\\"')],
+      C11_T, "TestNotes"),
+    # p07: the docs.
+    M("P15-readme-batch-unsaid", "p07", "the README does not name batch C11",
+      [("README.md", "Batch C11 (central and south-eastern Europe:", "Batch C11 (")], C11_T, "TestTheDocsRecordC11"),
+]
+
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
 A07_ID = "A07-region-export-not-regenerated"
 
@@ -1723,8 +1793,9 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     c8 = {f"m{n:02d}" for n in range(1, 9)} - {"m04"}  # patches 01 to 08 of session C8; 04 (ECV, P6) was empty
     c9 = {f"n{n:02d}" for n in range(1, 9)} - {"n06"}  # patches 01 to 08 of session C9; 06 (batch C9's rates) was empty
     c10 = {f"o{n:02d}" for n in range(1, 9)}  # patches 01 to 08 of session C10
-    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9 | c10, (
-        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6, C7, C8, C9 and C10 item that changed something needs a mutant")
+    c11 = {f"p{n:02d}" for n in range(1, 8)}  # patches 01 to 07 of session C11 (08 is this sweep)
+    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9 | c10 | c11, (
+        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C10 and C11 item that changed something needs a mutant")
 
 
 def test_every_target_file_exists():
