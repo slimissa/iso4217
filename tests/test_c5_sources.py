@@ -31,6 +31,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+SOURCING_LOG = (ROOT / "docs" / "sourcing-log.md").read_text(encoding="utf-8")  # 2.0.0 R1 (D3): the README's narrative, moved
 REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
 WITHDRAWN = {r["code"]: r for r in REGISTRY["currencies"]["withdrawn"]}
 HISTORICAL = {r["code"]: r for r in REGISTRY["historical_non_iso"]}
@@ -212,23 +213,24 @@ README = (ROOT / "README.md").read_text(encoding="utf-8")
 
 class TestTheReadmeRecordsC5:
     def test_the_batch_is_named_with_what_it_sourced(self):
-        assert ("Batch C5 (the twelve 1998-2018 redenominations: " + ", ".join(BATCH) + ") sourced RUR's day and rate") in README
+        assert ("Batch C5 (the twelve 1998-2018 redenominations: " + ", ".join(BATCH) + ") sourced RUR's day and rate") in SOURCING_LOG
         # 2.0.0 C6: GHP's owner decision came (D2); the sentence says so.
-        assert "the other ten wait for a central bank or gazette text; GHP, which waited for an owner decision in C5" in README
+        assert "the other ten wait for a central bank or gazette text; GHP, which waited for an owner decision in C5" in SOURCING_LOG
 
     def test_the_stops_and_the_corrections_are_stated(self):
         # 2.0.0 C6: the decision came (D1); the sentence says what it changed.
-        assert "CUC's day, from SIX amendment 178, waited for an owner decision" in README
-        assert "STD's note quotes the two texts of its central bank that give two last days (29 or 30 June 2018)" in README
-        assert "BEC, BEL, LUC, LUL, ESA and ESB have no successor and no rate" in README
+        assert "CUC's day, from SIX amendment 178, waited for an owner decision" in SOURCING_LOG
+        assert "STD's note quotes the two texts of its central bank that give two last days (29 or 30 June 2018)" in SOURCING_LOG
+        assert "BEC, BEL, LUC, LUL, ESA and ESB have no successor and no rate" in SOURCING_LOG
 
     def test_the_counts_are_the_registrys(self):
         recs = list(WITHDRAWN.values()) + list(HISTORICAL.values())
         days = [r for r in WITHDRAWN.values() if r["legal_tender_end"] is not None]
         rated = [r for r in recs if r["conversion_rate"] is not None]
         sourced = [r for r in rated if r["conversion_rate_source"] is not None]
-        assert f"sourced on {len(days)} of the {len(WITHDRAWN)} withdrawn records" in README
-        assert f"set on {len(sourced)} of the {len(rated)} records with a rate" in README
+        # 2.0.0 R1 (D3): the generated table.
+        assert f"| Last legal-tender day sourced | {len(days)} of the {len(WITHDRAWN)} withdrawn records;" in README
+        assert f"| Rate sourced (`conversion_rate_source`) | {len(sourced)} of the {len(rated)} records with a rate;" in README
         # 2.0.0 C6: + TMM's day; + GHP, ZWN (renamings), MGF (its law); ZWL gets SIX's factor, unsourced.
         # 2.0.0 C7: + BRB, BRC, BRN, BRE, BRR, ARP, ARA, PEI, ARL, ARM sourced; BRN rated (1); ARY, PEH no longer rated.
         # 2.0.0 C8: + UYN, UYP, BOP, MXP, MXN_OLD sourced.

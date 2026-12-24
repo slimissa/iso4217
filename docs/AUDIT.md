@@ -80,11 +80,15 @@ which writes `iso_name` from the committed List One and List Three facts fixture
 |------|-----------|----|------|
 | `parse_source.py` | — | — | — |
 | `six_facts.py` | `--check` | — | — |
+| `sourcing_progress.py` | `--check` | — | — |
 
 `parse_source.py` is the source-table classifier, run by hand; unlike the category C tools, no decision records why it
 runs nowhere. `six_facts.py` (v1.9.7) derives `tests/fixtures/six_list_one_facts.json` from a downloaded copy of SIX's
 List One XML, which is not committed, so neither CI nor the gate can run it; the fixture it writes is what both check,
 through `tests/test_six_list_one_parity.py`.
+`sourcing_progress.py` (2.0.0 R1, owner decision D3) writes the README's sourcing counters from `iso4217.json`; no
+workflow and no gate step names it, because `check_readme_drift.py` (CI and gate) imports it and runs the same
+comparison as its `--check` (the drift check's `progress` step).
 
 ## Gaps in this table as of v1.8.4
 

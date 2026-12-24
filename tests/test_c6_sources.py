@@ -37,6 +37,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+SOURCING_LOG = (ROOT / "docs" / "sourcing-log.md").read_text(encoding="utf-8")  # 2.0.0 R1 (D3): the README's narrative, moved
 REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
 WITHDRAWN = {r["code"]: r for r in REGISTRY["currencies"]["withdrawn"]}
 HISTORICAL = {r["code"]: r for r in REGISTRY["historical_non_iso"]}
@@ -184,8 +185,9 @@ class TestTmmUnderTheSixRule:
     def test_the_counts_follow(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         days = [r for r in WITHDRAWN.values() if r["legal_tender_end"] is not None]
-        assert len(days) == 35 and f"sourced on {len(days)} of the 129 withdrawn records" in readme  # C10: + 4; R1: + ISJ
-        assert "since 2.0.0 C6 TMM, from ISO 4217 amendment 142" in readme
+        # C10: + 4; R1: + ISJ. 2.0.0 R1 (D3): the count is the generated table's, the history docs/sourcing-log.md.
+        assert len(days) == 35 and f"| Last legal-tender day sourced | {len(days)} of the 129 withdrawn records;" in readme
+        assert "since 2.0.0 C6 TMM, from ISO 4217 amendment 142" in SOURCING_LOG
 
 
 # --- 03: succession, the field (owner decision D2) -----------------------------------------------------------------------
@@ -470,10 +472,10 @@ class TestTheReadmeRecordsC6:
 
     def test_the_decisions_and_the_batch_are_recorded(self):
         assert "In C6 (owner decision D1, ADR 0018 amended 2026-12-21) a SIX amendment sources a day only where it quotes" \
-               in self.README
-        assert "Also in C6 (owner decision D2), `succession` records how a code ended: GHP and ZWN are renamings" in self.README
-        assert "Batch C6 (Zimbabwe and Angola: RHD, ZWC, ZWD, ZWN, ZWR, ZWL, AOK, AON, AOR) found no last day" in self.README
-        assert "waits for an owner decision" not in self.README
+               in SOURCING_LOG
+        assert "Also in C6 (owner decision D2), `succession` records how a code ended: GHP and ZWN are renamings" in SOURCING_LOG
+        assert "Batch C6 (Zimbabwe and Angola: RHD, ZWC, ZWD, ZWN, ZWR, ZWL, AOK, AON, AOR) found no last day" in SOURCING_LOG
+        assert "waits for an owner decision" not in SOURCING_LOG and "waits for an owner decision" not in SOURCING_LOG
 
     def test_the_succession_counts_are_the_registrys(self):
         w = [r["succession"] for r in WITHDRAWN.values()]
@@ -492,4 +494,4 @@ class TestTheReadmeRecordsC6:
     def test_the_null_and_unsourced_count_is_the_registrys(self):
         recs = list(WITHDRAWN.values()) + list(HISTORICAL.values())
         n = sum(1 for r in recs if r["legal_tender_end"] is None and r["legal_tender_end_source"] is None)
-        assert n == 90 and f"records; {n} of the 135 are null and unsourced" in self.README  # 2.0.0 R1: ISJ sourced;  # 2.0.0 C12: MTP renamed;  # C10: - UAK, LTT, LVR, PLZ;  # 2.0.0 C7: BRN renamed
+        assert n == 90 and f"| Last day null and unsourced | {n} of the 135 |" in self.README  # 2.0.0 R1 (D3): the table;  # 2.0.0 R1: ISJ sourced;  # 2.0.0 C12: MTP renamed;  # C10: - UAK, LTT, LVR, PLZ;  # 2.0.0 C7: BRN renamed

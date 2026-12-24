@@ -16,6 +16,7 @@ import pytest
 from recheck_reasons import recheck  # noqa: E402  (2.0.0 R1, decision D1)
 
 ROOT = Path(__file__).resolve().parent.parent
+SOURCING_LOG = (ROOT / "docs" / "sourcing-log.md").read_text(encoding="utf-8")  # 2.0.0 R1 (D3): the README's narrative, moved
 REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
 WITHDRAWN = {c["code"]: c for c in REGISTRY["currencies"]["withdrawn"]}
 HISTORICAL = {c["code"]: c for c in REGISTRY["historical_non_iso"]}
@@ -152,5 +153,5 @@ class TestNotes:
 class TestTheDocsRecordC12:
     def test_the_readme(self):
         assert ("Batch C12, the last legal-tender batch (Asia, the Middle East, Iceland, Malta, Monaco and Timor: LAJ, ILP, "
-                "ILR, MTP, BUK, VNC, ISJ, MVQ, YDD, TPE, MCF), sourced no last day and four rates") in README
-        assert "MTP, a renaming (Malta's Act No. XIII of 1983" in README
+                "ILR, MTP, BUK, VNC, ISJ, MVQ, YDD, TPE, MCF), sourced no last day and four rates") in SOURCING_LOG
+        assert "MTP, a renaming (Malta's Act No. XIII of 1983" in SOURCING_LOG

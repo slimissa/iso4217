@@ -21,6 +21,7 @@ from pathlib import Path
 from recheck_reasons import recheck  # noqa: E402  (2.0.0 R1, decision D1)
 
 ROOT = Path(__file__).resolve().parent.parent
+SOURCING_LOG = (ROOT / "docs" / "sourcing-log.md").read_text(encoding="utf-8")  # 2.0.0 R1 (D3): the README's narrative, moved
 REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
 WITHDRAWN = {r["code"]: r for r in REGISTRY["currencies"]["withdrawn"]}
 HISTORICAL = {r["code"]: r for r in REGISTRY["historical_non_iso"]}
@@ -274,16 +275,19 @@ class TestTheDocsStateTheProgress:
     def test_the_readme_counts_are_the_registrys(self):
         n_w, n_h, w_day, h_day, mus, n = self._counts()
         assert f"`legal_tender_end` (a sourced day on {w_day}, null on {n_w - w_day})" in README
-        assert f"is sourced on {w_day} of the {n_w} withdrawn records" in README
-        assert f"on none of the {n_h} `historical_non_iso` records" in README and h_day == 0
+        # 2.0.0 R1 (D3): the counts are the generated table's; the narrative is in docs/sourcing-log.md.
+        assert f"| Last legal-tender day sourced | {w_day} of the {n_w} withdrawn records; {h_day} of the {n_h} " \
+               "`historical_non_iso` records |" in README and h_day == 0
+        assert f"on none of the {n_h} `historical_non_iso` records" in SOURCING_LOG
         # 2.0.0 C4 (owner decision A): a code that was never notes or coins has a null day and a source; it is counted
         # apart, and the null days that wait for a source are the rest.
         na = sum(1 for r in list(WITHDRAWN.values()) + list(HISTORICAL.values()) if r["legal_tender_applicable"] is False)
         # 2.0.0 C6 (decision D2): a renaming has no day either, but its source is set; it is not "unsourced".
         renamed = sum(1 for r in list(WITHDRAWN.values()) + list(HISTORICAL.values()) if r.get("succession") == "renaming")
-        assert f"{n - w_day - h_day - na - renamed} of the {n} are null and unsourced, each with a `recheck_date` (2027-06-30 or 2028-06-30, by what blocks it" in README  # R1 (D1)
-        assert f"Since 2.0.0 C4, {na} of the {n} are not applicable (`legal_tender_applicable` false" in README
-        assert f"The minor unit is sourced on {mus} of the {n}." in README
+        assert f"| Last day null and unsourced | {n - w_day - h_day - na - renamed} of the {n} |" in README
+        assert f"| Not applicable (`legal_tender_applicable` false: never notes or coins) | {na} of the {n} |" in README
+        assert f"| Minor unit sourced (`minor_units_source`) | {mus} of the {n} |" in README
+        assert "each with a `recheck_date` (2027-06-30 or 2028-06-30, by what blocks it" in SOURCING_LOG  # R1 (D1)
         assert f"Set on {mus} of the {n} records" in README
 
     def test_provenance_claims_no_unrecorded_rate_cross_check(self):

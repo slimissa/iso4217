@@ -22,6 +22,7 @@ import pytest
 from recheck_reasons import recheck  # noqa: E402  (2.0.0 R1, decision D1)
 
 ROOT = Path(__file__).resolve().parent.parent
+SOURCING_LOG = (ROOT / "docs" / "sourcing-log.md").read_text(encoding="utf-8")  # 2.0.0 R1 (D3): the README's narrative, moved
 REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
 WITHDRAWN = {c["code"]: c for c in REGISTRY["currencies"]["withdrawn"]}
 HISTORICAL = {c["code"]: c for c in REGISTRY["historical_non_iso"]}
@@ -257,10 +258,10 @@ class TestTheDocsRecordC9:
     PROV = text("docs/PROVENANCE.md")
 
     def test_the_readme(self):
-        assert "Session C9 applied four owner decisions: MGF's `succession` stays null" in self.README
+        assert "Session C9 applied four owner decisions: MGF's `succession` stays null" in SOURCING_LOG
         assert ("Batch C9 (Africa: ZRZ, ZRN, GWE, GWP, MZE, MLF, GQE, GNS, GNE, LSM, UGS, UGW) found no last day and no "
-                "rate") in self.README
-        assert "GNS and GNE, and UGS and UGW, two codes for one currency each, carry one story." in self.README
+                "rate") in SOURCING_LOG
+        assert "GNS and GNE, and UGS and UGW, two codes for one currency each, carry one story." in SOURCING_LOG
 
     def test_provenance(self):
         assert "(AYM since v2.0.0; MXP and MXN_OLD since 2.0.0 C9, owner decision P3)" in self.PROV

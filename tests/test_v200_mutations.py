@@ -999,7 +999,8 @@ MUTANTS += [
       C3_T, "ratio_equals"),
     # h09: the docs.
     M("H24-readme-rate-count-stale", "h09", "the README still counts 103 records with a rate (before C5)",
-      [("README.md", "set on 61 of the 103 records with a rate", "set on 43 of the 102 records with a rate")],
+      [("README.md", "| Rate sourced (`conversion_rate_source`) | 61 of the 103 records with a rate;",
+        "| Rate sourced (`conversion_rate_source`) | 43 of the 102 records with a rate;")],  # R1: the generated table
       C3_T, "docs_state or rate_source_counts"),
     M("H25-contributing-field-unnamed", "h09", "CONTRIBUTING no longer names conversion_rate_source",
       [("CONTRIBUTING.md", "`conversion_rate_source` (since 2.0.0 C3)", "the rate's source")],
@@ -1135,7 +1136,7 @@ MUTANTS += [
       [("README.md", "(false on 6, codes that were never notes or coins)", "(false on 5, codes that were never notes or coins)")],
       C4_T, "not_applicable_count"),
     M("I32-readme-second-pass-unsaid", "i09", "the README does not say the second pass on batch 3 found nothing",
-      [("README.md", " (a second search in C4 found none for ROL, BYR, GHC, MRO or STD)", "")],
+      [("docs/sourcing-log.md", " (a second search in C4 found none for ROL, BYR, GHC, MRO or STD)", "")],
       C4_T, "second_pass"),
 ]
 
@@ -1203,17 +1204,18 @@ MUTANTS += [
       C5_T, "rur_rate"),
     # j07: the docs.
     M("J15-readme-rate-count-stale", "j07", "the README still says 28 of 97 rates are sourced",
-      [("README.md", "set on 61 of the 103 records with a rate", "set on 43 of the 100 records with a rate")],
+      [("README.md", "| Rate sourced (`conversion_rate_source`) | 61 of the 103 records with a rate;",
+        "| Rate sourced (`conversion_rate_source`) | 43 of the 100 records with a rate;")],  # R1: the generated table
       C5_T, "counts_are"),
     M("J16-readme-batch-unrecorded", "j07", "the README does not say what batch C5 sourced",
-      [("README.md", ") sourced RUR's day and rate (the Bank of Russia's Annual Report 1998)", ") sourced nothing")],
+      [("docs/sourcing-log.md", ") sourced RUR's day and rate (the Bank of Russia's Annual Report 1998)", ") sourced nothing")],
       C5_T, "batch_is_named"),
     M("J17-adr-decision-p1-missing", "j07", "ADR 0018 does not record decision P1",
       [(ADR18, "## Amendment (2026-12-21): no successor before it existed", "## No successor before it existed")],
       C5_T, "decision_p1"),
     # 2.0.0 C6 re-anchored: the decision came (D1); the README says CUC waited for it.
     M("J18-readme-stops-unsaid", "j07", "the README does not say CUC waited for an owner decision",
-      [("README.md", "CUC's day, from SIX amendment 178, waited for an owner decision", "CUC's day, from SIX amendment 178, stands")],
+      [("docs/sourcing-log.md", "CUC's day, from SIX amendment 178, waited for an owner decision", "CUC's day, from SIX amendment 178, stands")],
       C5_T, "stops_and"),
 ]
 
@@ -1248,7 +1250,8 @@ MUTANTS += [
       [(REG, '"legal_tender_end": "2009-12-31",', '"legal_tender_end": "2010-01-01",')],
       LTE_T, "sourced_day"),
     M("K09-readme-day-count-stale", "k02", "the README still says 29 sourced days",
-      [("README.md", "sourced on 35 of the 129 withdrawn records", "sourced on 29 of the 129 withdrawn records")],
+      [("README.md", "| Last legal-tender day sourced | 35 of the 129 withdrawn records;",
+        "| Last legal-tender day sourced | 29 of the 129 withdrawn records;")],  # R1: the generated table
       C6_T, "counts_follow"),
     # k03: succession in the schema and the validator.
     M("K10-succession-optional", "k03", "the withdrawn schema no longer requires succession",
@@ -1338,7 +1341,7 @@ MUTANTS += [
        "(null only for AYM, which List Three gives none)")],
       C6_T, "replaced_by_claim"),
     M("K34-readme-renamings-unsourced", "k09", "the README counts the two renamings as null and unsourced again",
-      [("README.md", "records; 90 of the 135 are null and unsourced", "records; 98 of the 135 are null and unsourced")],
+      [("README.md", "| Last day null and unsourced | 90 of the 135 |", "| Last day null and unsourced | 98 of the 135 |")],
       C6_T, "null_and_unsourced_count"),
 ]
 
@@ -1411,7 +1414,7 @@ MUTANTS += [
       C7_T, "TestNotesWithoutUnsourcedClaims"),
     # l06: the docs.
     M("L17-readme-batch-unsaid", "l06", "the README does not name batch C7's codes",
-      [("README.md", "Batch C7 (Brazil, Argentina and Peru: BRB, BRC, BRN, BRE, BRR,", "Batch C7 (Brazil: BRB, BRC, BRN, BRE, BRR,")],
+      [("docs/sourcing-log.md", "Batch C7 (Brazil, Argentina and Peru: BRB, BRC, BRN, BRE, BRR,", "Batch C7 (Brazil: BRB, BRC, BRN, BRE, BRR,")],
       C7_T, "TestTheDocsRecordC7"),
     M("L18-provenance-rate-count-stale", "l06", "PROVENANCE still says 33 rate sources",
       [("docs/PROVENANCE.md", "Sourced on 61 records since 2.0.0 C3:", "Sourced on 43 records since 2.0.0 C3:")],
@@ -1484,7 +1487,7 @@ MUTANTS += [
       C8_T, "TestNotesWithoutUnsourcedClaims"),
     # m08: the docs.
     M("M16-readme-batch-unsaid", "m08", "the README does not name batch C8",
-      [("README.md", "Batch C8 (Uruguay, Bolivia, Nicaragua, Mexico and Ecuador:", "Batch C8 (Uruguay:")],
+      [("docs/sourcing-log.md", "Batch C8 (Uruguay, Bolivia, Nicaragua, Mexico and Ecuador:", "Batch C8 (Uruguay:")],
       C8_T, "TestTheDocsRecordC8"),
     M("M17-provenance-c8-sources-unsaid", "m08", "PROVENANCE does not name the C8 rate sources",
       [("docs/PROVENANCE.md", "and since 2.0.0 C8 UYN (Decreto-Ley 14.316, IMPO)", "and UYN")],
@@ -1561,7 +1564,7 @@ MUTANTS += [
       C9_T, "TestNotes"),
     # n08: the docs.
     M("N16-readme-batch-unsaid", "n08", "the README does not name batch C9",
-      [("README.md", "Batch C9 (Africa: ZRZ, ZRN,", "Batch C9 (ZRZ, ZRN,")],
+      [("docs/sourcing-log.md", "Batch C9 (Africa: ZRZ, ZRN,", "Batch C9 (ZRZ, ZRN,")],
       C9_T, "TestTheDocsRecordC9"),
     M("N17-provenance-minor-unit-null-unsaid", "n08", "PROVENANCE does not say why MXP's and MXN_OLD's minor unit is null",
       [("docs/PROVENANCE.md", "(AYM since v2.0.0; MXP and MXN_OLD since 2.0.0 C9, owner decision P3)", "(AYM since v2.0.0)")],
@@ -1631,7 +1634,7 @@ MUTANTS += [
       C10_T, "TestNotes"),
     # o08: the docs.
     M("O16-readme-batch-unsaid", "o08", "the README does not name batch C10",
-      [("README.md", "Batch C10 (the Soviet successor states and Poland:", "Batch C10 (")], C10_T, "TestTheDocsRecordC10"),
+      [("docs/sourcing-log.md", "Batch C10 (the Soviet successor states and Poland:", "Batch C10 (")], C10_T, "TestTheDocsRecordC10"),
     M("O17-provenance-p3-unsaid", "o08", "PROVENANCE does not state the P3 rule",
       [("docs/PROVENANCE.md", "since 2.0.0 C10, owner decision P3, a code is not a symbol", "since 2.0.0 C10")],
       C10_T, "TestTheDocsRecordC10"),
@@ -1701,7 +1704,7 @@ MUTANTS += [
       C11_T, "TestNotes"),
     # p07: the docs.
     M("P15-readme-batch-unsaid", "p07", "the README does not name batch C11",
-      [("README.md", "Batch C11 (central and south-eastern Europe:", "Batch C11 (")], C11_T, "TestTheDocsRecordC11"),
+      [("docs/sourcing-log.md", "Batch C11 (central and south-eastern Europe:", "Batch C11 (")], C11_T, "TestTheDocsRecordC11"),
 ]
 
 # Session C12 (q01 to q04)
@@ -1733,7 +1736,7 @@ MUTANTS += [
       C12_T, "TestNotes"),
     # q04: the docs.
     M("Q07-readme-batch-unsaid", "q04", "the README does not name batch C12",
-      [("README.md", "Batch C12, the last legal-tender batch (Asia,", "Batch C12 (Asia,")], C12_T, "TestTheDocsRecordC12"),
+      [("docs/sourcing-log.md", "Batch C12, the last legal-tender batch (Asia,", "Batch C12 (Asia,")], C12_T, "TestTheDocsRecordC12"),
 ]
 
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.

@@ -21,6 +21,7 @@ import pytest
 from recheck_reasons import recheck  # noqa: E402  (2.0.0 R1, decision D1)
 
 ROOT = Path(__file__).resolve().parent.parent
+SOURCING_LOG = (ROOT / "docs" / "sourcing-log.md").read_text(encoding="utf-8")  # 2.0.0 R1 (D3): the README's narrative, moved
 REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
 WITHDRAWN = {c["code"]: c for c in REGISTRY["currencies"]["withdrawn"]}
 HISTORICAL = {c["code"]: c for c in REGISTRY["historical_non_iso"]}
@@ -240,9 +241,9 @@ class TestTheDocsRecordC10:
     PROV = text("docs/PROVENANCE.md")
 
     def test_the_readme(self):
-        assert 'Session C10 ("a code is not a symbol") applied three owner decisions' in self.README
+        assert 'Session C10 ("a code is not a symbol") applied three owner decisions' in SOURCING_LOG
         assert ("Batch C10 (the Soviet successor states and Poland: SUR, GEK, UAK, LTT, LVR, TJR, BYB, PLZ) sourced four "
-                "last days and four rates") in self.README
+                "last days and four rates") in SOURCING_LOG
 
     def test_provenance(self):
         assert "since 2.0.0 C10, owner decision P3, a code is not a symbol" in self.PROV

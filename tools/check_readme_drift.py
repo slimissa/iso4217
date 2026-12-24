@@ -9,6 +9,8 @@ Checks:
   2. tree     — every name in the Project Structure block exists in the tree
   3. counts   — every count claim matches its source of truth
   4. adrs     — ADR numbers are unique and README references resolve
+  5. progress — the sourcing counters between the README's markers are the ones tools/sourcing_progress.py
+                generates from iso4217.json (2.0.0 R1, owner decision D3)
 
 Requires a git work tree. Tracked files come from `git ls-files`, which lists the index, not the disk: a new
 file that has not been `git add`ed does not exist for this check, and a deleted file that is still staged does. Run
@@ -217,6 +219,25 @@ def check_adrs(text: str, _tracked: set[str]) -> list[str]:
 
 
 # --------------------------------------------------------------------------
+# 5. progress (2.0.0 R1, owner decision D3)
+# --------------------------------------------------------------------------
+def check_progress(text: str, _tracked: set[str]) -> list[str]:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import sourcing_progress  # noqa: E402  (the generator lives beside this file)
+
+    registry = _json_registry()
+    if not registry.get("currencies", {}).get("withdrawn") and not registry.get("historical_non_iso"):
+        return []  # a registry with no withdrawn or historical records has nothing to count (the minimal test repos)
+    have = sourcing_progress.readme_block(text)
+    if have is None:
+        return ["README has no single sourcing-progress block (tools/sourcing_progress.py markers)"]
+    want = sourcing_progress.render(registry)
+    if have != want:
+        return ["sourcing counters are not the registry's: run python3 tools/sourcing_progress.py --write"]
+    return []
+
+
+# --------------------------------------------------------------------------
 # driver
 # --------------------------------------------------------------------------
 _CHECKS = {
@@ -224,6 +245,7 @@ _CHECKS = {
     "tree":   check_tree,
     "counts": check_counts,
     "adrs":   check_adrs,
+    "progress": check_progress,
 }
 
 

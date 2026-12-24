@@ -21,6 +21,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+SOURCING_LOG = (ROOT / "docs" / "sourcing-log.md").read_text(encoding="utf-8")  # 2.0.0 R1 (D3): the README's narrative, moved
 sys.path.insert(0, str(ROOT / "tools"))
 import validate  # noqa: E402
 from recheck_reasons import recheck  # noqa: E402  (2.0.0 R1, decision D1)
@@ -256,9 +257,9 @@ class TestTheDocsRecordC7:
 
     def test_the_readme(self):
         assert "Batch C7 (Brazil, Argentina and Peru: BRB, BRC, BRN, BRE, BRR, ARP, ARA, ARY, PES, PEH, PEI, and in " \
-               "`historical_non_iso` ARL and ARM) found no last day" in self.README
-        assert "(since 2.0.0 C6, GHP and ZWN are renamings, and since 2.0.0 C7 BRN and since 2.0.0 C12 MTP: no day," in self.README
-        assert "Decreto-Ley 37/2021 cites Artículo 3.2 of Decreto-Ley 17" in self.README
+               "`historical_non_iso` ARL and ARM) found no last day" in SOURCING_LOG
+        assert "(since 2.0.0 C6, GHP and ZWN are renamings, and since 2.0.0 C7 BRN and since 2.0.0 C12 MTP: no day," in SOURCING_LOG
+        assert "Decreto-Ley 37/2021 cites Artículo 3.2 of Decreto-Ley 17" in SOURCING_LOG
 
     def test_the_provenance_rate_sources(self):
         sourced = [r for r in ALL.values() if r["conversion_rate_source"] is not None]

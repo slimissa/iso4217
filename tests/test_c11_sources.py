@@ -20,6 +20,7 @@ import pytest
 from recheck_reasons import recheck  # noqa: E402  (2.0.0 R1, decision D1)
 
 ROOT = Path(__file__).resolve().parent.parent
+SOURCING_LOG = (ROOT / "docs" / "sourcing-log.md").read_text(encoding="utf-8")  # 2.0.0 R1 (D3): the README's narrative, moved
 REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
 WITHDRAWN = {c["code"]: c for c in REGISTRY["currencies"]["withdrawn"]}
 HISTORICAL = {c["code"]: c for c in REGISTRY["historical_non_iso"]}
@@ -237,7 +238,7 @@ class TestNotes:
 
 class TestTheDocsRecordC11:
     def test_the_readme(self):
-        assert 'Session C11 ("pin to what will still exist") pinned dtolnay/rust-toolchain to the head of its `master`' in README
+        assert 'Session C11 ("pin to what will still exist") pinned dtolnay/rust-toolchain to the head of its `master`' in SOURCING_LOG
         assert ("Batch C11 (central and south-eastern Europe: ROK, BGJ, BGK, CSJ, CSK, DDM, HRD, BAD, YUD, YUN, YUR, MKN, "
-                "ALK) sourced no last day and two rates, both replacements") in README
-        assert "SIT alone keeps its code" in README
+                "ALK) sourced no last day and two rates, both replacements") in SOURCING_LOG
+        assert "SIT alone keeps its code" in SOURCING_LOG

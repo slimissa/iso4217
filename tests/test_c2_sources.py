@@ -26,6 +26,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+SOURCING_LOG = (ROOT / "docs" / "sourcing-log.md").read_text(encoding="utf-8")  # 2.0.0 R1 (D3): the README's narrative, moved
 REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
 WITHDRAWN = {r["code"]: r for r in REGISTRY["currencies"]["withdrawn"]}
 HISTORICAL = {r["code"]: r for r in REGISTRY["historical_non_iso"]}
@@ -351,7 +352,7 @@ class TestTheDocsRecordBatchTwo:
         assert f"null on the other {n - mus};" in PROVENANCE
 
     def test_the_progress_names_the_nine(self):
-        assert "since 2.0.0 C2 the nine later euro adopters: SIT, CYP, MTL, SKK, EEK, LVL, LTL, HRK, BGN" in README
+        assert "since 2.0.0 C2 the nine later euro adopters: SIT, CYP, MTL, SKK, EEK, LVL, LTL, HRK, BGN" in SOURCING_LOG
         # 2.0.0 C3: 28 since batch 3 (four of the ten redenominations).
         # 2.0.0 C4: AZM in, USS out (a funds code, owner decision A); "the nine later euro adopters" in PROVENANCE.
         # 2.0.0 C5: RUR in (the Bank of Russia's Annual Report 1998).

@@ -22,6 +22,7 @@ import pytest
 from recheck_reasons import recheck  # noqa: E402  (2.0.0 R1, decision D1)
 
 ROOT = Path(__file__).resolve().parent.parent
+SOURCING_LOG = (ROOT / "docs" / "sourcing-log.md").read_text(encoding="utf-8")  # 2.0.0 R1 (D3): the README's narrative, moved
 REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
 WITHDRAWN = {c["code"]: c for c in REGISTRY["currencies"]["withdrawn"]}
 HISTORICAL = {c["code"]: c for c in REGISTRY["historical_non_iso"]}
@@ -206,8 +207,8 @@ class TestTheDocsRecordC8:
     def test_the_readme(self):
         s = text("README.md")
         assert "Batch C8 (Uruguay, Bolivia, Nicaragua, Mexico and Ecuador: UYN, UYP, BOP, NIC, MXP, ECS, and in " \
-               "`historical_non_iso` MXN_OLD) found no last day" in s
-        assert "Session C8 applied four owner decisions" in s
+               "`historical_non_iso` MXN_OLD) found no last day" in SOURCING_LOG
+        assert "Session C8 applied four owner decisions" in SOURCING_LOG
 
     def test_the_provenance(self):
         sourced = [r for r in ALL.values() if r["conversion_rate_source"] is not None]

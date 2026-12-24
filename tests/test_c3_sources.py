@@ -34,6 +34,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+SOURCING_LOG = (ROOT / "docs" / "sourcing-log.md").read_text(encoding="utf-8")  # 2.0.0 R1 (D3): the README's narrative, moved
 REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
 WITHDRAWN = {r["code"]: r for r in REGISTRY["currencies"]["withdrawn"]}
 HISTORICAL = {r["code"]: r for r in REGISTRY["historical_non_iso"]}
@@ -403,14 +404,15 @@ class TestTheDocsStateTheProgress:
         recs = _records()
         rated = [r for r in recs if r["conversion_rate"] is not None]
         sourced = [r for r in rated if r["conversion_rate_source"] is not None]
-        assert f"set on {len(sourced)} of the {len(rated)} records with a rate" in self.README
-        assert f"the other {len(rated) - len(sourced)} keep a `recheck_date`" in self.README
+        # 2.0.0 R1 (D3): the generated table.
+        assert (f"| Rate sourced (`conversion_rate_source`) | {len(sourced)} of the {len(rated)} records with a rate; "
+                f"the other {len(rated) - len(sourced)} keep a `recheck_date` |") in self.README
         done = [r for r in recs if r["recheck_date"] is None]
-        assert f"{len(done)} of the {len(recs)} records have every source set and `recheck_date` null." in self.README
+        assert f"| Every source set (`recheck_date` null) | {len(done)} of the {len(recs)} |" in self.README
 
     def test_batch_three_is_named(self):
-        assert "Batch 3 (the ten 2005-2023 redenominations: ROL, TRL, AZM, MZM, GHC, ZMK, BYR, MRO, STD, SLL)" in self.README
-        assert "since 2.0.0 C3 four of the ten 2005-2023 redenominations: TRL, MZM, ZMK, SLL" in self.README
+        assert "Batch 3 (the ten 2005-2023 redenominations: ROL, TRL, AZM, MZM, GHC, ZMK, BYR, MRO, STD, SLL)" in SOURCING_LOG
+        assert "since 2.0.0 C3 four of the ten 2005-2023 redenominations: TRL, MZM, ZMK, SLL" in SOURCING_LOG
 
     def test_contributing_names_the_field(self):
         assert "`conversion_rate_source` (since 2.0.0 C3)" in (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")

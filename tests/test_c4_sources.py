@@ -32,6 +32,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+SOURCING_LOG = (ROOT / "docs" / "sourcing-log.md").read_text(encoding="utf-8")  # 2.0.0 R1 (D3): the README's narrative, moved
 REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
 WITHDRAWN = {r["code"]: r for r in REGISTRY["currencies"]["withdrawn"]}
 HISTORICAL = {r["code"]: r for r in REGISTRY["historical_non_iso"]}
@@ -362,19 +363,21 @@ class TestTheReadmeRecordsC4:
         recs = list(WITHDRAWN.values()) + list(HISTORICAL.values())
         na = sorted(r["code"] for r in recs if r["legal_tender_applicable"] is False)
         assert f"since 2.0.0 C4 `legal_tender_applicable` (false on {len(na)}, codes that were never notes or coins)" in README
-        assert f"Since 2.0.0 C4, {len(na)} of the {len(recs)} are not applicable" in README
-        assert "USS, XRE, XFU, ZAL, CHC, ESB" in README and sorted("USS, XRE, XFU, ZAL, CHC, ESB".split(", ")) == na
+        # 2.0.0 R1 (D3): the count is the generated table's; the six are named in docs/sourcing-log.md.
+        assert (f"| Not applicable (`legal_tender_applicable` false: never notes or coins) | {len(na)} of the "
+                f"{len(recs)} |") in README
+        assert "USS, XRE, XFU, ZAL, CHC, ESB" in SOURCING_LOG and sorted("USS, XRE, XFU, ZAL, CHC, ESB".split(", ")) == na
 
     def test_the_candidates_left_true_are_named(self):
-        assert ("the other ten (" + ", ".join(STAY) + ") stay `true` until one is found") in README
+        assert ("the other ten (" + ", ".join(STAY) + ") stay `true` until one is found") in SOURCING_LOG
 
     def test_the_source_moves_and_the_second_pass_are_stated(self):
-        assert "a second search in C4 found none for ROL, BYR, GHC, MRO or STD" in README
-        assert "SLL's day moved from its 2024 Act to the Bank of Sierra Leone's notice of 10 March 2023" in README
-        assert "CUC's note says its source is a mirror" in README
+        assert "a second search in C4 found none for ROL, BYR, GHC, MRO or STD" in SOURCING_LOG
+        assert "SLL's day moved from its 2024 Act to the Bank of Sierra Leone's notice of 10 March 2023" in SOURCING_LOG
+        assert "CUC's note says its source is a mirror" in SOURCING_LOG
 
     def test_the_fully_sourced_count(self):
         recs = list(WITHDRAWN.values()) + list(HISTORICAL.values())
         done = [r for r in recs if not [k for k in validate.source_fields(r) if r[k] is None]]
-        assert f"{len(done)} of the {len(recs)} records have every source set and `recheck_date` null." in README
+        assert f"| Every source set (`recheck_date` null) | {len(done)} of the {len(recs)} |" in README  # R1 (D3)
         assert all(r["recheck_date"] is None for r in done) and "XFU" in {r["code"] for r in done}
