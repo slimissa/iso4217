@@ -52,7 +52,11 @@ its notes, o08 the docs. C11 items ("pin to what will still exist"): p01 the rus
 manual check (O1-O3), p02 the apply.sh template's scratch pass (O4), p03 LVR's and ROL's symbols null (P1), p04 batch
 C11's null days and their readings, p05 its two sourced rates (HRD, MKN) and DDM's two ratios, p06 its notes, p07 the
 docs. C12 items ("the last batch leaves a map, not a guess"): q01 batch C12's null days (ISJ's re-read named, TPE's
-regulation), q02 its three sourced rates (ILP, ILR, ISJ) and MTP's renaming, q03 its notes, q04 the docs.
+regulation), q02 its three sourced rates (ILP, ILR, ISJ) and MTP's renaming, q03 its notes, q04 the docs. R1 items
+("release what is proven; date what is not"): r01 ISJ's day from Lög nr. 35/1979, r02 the fragments re-read, r03
+the eleven codes no batch covered, r04 ADR 0018's amendment of 2026-12-24 and validate_recheck_reason, r05 the
+Recheck passages and their dates, r06 the active and non_iso symbols (D2), r07 the active_non_iso_format group, r08
+the generated README counters (D3), r09 the docs.
 
 Kinds: "pytest" (a test file, optionally -k), "shell" (a command run from the copy's root), "go" (go test -run in
 wrappers/go) and "cargo" (cargo test --lib with a name filter in wrappers/rust). The machinery is the v1.9.6
@@ -1739,6 +1743,57 @@ MUTANTS += [
       [("docs/sourcing-log.md", "Batch C12, the last legal-tender batch (Asia,", "Batch C12 (Asia,")], C12_T, "TestTheDocsRecordC12"),
 ]
 
+# Session R1 (r01 to r09)
+R1_T = "tests/test_r1_sources.py"
+MUTANTS += [
+    # r01: ISJ's day from Lög nr. 35/1979, 7. gr., quoted in full.
+    M("R01-isj-quote-cut", "r01", "ISJ's note quotes 7. gr. with its middle cut out",
+      [(REG, "skulu seðlar þeir og mynt, sem út var gefin fyrir 1. janúar 1981, hætta", "skulu seðlar [...] hætta")],
+      R1_T, "TestIsj"),
+    # r02: the fragments re-read.
+    M("R02-ddm-paraphrase-again", "r02", "DDM's Article 10(5) is given in paraphrase again",
+      [(REG, "Mit Wirkung vom 1. Juli 1990 wird die Deutsche Mark als Währung in der Deutschen Demokratischen Republik "
+             "eingeführt.", "The Deutsche Mark is introduced as the currency from 1 July 1990.")],
+      R1_T, "TestTheFragments"),
+    # r03: the eleven codes no batch covered.
+    M("R03-xeu-rate-unsourced", "r03", "XEU's rate of 1 loses Regulation 1103/97",
+      [(REG, '"conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/1997/1103/oj"', '"conversion_rate_source": null')],
+      R1_T, "TestTheEleven"),
+    # r04: ADR 0018's amendment of 2026-12-24 in the validator.
+    M("R04-no-text-found-a-year-early", "r04", "the validator dates no-text-found 2027-06-30",
+      [("tools/validate.py", '"two-readings": "2028-06-30", "no-text-found": "2028-06-30"}',
+        '"two-readings": "2028-06-30", "no-text-found": "2027-06-30"}')],
+      "tests/test_recheck_reason.py", "TestTheCategories"),
+    M("R05-reason-without-date-passes", "r04", "a recheck reason on a record with recheck_date null passes",
+      [("tools/validate.py", "            if when is None:\n                if found:",
+        "            if when is None:\n                if False:")],
+      "tests/test_recheck_reason.py", "TestTheValidatorBothWays"),
+    # r05: the passages and their dates.
+    M("R06-bop-loses-two-categories", "r05", "BOP's passage drops retry-source and mirror-only",
+      [(REG, "Recheck (2.0.0 R1): retry-source, mirror-only, two-readings, no-text-found.",
+        "Recheck (2.0.0 R1): two-readings, no-text-found.")],
+      R1_T, "TestTheRecheckReasons"),
+    # r06: active and non_iso symbols.
+    M("R07-ved-symbol-back", "r06", "VED's symbol is its code again",
+      [(REG, '"iso_name": "Bolívar Soberano",\n        "minor_units": 2,\n        "symbol": null,',
+        '"iso_name": "Bolívar Soberano",\n        "minor_units": 2,\n        "symbol": "VED",')],
+      R1_T, "TestTheSymbols"),
+    # r07: the active_non_iso_format fixture group.
+    M("R08-fixture-adds-a-space", "r07", "the fixture expects a space between the code and the amount",
+      [("tests/cross_language_consistency.json", '"code": "BOV", "amount": 1000.5, "formatted": "BOV1,000.50"',
+        '"code": "BOV", "amount": 1000.5, "formatted": "BOV 1,000.50"')],
+      "tests/test_wrapper_adr0018_fields.py", "ActiveNonIso"),
+    # r08: the generated counters.
+    M("R09-readme-counter-stale", "r08", "the README's counters say 13 minor units sourced",
+      [("README.md", "| Minor unit sourced (`minor_units_source`) | 14 of the 135 |",
+        "| Minor unit sourced (`minor_units_source`) | 13 of the 135 |")],
+      "tests/test_sourcing_progress.py", "TestTheGeneratedCounters"),
+    # r09: the docs.
+    M("R10-log-loses-r1", "r09", "docs/sourcing-log.md no longer has its R1 section",
+      [("docs/sourcing-log.md", "## 2.0.0 R1: release what is proven, date what is not", "## Later")],
+      R1_T, "TestTheDocs"),
+]
+
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
 A07_ID = "A07-region-export-not-regenerated"
 
@@ -1831,8 +1886,10 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     c10 = {f"o{n:02d}" for n in range(1, 9)}  # patches 01 to 08 of session C10
     c11 = {f"p{n:02d}" for n in range(1, 8)}  # patches 01 to 07 of session C11 (08 is this sweep)
     c12 = {f"q{n:02d}" for n in range(1, 5)}  # patches 01 to 04 of session C12 (05 is this sweep)
-    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9 | c10 | c11 | c12, (
-        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11 and C12 item that changed something needs a "
+    r1 = {f"r{n:02d}" for n in range(1, 10)}  # patches 01 to 09 of session R1 (10 is this sweep)
+    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9 | c10 | c11 | c12 | r1, (
+        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12 and R1 item that changed something "
+        "needs a "
         "mutant")
 
 
