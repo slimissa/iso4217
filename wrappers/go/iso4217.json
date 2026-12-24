@@ -448,7 +448,8 @@
             "name": "Liechtenstein",
             "relationship": "adopting"
           }
-        ]
+        ],
+        "note": "Symbol (2.0.0 R1, owner decision D2): \"CHF\", the code, kept: the Swiss National Bank, the issuer, writes amounts with it: \"The Swiss National Bank reports a profit of CHF 26.1 billion for 2025\" (press release \"Annual result of the Swiss National Bank for 2025\", 2 March 2026)."
       },
       {
         "code": "CNY",
@@ -1823,7 +1824,7 @@
         "name": "Bolivian Mvdol",
         "iso_name": "Mvdol",
         "minor_units": 2,
-        "symbol": "BOV",
+        "symbol": null,
         "entity": "Bolivia",
         "central_bank": "Banco Central de Bolivia",
         "pegged_to": null,
@@ -1836,7 +1837,7 @@
             "relationship": "issuing"
           }
         ],
-        "note": "Fund code maintained by the Banco Central de Bolivia for indexation purposes. Not a circulating currency."
+        "note": "Fund code maintained by the Banco Central de Bolivia for indexation purposes. Not a circulating currency. Symbol (2.0.0 R1, owner decision D2): until 2.0.0 R1 symbol was \"BOV\", the code itself; no text of the issuer read writes the code as the sign of amounts, so symbol is null and format prints the code in its place."
       },
       {
         "code": "CHE",
@@ -1847,7 +1848,7 @@
         "name": "WIR Euro",
         "iso_name": "WIR Euro",
         "minor_units": 2,
-        "symbol": "CHE",
+        "symbol": null,
         "entity": "Switzerland",
         "central_bank": "WIR Bank",
         "pegged_to": "EUR",
@@ -1863,7 +1864,7 @@
             "relationship": "issuing"
           }
         ],
-        "note": "Complementary currency issued by the WIR Bank in Switzerland. Pegged 1:1 to EUR. Not a tradable ISO currency in the conventional sense."
+        "note": "Complementary currency issued by the WIR Bank in Switzerland. Pegged 1:1 to EUR. Not a tradable ISO currency in the conventional sense. Symbol (2.0.0 R1, owner decision D2): until 2.0.0 R1 symbol was \"CHE\", the code itself; no text of the issuer read writes the code as the sign of amounts, so symbol is null and format prints the code in its place."
       },
       {
         "code": "CHW",
@@ -1874,7 +1875,7 @@
         "name": "WIR Franc",
         "iso_name": "WIR Franc",
         "minor_units": 2,
-        "symbol": "CHW",
+        "symbol": null,
         "entity": "Switzerland",
         "central_bank": "WIR Bank",
         "pegged_to": "CHF",
@@ -1890,7 +1891,7 @@
             "relationship": "issuing"
           }
         ],
-        "note": "Complementary currency issued by the WIR Bank in Switzerland. Pegged 1:1 to CHF. Not a tradable ISO currency in the conventional sense."
+        "note": "Complementary currency issued by the WIR Bank in Switzerland. Pegged 1:1 to CHF. Not a tradable ISO currency in the conventional sense. Symbol (2.0.0 R1, owner decision D2): until 2.0.0 R1 symbol was \"CHW\", the code itself; no text of the issuer read writes the code as the sign of amounts, so symbol is null and format prints the code in its place."
       },
       {
         "code": "CLF",
@@ -1901,7 +1902,7 @@
         "name": "Unidad de Fomento",
         "iso_name": "Unidad de Fomento",
         "minor_units": 4,
-        "symbol": "CLF",
+        "symbol": null,
         "entity": "Chile",
         "central_bank": "Banco Central de Chile",
         "pegged_to": null,
@@ -1914,7 +1915,7 @@
             "relationship": "issuing"
           }
         ],
-        "note": "Chilean indexation unit maintained by the Banco Central de Chile. Adjusted daily for inflation. Not a circulating currency."
+        "note": "Chilean indexation unit maintained by the Banco Central de Chile. Adjusted daily for inflation. Not a circulating currency. Symbol (2.0.0 R1, owner decision D2): until 2.0.0 R1 symbol was \"CLF\", the code itself; no text of the issuer read writes the code as the sign of amounts, so symbol is null and format prints the code in its place."
       },
       {
         "code": "COU",
@@ -1925,7 +1926,7 @@
         "name": "Unidad de Valor Real",
         "iso_name": "Unidad de Valor Real",
         "minor_units": 2,
-        "symbol": "COU",
+        "symbol": null,
         "entity": "Colombia",
         "central_bank": "Banco de la República de Colombia",
         "pegged_to": null,
@@ -1938,7 +1939,7 @@
             "relationship": "issuing"
           }
         ],
-        "note": "Colombian indexation unit maintained by the Banco de la República. Not a circulating currency."
+        "note": "Colombian indexation unit maintained by the Banco de la República. Not a circulating currency. Symbol (2.0.0 R1, owner decision D2): until 2.0.0 R1 symbol was \"COU\", the code itself; no text of the issuer read writes the code as the sign of amounts, so symbol is null and format prints the code in its place."
       },
       {
         "code": "MXV",
@@ -1949,7 +1950,7 @@
         "name": "Mexican Unidad de Inversion",
         "iso_name": "Mexican Unidad de Inversion (UDI)",
         "minor_units": 2,
-        "symbol": "MXV",
+        "symbol": null,
         "entity": "Mexico",
         "central_bank": "Banco de México",
         "pegged_to": null,
@@ -1962,7 +1963,7 @@
             "relationship": "issuing"
           }
         ],
-        "note": "Mexican Unidad de Inversion (UDI) — indexation unit maintained by Banco de México. Not a circulating currency."
+        "note": "Mexican Unidad de Inversion (UDI) — indexation unit maintained by Banco de México. Not a circulating currency. Symbol (2.0.0 R1, owner decision D2): until 2.0.0 R1 symbol was \"MXV\", the code itself; no text of the issuer read writes the code as the sign of amounts, so symbol is null and format prints the code in its place."
       },
       {
         "code": "USN",
@@ -1973,7 +1974,7 @@
         "name": "US Dollar (next day)",
         "iso_name": "US Dollar (Next day)",
         "minor_units": 2,
-        "symbol": "USN",
+        "symbol": null,
         "entity": "United States",
         "central_bank": "Federal Reserve System",
         "pegged_to": "USD",
@@ -1989,7 +1990,7 @@
             "relationship": "issuing"
           }
         ],
-        "note": "US Dollar (next day) — funds code for settlement purposes. Pegged 1:1 to USD. Not a separate currency."
+        "note": "US Dollar (next day) — funds code for settlement purposes. Pegged 1:1 to USD. Not a separate currency. Symbol (2.0.0 R1, owner decision D2): until 2.0.0 R1 symbol was \"USN\", the code itself; no text of the issuer read writes the code as the sign of amounts, so symbol is null and format prints the code in its place."
       },
       {
         "code": "UYI",
@@ -2000,7 +2001,7 @@
         "name": "Uruguay Peso en Unidades Indexadas",
         "iso_name": "Uruguay Peso en Unidades Indexadas (UI)",
         "minor_units": 0,
-        "symbol": "UYI",
+        "symbol": null,
         "entity": "Uruguay",
         "central_bank": "Banco Central del Uruguay",
         "pegged_to": null,
@@ -2013,7 +2014,7 @@
             "relationship": "issuing"
           }
         ],
-        "note": "Uruguay Peso en Unidades Indexadas (UI) — indexation unit maintained by the Banco Central del Uruguay. Not a circulating currency."
+        "note": "Uruguay Peso en Unidades Indexadas (UI) — indexation unit maintained by the Banco Central del Uruguay. Not a circulating currency. Symbol (2.0.0 R1, owner decision D2): until 2.0.0 R1 symbol was \"UYI\", the code itself; no text of the issuer read writes the code as the sign of amounts, so symbol is null and format prints the code in its place."
       },
       {
         "code": "UYW",
@@ -2024,7 +2025,7 @@
         "name": "Unidad Previsional",
         "iso_name": "Unidad Previsional",
         "minor_units": 4,
-        "symbol": "UYW",
+        "symbol": null,
         "entity": "Uruguay",
         "central_bank": "Banco Central del Uruguay",
         "pegged_to": null,
@@ -2037,7 +2038,7 @@
             "relationship": "issuing"
           }
         ],
-        "note": "Unidad Previsional — Uruguayan pension indexation unit. Not a circulating currency."
+        "note": "Unidad Previsional — Uruguayan pension indexation unit. Not a circulating currency. Symbol (2.0.0 R1, owner decision D2): until 2.0.0 R1 symbol was \"UYW\", the code itself; no text of the issuer read writes the code as the sign of amounts, so symbol is null and format prints the code in its place."
       },
       {
         "code": "VED",
@@ -2048,7 +2049,7 @@
         "name": "Venezuelan Digital Bolívar",
         "iso_name": "Bolívar Soberano",
         "minor_units": 2,
-        "symbol": "VED",
+        "symbol": null,
         "entity": "Venezuela",
         "central_bank": "Banco Central de Venezuela",
         "pegged_to": null,
@@ -2061,7 +2062,7 @@
             "relationship": "issuing"
           }
         ],
-        "note": "Venezuelan Digital Bolívar — digital representation of VES. ISO-listed as a separate code. Market usage varies; treat with caution."
+        "note": "Venezuelan Digital Bolívar — digital representation of VES. ISO-listed as a separate code. Market usage varies; treat with caution. Symbol (2.0.0 R1, owner decision D2): until 2.0.0 R1 symbol was \"VED\", the code itself; no text of the Banco Central de Venezuela read writes VED as the sign of amounts, so symbol is null and format prints the code in its place."
       },
       {
         "code": "XOF",
@@ -8128,7 +8129,7 @@
         "entity": "Ripple Labs",
         "introduced": "2012-06-01",
         "market_cap_rank": 5,
-        "note": "Not an ISO 4217 code. Included due to widespread financial market usage. VERIFY: introduced date and rank before commit.",
+        "note": "Not an ISO 4217 code. Included due to widespread financial market usage. VERIFY: introduced date and rank before commit. Symbol (2.0.0 R1, owner decision D2): \"XRP\", the code, kept: the XRP Ledger's own documentation (xrpl.org, \"Reserves\") writes amounts with it: \"Base reserve: 1 XRP\".",
         "is_independent": true
       },
       {
@@ -8140,7 +8141,7 @@
         "entity": "Solana Foundation",
         "introduced": "2020-03-16",
         "market_cap_rank": 7,
-        "note": "Not an ISO 4217 code. Included due to widespread financial market usage. VERIFY: introduced date and rank before commit.",
+        "note": "Not an ISO 4217 code. Included due to widespread financial market usage. VERIFY: introduced date and rank before commit. Symbol (2.0.0 R1, owner decision D2): \"SOL\", the code, kept: Solana's own documentation (solana.com, \"Understanding Solana Transaction Fees\") writes amounts with it: \"Every transaction pays a base fee of 0.000005 SOL (5,000 lamports).\".",
         "is_independent": true
       },
       {
@@ -8152,7 +8153,7 @@
         "entity": "Binance",
         "introduced": "2017-07-14",
         "market_cap_rank": 4,
-        "note": "Not an ISO 4217 code. 18 minor units follows the BEP20 (BSC) convention; the BEP2 (Binance Chain) variant uses 8. VERIFY before commit.",
+        "note": "Not an ISO 4217 code. 18 minor units follows the BEP20 (BSC) convention; the BEP2 (Binance Chain) variant uses 8. VERIFY before commit. Symbol (2.0.0 R1, owner decision D2): \"BNB\", the code, kept: BNB Chain's own documentation (docs.bnbchain.org, \"BSC Staking Overview\") writes amounts with it: \"becoming a validator on the BSC requires a minimum self-delegation of 2000 BNB\".",
         "is_independent": true
       },
       {
@@ -8164,7 +8165,7 @@
         "entity": "Cardano Foundation",
         "introduced": "2017-09-29",
         "market_cap_rank": 19,
-        "note": "Not an ISO 4217 code. Included due to widespread financial market usage. VERIFY: introduced date and rank before commit.",
+        "note": "Not an ISO 4217 code. Included due to widespread financial market usage. VERIFY: introduced date and rank before commit. Symbol (2.0.0 R1, owner decision D2): \"ADA\", the code, kept: Cardano's own developer documentation (developers.cardano.org, \"Register Stake Keys\") writes amounts with it: \"This costs a deposit (currently 2 ADA on mainnet, returned when you deregister)\".",
         "is_independent": true
       },
       {
@@ -8243,33 +8244,33 @@
         "market_cap_rank": 700,
         "pegged_to": "USD",
         "peg_mechanism": "Fiat-collateralized",
-        "note": "Not an ISO 4217 code. Regulated US dollar stablecoin issued by Paxos. Market cap rank as of 2026-09-14: 700 (below top 250, not fetched by tools/refresh_market_caps.py by default)."
+        "note": "Not an ISO 4217 code. Regulated US dollar stablecoin issued by Paxos. Market cap rank as of 2026-09-14: 700 (below top 250, not fetched by tools/refresh_market_caps.py by default). Symbol (2.0.0 R1, owner decision D2): \"USDP\", the code, kept: its issuer's documentation (docs.paxos.com, \"USDP Overview\") writes amounts with it: \"1 USDP  = 1 USD\"."
       },
       {
         "code": "FRAX",
         "name": "Frax",
         "minor_units": 18,
-        "symbol": "FRAX",
+        "symbol": null,
         "type": "stablecoin",
         "entity": "Frax Finance",
         "introduced": "2020-12-21",
         "market_cap_rank": 167,
         "pegged_to": "USD",
         "peg_mechanism": "Hybrid",
-        "note": "Not an ISO 4217 code. Partially algorithmic stablecoin. VERIFY: rank before commit."
+        "note": "Not an ISO 4217 code. Partially algorithmic stablecoin. VERIFY: rank before commit. Symbol (2.0.0 R1, owner decision D2): until 2.0.0 R1 symbol was \"FRAX\", the code itself; no text of the issuer read writes the code as the sign of amounts, so symbol is null and format prints the code in its place."
       },
       {
         "code": "TUSD",
         "name": "TrueUSD",
         "minor_units": 18,
-        "symbol": "TUSD",
+        "symbol": null,
         "type": "stablecoin",
         "entity": "Archblock (formerly TrustToken)",
         "introduced": "2018-03-05",
         "market_cap_rank": 107,
         "pegged_to": "USD",
         "peg_mechanism": "Fiat-collateralized",
-        "note": "Not an ISO 4217 code. Regulated US dollar stablecoin. VERIFY: rank and issuer name before commit."
+        "note": "Not an ISO 4217 code. Regulated US dollar stablecoin. VERIFY: rank and issuer name before commit. Symbol (2.0.0 R1, owner decision D2): until 2.0.0 R1 symbol was \"TUSD\", the code itself; no text of the issuer read writes the code as the sign of amounts, so symbol is null and format prints the code in its place."
       }
     ]
   }

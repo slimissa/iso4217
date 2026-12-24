@@ -112,6 +112,9 @@ KEPT = {"SIT": '"30 September 1992: SIT 1000 (issue from 15 January 1992), SIT 5
 KEPT_UNTIL_C11 = {"ROL": '"Symbol: RON (prev: ROL, 1 RON = 10,000 ROL)"',
                   "LVR": '"were calculated in lats starting June 28, 1993, according to the rate 1 LVL = 200 LVR"'}
 OUT_OF_SCOPE_ACTIVE = {"CHF", "BOV", "CHE", "CHW", "CLF", "COU", "MXV", "USN", "UYI", "UYW", "VED"}
+# 2.0.0 R1 (owner decision D2): the active ones were swept too; CHF alone keeps its code (the SNB writes "CHF 26.1
+# billion"), tests/test_r1_sources.py.
+KEPT_ACTIVE_R1 = {"CHF"}
 
 
 class TestTheSymbolSweep:
@@ -139,7 +142,7 @@ class TestTheSymbolSweep:
         assert f'so symbol stays "{code}"' not in r["note"]
 
     def test_active_codes_are_out_of_scope(self):
-        assert {c for c, r in ACTIVE.items() if r.get("symbol") == c} == OUT_OF_SCOPE_ACTIVE
+        assert {c for c, r in ACTIVE.items() if r.get("symbol") == c} == KEPT_ACTIVE_R1 < OUT_OF_SCOPE_ACTIVE
 
 
 # --- 04: P3, format ------------------------------------------------------------------------------------------------------
@@ -243,4 +246,6 @@ class TestTheDocsRecordC10:
 
     def test_provenance(self):
         assert "since 2.0.0 C10, owner decision P3, a code is not a symbol" in self.PROV
-        assert "Active and non_iso codes whose symbol is their code wait for an owner decision" in self.PROV
+        # 2.0.0 R1 (owner decision D2): the decision came; the row says what it did.
+        assert "Active and non_iso codes whose symbol is their code wait for an owner decision" not in self.PROV
+        assert "Since 2.0.0 R1, owner decision D2, the 18 active and non_iso records" in self.PROV
