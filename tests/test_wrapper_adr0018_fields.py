@@ -182,3 +182,34 @@ class TestAWithdrawnCodeWithoutASymbol:
         assert "vectors.withdrawn_format.format" in js
         assert '`json:"withdrawn_format"`' in go and "func TestWithdrawnFormatFixture" in go
         assert "mod withdrawn_format_fixture" in rs and '.get("withdrawn_format")' in rs
+
+
+class TestActiveNonIsoFormatFixture:
+    """2.0.0 R1 (owner decision D2): the `active_non_iso_format` group. An active or non_iso code whose symbol is null
+    formats with its code in the symbol's place, as a withdrawn one does. The JavaScript, Go and Rust suites read the
+    same group."""
+    G = FIXTURE["active_non_iso_format"]
+    DATA = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
+    ACTIVE = {r["code"]: r for r in DATA["currencies"]["active"]}
+    NON_ISO = {r["code"]: r for cat in DATA["non_iso"].values() for r in cat}
+
+    def test_the_fixture_is_the_registrys(self):
+        assert [(v["section"], v["code"]) for v in self.G["format"]] == [
+            ("active", "BOV"), ("active", "CLF"), ("active", "VED"), ("active", "USN"), ("non_iso", "TUSD")]
+        for v in self.G["format"]:
+            r = (self.ACTIVE if v["section"] == "active" else self.NON_ISO)[v["code"]]
+            assert r["symbol"] is None and r["minor_units"] is not None
+
+    @pytest.mark.parametrize("v", FIXTURE["active_non_iso_format"]["format"], ids=lambda v: v["code"])
+    def test_python_formats_with_the_code(self, v):
+        c = REG.active(v["code"]) if v["section"] == "active" else REG.non_iso(v["code"])
+        assert c is not None and c.symbol is None
+        assert c.format(v["amount"]) == v["formatted"]
+
+    def test_every_other_runner_reads_the_group(self):
+        js = (ROOT / "wrappers" / "javascript" / "test.js").read_text(encoding="utf-8")
+        go = (ROOT / "wrappers" / "go" / "active_non_iso_format_test.go").read_text(encoding="utf-8")
+        rs = (ROOT / "wrappers" / "rust" / "src" / "lib.rs").read_text(encoding="utf-8")
+        assert "vectors.active_non_iso_format.format" in js
+        assert '`json:"active_non_iso_format"`' in go and "func TestActiveNonIsoFormatFixture" in go
+        assert "mod active_non_iso_format_fixture" in rs and '.get("active_non_iso_format")' in rs

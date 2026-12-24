@@ -2067,5 +2067,15 @@
       {"code": "LVR", "amount": 1000.5, "formatted": "LVR1,000.50"},
       {"code": "ROL", "amount": 10000, "formatted": "ROL10,000.00"}
     ]
+  },
+  "active_non_iso_format": {
+    "description": "Active and non_iso codes without a symbol (2.0.0 R1, owner decision D2): the symbol of an active or non_iso record that was its own code is null unless the issuer (for a crypto-asset or stablecoin, the project or its issuer) writes the code as the sign of amounts, and `format` then prints the code in its place, as for withdrawn codes (the `withdrawn_format` group). Each record is found by active() or non_iso() (nonIso, NonISO) as `section` says, its symbol is null (None/null/nil/None), and format(amount) gives `formatted`: the code, no space, then the amount with the record's minor unit (BOV, VED, USN 2; CLF 4; TUSD 18), comma groups. Read by the Python (tests/test_wrapper_adr0018_fields.py), JavaScript (test.js), Go (active_non_iso_format_test.go) and Rust (`active_non_iso_format_fixture` in src/lib.rs) suites.",
+    "format": [
+      {"section": "active", "code": "BOV", "amount": 1000.5, "formatted": "BOV1,000.50"},
+      {"section": "active", "code": "CLF", "amount": 1000.5, "formatted": "CLF1,000.5000"},
+      {"section": "active", "code": "VED", "amount": 1000.5, "formatted": "VED1,000.50"},
+      {"section": "active", "code": "USN", "amount": 250, "formatted": "USN250.00"},
+      {"section": "non_iso", "code": "TUSD", "amount": 1, "formatted": "TUSD1.000000000000000000"}
+    ]
   }
 }

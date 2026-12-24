@@ -3054,3 +3054,42 @@ mod withdrawn_format_fixture {
         }
     }
 }
+
+// 2.0.0 R1 (owner decision D2): the `active_non_iso_format` group of tests/cross_language_consistency.json. An active or
+// non_iso code whose symbol is None formats with its code in the symbol's place.
+#[cfg(test)]
+mod active_non_iso_format_fixture {
+    use super::*;
+    use serde_json::Value;
+
+    #[test]
+    fn active_non_iso_format() {
+        let path = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../tests/cross_language_consistency.json"
+        );
+        let fixture: Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+        let g = fixture
+            .get("active_non_iso_format")
+            .expect("tests/cross_language_consistency.json has no active_non_iso_format group");
+        let r = CurrencyRegistry::load().unwrap();
+        let vectors = g["format"].as_array().unwrap();
+        assert!(!vectors.is_empty());
+        for v in vectors {
+            let code = v["code"].as_str().unwrap();
+            let c = match v["section"].as_str().unwrap() {
+                "active" => r.active(code),
+                "non_iso" => r.non_iso(code),
+                other => panic!("{}: unknown section {}", code, other),
+            }
+            .unwrap_or_else(|| panic!("{}: not found", code));
+            assert!(c.symbol.is_none(), "{}: symbol should be None", code);
+            assert_eq!(
+                c.format(v["amount"].as_f64().unwrap()),
+                v["formatted"].as_str().unwrap(),
+                "{}.format",
+                code
+            );
+        }
+    }
+}

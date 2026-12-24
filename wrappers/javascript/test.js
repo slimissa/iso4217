@@ -539,6 +539,18 @@ test('withdrawn_format: a withdrawn code whose symbol is null formats with its c
   }
 });
 
+// 2.0.0 R1 (owner decision D2): an active or non_iso code without a symbol formats with its code (the
+// `active_non_iso_format` group).
+test('active_non_iso_format: an active or non_iso code whose symbol is null formats with its code', () => {
+  for (const v of vectors.active_non_iso_format.format) {
+    const c = v.section === 'active' ? registry.active(v.code) : registry.nonIso(v.code);
+    assert(c !== null, `${v.section}('${v.code}') should not be null`);
+    assert(c.symbol === null, `${v.code}.symbol should be null, got ${JSON.stringify(c.symbol)}`);
+    const got = c.format(v.amount);
+    assert(got === v.formatted, `${v.code}.format(${v.amount}) = ${JSON.stringify(got)}, expected ${v.formatted}`);
+  }
+});
+
 // ---------------------------------------------------------------------------
 // Report and exit
 // ---------------------------------------------------------------------------
