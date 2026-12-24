@@ -365,6 +365,117 @@ the fix.
 
 ---
 
+## Applying a patch bundle
+
+A session that delivers patches, not commits, ships them as a bundle: `NN.patch` (a plain `git diff --binary`, no
+author or trailers), `commit-messages/NN.txt`, `trees.txt` (one line `NN TREE` per patch: the tree the patch leaves, as
+verified) and `apply.sh`. The maintainer runs `bash apply.sh all` in a clean clone and commits under their own identity.
+
+Since 2.0.0 C11 every bundle's `apply.sh` is this template with its three values filled in. It refuses to start unless
+the work tree is clean and HEAD's tree is the base tree (for `all`) or the tree `trees.txt` lists before the patch asked
+for (for `NN`). It then applies and commits every selected patch in a throwaway worktree (`git worktree add --detach`)
+and compares each tree with `trees.txt`; a `trap` on `EXIT` removes that worktree whether the pass succeeds or fails.
+Only if every patch passes does it apply them, the same way, to the real work tree, so a patch that does not apply, or
+leaves another tree, stops the run with the real tree and its branch untouched. It never pushes, tags or changes git
+config, and it passes no `--author` and no `-c user.*`.
+
+```bash
+#!/usr/bin/env bash
+# Applies iso4217 2.0.0 session <SESSION> to a clean iso4217 work tree, one commit per patch, under your own git identity.
+#
+#   bash apply.sh all        every patch, from the base commit (or any commit whose tree is BASE_TREE)
+#   bash apply.sh 05         one patch, from the tree the previous patch leaves
+#
+# Each patch is a plain diff (git apply --index --binary); its commit message is commit-messages/NN.txt; trees.txt
+# lists the tree each patch leaves ("NN TREE"). The run has two passes. First every selected patch is applied and
+# committed in a throwaway worktree (git worktree add --detach), and each tree is compared with trees.txt; the worktree
+# is removed on exit, pass or fail. Only if every patch passes there are they applied, the same way, to this work tree.
+# A failure in the first pass leaves this work tree and its branch untouched. An empty patch file is skipped (its tree
+# must already be the listed one). Nothing is pushed or tagged, and git config is not changed.
+# Template: CONTRIBUTING.md, "Applying a patch bundle" (2.0.0 C11).
+set -euo pipefail
+
+HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+SESSION=CNN                    # the session, e.g. C11
+BASE=<40-hex commit>            # the commit the bundle was built on
+BASE_TREE=<40-hex tree>         # git rev-parse 'BASE^{tree}'
+
+die() { printf 'apply.sh: %s\n' "$*" >&2; exit 1; }
+[ -f "$HERE/trees.txt" ] || die "missing $HERE/trees.txt"
+ALL=$(awk 'NF == 2 { print $1 }' "$HERE/trees.txt" | tr '\n' ' ')
+ALL=${ALL% }
+tree_after() { awk -v n="$1" '$1 == n { print $2 }' "$HERE/trees.txt"; }
+tree_before() {
+  local prev=""
+  for n in $ALL; do
+    if [ "$n" = "$1" ]; then
+      if [ -z "$prev" ]; then echo "$BASE_TREE"; else tree_after "$prev"; fi
+      return
+    fi
+    prev=$n
+  done
+}
+
+[ $# -eq 1 ] || die "usage: bash apply.sh all | NN (one of: $ALL)"
+case "$1" in
+  all) LIST=$ALL ;;
+  *) [ -n "$(tree_after "$1")" ] || die "unknown argument '$1': use all or one of: $ALL"; LIST=$1 ;;
+esac
+
+git rev-parse --show-toplevel >/dev/null 2>&1 || die "not inside a git work tree"
+cd "$(git rev-parse --show-toplevel)"
+[ -z "$(git status --porcelain)" ] || die "the work tree is not clean (changes or untracked files); commit, stash or remove them first"
+git config user.name >/dev/null && git config user.email >/dev/null || die "set git user.name and user.email first"
+
+first=${LIST%% *}
+want=$(tree_before "$first")
+have=$(git rev-parse 'HEAD^{tree}')
+if [ "$have" != "$want" ]; then
+  [ "$first" = "${ALL%% *}" ] && die "HEAD is $(git rev-parse --short HEAD), not ${BASE:0:7} and not a commit with tree ${BASE_TREE:0:8} (it has ${have:0:8})"
+  die "patch $first needs tree ${want:0:8}, the one the patch before it leaves; HEAD's tree is ${have:0:8}"
+fi
+for nn in $LIST; do
+  [ -f "$HERE/$nn.patch" ] || die "missing $HERE/$nn.patch"
+  [ ! -s "$HERE/$nn.patch" ] || [ -f "$HERE/commit-messages/$nn.txt" ] || die "missing $HERE/commit-messages/$nn.txt"
+done
+
+# apply_all DIR: apply and commit every patch of LIST in the work tree DIR, checking each tree against trees.txt.
+apply_all() {
+  local dir=$1 nn got exp
+  for nn in $LIST; do
+    exp=$(tree_after "$nn")
+    if [ ! -s "$HERE/$nn.patch" ]; then
+      got=$(git -C "$dir" rev-parse 'HEAD^{tree}')
+      [ "$got" = "$exp" ] || { echo "patch $nn is empty but the tree is ${got:0:8}, not ${exp:0:8}"; return 1; }
+      echo "  $nn is empty, skipped (tree ${got:0:8} unchanged)"
+      continue
+    fi
+    git -C "$dir" apply --index --binary --whitespace=nowarn "$HERE/$nn.patch" || { echo "patch $nn does not apply"; return 1; }
+    git -C "$dir" commit -q -F "$HERE/commit-messages/$nn.txt" || { echo "patch $nn: git commit failed"; return 1; }
+    got=$(git -C "$dir" rev-parse 'HEAD^{tree}')
+    [ "$got" = "$exp" ] || { echo "after patch $nn the tree is ${got:0:8}, expected ${exp:0:8}"; return 1; }
+    printf '  %s %s  tree %s\n' "$nn" "$(git -C "$dir" log -1 --format=%s)" "${got:0:8}"
+  done
+}
+
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/iso4217-$SESSION-check.XXXXXX")
+cleanup() { git worktree remove --force "$tmp" >/dev/null 2>&1 || true; rmdir "$tmp" 2>/dev/null || true; git worktree prune; }
+trap cleanup EXIT
+git worktree add -q --detach "$tmp" HEAD
+echo "apply.sh: pass 1 of 2, in a scratch worktree"
+if ! out=$(apply_all "$tmp" 2>&1); then
+  printf '%s\n' "$out"
+  die "pass 1 failed; this work tree and its branch were not changed"
+fi
+printf '%s\n' "$out"
+
+echo "apply.sh: pass 2 of 2, in this work tree"
+apply_all . || die "pass 2 stopped (the commits made so far are kept for inspection)"
+echo "apply.sh: done. Nothing was pushed or tagged."
+```
+
+---
+
 ## The CI Job Map
 
 Six top-level jobs run on every push and PR. Understanding what each one protects makes it obvious when a change needs more than a code edit:
