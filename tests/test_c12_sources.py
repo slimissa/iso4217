@@ -29,12 +29,14 @@ BOI_NIS = "https://boi.org.il/en/economic-roles/notes/first-series-of-the-new-sh
 MT83 = ("https://parlament.mt/api/v1/media/2337691d-1f33-4c10-b70c-c2e714c19906/"
         "act-13-of-1983-central-bank-of-malta-amendment-act.pdf")
 BATCH = ["LAJ", "ILP", "ILR", "MTP", "BUK", "VNC", "ISJ", "MVQ", "YDD", "TPE", "MCF"]
+# 2.0.0 R1 (P1): ISJ's day is sourced from the enacted 7. gr., read in full (tests/test_r1_sources.py).
+NO_DAY = [c for c in BATCH if c != "ISJ"]
 
 
 # --- 01: legal tender ----------------------------------------------------------------------------------------------------
 
 class TestLegalTender:
-    @pytest.mark.parametrize("code", BATCH)
+    @pytest.mark.parametrize("code", NO_DAY)
     def test_no_day_and_a_dated_passage(self, code):
         r = ALL[code]
         assert r["legal_tender_end"] is None and r["legal_tender_applicable"] is True and r["recheck_date"] == RECHECK
@@ -46,8 +48,12 @@ class TestLegalTender:
     def test_isj_names_the_reading_that_would_settle_it(self):
         n = WITHDRAWN["ISJ"]["note"]
         assert '"hætta að vera lögmætur gjaldmiðill í lögskiptum manna"' in n
-        assert "the day on which they cease, 1 July 1981, was returned only in paraphrase" in n
-        assert 'if it reads "Frá og með 1. júlí 1981", the last day is 1981-06-30.' in n
+        # 2.0.0 R1 (P1): the reading C12 named was taken; the day is the one it said it would give.
+        assert "the day on which they cease, 1 July 1981, was returned only in paraphrase" not in n
+        assert '"Frá og með 1. júlí 1981 skulu seðlar þeir og mynt, sem út var gefin fyrir 1. janúar 1981, hætta að ' in n
+        r = WITHDRAWN["ISJ"]
+        assert (r["legal_tender_end"], r["legal_tender_end_source"]) == ("1981-06-30", IS35)
+        assert r["note"].count("Legal tender (2.0.0 C12):") == 1 and r["note"].count("Legal tender (2.0.0 R1):") == 1
 
     def test_first_days_are_not_last_days(self):
         assert '"On February 22, 1980 the sheqel was declared legal tender' in WITHDRAWN["ILP"]["note"]

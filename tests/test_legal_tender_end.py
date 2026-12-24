@@ -87,6 +87,8 @@ SOURCED.update({
     "LVR": ("1993-10-17", "https://likumi.lv/ta/id/233443"),  # from 18 October 1993 no longer a means of payment
     "PLZ": ("1996-12-31", "https://eli.gov.pl/eli/DU/1994/386/ogl/pol/pdf"),
 })
+# 2.0.0 R1 (P1): Lög nr. 35/1979, 7. gr., read in full; the quote is in the note and in tests/test_r1_sources.py.
+SOURCED["ISJ"] = ("1981-06-30", "https://www.althingi.is/lagasafn/pdf/122b/1979035.pdf")
 RECHECK = "2027-06-30"
 # 2.0.0 C4 (owner decision A, ADR 0018 amendment of 2026-12-15): codes that were never notes or coins. No day, because
 # there is none; legal_tender_end_source is the text that shows what each code is. USS's 2014-03-28 (amendment 158's

@@ -773,7 +773,7 @@ MUTANTS += [
       "python3 tools/sync_wrappers.py --check", kind="shell"),
     # f08: the docs.
     M("F24-readme-count-stale", "f08", "the README still says 3 sourced days",
-      [("README.md", "`legal_tender_end` (a sourced day on 34, null on 95)", "`legal_tender_end` (a sourced day on 3, null on 126)")],
+      [("README.md", "`legal_tender_end` (a sourced day on 35, null on 94)", "`legal_tender_end` (a sourced day on 3, null on 126)")],
       C1_T, "readme_counts"),
     M("F25-provenance-ecb-again", "f08", "PROVENANCE calls 2866/98 the ECB's again",
       [("docs/PROVENANCE.md", "| Eurozone irrevocable conversion rates | Council Regulation (EC) No 2866/98, Article 1,",
@@ -891,7 +891,7 @@ MUTANTS += [
       [("README.md", "the syli \"divisé en 100 cauris\"), null on 121.", "the syli \"divisé en 100 cauris\"), null on 131.")],
       C2_T, "minor_unit_counts"),
     M("G27-provenance-count-stale", "g08", "PROVENANCE still says 15 sourced days",
-      [("docs/PROVENANCE.md", "left the field). Sourced on 34 records", "left the field). Sourced on 15 records")],
+      [("docs/PROVENANCE.md", "left the field). Sourced on 35 records", "left the field). Sourced on 15 records")],
       C2_T, "progress"),
 ]
 
@@ -1248,7 +1248,7 @@ MUTANTS += [
       [(REG, '"legal_tender_end": "2009-12-31",', '"legal_tender_end": "2010-01-01",')],
       LTE_T, "sourced_day"),
     M("K09-readme-day-count-stale", "k02", "the README still says 29 sourced days",
-      [("README.md", "sourced on 34 of the 129 withdrawn records", "sourced on 29 of the 129 withdrawn records")],
+      [("README.md", "sourced on 35 of the 129 withdrawn records", "sourced on 29 of the 129 withdrawn records")],
       C6_T, "counts_follow"),
     # k03: succession in the schema and the validator.
     M("K10-succession-optional", "k03", "the withdrawn schema no longer requires succession",
@@ -1338,7 +1338,7 @@ MUTANTS += [
        "(null only for AYM, which List Three gives none)")],
       C6_T, "replaced_by_claim"),
     M("K34-readme-renamings-unsourced", "k09", "the README counts the two renamings as null and unsourced again",
-      [("README.md", "records; 91 of the 135 are null and unsourced", "records; 98 of the 135 are null and unsourced")],
+      [("README.md", "records; 90 of the 135 are null and unsourced", "records; 98 of the 135 are null and unsourced")],
       C6_T, "null_and_unsourced_count"),
 ]
 
@@ -1708,9 +1708,10 @@ MUTANTS += [
 C12_T = "tests/test_c12_sources.py"
 MUTANTS += [
     # q01: batch C12's legal tender.
-    M("Q01-isj-reading-taken-as-day", "q01", "ISJ takes the day its fragments suggest",
-      [(REG, '"entity": "Iceland",\n        "legal_tender_applicable": true,\n        "succession": "replacement",\n        "legal_tender_end": null,',
-        '"entity": "Iceland",\n        "legal_tender_applicable": true,\n        "succession": "replacement",\n        "legal_tender_end": "1981-06-30",')],
+    # 2.0.0 R1: re-anchored. ISJ's day is sourced; the mutant takes the first day without for the last day.
+    M("Q01-isj-reading-taken-as-day", "q01", "ISJ takes 1 July 1981, the first day without, as its last day",
+      [(REG, '"entity": "Iceland",\n        "legal_tender_applicable": true,\n        "succession": "replacement",\n        "legal_tender_end": "1981-06-30",',
+        '"entity": "Iceland",\n        "legal_tender_applicable": true,\n        "succession": "replacement",\n        "legal_tender_end": "1981-07-01",')],
       C12_T, "TestLegalTender"),
     M("Q02-tpe-escudo-unsaid", "q01", "TPE's note no longer says the regulation leaves the escudo out",
       [(REG, "(Section 3.2) but not the escudo, and says", "(Section 3.2), and says")], C12_T, "TestLegalTender"),
