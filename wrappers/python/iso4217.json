@@ -6397,7 +6397,7 @@
         "replaced_by": "MMK",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Renamed at 1:1 to the Myanmar Kyat (MMK) on 1989-06-18 when Burma was renamed Myanmar. The numeric code 104 was reused by MMK. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
+        "note": "Renamed at 1:1 to the Myanmar Kyat (MMK) on 1989-06-18 when Burma was renamed Myanmar. The numeric code 104 was reused by MMK. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 C12): no text of the Central Bank of Myanmar or of the Burmese official gazette read states when the kyat List Three names \"Kyat\" under entity BURMA (withdrawn 1990-02) stopped being legal tender, so legal_tender_end is null; the demonetisations of 1985 and 1987 ended certain notes, not the kyat."
       },
       {
         "code": "DDM",
@@ -6447,7 +6447,7 @@
         "replaced_by": "LAK",
         "conversion_rate": 100.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 100:1 into the Lao Kip (LAK) on 1980-01-01. LAK remains Laos's current currency. The numeric code 418 was reused by LAK."
+        "note": "Revalued at 100:1 into the Lao Kip (LAK) on 1980-01-01. LAK remains Laos's current currency. The numeric code 418 was reused by LAK. Legal tender (2.0.0 C12): no text of the Bank of the Lao PDR or of the Lao official gazette read states when the kip List Three names \"Pathet Lao Kip\" stopped being legal tender, so legal_tender_end is null."
       },
       {
         "code": "TJR",
@@ -6522,7 +6522,7 @@
         "replaced_by": "USD",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Replaced by the US Dollar on 2002-01-01 after East Timor's independence. No official rate: USD was adopted as the transitional currency with no fixed conversion rate, so conversion_rate is null (ADR 0018; it was a 1.0 placeholder)."
+        "note": "Replaced by the US Dollar on 2002-01-01 after East Timor's independence. No official rate: USD was adopted as the transitional currency with no fixed conversion rate, so conversion_rate is null (ADR 0018; it was a 1.0 placeholder). Legal tender (2.0.0 C12): UNTAET Regulation No. 2000/7 on the Establishment of a Legal Tender for East Timor, Section 1.1: \"The official currency of East Timor shall be the currency of the United States of America, the US dollar.\"; Section 6: it entered into force on 24 January 2000. It names the rupiah (Section 3.2) but not the escudo, and says no other currency ceases to be legal tender, so legal_tender_end is null (fragments returned by a reading tool, beside Section 1.1 read in the search extract)."
       },
       {
         "code": "VNC",
@@ -6547,7 +6547,7 @@
         "replaced_by": "VND",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Replaced at 1:1 by the Vietnamese Dong (VND) on 1978-05-03 after the reunification of Vietnam. The numeric code 704 was reused by VND. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
+        "note": "Replaced at 1:1 by the Vietnamese Dong (VND) on 1978-05-03 after the reunification of Vietnam. The numeric code 704 was reused by VND. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 C12): no text of the State Bank of Vietnam or of Công báo read states when the dong List Three names \"Old Dong\" stopped being legal tender, so legal_tender_end is null."
       },
       {
         "code": "YDD",
@@ -6572,7 +6572,7 @@
         "replaced_by": "YER",
         "conversion_rate": 26.0,
         "conversion_rate_source": null,
-        "note": "Replaced at 26:1 by the Yemeni Rial (YER) on 1990-05-22 after the unification of North and South Yemen."
+        "note": "Replaced at 26:1 by the Yemeni Rial (YER) on 1990-05-22 after the unification of North and South Yemen. Legal tender (2.0.0 C12): no text of the Central Bank of Yemen or of the Yemeni official gazette read states when the dinar List Three names \"Yemeni Dinar\" (entity YEMEN, DEMOCRATIC) stopped being legal tender, so legal_tender_end is null."
       },
       {
         "code": "BAD",
@@ -6972,7 +6972,7 @@
         "replaced_by": "MTL",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Replaced at 1:1 by the Maltese Lira (MTL) on 1972-05-31. MTL was later replaced by EUR in 2008. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
+        "note": "Replaced at 1:1 by the Maltese Lira (MTL) on 1972-05-31. MTL was later replaced by EUR in 2008. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 C12): a renaming has no last day (Renamed, below); the Central Bank of Malta (Amendment) Act, 1971 (Act No. XX of 1971), which decimalised the pound, keeps old notes and coins legal tender \"until they are called in\", a decimalisation within one unit, not an end of MTP."
       },
       {
         "code": "MVQ",
@@ -6997,7 +6997,7 @@
         "replaced_by": "MVR",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Replaced at 1:1 by the Maldivian Rufiyaa (MVR) on 1981-02-01. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
+        "note": "Replaced at 1:1 by the Maldivian Rufiyaa (MVR) on 1981-02-01. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 C12): no text of the Maldives Monetary Authority or of the Maldives Government Gazette read states when the rupee List Three names \"Maldive Rupee\" stopped being legal tender, so legal_tender_end is null."
       },
       {
         "code": "MZE",
@@ -7650,7 +7650,7 @@
         "replaced_by": "ILR",
         "conversion_rate": 10.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 10:1 into the Israeli Shekel (ILR) on 1980-02-24. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"ILP\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
+        "note": "Revalued at 10:1 into the Israeli Shekel (ILR) on 1980-02-24. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"ILP\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Legal tender (2.0.0 C12): the Bank of Israel, \"Sheqel Series\": \"On February 22, 1980 the sheqel was declared legal tender, and the first notes went into circulation on February 24, 1980.\" That is the sheqel's first day; no text of the Bank of Israel or of Reshumot read states the pound's last day, so legal_tender_end is null."
       },
       {
         "code": "ILR",
@@ -7675,7 +7675,7 @@
         "replaced_by": "ILS",
         "conversion_rate": 1000.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 1000:1 into the Israeli New Shekel (ILS) on 1986-01-01. ILS remains Israel's current currency."
+        "note": "Revalued at 1000:1 into the Israeli New Shekel (ILS) on 1986-01-01. ILS remains Israel's current currency. Legal tender (2.0.0 C12): the Bank of Israel, \"First Series of the New Sheqel\": \"On September 4, 1985 the new sheqel, equal to 1,000 old sheqalim, became the currency of Israel.\" That is the new sheqel's first day; no text of the Bank of Israel or of Reshumot read states the old sheqel's last day, so legal_tender_end is null."
       },
       {
         "code": "ISJ",
@@ -7700,7 +7700,7 @@
         "replaced_by": "ISK",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Replaced at 1:1 by the Icelandic Króna (ISK) on 1981-01-01. ISK remains Iceland's current currency. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
+        "note": "Replaced at 1:1 by the Icelandic Króna (ISK) on 1981-01-01. ISK remains Iceland's current currency. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 C12): Lög um breytt verðgildi íslensks gjaldmiðils, nr. 35/1979 (Lagasafn, Alþingi's official legal database), 7. gr.: the old notes and coins \"halda gildi sínu og vera lögeyrir í allar greiðslur hér á landi í sex mánuði eftir gildistöku laganna\" (keep their value and are legal tender for six months after the law takes effect, 1 January 1981), and then \"hætta að vera lögmætur gjaldmiðill í lögskiptum manna\" (cease to be lawful currency). Both phrases were read as fragments returned by reading tools (the PDF refuses this sandbox's shell); the day on which they cease, 1 July 1981, was returned only in paraphrase. The 1978 bill (Alþingi, þingskjal 225), 7. gr., reads \"Frá og með 1. júlí 198[0] skulu seðlar þeir og mynt [...] hætta að vera lögmætur gjaldmiðill\", a year earlier. Until the enacted 7. gr. is read in full, legal_tender_end is null; if it reads \"Frá og með 1. júlí 1981\", the last day is 1981-06-30."
       },
       {
         "code": "LSM",
@@ -7980,7 +7980,7 @@
     "replaced_by": "EUR",
     "conversion_rate": null,
     "conversion_rate_source": null,
-    "note": "No conversion rate (2.0.0 C2, owner decision P2): Council Regulation (EC) No 2866/98, Article 1, has no line for Monaco; the 6.55957 the registry carried until 2.0.0 was derived (the Monegasque franc at par with the French franc, times the franc's rate), so conversion_rate is null until a Monaco text states a rate. Pegged 1:1 to FRF."
+    "note": "No conversion rate (2.0.0 C2, owner decision P2): Council Regulation (EC) No 2866/98, Article 1, has no line for Monaco; the 6.55957 the registry carried until 2.0.0 was derived (the Monegasque franc at par with the French franc, times the franc's rate), so conversion_rate is null until a Monaco text states a rate. Pegged 1:1 to FRF. Legal tender (2.0.0 C12): no text of the Journal de Monaco read (no Ordonnance Souveraine on the franc's end was found) states when the Monegasque franc stopped being legal tender. The French franc's end (2002-02-17, Council Regulation and the ECB) is France's, not Monaco's, so legal_tender_end is null."
   },
   {
     "code": "ARL",
