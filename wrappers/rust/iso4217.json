@@ -5971,7 +5971,7 @@
         "replaced_by": null,
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Funds code used for international trade settlements. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des changes,\"; \"L'écart de cotation du franc entre les marchés libre et réglementé avait en effet pratiquement disparu\". The text names no successor and no rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 40.3399, the euro rate of BEF, for a code ISO withdrew in 1990-03, nine years before the euro."
+        "note": "Funds code used for international trade settlements. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des changes,\"; \"L'écart de cotation du franc entre les marchés libre et réglementé avait en effet pratiquement disparu\". The text names no successor and no rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 40.3399, the euro rate of BEF, for a code ISO withdrew in 1990-03, nine years before the euro. Legal tender (2.0.0 R1): no issuer or gazette text was found that gives its last legal-tender day, or that says the code was never notes or coins (ADR 0018, amendment of 2026-12-15), so legal_tender_end stays null and legal_tender_applicable true."
       },
       {
         "code": "BEL",
@@ -5996,7 +5996,7 @@
         "replaced_by": null,
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Funds code used for domestic financial transactions. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des changes,\"; \"L'écart de cotation du franc entre les marchés libre et réglementé avait en effet pratiquement disparu\". The text names no successor and no rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 40.3399, the euro rate of BEF, for a code ISO withdrew in 1990-03, nine years before the euro."
+        "note": "Funds code used for domestic financial transactions. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des changes,\"; \"L'écart de cotation du franc entre les marchés libre et réglementé avait en effet pratiquement disparu\". The text names no successor and no rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 40.3399, the euro rate of BEF, for a code ISO withdrew in 1990-03, nine years before the euro. Legal tender (2.0.0 R1): no issuer or gazette text was found that gives its last legal-tender day, or that says the code was never notes or coins (ADR 0018, amendment of 2026-12-15), so legal_tender_end stays null and legal_tender_applicable true."
       },
       {
         "code": "ECS",
@@ -6046,7 +6046,7 @@
         "replaced_by": "USD",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Indexation unit maintained by the Banco Central del Ecuador for financial contracts. Pegged to the Sucre and withdrawn alongside it during dollarization in 2000. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Unidad de Valor Constante (UVC)\", entity ECUADOR, numeric 983, withdrawn 2000-09. What became of it (2.0.0 R1): no text of the Banco Central del Ecuador or of the Registro Oficial was read that defines the UVC, says whether it was ever notes or coins, or ends it, so legal_tender_applicable stays true, legal_tender_end null, conversion_rate null, and replaced_by keeps the registry's USD, unsourced. Until 2.0.0 R1 this note read \"Indexation unit maintained by the Banco Central del Ecuador for financial contracts. Pegged to the Sucre and withdrawn alongside it during dollarization in 2000. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates).\", a description no text read states."
       },
       {
         "code": "PEH",
@@ -6847,7 +6847,7 @@
         "replaced_by": null,
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Funds code. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des changes,\"; \"L'écart de cotation du franc entre les marchés libre et réglementé avait en effet pratiquement disparu\". The text names no successor and no rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 40.3399, the euro rate of LUF, for a code ISO withdrew in 1990-03, nine years before the euro. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"LUC\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
+        "note": "Funds code. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des changes,\"; \"L'écart de cotation du franc entre les marchés libre et réglementé avait en effet pratiquement disparu\". The text names no successor and no rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 40.3399, the euro rate of LUF, for a code ISO withdrew in 1990-03, nine years before the euro. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"LUC\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Legal tender (2.0.0 R1): no issuer or gazette text was found that gives its last legal-tender day, or that says the code was never notes or coins (ADR 0018, amendment of 2026-12-15), so legal_tender_end stays null and legal_tender_applicable true."
       },
       {
         "code": "LUL",
@@ -6872,7 +6872,7 @@
         "replaced_by": null,
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Funds code. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des changes,\"; \"L'écart de cotation du franc entre les marchés libre et réglementé avait en effet pratiquement disparu\". The text names no successor and no rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 40.3399, the euro rate of LUF, for a code ISO withdrew in 1990-03, nine years before the euro. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"LUL\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
+        "note": "Funds code. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des changes,\"; \"L'écart de cotation du franc entre les marchés libre et réglementé avait en effet pratiquement disparu\". The text names no successor and no rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 40.3399, the euro rate of LUF, for a code ISO withdrew in 1990-03, nine years before the euro. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"LUL\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Legal tender (2.0.0 R1): no issuer or gazette text was found that gives its last legal-tender day, or that says the code was never notes or coins (ADR 0018, amendment of 2026-12-15), so legal_tender_end stays null and legal_tender_applicable true."
       },
       {
         "code": "LVR",
@@ -7172,7 +7172,7 @@
         "replaced_by": "SDD",
         "conversion_rate": 10.0,
         "conversion_rate_source": null,
-        "note": "Replaced at 10:1 by the Sudanese Dinar (SDD) on 1992-01-09. SDP was Sudan's currency before the Dinar. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"SDP\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Sudanese Pound\", entity SUDAN, numeric 736, withdrawn 1998-06. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"SDP\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. What became of it (2.0.0 R1): no text of the Central Bank of Sudan or of the official gazette was found that gives the ratio to the dinar, its day, or the pound's last legal-tender day, so conversion_rate keeps the registry's 10 with a null source and a recheck_date, and legal_tender_end is null. Until 2.0.0 R1 this note began \"Replaced at 10:1 by the Sudanese Dinar (SDD) on 1992-01-09. SDP was Sudan's currency before the Dinar.\", a ratio and a day no text read states."
       },
       {
         "code": "SLL",
@@ -7500,7 +7500,7 @@
         "replaced_by": "EUR",
         "conversion_rate": 166.386,
         "conversion_rate_source": null,
-        "note": "Irrevocably fixed conversion rate to EUR per ECB Council Regulation (EC) No 2866/98. Pegged 1:1 to ESP."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Andorran Peseta\", entity ANDORRA, numeric 020, withdrawn 2003-07. Conversion rate (2.0.0 R1): 166.386 is the Spanish peseta's rate (ESP: Council Regulation (EC) No 2866/98, quoted on ESP); that Regulation fixes the rates of the participating currencies and names no Andorran peseta, and no text read fixes ADP's, so the rate keeps a null conversion_rate_source and a recheck_date, and succession stays null. Legal tender (2.0.0 R1): no issuer or gazette text was found that gives its last legal-tender day, or that says the code was never notes or coins (ADR 0018, amendment of 2026-12-15), so legal_tender_end stays null and legal_tender_applicable true. Until 2.0.0 R1 this note read \"Irrevocably fixed conversion rate to EUR per ECB Council Regulation (EC) No 2866/98. Pegged 1:1 to ESP.\", a regulation that is the Council's, not the ECB's, and does not fix this code's rate, and a peg no text read states."
       },
       {
         "code": "AFA",
@@ -7600,7 +7600,7 @@
         "replaced_by": null,
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Spanish Peseta\", entity SPAIN, withdrawn \"1978 to 1981\"; until 2.0.0 C5 this note called it \"Funds code for Spanish Peseta Account A\", which no text read states. The text read on the A and B accounts is the Orden of 23 January 1981 (Boletín Oficial del Estado, 27 January 1981, pp. 1869-1870), which ended the split of convertible peseta accounts into accounts A and B: under its fourth point those accounts \"adquirirán la condición de cuentas extranjeras en pesetas convertibles\"; it does not name ESA. What became of it (2.0.0 C5): no text read names a successor or a rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 166.386, the euro rate of ESP, for a code ISO withdrew in 1978 to 1981, years before the euro."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Spanish Peseta\", entity SPAIN, withdrawn \"1978 to 1981\"; until 2.0.0 C5 this note called it \"Funds code for Spanish Peseta Account A\", which no text read states. The text read on the A and B accounts is the Orden of 23 January 1981 (Boletín Oficial del Estado, 27 January 1981, pp. 1869-1870), which ended the split of convertible peseta accounts into accounts A and B: under its fourth point those accounts \"adquirirán la condición de cuentas extranjeras en pesetas convertibles\"; it does not name ESA. What became of it (2.0.0 C5): no text read names a successor or a rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 166.386, the euro rate of ESP, for a code ISO withdrew in 1978 to 1981, years before the euro. Legal tender (2.0.0 R1): no issuer or gazette text was found that gives its last legal-tender day, or that says the code was never notes or coins (ADR 0018, amendment of 2026-12-15), so legal_tender_end stays null and legal_tender_applicable true."
       },
       {
         "code": "ESB",
@@ -7841,7 +7841,7 @@
         "symbol": "ECU",
         "entity": "European Union",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": null,
         "legal_tender_end_source": null,
         "recheck_date": "2027-06-30",
@@ -7850,9 +7850,9 @@
           {"entity": "EUROPEAN MONETARY CO-OPERATION FUND (EMCF)", "numeric": "954", "text": "1999-01"}
         ],
         "replaced_by": "EUR",
-        "conversion_rate": null,
-        "conversion_rate_source": null,
-        "note": "Replaced at 1:1 by the Euro (EUR) on 1999-01-01. The ECU was a basket of European currencies used as a unit of account before the Euro's launch. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
+        "conversion_rate": 1.0,
+        "conversion_rate_source": "https://eur-lex.europa.eu/eli/reg/1997/1103/oj",
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"European Currency Unit (E.C.U)\", entity EUROPEAN MONETARY CO-OPERATION FUND (EMCF), numeric 954, withdrawn 1999-01. Conversion rate (2.0.0 R1): Council Regulation (EC) No 1103/97 of 17 June 1997 (Official Journal L 162, EUR-Lex), Article 2(1): \"Every reference in a legal instrument to the ECU, as referred to in Article 109g of the Treaty [...] shall be replaced by a reference to the euro at a rate of one euro to one ECU.\"; Article 2(3): \"This Article shall apply as from 1 January 1999\" (fragments of the article returned by a reading tool from EUR-Lex). A new unit at a quoted ratio: conversion_rate 1, succession \"replacement\". Legal tender (2.0.0 R1): no issuer or gazette text was found that gives its last legal-tender day, or that says the code was never notes or coins (ADR 0018, amendment of 2026-12-15), so legal_tender_end stays null and legal_tender_applicable true. Until 2.0.0 R1 this note read \"Replaced at 1:1 by the Euro (EUR) on 1999-01-01. The ECU was a basket of European currencies used as a unit of account before the Euro's launch. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates).\"; the 1:1 is the Regulation's (above), the rest no text read states."
       },
       {
         "code": "XFO",
@@ -7878,7 +7878,7 @@
         "replaced_by": "EUR",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "ISO List Three (SIX, published 2026-01-01) lists XFO once: entity \"ZZ01_Gold-Franc\", name \"Gold-Franc\", no numeric code, WthdrwlDt 2006-10. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"XFO\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Numeric 955 is not in List Three; unsourced; candidate question to the ISO 4217 Maintenance Agency."
+        "note": "ISO List Three (SIX, published 2026-01-01) lists XFO once: entity \"ZZ01_Gold-Franc\", name \"Gold-Franc\", no numeric code, WthdrwlDt 2006-10. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"XFO\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Legal tender (2.0.0 R1): no issuer or gazette text was found that gives its last legal-tender day, or that says the code was never notes or coins (ADR 0018, amendment of 2026-12-15), so legal_tender_end stays null and legal_tender_applicable true. Numeric 955 is not in List Three; unsourced; candidate question to the ISO 4217 Maintenance Agency."
       },
       {
         "code": "XFU",
@@ -7955,7 +7955,7 @@
         "replaced_by": null,
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "List Three lists AYM (945, Azerbaijan Manat) for Azerbaijan, withdrawn 2005-10, and gives no minor unit and no replacement, so minor_units and replaced_by are null. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
+        "note": "ISO List Three (SIX, published 2026-01-01) lists AYM once: entity AZERBAIJAN, name \"Azerbaijan Manat\", numeric 945, withdrawn 2005-10, with no minor unit and no replacement, so minor_units and replaced_by are null. What it was (2.0.0 R1): that name is the one ISO List One gives AZN (944, \"Azerbaijan Manat\"), not the one List Three gives AZM (031, \"Azerbaijanian Manat\", withdrawn 2005-12): by its own entry AYM was a code for the new manat, not the old one. No text read says why it was withdrawn or what took its place, so replaced_by stays null. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 R1): no issuer or gazette text was found that gives its last legal-tender day, or that says the code was never notes or coins (ADR 0018, amendment of 2026-12-15), so legal_tender_end stays null and legal_tender_applicable true. Until 2.0.0 R1 this note read \"List Three lists AYM (945, Azerbaijan Manat) for Azerbaijan, withdrawn 2005-10, and gives no minor unit and no replacement, so minor_units and replaced_by are null. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates).\""
       }
     ]
   },

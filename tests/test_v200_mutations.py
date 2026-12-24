@@ -999,7 +999,7 @@ MUTANTS += [
       C3_T, "ratio_equals"),
     # h09: the docs.
     M("H24-readme-rate-count-stale", "h09", "the README still counts 103 records with a rate (before C5)",
-      [("README.md", "set on 60 of the 102 records with a rate", "set on 43 of the 102 records with a rate")],
+      [("README.md", "set on 61 of the 103 records with a rate", "set on 43 of the 102 records with a rate")],
       C3_T, "docs_state or rate_source_counts"),
     M("H25-contributing-field-unnamed", "h09", "CONTRIBUTING no longer names conversion_rate_source",
       [("CONTRIBUTING.md", "`conversion_rate_source` (since 2.0.0 C3)", "the rate's source")],
@@ -1149,8 +1149,8 @@ MUTANTS += [
         '"replaced_by": "EUR",\n        "conversion_rate": 40.3399,\n        "conversion_rate_source": null,\n        "note": "Funds code used for international trade settlements.')],
       C5_T, "no_successor_and_no_rate"),
     M("J02-luc-gets-a-successor-that-did-not-exist", "j01", "LUC's successor is the euro again, with no rate",
-      [(REG, '"replaced_by": null,\n        "conversion_rate": null,\n        "conversion_rate_source": null,\n        "note": "Funds code. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \\"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des changes,\\"; \\"L\'écart de cotation du franc entre les marchés libre et réglementé avait en effet pratiquement disparu\\". The text names no successor and no rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 40.3399, the euro rate of LUF, for a code ISO withdrew in 1990-03, nine years before the euro. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \\"LUC\\", the code itself; no text read shows the issuer using the code as the currency\'s sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."\n      },\n      {\n        "code": "LUL"',
-        '"replaced_by": "EUR",\n        "conversion_rate": null,\n        "conversion_rate_source": null,\n        "note": "Funds code. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \\"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des changes,\\"; \\"L\'écart de cotation du franc entre les marchés libre et réglementé avait en effet pratiquement disparu\\". The text names no successor and no rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 40.3399, the euro rate of LUF, for a code ISO withdrew in 1990-03, nine years before the euro. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \\"LUC\\", the code itself; no text read shows the issuer using the code as the currency\'s sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."\n      },\n      {\n        "code": "LUL"')],
+      [(REG, '"replaced_by": null,\n        "conversion_rate": null,\n        "conversion_rate_source": null,\n        "note": "Funds code. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \\"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des changes,\\"; \\"L\'écart de cotation du franc entre les marchés libre et réglementé avait en effet pratiquement disparu\\". The text names no successor and no rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 40.3399, the euro rate of LUF, for a code ISO withdrew in 1990-03, nine years before the euro. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \\"LUC\\", the code itself; no text read shows the issuer using the code as the currency\'s sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Legal tender (2.0.0 R1): no issuer or gazette text was found that gives its last legal-tender day, or that says the code was never notes or coins (ADR 0018, amendment of 2026-12-15), so legal_tender_end stays null and legal_tender_applicable true."\n      },\n      {\n        "code": "LUL"',
+        '"replaced_by": "EUR",\n        "conversion_rate": null,\n        "conversion_rate_source": null,\n        "note": "Funds code. What became of it (2.0.0 C5): Banque Nationale de Belgique, Bulletin, February 1991, preamble of its Report 1990, p. 17: \\"Le 5 mars 1990, les autorités belges et luxembourgeoises ont par ailleurs supprimé le double marché des changes,\\"; \\"L\'écart de cotation du franc entre les marchés libre et réglementé avait en effet pratiquement disparu\\". The text names no successor and no rate, so replaced_by is null and conversion_rate is null; until 2.0.0 C5 they read EUR and 40.3399, the euro rate of LUF, for a code ISO withdrew in 1990-03, nine years before the euro. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \\"LUC\\", the code itself; no text read shows the issuer using the code as the currency\'s sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Legal tender (2.0.0 R1): no issuer or gazette text was found that gives its last legal-tender day, or that says the code was never notes or coins (ADR 0018, amendment of 2026-12-15), so legal_tender_end stays null and legal_tender_applicable true."\n      },\n      {\n        "code": "LUL"')],
       C5_T, "successor_existed"),
     M("J03-the-false-euro-sentence-returns", "j01", "ESB's note says again it was withdrawn when Spain adopted the euro",
       [(REG, 'for a code ISO withdrew in 1994-12, years before the euro.',
@@ -1203,7 +1203,7 @@ MUTANTS += [
       C5_T, "rur_rate"),
     # j07: the docs.
     M("J15-readme-rate-count-stale", "j07", "the README still says 28 of 97 rates are sourced",
-      [("README.md", "set on 60 of the 102 records with a rate", "set on 43 of the 100 records with a rate")],
+      [("README.md", "set on 61 of the 103 records with a rate", "set on 43 of the 100 records with a rate")],
       C5_T, "counts_are"),
     M("J16-readme-batch-unrecorded", "j07", "the README does not say what batch C5 sourced",
       [("README.md", ") sourced RUR's day and rate (the Bank of Russia's Annual Report 1998)", ") sourced nothing")],
@@ -1330,7 +1330,7 @@ MUTANTS += [
       C6_T, "mgf_rate_from_its_law"),
     # k09: the docs.
     M("K32-readme-succession-count-stale", "k09", "the README counts no renaming",
-      [("README.md", '"renaming" on 4 and "replacement" on 51 of the 129', '"renaming" on 0 and "replacement" on 51 of the 129')],
+      [("README.md", '"renaming" on 4 and "replacement" on 52 of the 129', '"renaming" on 0 and "replacement" on 52 of the 129')],
       C6_T, "succession_counts"),
     M("K33-readme-replaced-by-claim-stale", "k09", "the README says again replaced_by is null only for AYM",
       [("README.md", "(null for AYM, which List Three gives none, and since 2.0.0 C5 for BEC, BEL, LUC, LUL, ESA and ESB, "
@@ -1414,7 +1414,7 @@ MUTANTS += [
       [("README.md", "Batch C7 (Brazil, Argentina and Peru: BRB, BRC, BRN, BRE, BRR,", "Batch C7 (Brazil: BRB, BRC, BRN, BRE, BRR,")],
       C7_T, "TestTheDocsRecordC7"),
     M("L18-provenance-rate-count-stale", "l06", "PROVENANCE still says 33 rate sources",
-      [("docs/PROVENANCE.md", "Sourced on 60 records since 2.0.0 C3:", "Sourced on 43 records since 2.0.0 C3:")],
+      [("docs/PROVENANCE.md", "Sourced on 61 records since 2.0.0 C3:", "Sourced on 43 records since 2.0.0 C3:")],
       C7_T, "TestTheDocsRecordC7"),
 ]
 

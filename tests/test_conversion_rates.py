@@ -29,14 +29,17 @@ ONE_FOR_ONE = {
     "GNE": "\"Une parité interne égale : 1 GNF contre 1 Syli\" (BCRG)",
     # 2.0.0 C12: a renaming, a change in the English name of the currency only (Malta, Act No. XIII of 1983, s. 5(2)).
     "MTP": "\"shall have effect only as a change in the English name of the said currency\" (Act No. XIII of 1983)",
+    # 2.0.0 R1 (P3): a replacement at 1 (Council Regulation (EC) No 1103/97, Article 2(1)).
+    "XEU": "\"at a rate of one euro to one ECU\" (Council Regulation (EC) No 1103/97)",
 }
 # 2.0.0 C6: ZWL left NULLED: ISO 4217 amendment 177 names its successor, ZWG, and the factor 2498.7242
 # (test_zwl_has_the_factor_six_states_not_the_placeholder).
 # 2.0.0 C7: BRN left NULLED (a renaming, ONE_FOR_ONE).
 # 2.0.0 C10: GNE and GNS left NULLED (ONE_FOR_ONE, sourced).
 # 2.0.0 C12: MTP left NULLED (a renaming, ONE_FOR_ONE); ISJ left NULLED (100, Lög nr. 35/1979, 2. gr.).
+# 2.0.0 R1: XEU left NULLED (1, Council Regulation (EC) No 1103/97; ONE_FOR_ONE).
 NULLED = {"YUM", "AOK", "CSK", "CSJ", "GWE", "ECV", "ZWC", "BUK", "DDM", "TPE", "VNC", "CSD",
-          "MVQ", "MZE", "RHD", "SUR", "ZAL", "ALK", "LSM", "XEU", "XFO", "XFU", "XRE"}
+          "MVQ", "MZE", "RHD", "SUR", "ZAL", "ALK", "LSM", "XFO", "XFU", "XRE"}
 # A2 also nulled YUG and YUO; A3 removed both records (owner decision O3, no source for their existence).
 # Null from the start, not a former placeholder: v2.0.0 (A3) adds AYM with List Three's facts only (owner decision O1).
 NULL_FROM_THE_START = {"AYM"}

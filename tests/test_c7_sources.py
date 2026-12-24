@@ -264,5 +264,6 @@ class TestTheDocsRecordC7:
         # 2.0.0 C8: + UYN, UYP, BOP, MXP, MXN_OLD (tests/test_c8_sources.py).
         # 2.0.0 C10: + GNS, GNE, UAK, LTT, LVR, PLZ; C11: + HRD, MKN (tests/test_c11_sources.py).
         # 2.0.0 C12: + ILP, ILR, ISJ, MTP (tests/test_c12_sources.py).
-        assert len(sourced) == 60 and "Sourced on 60 records since 2.0.0 C3:" in self.PROVENANCE
+        # 2.0.0 R1: + XEU (tests/test_r1_sources.py).
+        assert len(sourced) == 61 and "Sourced on 61 records since 2.0.0 C3:" in self.PROVENANCE
         assert "and since 2.0.0 C7 BRB (Decreto-Lei 2.284)" in self.PROVENANCE

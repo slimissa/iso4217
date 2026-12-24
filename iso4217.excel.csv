@@ -289,7 +289,7 @@ UYP,858,Uruguayan New Peso,0,,Uruguay,withdrawn,false,,,,1993-03,1993-03,1993-03
 VEB,862,Venezuelan Bolívar (old),2,Bs,Venezuela,withdrawn,false,,,,2008-01,2008-01,2008-01,,,2027-06-30,2008-01,VEF,1000.0,Bolivar,https://bcv.org.ve/system/files/documentos/avisopibi080307.pdf,true,replacement
 VEF,937,Venezuelan Bolívar Fuerte,2,Bs.F,Venezuela,withdrawn,false,,,,2018-08,2018-08,2018-08,,,2027-06-30,2018-08,VES,100000.0,Bolívar,,true,
 VNC,704,Vietnamese Dong (old),0,₫,Vietnam,withdrawn,false,,,,1989-1990,1989-01,1990-12,,,2027-06-30,1990-12,VND,,Old Dong,,true,
-XEU,954,European Currency Unit,0,ECU,European Union,withdrawn,false,,,,1999-01,1999-01,1999-01,,,2027-06-30,1999-01,EUR,,European Currency Unit (E.C.U),,true,
+XEU,954,European Currency Unit,0,ECU,European Union,withdrawn,false,,,,1999-01,1999-01,1999-01,,,2027-06-30,1999-01,EUR,1.0,European Currency Unit (E.C.U),https://eur-lex.europa.eu/eli/reg/1997/1103/oj,true,replacement
 XFO,955,Gold Franc,0,,Bank for International Settlements,withdrawn,false,,,,2006-10,2006-10,2006-10,,,2027-06-30,2006-10,EUR,,Gold-Franc,,true,
 XFU,,UIC Franc,,,International Union of Railways,withdrawn,false,,,,2013-11,2013-11,2013-11,,https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-three.xml,,2013-11,EUR,,UIC-Franc,,false,
 XRE,957,RINET Funds Code,0,,RINET,withdrawn,false,,,,1999-11,1999-11,1999-11,,https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-three.xml,2027-06-30,1999-11,EUR,,RINET Funds Code,,false,

@@ -280,6 +280,7 @@ LATER |= {"GNS", "GNE"}
 LATER |= {"UAK", "LTT", "LVR", "PLZ"}  # 2.0.0 C10 (batch C10)
 LATER |= {"HRD", "MKN"}  # 2.0.0 C11 (batch C11: MKN in historical_non_iso); tests/test_c11_sources.py
 LATER |= {"ILP", "ILR", "ISJ", "MTP"}  # 2.0.0 C12 (batch C12: MTP a renaming); tests/test_c12_sources.py
+LATER |= {"XEU"}  # 2.0.0 R1 (P3): Council Regulation (EC) No 1103/97; tests/test_r1_sources.py
 
 
 class TestTheQuotedRateSources:
