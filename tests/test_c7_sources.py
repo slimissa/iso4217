@@ -23,6 +23,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import validate  # noqa: E402
+from recheck_reasons import recheck  # noqa: E402  (2.0.0 R1, decision D1)
 
 REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
 WITHDRAWN = {c["code"]: c for c in REGISTRY["currencies"]["withdrawn"]}
@@ -86,7 +87,7 @@ class TestBrazilDays:
     @pytest.mark.parametrize("code", ["BRB", "BRC", "BRN", "BRE", "BRR"])
     def test_no_day_and_the_reason_in_the_note(self, code):
         r = WITHDRAWN[code]
-        assert r["legal_tender_end"] is None and r["recheck_date"] == RECHECK
+        assert r["legal_tender_end"] is None and r["recheck_date"] == recheck(r["code"])
         assert "Legal tender (2.0.0 C7): " in r["note"]
 
     def test_brb_a_term_of_twelve_months_both_readings(self):
@@ -113,7 +114,7 @@ class TestArgentinaPeruDays:
     @pytest.mark.parametrize("code", ["ARP", "ARA", "ARL", "ARM", "PEI", "ARY", "PES", "PEH"])
     def test_no_day(self, code):
         r = ALL[code]
-        assert (r["legal_tender_end"], r["recheck_date"]) == (None, RECHECK)
+        assert (r["legal_tender_end"], r["recheck_date"]) == (None, recheck(r["code"]))
 
     @pytest.mark.parametrize("code", ["ARP", "ARA", "ARM"])
     def test_the_bcra_column_is_undefined(self, code):

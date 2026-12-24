@@ -14,7 +14,7 @@ or a SIX amendment, per ADR 0018's source table):
 2.0.0 C1 sources twelve more, the currencies of the 2002 euro changeover, each from its issuer, its official gazette or
 the ECB (owner's brief, Part 2): ATS, BEF, DEM, ESP, FIM, FRF, GRD, IEP, ITL, LUF, NLG, PTE.
 
-Every other withdrawn record: legal_tender_end null, legal_tender_end_source null, recheck_date 2027-06-30 (the sourcing
+Every other withdrawn record: legal_tender_end null, legal_tender_end_source null, recheck_date by what blocks it (2.0.0 R1, tests/recheck_reasons.py; the sourcing
 batches' deadline). A sourced day keeps that recheck date while its minor unit has no source (2.0.0 C1, owner decision
 P4: CUC, ANG); USS has both, so its recheck_date is null. withdrawn_date, its deprecated alias, is removed in 2.0.0
 (owner decision O2): consumers read legal_tender_end.
@@ -25,6 +25,7 @@ import json
 from pathlib import Path
 
 import pytest
+from recheck_reasons import recheck  # noqa: E402  (2.0.0 R1, decision D1)
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
@@ -105,8 +106,8 @@ def test_a_sourced_day_is_kept_with_its_source(code):
     day, source = SOURCED[code]
     # 2.0.0 C1, owner decision P4; 2.0.0 C3, owner decision P4: a set rate needs its source too (USS's has none).
     rate_sourced = rec["conversion_rate"] is None or rec["conversion_rate_source"] is not None
-    recheck = None if rec["minor_units_source"] is not None and rate_sourced else RECHECK
-    assert (rec["legal_tender_end"], rec["legal_tender_end_source"], rec["recheck_date"]) == (day, source, recheck)
+    recheck_ = None if rec["minor_units_source"] is not None and rate_sourced else recheck(code)  # 2.0.0 R1 (D1)
+    assert (rec["legal_tender_end"], rec["legal_tender_end_source"], rec["recheck_date"]) == (day, source, recheck_)
 
 
 def test_cucs_day_cites_the_gaceta_not_amendment_178_and_its_rate_the_gaceta():
@@ -126,9 +127,9 @@ def test_no_other_record_has_a_day():
 def test_a_code_that_was_never_cash_has_no_day_and_a_source(code):
     rec = WITHDRAWN[code]
     rate_sourced = rec["conversion_rate"] is None or rec["conversion_rate_source"] is not None
-    recheck = None if rec["minor_units_source"] is not None and rate_sourced else RECHECK
+    recheck_ = None if rec["minor_units_source"] is not None and rate_sourced else recheck(code)  # 2.0.0 R1 (D1)
     assert (rec["legal_tender_applicable"], rec["legal_tender_end"], rec["legal_tender_end_source"],
-            rec["recheck_date"]) == (False, None, NEVER[code], recheck)
+            rec["recheck_date"]) == (False, None, NEVER[code], recheck_)
 
 
 def test_every_other_record_was_cash():
@@ -150,7 +151,7 @@ RENAMED = {"GHP": SIX_AMENDMENTS + "dl_currency_iso_amendment_139.pdf",
 def test_a_renaming_has_no_day_and_a_source(code):
     rec = WITHDRAWN[code]
     assert (rec["succession"], rec["legal_tender_applicable"], rec["legal_tender_end"], rec["legal_tender_end_source"],
-            rec["recheck_date"]) == ("renaming", True, None, RENAMED[code], RECHECK)
+            rec["recheck_date"]) == ("renaming", True, None, RENAMED[code], recheck(rec["code"]))
 
 
 def test_every_other_record_is_not_a_renaming():
@@ -160,7 +161,7 @@ def test_every_other_record_is_not_a_renaming():
 @pytest.mark.parametrize("code", sorted(set(WITHDRAWN) - set(SOURCED) - set(NEVER) - set(RENAMED)))
 def test_an_unsourced_day_is_null_with_a_recheck_date(code):
     rec = WITHDRAWN[code]
-    assert (rec["legal_tender_end"], rec["legal_tender_end_source"], rec["recheck_date"]) == (None, None, RECHECK)
+    assert (rec["legal_tender_end"], rec["legal_tender_end_source"], rec["recheck_date"]) == (None, None, recheck(rec["code"]))
 
 
 def test_the_alias_withdrawn_date_is_gone():

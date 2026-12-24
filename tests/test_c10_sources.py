@@ -18,6 +18,7 @@ import json
 from pathlib import Path
 
 import pytest
+from recheck_reasons import recheck  # noqa: E402  (2.0.0 R1, decision D1)
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
@@ -67,7 +68,7 @@ class TestGuinea:
         r = WITHDRAWN[code]
         assert (r["replaced_by"], r["conversion_rate"], r["conversion_rate_source"], r["succession"], r["minor_units"],
                 r["minor_units_source"], r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == \
-            ("GNF", 1.0, S4, "replacement", 2, S4, None, None, RECHECK)
+            ("GNF", 1.0, S4, "replacement", 2, S4, None, None, recheck(code))  # 2.0.0 R1 (D1)
 
     @pytest.mark.parametrize("code", ["GNS", "GNE"])
     def test_the_quotes(self, code):
@@ -163,7 +164,7 @@ class TestLegalTender:
     def test_the_day_or_null(self, code):
         r = WITHDRAWN[code]
         assert (r["legal_tender_end"], r["legal_tender_end_source"]) == DAYS.get(code, (None, None))
-        assert r["legal_tender_applicable"] is True and r["recheck_date"] == RECHECK
+        assert r["legal_tender_applicable"] is True and r["recheck_date"] == recheck(r["code"])
         assert "Legal tender (2.0.0 C10):" in r["note"]
 
     def test_the_quotes(self):

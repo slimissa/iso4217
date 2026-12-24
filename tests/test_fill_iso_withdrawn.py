@@ -117,7 +117,8 @@ class TestTheCommittedData:
     def test_the_fields_sit_right_after_recheck_date_in_the_files_style(self):
         # 2.0.0: after recheck_date, the line withdrawn_date (removed) used to follow; a null recheck_date (CUC, USS,
         # ANG) is an anchor too.
-        assert ('        "recheck_date": "2027-06-30",\n        "iso_withdrawn": {"text": "2002-03", "from": "2002-03", '
+        # 2.0.0 R1 (decision D1): ADP's recheck_date is 2028-06-30 (no-text-found).
+        assert ('        "recheck_date": "2028-06-30",\n        "iso_withdrawn": {"text": "2002-03", "from": "2002-03", '
                 '"to": "2002-03", "list_published": "2026-01-01"},\n        "iso_entries": [\n'
                 '          {"entity": "ANDORRA", "numeric": "250", "text": "2002-03"},\n') in REGISTRY_TEXT
 

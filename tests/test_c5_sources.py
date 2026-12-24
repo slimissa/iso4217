@@ -37,6 +37,7 @@ HISTORICAL = {r["code"]: r for r in REGISTRY["historical_non_iso"]}
 RECHECK = "2027-06-30"
 sys.path.insert(0, str(ROOT / "tools"))
 import validate  # noqa: E402,F401
+from recheck_reasons import recheck  # noqa: E402  (2.0.0 R1, decision D1)
 
 
 # --- 01: the pre-euro funds codes lose their euro successor (owner decision P1) -----------------------------------------
@@ -116,7 +117,7 @@ class TestTheSpanishNotesFromListThree:
 class TestStdKeepsNull:
     def test_the_day_stays_null_and_the_record_waits(self):
         r = WITHDRAWN["STD"]
-        assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == (None, None, RECHECK)
+        assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == (None, None, recheck(r["code"]))
 
     def test_both_texts_are_quoted_with_their_dates(self):
         note = WITHDRAWN["STD"]["note"]
@@ -142,7 +143,7 @@ BATCH = ("AFA", "BGL", "SRG", "RUR", "MGF", "GHP", "SDD", "VEB", "VEF", "TMM", "
 class TestBatchC5LegalTender:
     def test_rur_from_the_bank_of_russia(self):
         r = WITHDRAWN["RUR"]
-        assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == ("1998-12-31", CBR_1998, RECHECK)
+        assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == ("1998-12-31", CBR_1998, recheck(r["code"]))
         note = r["note"]
         assert ('"предусматривала параллельное обращение на протяжении всего 1998 года денежных знаков старого и '
                 'нового образцов"') in note
@@ -164,7 +165,7 @@ class TestBatchC5LegalTender:
     @pytest.mark.parametrize("code", [c for c in BATCH if c not in ("RUR", "TMM", "GHP")])
     def test_the_other_eleven_keep_a_null_day(self, code):
         r = WITHDRAWN[code]
-        assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == (None, None, RECHECK)
+        assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == (None, None, recheck(r["code"]))
 
     def test_the_list_three_months_were_checked(self):
         months = {"AFA": "2003-01", "BGL": "2003-11", "SRG": "2003-12", "RUR": "2004-01", "MGF": "2004-12",
@@ -190,7 +191,7 @@ class TestBatchC5Rates:
         r = WITHDRAWN["VEB"]
         assert (r["conversion_rate"], r["conversion_rate_source"]) == (1000.0, BCV)
         assert '"Así, por ejemplo, 1.000 bolívares actuales equivaldrán a un bolívar fuerte."' in r["note"]
-        assert r["legal_tender_end"] is None and r["recheck_date"] == RECHECK
+        assert r["legal_tender_end"] is None and r["recheck_date"] == recheck(r["code"])
 
     def test_no_other_rate_or_minor_unit_of_the_batch_is_sourced(self):
         for code in BATCH:

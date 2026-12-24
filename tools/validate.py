@@ -1965,6 +1965,8 @@ def validate(registry_path: Path, schema_path: Optional[Path] = None, allow_part
 
     # 6c. 2.0.0 C2 (owner decision P1): recheck_date is set exactly while a source field is null
     result.errors.extend(validate_recheck_date(registry))
+    # 2.0.0 R1 (owner decision D1): and its one note passage says what blocks it, with the matching date
+    result.errors.extend(validate_recheck_reason(registry))
     result.errors.extend(validate_conversion_rate_source(registry))
     result.errors.extend(validate_legal_tender_applicable(registry))
     result.errors.extend(validate_six_legal_tender_day(registry))

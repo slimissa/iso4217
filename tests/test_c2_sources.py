@@ -33,6 +33,7 @@ RECHECK = "2027-06-30"
 
 sys.path.insert(0, str(ROOT / "tools"))
 import validate  # noqa: E402
+from recheck_reasons import recheck  # noqa: E402  (2.0.0 R1, decision D1)
 
 
 def _records():
@@ -53,7 +54,9 @@ class TestTheRecheckRule:
                 assert r["recheck_date"] is None, r["code"]
 
     def test_every_recheck_date_is_the_batches_deadline(self):
-        assert {r["recheck_date"] for r in _records()} - {None} == {RECHECK}
+        # 2.0.0 R1 (decision D1): two deadlines now, each record's by what blocks it (tests/recheck_reasons.py).
+        assert {r["recheck_date"] for r in _records()} - {None} == {"2027-06-30", "2028-06-30"}
+        assert all(r["recheck_date"] == recheck(r["code"]) for r in _records() if r["recheck_date"] is not None)
 
     def test_the_source_fields_are_the_three_kinds(self):
         seen = set()
@@ -66,7 +69,7 @@ class TestTheRecheckRule:
         # XFO and XRE: numeric kept, unsourced (C0, O4); their day is null too.
         for code in ("XFO", "XRE"):
             r = WITHDRAWN[code]
-            assert r["numeric_source"] is None and r["recheck_date"] == RECHECK, code
+            assert r["numeric_source"] is None and r["recheck_date"] == recheck(r["code"]), code
 
     def test_the_validator_passes_the_registry(self):
         assert validate.validate_recheck_date(REGISTRY) == []
@@ -106,7 +109,7 @@ class TestTheValidatorBothWays:
     def test_uss_waits_for_its_rates_source(self):
         r = WITHDRAWN["USS"]
         assert [k for k in validate.source_fields(r) if r[k] is None] == ["conversion_rate_source"]
-        assert r["recheck_date"] == RECHECK
+        assert r["recheck_date"] == recheck(r["code"])
 
 
 # --- 03: MCF has no sourced conversion rate (owner decision P2) -------------------------------------------------------
@@ -124,7 +127,7 @@ class TestMonaco:
 
     def test_the_rest_of_the_record_is_unchanged(self):
         # P2 changes the rate and the note only; the day stays unsourced (C1) and the replacement stays EUR.
-        assert (self.MCF["replaced_by"], self.MCF["legal_tender_end"], self.MCF["recheck_date"]) == ("EUR", None, RECHECK)
+        assert (self.MCF["replaced_by"], self.MCF["legal_tender_end"], self.MCF["recheck_date"]) == ("EUR", None, recheck(self.MCF["code"]))
         assert self.MCF["minor_units"] == 2 and self.MCF["numeric"] == "250"
 
     def test_the_exports_carry_the_null(self):
@@ -322,7 +325,7 @@ class TestTheLaterAdoptersMinorUnits:
     @pytest.mark.parametrize("code", sorted(NOT_FOUND))
     def test_three_stay_unsourced_with_their_recheck_date(self, code):
         r = WITHDRAWN[code]
-        assert (r["minor_units_source"], r["recheck_date"]) == (None, RECHECK)
+        assert (r["minor_units_source"], r["recheck_date"]) == (None, recheck(r["code"]))
         assert r["legal_tender_end"] is not None  # their day is sourced (05)
         assert "Minor unit (2.0.0 C2)" not in r["note"]
 

@@ -13,6 +13,7 @@ import json
 from pathlib import Path
 
 import pytest
+from recheck_reasons import recheck  # noqa: E402  (2.0.0 R1, decision D1)
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
@@ -39,7 +40,7 @@ class TestLegalTender:
     @pytest.mark.parametrize("code", NO_DAY)
     def test_no_day_and_a_dated_passage(self, code):
         r = ALL[code]
-        assert r["legal_tender_end"] is None and r["legal_tender_applicable"] is True and r["recheck_date"] == RECHECK
+        assert r["legal_tender_end"] is None and r["legal_tender_applicable"] is True and r["recheck_date"] == recheck(r["code"])
         assert r["note"].count("Legal tender (2.0.0 C12):") == 1
         if code != "MTP":
             assert r["legal_tender_end_source"] is None
@@ -99,7 +100,7 @@ class TestSuccessors:
     def test_unsourced_values_unchanged(self, code):
         r = ALL[code]
         assert (r["replaced_by"], r["conversion_rate"]) == UNSOURCED[code]
-        assert r["conversion_rate_source"] is None and r["succession"] is None and r["recheck_date"] == RECHECK
+        assert r["conversion_rate_source"] is None and r["succession"] is None and r["recheck_date"] == recheck(r["code"])
 
     @pytest.mark.parametrize("code", sorted(NO_RATE))
     def test_no_rate(self, code):

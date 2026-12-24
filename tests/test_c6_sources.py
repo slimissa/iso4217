@@ -45,6 +45,7 @@ ADR_FLAT = " ".join(ADR.split())
 RECHECK = "2027-06-30"
 sys.path.insert(0, str(ROOT / "tools"))
 import validate  # noqa: E402
+from recheck_reasons import recheck  # noqa: E402  (2.0.0 R1, decision D1)
 
 SIX_AMENDMENTS = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/"
 A178 = SIX_AMENDMENTS + "dl-currency-iso-amendment-178.pdf"
@@ -124,7 +125,7 @@ class TestTheValidatorBothWays:
 class TestCucUnderTheSixRule:
     def test_the_day_stands_on_the_gacetas_own_copy(self):
         r = WITHDRAWN["CUC"]
-        assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == ("2021-06-30", GO51, RECHECK)
+        assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == ("2021-06-30", GO51, recheck(r["code"]))
 
     def test_the_note_keeps_isos_description_and_quotes_both_decrees(self):
         note = WITHDRAWN["CUC"]["note"]
@@ -165,7 +166,7 @@ A142 = SIX_AMENDMENTS + "dl_currency_iso_amendment_142.pdf"
 class TestTmmUnderTheSixRule:
     def test_the_day_from_amendment_142(self):
         r = WITHDRAWN["TMM"]
-        assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == ("2009-12-31", A142, RECHECK)
+        assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == ("2009-12-31", A142, recheck(r["code"]))
 
     def test_the_note_quotes_the_issuer_under_the_marker_and_names_it(self):
         note = WITHDRAWN["TMM"]["note"]
@@ -351,7 +352,7 @@ class TestTheRenamings:
         assert (r["succession"], r["replaced_by"], r["conversion_rate"], r["conversion_rate_source"]) == \
             ("renaming", new, 1.0, src)
         assert (r["legal_tender_applicable"], r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == \
-            (True, None, src, RECHECK)
+            (True, None, src, recheck(code))  # 2.0.0 R1 (D1)
         assert "Renamed (2.0.0 C6): ISO 4217 amendment" in r["note"]
 
     def test_ghp_quotes_amendment_139_and_drops_the_false_sentences(self):
@@ -434,7 +435,7 @@ class TestBatchC6:
     @pytest.mark.parametrize("code", sorted(BATCH_C6))
     def test_no_day_was_found(self, code):
         r = WITHDRAWN[code]
-        assert r["legal_tender_end"] is None and r["recheck_date"] == RECHECK and r["minor_units_source"] is None
+        assert r["legal_tender_end"] is None and r["recheck_date"] == recheck(r["code"]) and r["minor_units_source"] is None
 
     def test_zwl_is_followed_by_zwg_not_usd(self):
         r = WITHDRAWN["ZWL"]

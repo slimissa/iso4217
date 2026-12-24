@@ -41,6 +41,7 @@ RECHECK = "2027-06-30"
 SCHEMA = json.loads((ROOT / "schema.json").read_text(encoding="utf-8"))
 sys.path.insert(0, str(ROOT / "tools"))
 import validate  # noqa: E402
+from recheck_reasons import recheck  # noqa: E402  (2.0.0 R1, decision D1)
 
 
 def _records():
@@ -298,7 +299,7 @@ class TestTheQuotedRateSources:
     def test_uss_is_the_one_recheck_date_that_returns(self):
         # Its rate of 1.0 is the registry's reading of a funds code; amendment 158 states no rate.
         uss = WITHDRAWN["USS"]
-        assert (uss["conversion_rate"], uss["conversion_rate_source"], uss["recheck_date"]) == (1.0, None, RECHECK)
+        assert (uss["conversion_rate"], uss["conversion_rate_source"], uss["recheck_date"]) == (1.0, None, recheck(uss["code"]))
 
     def test_the_validator_passes_them(self):
         assert validate.validate_conversion_rate_source(REGISTRY) == []
@@ -356,7 +357,7 @@ class TestBatchThreeDays:
     @pytest.mark.parametrize("code", sorted(set(BATCH3) - set(DAYS3) - {"AZM"}))
     def test_the_six_without_a_document_stay_null(self, code):
         r = WITHDRAWN[code]
-        assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == (None, None, RECHECK)
+        assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == (None, None, recheck(r["code"]))
 
 
 # --- 08: batch 3, the redenomination ratios and minor units (brief, Part 2, B3 and B4) ---------------------------------
@@ -385,7 +386,7 @@ class TestBatchThreeRates:
     def test_no_old_subdivision_is_sourced(self, code):
         # B4: no text read in this session states the old currency's subdivision; TRL and BYR keep 0, unconfirmed.
         r = WITHDRAWN[code]
-        assert r["minor_units_source"] is None and r["recheck_date"] == RECHECK
+        assert r["minor_units_source"] is None and r["recheck_date"] == recheck(r["code"])
         assert r["minor_units"] == (0 if code in ("TRL", "BYR") else 2)
 
     @pytest.mark.parametrize("code", sorted(set(BATCH3) - set(RATIOS3) - {"AZM"}))  # AZM: 2.0.0 C4 (P3)

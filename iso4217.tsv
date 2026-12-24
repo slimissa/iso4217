@@ -177,138 +177,138 @@ YER	886	Yemeni Rial	2	﷼	Yemen	active	true													Yemeni Rial
 ZAR	710	South African Rand	2	R	South Africa	active	true													Rand			
 ZMW	967	Zambian Kwacha	2	ZK	Zambia	active	true													Zambian Kwacha			
 ZWG	924	Zimbabwe Gold	2	ZiG	Zimbabwe	active	true													Zimbabwe Gold			
-ADP	020	Andorran Peseta	0	Pts	Andorra	withdrawn	false				2003-07	2003-07	2003-07			2027-06-30	2003-07	EUR	166.386	Andorran Peseta		true	
-AFA	004	Afghan Afghani (old)	2	؋	Afghanistan	withdrawn	false				2003-01	2003-01	2003-01			2027-06-30	2003-01	AFN	1000.0	Afghani		true	
+ADP	020	Andorran Peseta	0	Pts	Andorra	withdrawn	false				2003-07	2003-07	2003-07			2028-06-30	2003-07	EUR	166.386	Andorran Peseta		true	
+AFA	004	Afghan Afghani (old)	2	؋	Afghanistan	withdrawn	false				2003-01	2003-01	2003-01			2028-06-30	2003-01	AFN	1000.0	Afghani		true	
 ALK	008	Albanian Lek (old)	0	L	Albania	withdrawn	false				1989-12	1989-12	1989-12			2027-06-30	1989-12	ALL		Old Lek		true	
-ANG	532	Netherlands Antillean Guilder	2	ƒ	Curaçao and Sint Maarten	withdrawn	false				2025-03	2025-03	2025-03	2025-06-30	https://www.caribbean-guilder.com/faq	2027-06-30	2025-03	XCG	1.0	Netherlands Antillean Guilder	https://www.caribbean-guilder.com/faq	true	replacement
-AOK	024	Angolan Kwanza (1977)	0	Kz	Angola	withdrawn	false				1991-03	1991-03	1991-03			2027-06-30	1991-03	AON		Kwanza		true	
-AON	024	Angolan Novo Kwanza	0	Kz	Angola	withdrawn	false				2000-02	2000-02	2000-02			2027-06-30	2000-02	AOR	1000.0	New Kwanza		true	
-AOR	982	Angolan Kwanza Reajustado	0	Kz	Angola	withdrawn	false				2000-02	2000-02	2000-02			2027-06-30	2000-02	AOA	1000000.0	Kwanza Reajustado		true	
-ARA	032	Argentine Austral	2	₳	Argentina	withdrawn	false				1992-01	1992-01	1992-01			2027-06-30	1992-01	ARS	10000.0	Austral	https://www.argentina.gob.ar/normativa/nacional/decreto-2128-1991-7384/texto	true	replacement
-ARP	032	Argentine Peso Argentino	2	$a	Argentina	withdrawn	false				1985-07	1985-07	1985-07			2027-06-30	1985-07	ARA	1000.0	Peso Argentino	https://www.bcra.gob.ar/billetes-y-monedas-emisiones-anteriores/	true	replacement
-ARY	032	Peso	0	$L	Argentina	withdrawn	false				1989 to 1990	1989-01	1990-12			2027-06-30	1990-12			Peso		true	
-ATS	040	Austrian Schilling	2	S	Austria	withdrawn	false				2002-03	2002-03	2002-03	2002-02-28	https://www.ris.bka.gv.at/Dokumente/BgblPdf/2000_72_1/2000_72_1.pdf	2027-06-30	2002-03	EUR	13.7603	Schilling	https://eur-lex.europa.eu/eli/reg/1998/2866/oj	true	replacement
-AYM	945	Azerbaijan Manat			Azerbaijan	withdrawn	false				2005-10	2005-10	2005-10			2027-06-30	2005-10			Azerbaijan Manat		true	
-AZM	031	Azerbaijani Manat (old)	2	₼	Azerbaijan	withdrawn	false				2005-12	2005-12	2005-12	2006-12-31	https://e-qanun.az/framework/7363	2027-06-30	2005-12	AZN	5000.0	Azerbaijanian Manat	https://e-qanun.az/framework/7363	true	replacement
+ANG	532	Netherlands Antillean Guilder	2	ƒ	Curaçao and Sint Maarten	withdrawn	false				2025-03	2025-03	2025-03	2025-06-30	https://www.caribbean-guilder.com/faq	2028-06-30	2025-03	XCG	1.0	Netherlands Antillean Guilder	https://www.caribbean-guilder.com/faq	true	replacement
+AOK	024	Angolan Kwanza (1977)	0	Kz	Angola	withdrawn	false				1991-03	1991-03	1991-03			2028-06-30	1991-03	AON		Kwanza		true	
+AON	024	Angolan Novo Kwanza	0	Kz	Angola	withdrawn	false				2000-02	2000-02	2000-02			2028-06-30	2000-02	AOR	1000.0	New Kwanza		true	
+AOR	982	Angolan Kwanza Reajustado	0	Kz	Angola	withdrawn	false				2000-02	2000-02	2000-02			2028-06-30	2000-02	AOA	1000000.0	Kwanza Reajustado		true	
+ARA	032	Argentine Austral	2	₳	Argentina	withdrawn	false				1992-01	1992-01	1992-01			2028-06-30	1992-01	ARS	10000.0	Austral	https://www.argentina.gob.ar/normativa/nacional/decreto-2128-1991-7384/texto	true	replacement
+ARP	032	Argentine Peso Argentino	2	$a	Argentina	withdrawn	false				1985-07	1985-07	1985-07			2028-06-30	1985-07	ARA	1000.0	Peso Argentino	https://www.bcra.gob.ar/billetes-y-monedas-emisiones-anteriores/	true	replacement
+ARY	032	Peso	0	$L	Argentina	withdrawn	false				1989 to 1990	1989-01	1990-12			2028-06-30	1990-12			Peso		true	
+ATS	040	Austrian Schilling	2	S	Austria	withdrawn	false				2002-03	2002-03	2002-03	2002-02-28	https://www.ris.bka.gv.at/Dokumente/BgblPdf/2000_72_1/2000_72_1.pdf	2028-06-30	2002-03	EUR	13.7603	Schilling	https://eur-lex.europa.eu/eli/reg/1998/2866/oj	true	replacement
+AYM	945	Azerbaijan Manat			Azerbaijan	withdrawn	false				2005-10	2005-10	2005-10			2028-06-30	2005-10			Azerbaijan Manat		true	
+AZM	031	Azerbaijani Manat (old)	2	₼	Azerbaijan	withdrawn	false				2005-12	2005-12	2005-12	2006-12-31	https://e-qanun.az/framework/7363	2028-06-30	2005-12	AZN	5000.0	Azerbaijanian Manat	https://e-qanun.az/framework/7363	true	replacement
 BAD	070	Bosnia and Herzegovina Dinar	2		Bosnia and Herzegovina	withdrawn	false				1998-07	1998-07	1998-07			2027-06-30	1998-07	BAM	100.0	Dinar		true	
-BEC	993	Belgian Convertible Franc	0	FB	Belgium	withdrawn	false				1990-03	1990-03	1990-03			2027-06-30	1990-03			Convertible Franc		true	
-BEF	056	Belgian Franc	2	fr.	Belgium	withdrawn	false				2002-03	2002-03	2002-03	2002-02-28	https://www.ecb.europa.eu/press/key/date/2002/html/sp020228.en.html	2027-06-30	2002-03	EUR	40.3399	Belgian Franc	https://eur-lex.europa.eu/eli/reg/1998/2866/oj	true	replacement
-BEL	992	Belgian Financial Franc	0	FB	Belgium	withdrawn	false				1990-03	1990-03	1990-03			2027-06-30	1990-03			Financial Franc		true	
-BGJ	100	Bulgarian Lev (1962)	0	лв	Bulgaria	withdrawn	false				1989 to 1990	1989-01	1990-12			2027-06-30	1990-12	BGK	1000.0	Lev A/52		true	
-BGK	100	Bulgarian Lev (1997)	0	лв	Bulgaria	withdrawn	false				1989 to 1990	1989-01	1990-12			2027-06-30	1990-12	BGL	1000.0	Lev A/62		true	
-BGL	100	Bulgarian Lev (1999)	2	лв	Bulgaria	withdrawn	false				2003-11	2003-11	2003-11			2027-06-30	2003-11	BGN	1000.0	Lev		true	
+BEC	993	Belgian Convertible Franc	0	FB	Belgium	withdrawn	false				1990-03	1990-03	1990-03			2028-06-30	1990-03			Convertible Franc		true	
+BEF	056	Belgian Franc	2	fr.	Belgium	withdrawn	false				2002-03	2002-03	2002-03	2002-02-28	https://www.ecb.europa.eu/press/key/date/2002/html/sp020228.en.html	2028-06-30	2002-03	EUR	40.3399	Belgian Franc	https://eur-lex.europa.eu/eli/reg/1998/2866/oj	true	replacement
+BEL	992	Belgian Financial Franc	0	FB	Belgium	withdrawn	false				1990-03	1990-03	1990-03			2028-06-30	1990-03			Financial Franc		true	
+BGJ	100	Bulgarian Lev (1962)	0	лв	Bulgaria	withdrawn	false				1989 to 1990	1989-01	1990-12			2028-06-30	1990-12	BGK	1000.0	Lev A/52		true	
+BGK	100	Bulgarian Lev (1997)	0	лв	Bulgaria	withdrawn	false				1989 to 1990	1989-01	1990-12			2028-06-30	1990-12	BGL	1000.0	Lev A/62		true	
+BGL	100	Bulgarian Lev (1999)	2	лв	Bulgaria	withdrawn	false				2003-11	2003-11	2003-11			2028-06-30	2003-11	BGN	1000.0	Lev		true	
 BGN	975	Bulgarian Lev	2	лв	Bulgaria	withdrawn	false				2026-01	2026-01	2026-01	2026-01-31	https://www.ecb.europa.eu/euro/changeover/bulgaria/html/index.en.html		2026-01	EUR	1.95583	Bulgarian Lev	https://eur-lex.europa.eu/eli/reg/2025/1409/oj	true	replacement
 BOP	068	Bolivian Peso	2	b$	Bolivia	withdrawn	false				1987-02	1987-02	1987-02			2027-06-30	1987-02	BOB	1000000.0	Peso boliviano	https://www.bcb.gob.bo/webdocs/normativa/leyes/1986/LEY901.pdf	true	replacement
-BRB	076	Brazilian Cruzeiro	2	Cr$	Brazil	withdrawn	false				1986-03	1986-03	1986-03			2027-06-30	1986-03	BRC	1000.0	Cruzeiro	https://www.planalto.gov.br/ccivil_03/decreto-lei/del2284.htm	true	replacement
-BRC	076	Brazilian Cruzado	2	Cz$	Brazil	withdrawn	false				1989-02	1989-02	1989-02			2027-06-30	1989-02	BRN	1000.0	Cruzado	https://www.bcb.gov.br/pre/normativos/res/1989/pdf/res_1565_v2_l.pdf	true	replacement
-BRE	076	Brazilian Cruzeiro (1990)	2	Cr$	Brazil	withdrawn	false				1993-03	1993-03	1993-03			2027-06-30	1993-03	BRR	1000.0	Cruzeiro	https://normativos.bcb.gov.br/Lists/Normativos/Attachments/43582/Res_2010_v2_L.pdf	true	replacement
-BRN	076	Brazilian Cruzado Novo	2	NCz$	Brazil	withdrawn	false				1990-03	1990-03	1990-03		https://www.bcb.gov.br/pre/normativos/res/1990/pdf/res_1689_v2_l.pdf	2027-06-30	1990-03	BRE	1.0	New Cruzado	https://www.bcb.gov.br/pre/normativos/res/1990/pdf/res_1689_v2_l.pdf	true	renaming
-BRR	987	Brazilian Cruzeiro Real	2	CR$	Brazil	withdrawn	false				1994-07	1994-07	1994-07			2027-06-30	1994-07	BRL	2750.0	Cruzeiro Real	https://www.bcb.gov.br/ingles/museu-espacos/refmone-i.asp?frame=1	true	replacement
-BUK	104	Burmese Kyat (old)	0	K	Myanmar (formerly Burma)	withdrawn	false				1990-02	1990-02	1990-02			2027-06-30	1990-02	MMK		Kyat		true	
+BRB	076	Brazilian Cruzeiro	2	Cr$	Brazil	withdrawn	false				1986-03	1986-03	1986-03			2028-06-30	1986-03	BRC	1000.0	Cruzeiro	https://www.planalto.gov.br/ccivil_03/decreto-lei/del2284.htm	true	replacement
+BRC	076	Brazilian Cruzado	2	Cz$	Brazil	withdrawn	false				1989-02	1989-02	1989-02			2028-06-30	1989-02	BRN	1000.0	Cruzado	https://www.bcb.gov.br/pre/normativos/res/1989/pdf/res_1565_v2_l.pdf	true	replacement
+BRE	076	Brazilian Cruzeiro (1990)	2	Cr$	Brazil	withdrawn	false				1993-03	1993-03	1993-03			2028-06-30	1993-03	BRR	1000.0	Cruzeiro	https://normativos.bcb.gov.br/Lists/Normativos/Attachments/43582/Res_2010_v2_L.pdf	true	replacement
+BRN	076	Brazilian Cruzado Novo	2	NCz$	Brazil	withdrawn	false				1990-03	1990-03	1990-03		https://www.bcb.gov.br/pre/normativos/res/1990/pdf/res_1689_v2_l.pdf	2028-06-30	1990-03	BRE	1.0	New Cruzado	https://www.bcb.gov.br/pre/normativos/res/1990/pdf/res_1689_v2_l.pdf	true	renaming
+BRR	987	Brazilian Cruzeiro Real	2	CR$	Brazil	withdrawn	false				1994-07	1994-07	1994-07			2028-06-30	1994-07	BRL	2750.0	Cruzeiro Real	https://www.bcb.gov.br/ingles/museu-espacos/refmone-i.asp?frame=1	true	replacement
+BUK	104	Burmese Kyat (old)	0	K	Myanmar (formerly Burma)	withdrawn	false				1990-02	1990-02	1990-02			2028-06-30	1990-02	MMK		Kyat		true	
 BYB	112	Belarusian Ruble (1992)	2	Br	Belarus	withdrawn	false				2001-01	2001-01	2001-01			2027-06-30	2001-01	BYR	1000.0	Belarusian Ruble		true	
-BYR	974	Belarusian Ruble (2000)	0	Br	Belarus	withdrawn	false				2017-01	2017-01	2017-01			2027-06-30	2017-01	BYN	10000.0	Belarusian Ruble		true	
-CHC	948	WIR Franc (electronic)	2		Switzerland	withdrawn	false				2004-11	2004-11	2004-11		https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-three.xml	2027-06-30	2004-11	CHW	1.0	WIR Franc (for electronic)		false	
-CSD	891	Serbian Dinar (2003)	2		Yugoslavia	withdrawn	false				2006-10	2006-10	2006-10			2027-06-30	2006-10	RSD		Serbian Dinar		true	
-CSJ	203	Czechoslovak Koruna (1993)	2	Kčs	Czechoslovakia	withdrawn	false				1989 to 1990	1989-01	1990-12			2027-06-30	1990-12	CZK		Krona A/53		true	
+BYR	974	Belarusian Ruble (2000)	0	Br	Belarus	withdrawn	false				2017-01	2017-01	2017-01			2028-06-30	2017-01	BYN	10000.0	Belarusian Ruble		true	
+CHC	948	WIR Franc (electronic)	2		Switzerland	withdrawn	false				2004-11	2004-11	2004-11		https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-three.xml	2028-06-30	2004-11	CHW	1.0	WIR Franc (for electronic)		false	
+CSD	891	Serbian Dinar (2003)	2		Yugoslavia	withdrawn	false				2006-10	2006-10	2006-10			2028-06-30	2006-10	RSD		Serbian Dinar		true	
+CSJ	203	Czechoslovak Koruna (1993)	2	Kčs	Czechoslovakia	withdrawn	false				1989 to 1990	1989-01	1990-12			2028-06-30	1990-12	CZK		Krona A/53		true	
 CSK	200	Czechoslovak Koruna	2	Kčs	Czechoslovakia	withdrawn	false				1993-03	1993-03	1993-03			2027-06-30	1993-03	CZK		Koruna		true	
-CUC	931	Cuban Convertible Peso	2	CUC$	Cuba	withdrawn	false				2021-06	2021-06	2021-06	2021-06-30	https://www.gacetaoficial.gob.cu/sites/default/files/goc-2021-ex51.pdf	2027-06-30	2021-06	CUP	0.041666666666666664	Peso Convertible	https://latablilla.uo.edu.cu/wp-content/uploads/2020/12/goc-2020-ex73.pdf	true	replacement
+CUC	931	Cuban Convertible Peso	2	CUC$	Cuba	withdrawn	false				2021-06	2021-06	2021-06	2021-06-30	https://www.gacetaoficial.gob.cu/sites/default/files/goc-2021-ex51.pdf	2028-06-30	2021-06	CUP	0.041666666666666664	Peso Convertible	https://latablilla.uo.edu.cu/wp-content/uploads/2020/12/goc-2020-ex73.pdf	true	replacement
 CYP	196	Cypriot Pound	2	£	Cyprus	withdrawn	false				2008-01	2008-01	2008-01	2008-01-31	https://www.ecb.europa.eu/euro/changeover/cyprus/html/index.en.html		2008-01	EUR	0.585274	Cyprus Pound	https://eur-lex.europa.eu/eli/reg/2007/1135/oj	true	replacement
 DDM	278	East German Mark	0	M	German Democratic Republic	withdrawn	false				1990-07 to 1990-09	1990-07	1990-09			2027-06-30	1990-09	DEM		Mark der DDR		true	
-DEM	276	German Mark	2	DM	Germany	withdrawn	false				2002-03	2002-03	2002-03	2001-12-31	https://www.bundesbank.de/de/aufgaben/bargeld/haeufig-gestellte-fragen-faq-/haeufig-gestellte-fragen-zu-dm-muenzen	2027-06-30	2002-03	EUR	1.95583	Deutsche Mark	https://eur-lex.europa.eu/eli/reg/1998/2866/oj	true	replacement
+DEM	276	German Mark	2	DM	Germany	withdrawn	false				2002-03	2002-03	2002-03	2001-12-31	https://www.bundesbank.de/de/aufgaben/bargeld/haeufig-gestellte-fragen-faq-/haeufig-gestellte-fragen-zu-dm-muenzen	2028-06-30	2002-03	EUR	1.95583	Deutsche Mark	https://eur-lex.europa.eu/eli/reg/1998/2866/oj	true	replacement
 ECS	218	Ecuadorian Sucre	0	S/.	Ecuador	withdrawn	false				2000-09	2000-09	2000-09			2027-06-30	2000-09	USD	25000.0	Sucre		true	
-ECV	983	Ecuadorian Unidad de Valor Constante	2	UVC	Ecuador	withdrawn	false				2000-09	2000-09	2000-09			2027-06-30	2000-09	USD		Unidad de Valor Constante (UVC)		true	
-EEK	233	Estonian Kroon	2	kr	Estonia	withdrawn	false				2011-01	2011-01	2011-01	2011-01-14	https://www.ecb.europa.eu/euro/changeover/estonia/html/index.en.html	2027-06-30	2011-01	EUR	15.6466	Kroon	https://eur-lex.europa.eu/eli/reg/2010/671/oj	true	replacement
-ESA	996	Spanish Peseta	0	Pts	Spain	withdrawn	false				1978 to 1981	1978-01	1981-12			2027-06-30	1981-12			Spanish Peseta		true	
-ESB	995	"""A"" Account (convertible Peseta Account)"	0	Pts	Spain	withdrawn	false				1994-12	1994-12	1994-12		https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-three.xml	2027-06-30	1994-12			"""A"" Account (convertible Peseta Account)"		false	
-ESP	724	Spanish Peseta	0	Pts	Spain	withdrawn	false				2002-03	2002-03	2002-03	2002-02-28	https://www.bde.es/f/webbde/Secciones/SalaPrensa/NotasInformativas/01/Arc/Fic/pres293.pdf	2027-06-30	2002-03	EUR	166.386	Spanish Peseta	https://eur-lex.europa.eu/eli/reg/1998/2866/oj	true	replacement
-FIM	246	Finnish Markka	2	mk	Finland	withdrawn	false				2002-03	2002-03	2002-03	2002-02-28	https://suomenpankki.fi/globalassets/bof/fi/raha-ja-maksaminen/setelit-ja-kolikot/rahojen-aiheiden-kaytto---ohje-17.11.2023.pdf	2027-06-30	2002-03	EUR	5.94573	Markka	https://eur-lex.europa.eu/eli/reg/1998/2866/oj	true	replacement
-FRF	250	French Franc	2	F	France	withdrawn	false				2002-03	2002-03	2002-03	2002-02-17	https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000409970	2027-06-30	2002-03	EUR	6.55957	French Franc	https://eur-lex.europa.eu/eli/reg/1998/2866/oj	true	replacement
-GEK	268	Georgian Kuponi	0		Georgia	withdrawn	false				1995-10	1995-10	1995-10			2027-06-30	1995-10	GEL	1000000.0	Georgian Coupon		true	
-GHC	288	Ghanaian Cedi (old)	2	GH₵	Ghana	withdrawn	false				2008-01	2008-01	2008-01			2027-06-30	2008-01	GHS	10000.0	Cedi		true	
-GHP	939	Ghanaian Cedi (transitional)	2	GH₵	Ghana	withdrawn	false				2007-06	2007-06	2007-06		https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_139.pdf	2027-06-30	2007-06	GHS	1.0	Ghana Cedi	https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_139.pdf	true	renaming
-GNE	324	Guinean Syli	2	S	Guinea	withdrawn	false				1989-12	1989-12	1989-12			2027-06-30	1989-12	GNF	1.0	Syli	https://www.bcrg-guinee.org/wp-content/uploads/2023/02/DIgital_Revue-Monnaie_BCRG_23-04-2022-4-2.pdf	true	replacement
-GNS	324	Syli	2	S	Guinea	withdrawn	false				1986-02	1986-02	1986-02			2027-06-30	1986-02	GNF	1.0	Syli	https://www.bcrg-guinee.org/wp-content/uploads/2023/02/DIgital_Revue-Monnaie_BCRG_23-04-2022-4-2.pdf	true	replacement
-GQE	226	Equatorial Guinean Ekwele	0	E	Equatorial Guinea	withdrawn	false				1986-06	1986-06	1986-06			2027-06-30	1986-06	XAF	4.0	Ekwele		true	
-GRD	300	Greek Drachma	0	Δρχ	Greece	withdrawn	false				2002-03	2002-03	2002-03	2002-02-28	https://www.ecb.europa.eu/press/key/date/2002/html/sp020228.en.html	2027-06-30	2002-03	EUR	340.75	Drachma	https://eur-lex.europa.eu/eli/reg/2000/1478/oj	true	replacement
-GWE	624	Guinean Escudo	0		Guinea-Bissau	withdrawn	false				1978 to 1981	1978-01	1981-12			2027-06-30	1981-12	GWP		Guinea Escudo		true	
+ECV	983	Ecuadorian Unidad de Valor Constante	2	UVC	Ecuador	withdrawn	false				2000-09	2000-09	2000-09			2028-06-30	2000-09	USD		Unidad de Valor Constante (UVC)		true	
+EEK	233	Estonian Kroon	2	kr	Estonia	withdrawn	false				2011-01	2011-01	2011-01	2011-01-14	https://www.ecb.europa.eu/euro/changeover/estonia/html/index.en.html	2028-06-30	2011-01	EUR	15.6466	Kroon	https://eur-lex.europa.eu/eli/reg/2010/671/oj	true	replacement
+ESA	996	Spanish Peseta	0	Pts	Spain	withdrawn	false				1978 to 1981	1978-01	1981-12			2028-06-30	1981-12			Spanish Peseta		true	
+ESB	995	"""A"" Account (convertible Peseta Account)"	0	Pts	Spain	withdrawn	false				1994-12	1994-12	1994-12		https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-three.xml	2028-06-30	1994-12			"""A"" Account (convertible Peseta Account)"		false	
+ESP	724	Spanish Peseta	0	Pts	Spain	withdrawn	false				2002-03	2002-03	2002-03	2002-02-28	https://www.bde.es/f/webbde/Secciones/SalaPrensa/NotasInformativas/01/Arc/Fic/pres293.pdf	2028-06-30	2002-03	EUR	166.386	Spanish Peseta	https://eur-lex.europa.eu/eli/reg/1998/2866/oj	true	replacement
+FIM	246	Finnish Markka	2	mk	Finland	withdrawn	false				2002-03	2002-03	2002-03	2002-02-28	https://suomenpankki.fi/globalassets/bof/fi/raha-ja-maksaminen/setelit-ja-kolikot/rahojen-aiheiden-kaytto---ohje-17.11.2023.pdf	2028-06-30	2002-03	EUR	5.94573	Markka	https://eur-lex.europa.eu/eli/reg/1998/2866/oj	true	replacement
+FRF	250	French Franc	2	F	France	withdrawn	false				2002-03	2002-03	2002-03	2002-02-17	https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000409970	2028-06-30	2002-03	EUR	6.55957	French Franc	https://eur-lex.europa.eu/eli/reg/1998/2866/oj	true	replacement
+GEK	268	Georgian Kuponi	0		Georgia	withdrawn	false				1995-10	1995-10	1995-10			2028-06-30	1995-10	GEL	1000000.0	Georgian Coupon		true	
+GHC	288	Ghanaian Cedi (old)	2	GH₵	Ghana	withdrawn	false				2008-01	2008-01	2008-01			2028-06-30	2008-01	GHS	10000.0	Cedi		true	
+GHP	939	Ghanaian Cedi (transitional)	2	GH₵	Ghana	withdrawn	false				2007-06	2007-06	2007-06		https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_139.pdf	2028-06-30	2007-06	GHS	1.0	Ghana Cedi	https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_139.pdf	true	renaming
+GNE	324	Guinean Syli	2	S	Guinea	withdrawn	false				1989-12	1989-12	1989-12			2028-06-30	1989-12	GNF	1.0	Syli	https://www.bcrg-guinee.org/wp-content/uploads/2023/02/DIgital_Revue-Monnaie_BCRG_23-04-2022-4-2.pdf	true	replacement
+GNS	324	Syli	2	S	Guinea	withdrawn	false				1986-02	1986-02	1986-02			2028-06-30	1986-02	GNF	1.0	Syli	https://www.bcrg-guinee.org/wp-content/uploads/2023/02/DIgital_Revue-Monnaie_BCRG_23-04-2022-4-2.pdf	true	replacement
+GQE	226	Equatorial Guinean Ekwele	0	E	Equatorial Guinea	withdrawn	false				1986-06	1986-06	1986-06			2028-06-30	1986-06	XAF	4.0	Ekwele		true	
+GRD	300	Greek Drachma	0	Δρχ	Greece	withdrawn	false				2002-03	2002-03	2002-03	2002-02-28	https://www.ecb.europa.eu/press/key/date/2002/html/sp020228.en.html	2028-06-30	2002-03	EUR	340.75	Drachma	https://eur-lex.europa.eu/eli/reg/2000/1478/oj	true	replacement
+GWE	624	Guinean Escudo	0		Guinea-Bissau	withdrawn	false				1978 to 1981	1978-01	1981-12			2028-06-30	1981-12	GWP		Guinea Escudo		true	
 GWP	624	Guinea-Bissau Peso	2	PG	Guinea-Bissau	withdrawn	false				1997-05	1997-05	1997-05			2027-06-30	1997-05	XOF	65.0	Guinea-Bissau Peso		true	
 HRD	191	Croatian Dinar	0		Croatia	withdrawn	false				1995-01	1995-01	1995-01			2027-06-30	1995-01	HRK	1000.0	Croatian Dinar	https://narodne-novine.nn.hr/clanci/sluzbeni/1994_05_37_682.html	true	replacement
 HRK	191	Croatian Kuna	2	kn	Croatia	withdrawn	false				2023-01	2023-01	2023-01	2023-01-14	https://narodne-novine.nn.hr/clanci/sluzbeni/2022_07_85_1302.html		2023-01	EUR	7.5345	Kuna	https://eur-lex.europa.eu/eli/reg/2022/1208/oj	true	replacement
 IEP	372	Irish Pound	2	£	Ireland	withdrawn	false				2002-03	2002-03	2002-03	2002-02-09	https://centralbank.ie/docs/default-source/consumer-hub-library/the-irish-pound-from-origins-to-emu.pdf?sfvrsn=2		2002-03	EUR	0.787564	Irish Pound	https://eur-lex.europa.eu/eli/reg/1998/2866/oj	true	replacement
 ILP	376	Israeli Pound	0		Israel	withdrawn	false				1978 to 1981	1978-01	1981-12			2027-06-30	1981-12	ILR	10.0	Pound	https://boi.org.il/en/economic-roles/coins/currency-system/	true	replacement
 ILR	376	Israeli Shekel (old)	2	IS	Israel	withdrawn	false				1989 to 1990	1989-01	1990-12			2027-06-30	1990-12	ILS	1000.0	Old Shekel	https://boi.org.il/en/economic-roles/notes/first-series-of-the-new-sheqel	true	replacement
-ISJ	352	Icelandic Króna (old)	2	kr	Iceland	withdrawn	false				1989 to 1990	1989-01	1990-12	1981-06-30	https://www.althingi.is/lagasafn/pdf/122b/1979035.pdf	2027-06-30	1990-12	ISK	100.0	Old Krona	https://www.althingi.is/lagasafn/pdf/122b/1979035.pdf	true	replacement
-ITL	380	Italian Lira	0	₤	Italy	withdrawn	false				2002-03	2002-03	2002-03	2002-02-28	https://www.bancaditalia.it/servizi-cittadino/servizi/cambio-banconote/cambio-lira-euro/	2027-06-30	2002-03	EUR	1936.27	Italian Lira	https://eur-lex.europa.eu/eli/reg/1998/2866/oj	true	replacement
-LAJ	418	Lao Kip (old)	0	₭	Laos	withdrawn	false				1979-12	1979-12	1979-12			2027-06-30	1979-12	LAK	100.0	Pathet Lao Kip		true	
-LSM	426	Lesotho Loti (old)	0	L	Lesotho	withdrawn	false				1985-05	1985-05	1985-05			2027-06-30	1985-05	LSL		Loti		true	
+ISJ	352	Icelandic Króna (old)	2	kr	Iceland	withdrawn	false				1989 to 1990	1989-01	1990-12	1981-06-30	https://www.althingi.is/lagasafn/pdf/122b/1979035.pdf	2028-06-30	1990-12	ISK	100.0	Old Krona	https://www.althingi.is/lagasafn/pdf/122b/1979035.pdf	true	replacement
+ITL	380	Italian Lira	0	₤	Italy	withdrawn	false				2002-03	2002-03	2002-03	2002-02-28	https://www.bancaditalia.it/servizi-cittadino/servizi/cambio-banconote/cambio-lira-euro/	2028-06-30	2002-03	EUR	1936.27	Italian Lira	https://eur-lex.europa.eu/eli/reg/1998/2866/oj	true	replacement
+LAJ	418	Lao Kip (old)	0	₭	Laos	withdrawn	false				1979-12	1979-12	1979-12			2028-06-30	1979-12	LAK	100.0	Pathet Lao Kip		true	
+LSM	426	Lesotho Loti (old)	0	L	Lesotho	withdrawn	false				1985-05	1985-05	1985-05			2028-06-30	1985-05	LSL		Loti		true	
 LTL	440	Lithuanian Litas	2	Lt	Lithuania	withdrawn	false				2014-12	2014-12	2014-12	2015-01-15	https://e-seimas.lrs.lt/rs/legalact/TAD/c0c22033d44011e39bf688e133d06adf		2014-12	EUR	3.4528	Lithuanian Litas	https://eur-lex.europa.eu/eli/reg/2014/851/oj	true	replacement
-LTT	440	Lithuanian Talonas	2		Lithuania	withdrawn	false				1993-07	1993-07	1993-07	1993-07-20	https://www.lb.lt/lt/naujienos/litui-30-nacionalines-valiutos-ivedimo-istorija-ir-paslaptys	2027-06-30	1993-07	LTL	100.0	Talonas	https://www.lb.lt/lt/naujienos/litui-30-nacionalines-valiutos-ivedimo-istorija-ir-paslaptys	true	replacement
-LUC	989	Luxembourg Convertible Franc	0		Luxembourg	withdrawn	false				1990-03	1990-03	1990-03			2027-06-30	1990-03			Luxembourg Convertible Franc		true	
-LUF	442	Luxembourg Franc	2	F	Luxembourg	withdrawn	false				2002-03	2002-03	2002-03	2002-02-28	https://www.bcl.lu/en/publications/bulletins_bcl/Bull_2001_2/Bulletin_2001_2_chap_4.pdf	2027-06-30	2002-03	EUR	40.3399	Luxembourg Franc	https://eur-lex.europa.eu/eli/reg/1998/2866/oj	true	replacement
-LUL	988	Luxembourg Financial Franc	0		Luxembourg	withdrawn	false				1990-03	1990-03	1990-03			2027-06-30	1990-03			Luxembourg Financial Franc		true	
-LVL	428	Latvian Lats	2	Ls	Latvia	withdrawn	false				2014-01	2014-01	2014-01	2014-01-14	https://www.ecb.europa.eu/euro/changeover/latvia/html/index.en.html	2027-06-30	2014-01	EUR	0.702804	Latvian Lats	https://eur-lex.europa.eu/eli/reg/2013/870/oj	true	replacement
-LVR	428	Latvian Rublis	2		Latvia	withdrawn	false				1994-12	1994-12	1994-12	1993-10-17	https://likumi.lv/ta/id/233443	2027-06-30	1994-12	LVL	200.0	Latvian Ruble	https://www.bank.lv/en/component/content/article/550-publications/3143-transition-from-latvian-ruble-to-lats	true	replacement
+LTT	440	Lithuanian Talonas	2		Lithuania	withdrawn	false				1993-07	1993-07	1993-07	1993-07-20	https://www.lb.lt/lt/naujienos/litui-30-nacionalines-valiutos-ivedimo-istorija-ir-paslaptys	2028-06-30	1993-07	LTL	100.0	Talonas	https://www.lb.lt/lt/naujienos/litui-30-nacionalines-valiutos-ivedimo-istorija-ir-paslaptys	true	replacement
+LUC	989	Luxembourg Convertible Franc	0		Luxembourg	withdrawn	false				1990-03	1990-03	1990-03			2028-06-30	1990-03			Luxembourg Convertible Franc		true	
+LUF	442	Luxembourg Franc	2	F	Luxembourg	withdrawn	false				2002-03	2002-03	2002-03	2002-02-28	https://www.bcl.lu/en/publications/bulletins_bcl/Bull_2001_2/Bulletin_2001_2_chap_4.pdf	2028-06-30	2002-03	EUR	40.3399	Luxembourg Franc	https://eur-lex.europa.eu/eli/reg/1998/2866/oj	true	replacement
+LUL	988	Luxembourg Financial Franc	0		Luxembourg	withdrawn	false				1990-03	1990-03	1990-03			2028-06-30	1990-03			Luxembourg Financial Franc		true	
+LVL	428	Latvian Lats	2	Ls	Latvia	withdrawn	false				2014-01	2014-01	2014-01	2014-01-14	https://www.ecb.europa.eu/euro/changeover/latvia/html/index.en.html	2028-06-30	2014-01	EUR	0.702804	Latvian Lats	https://eur-lex.europa.eu/eli/reg/2013/870/oj	true	replacement
+LVR	428	Latvian Rublis	2		Latvia	withdrawn	false				1994-12	1994-12	1994-12	1993-10-17	https://likumi.lv/ta/id/233443	2028-06-30	1994-12	LVL	200.0	Latvian Ruble	https://www.bank.lv/en/component/content/article/550-publications/3143-transition-from-latvian-ruble-to-lats	true	replacement
 MGF	450	Malagasy Franc	0	FMG	Madagascar	withdrawn	false				2004-12	2004-12	2004-12			2027-06-30	2004-12	MGA	5.0	Malagasy Franc	https://www.assemblee-nationale.mg/wp-content/uploads/2020/11/Loi-n°-94-004-PORTANT-STATUTS-DE-LA-BANQUE-CENTRALE-DE-MADAGASCAR.pdf	true	
 MLF	466	Malian Franc	0		Mali	withdrawn	false				1984-11	1984-11	1984-11			2027-06-30	1984-11	XOF	2.0	Mali Franc		true	
-MRO	478	Mauritanian Ouguiya (old)	2	UM	Mauritania	withdrawn	false				2017-12	2017-12	2017-12			2027-06-30	2017-12	MRU	10.0	Ouguiya		true	
-MTL	470	Maltese Lira	2	Lm	Malta	withdrawn	false				2008-01	2008-01	2008-01	2008-01-31	https://www.ecb.europa.eu/euro/changeover/malta/html/index.en.html	2027-06-30	2008-01	EUR	0.4293	Maltese Lira	https://eur-lex.europa.eu/eli/reg/2007/1134/oj	true	replacement
-MTP	470	Maltese Pound	0	£M	Malta	withdrawn	false				1983-06	1983-06	1983-06		https://parlament.mt/api/v1/media/2337691d-1f33-4c10-b70c-c2e714c19906/act-13-of-1983-central-bank-of-malta-amendment-act.pdf	2027-06-30	1983-06	MTL	1.0	Maltese Pound	https://parlament.mt/api/v1/media/2337691d-1f33-4c10-b70c-c2e714c19906/act-13-of-1983-central-bank-of-malta-amendment-act.pdf	true	renaming
-MVQ	462	Maldivian Rupee	0	MRF	Maldives	withdrawn	false				1989-12	1989-12	1989-12			2027-06-30	1989-12	MVR		Maldive Rupee		true	
-MXP	484	Mexican Peso (pre-1993)		$	Mexico	withdrawn	false				1993-01	1993-01	1993-01			2027-06-30	1993-01	MXN	1000.0	Mexican Peso	https://www.banxico.org.mx/billetes-y-monedas/d/%7BDCC42A73-34E2-0488-6A0E-008B43768CA9%7D.pdf	true	replacement
-MZE	508	Mozambican Escudo	2		Mozambique	withdrawn	false				1978 to 1981	1978-01	1981-12			2027-06-30	1981-12	MZM		Mozambique Escudo		true	
-MZM	508	Mozambican Metical (old)	2	MT	Mozambique	withdrawn	false				2006-06	2006-06	2006-06	2012-12-31	https://www.bancomoc.mz/media/uz3lu15c/aviso_3_ggbm_2006.pdf	2027-06-30	2006-06	MZN	1000.0	Mozambique Metical	https://bancomoc.mz/media/plzfseox/14_21_tb1_pt_lei_7_2005_taxa-de-conversao-metical-nova-familia.pdf	true	replacement
-NIC	558	Nicaraguan Córdoba (1988)	2	C$	Nicaragua	withdrawn	false				1990-10	1990-10	1990-10			2027-06-30	1990-10	NIO	5000000.0	Cordoba		true	
+MRO	478	Mauritanian Ouguiya (old)	2	UM	Mauritania	withdrawn	false				2017-12	2017-12	2017-12			2028-06-30	2017-12	MRU	10.0	Ouguiya		true	
+MTL	470	Maltese Lira	2	Lm	Malta	withdrawn	false				2008-01	2008-01	2008-01	2008-01-31	https://www.ecb.europa.eu/euro/changeover/malta/html/index.en.html	2028-06-30	2008-01	EUR	0.4293	Maltese Lira	https://eur-lex.europa.eu/eli/reg/2007/1134/oj	true	replacement
+MTP	470	Maltese Pound	0	£M	Malta	withdrawn	false				1983-06	1983-06	1983-06		https://parlament.mt/api/v1/media/2337691d-1f33-4c10-b70c-c2e714c19906/act-13-of-1983-central-bank-of-malta-amendment-act.pdf	2028-06-30	1983-06	MTL	1.0	Maltese Pound	https://parlament.mt/api/v1/media/2337691d-1f33-4c10-b70c-c2e714c19906/act-13-of-1983-central-bank-of-malta-amendment-act.pdf	true	renaming
+MVQ	462	Maldivian Rupee	0	MRF	Maldives	withdrawn	false				1989-12	1989-12	1989-12			2028-06-30	1989-12	MVR		Maldive Rupee		true	
+MXP	484	Mexican Peso (pre-1993)		$	Mexico	withdrawn	false				1993-01	1993-01	1993-01			2028-06-30	1993-01	MXN	1000.0	Mexican Peso	https://www.banxico.org.mx/billetes-y-monedas/d/%7BDCC42A73-34E2-0488-6A0E-008B43768CA9%7D.pdf	true	replacement
+MZE	508	Mozambican Escudo	2		Mozambique	withdrawn	false				1978 to 1981	1978-01	1981-12			2028-06-30	1981-12	MZM		Mozambique Escudo		true	
+MZM	508	Mozambican Metical (old)	2	MT	Mozambique	withdrawn	false				2006-06	2006-06	2006-06	2012-12-31	https://www.bancomoc.mz/media/uz3lu15c/aviso_3_ggbm_2006.pdf	2028-06-30	2006-06	MZN	1000.0	Mozambique Metical	https://bancomoc.mz/media/plzfseox/14_21_tb1_pt_lei_7_2005_taxa-de-conversao-metical-nova-familia.pdf	true	replacement
+NIC	558	Nicaraguan Córdoba (1988)	2	C$	Nicaragua	withdrawn	false				1990-10	1990-10	1990-10			2028-06-30	1990-10	NIO	5000000.0	Cordoba		true	
 NLG	528	Dutch Guilder	2	ƒ	Netherlands	withdrawn	false				2002-03	2002-03	2002-03	2002-01-27	https://zoek.officielebekendmakingen.nl/stb-2001-652.pdf		2002-03	EUR	2.20371	Netherlands Guilder	https://eur-lex.europa.eu/eli/reg/1998/2866/oj	true	replacement
-PEH	604	Peruvian Sol de Oro	0	S/.	Peru	withdrawn	false				1989 to 1990	1989-01	1990-12			2027-06-30	1990-12	PEI	1000.0	Sol		true	
-PEI	604	Peruvian Inti	2	I/.	Peru	withdrawn	false				1991-07	1991-07	1991-07			2027-06-30	1991-07	PEN	1000000.0	Inti	https://www.bcrp.gob.pe/docs/Transparencia/Normas-Legales/regulaciones/comunicado-18-IV-91.pdf	true	replacement
-PES	604	Sol	2	S/.	Peru	withdrawn	false				1986-02	1986-02	1986-02			2027-06-30	1986-02	PEI	1000.0	Sol		true	
-PLZ	616	Polish Zloty (old)	2		Poland	withdrawn	false				1997-01	1997-01	1997-01	1996-12-31	https://eli.gov.pl/eli/DU/1994/386/ogl/pol/pdf	2027-06-30	1997-01	PLN	10000.0	Zloty	https://eli.gov.pl/eli/DU/1994/386/ogl/pol/pdf	true	replacement
-PTE	620	Portuguese Escudo	0	$	Portugal	withdrawn	false				2002-03	2002-03	2002-03	2002-02-28	https://www.bportugal.pt/sites/default/files/anexos/pdf-boletim/boletim_notas_e_moedas_2021_0.pdf	2027-06-30	2002-03	EUR	200.482	Portuguese Escudo	https://eur-lex.europa.eu/eli/reg/1998/2866/oj	true	replacement
-RHD	716	Rhodesian Dollar	2	R$	Zimbabwe	withdrawn	false				1978 to 1981	1978-01	1981-12			2027-06-30	1981-12	ZWD		Rhodesian Dollar		true	
-ROK	642	Romanian Leu (old)	0	ROL	Romania	withdrawn	false				1989 to 1990	1989-01	1990-12			2027-06-30	1990-12	ROL	100.0	Leu A/52		true	
-ROL	642	Romanian Leu (old)	2		Romania	withdrawn	false				2005-06	2005-06	2005-06			2027-06-30	2005-06	RON	10000.0	Old Leu		true	
-RUR	810	Russian Ruble (old)	2		Russia	withdrawn	false				2004-01	2004-01	2004-01	1998-12-31	https://www.cbr.ru/Collection/Collection/File/7815/ar_1998.pdf	2027-06-30	2004-01	RUB	1000.0	Russian Ruble	https://www.cbr.ru/Collection/Collection/File/7815/ar_1998.pdf	true	replacement
-SDD	736	Sudanese Dinar	2		Sudan	withdrawn	false				2007-07	2007-07	2007-07			2027-06-30	2007-07	SDG	100.0	Sudanese Dinar		true	
-SDP	736	Sudanese Pound (old)	0		Sudan	withdrawn	false				1998-06	1998-06	1998-06			2027-06-30	1998-06	SDD	10.0	Sudanese Pound		true	
+PEH	604	Peruvian Sol de Oro	0	S/.	Peru	withdrawn	false				1989 to 1990	1989-01	1990-12			2028-06-30	1990-12	PEI	1000.0	Sol		true	
+PEI	604	Peruvian Inti	2	I/.	Peru	withdrawn	false				1991-07	1991-07	1991-07			2028-06-30	1991-07	PEN	1000000.0	Inti	https://www.bcrp.gob.pe/docs/Transparencia/Normas-Legales/regulaciones/comunicado-18-IV-91.pdf	true	replacement
+PES	604	Sol	2	S/.	Peru	withdrawn	false				1986-02	1986-02	1986-02			2028-06-30	1986-02	PEI	1000.0	Sol		true	
+PLZ	616	Polish Zloty (old)	2		Poland	withdrawn	false				1997-01	1997-01	1997-01	1996-12-31	https://eli.gov.pl/eli/DU/1994/386/ogl/pol/pdf	2028-06-30	1997-01	PLN	10000.0	Zloty	https://eli.gov.pl/eli/DU/1994/386/ogl/pol/pdf	true	replacement
+PTE	620	Portuguese Escudo	0	$	Portugal	withdrawn	false				2002-03	2002-03	2002-03	2002-02-28	https://www.bportugal.pt/sites/default/files/anexos/pdf-boletim/boletim_notas_e_moedas_2021_0.pdf	2028-06-30	2002-03	EUR	200.482	Portuguese Escudo	https://eur-lex.europa.eu/eli/reg/1998/2866/oj	true	replacement
+RHD	716	Rhodesian Dollar	2	R$	Zimbabwe	withdrawn	false				1978 to 1981	1978-01	1981-12			2028-06-30	1981-12	ZWD		Rhodesian Dollar		true	
+ROK	642	Romanian Leu (old)	0	ROL	Romania	withdrawn	false				1989 to 1990	1989-01	1990-12			2028-06-30	1990-12	ROL	100.0	Leu A/52		true	
+ROL	642	Romanian Leu (old)	2		Romania	withdrawn	false				2005-06	2005-06	2005-06			2028-06-30	2005-06	RON	10000.0	Old Leu		true	
+RUR	810	Russian Ruble (old)	2		Russia	withdrawn	false				2004-01	2004-01	2004-01	1998-12-31	https://www.cbr.ru/Collection/Collection/File/7815/ar_1998.pdf	2028-06-30	2004-01	RUB	1000.0	Russian Ruble	https://www.cbr.ru/Collection/Collection/File/7815/ar_1998.pdf	true	replacement
+SDD	736	Sudanese Dinar	2		Sudan	withdrawn	false				2007-07	2007-07	2007-07			2028-06-30	2007-07	SDG	100.0	Sudanese Dinar		true	
+SDP	736	Sudanese Pound (old)	0		Sudan	withdrawn	false				1998-06	1998-06	1998-06			2028-06-30	1998-06	SDD	10.0	Sudanese Pound		true	
 SIT	705	Slovenian Tolar	2	SIT	Slovenia	withdrawn	false				2007-01	2007-01	2007-01	2007-01-14	https://www.ecb.europa.eu/euro/changeover/slovenia/html/index.en.html		2007-01	EUR	239.64	Tolar	https://eur-lex.europa.eu/eli/reg/2006/1086/oj	true	replacement
 SKK	703	Slovak Koruna	2	Sk	Slovakia	withdrawn	false				2009-01	2009-01	2009-01	2009-01-16	https://www.ecb.europa.eu/euro/changeover/slovakia/html/index.en.html		2009-01	EUR	30.126	Slovak Koruna	https://eur-lex.europa.eu/eli/reg/2008/694/oj	true	replacement
-SLL	694	Sierra Leonean Leone (old)	2	Le	Sierra Leone	withdrawn	false				2023-12	2023-12	2023-12	2023-12-31	https://www.six-group.com/dam/download/banking-services/interbank-clearing/en/news/public-notice-redenomination-leone.pdf	2027-06-30	2023-12	SLE	1000.0	Leone	https://bsl.gov.sl/Currency%20Redenominaation,%202022-1.pdf	true	replacement
-SRG	740	Surinamese Guilder	2		Suriname	withdrawn	false				2003-12	2003-12	2003-12			2027-06-30	2003-12	SRD	1000.0	Surinam Guilder		true	
-STD	678	São Tomé and Príncipe Dobra (old)	2	Db	São Tomé and Príncipe	withdrawn	false				2017-12	2017-12	2017-12			2027-06-30	2017-12	STN	1000.0	Dobra		true	
+SLL	694	Sierra Leonean Leone (old)	2	Le	Sierra Leone	withdrawn	false				2023-12	2023-12	2023-12	2023-12-31	https://www.six-group.com/dam/download/banking-services/interbank-clearing/en/news/public-notice-redenomination-leone.pdf	2028-06-30	2023-12	SLE	1000.0	Leone	https://bsl.gov.sl/Currency%20Redenominaation,%202022-1.pdf	true	replacement
+SRG	740	Surinamese Guilder	2		Suriname	withdrawn	false				2003-12	2003-12	2003-12			2028-06-30	2003-12	SRD	1000.0	Surinam Guilder		true	
+STD	678	São Tomé and Príncipe Dobra (old)	2	Db	São Tomé and Príncipe	withdrawn	false				2017-12	2017-12	2017-12			2028-06-30	2017-12	STN	1000.0	Dobra		true	
 SUR	810	Soviet Union Ruble	0		Russia	withdrawn	false				1990-12	1990-12	1990-12			2027-06-30	1990-12	RUR		Rouble		true	
-TJR	762	Tajikistani Ruble	0		Tajikistan	withdrawn	false				2001-04	2001-04	2001-04			2027-06-30	2001-04	TJS	1000.0	Tajik Ruble		true	
-TMM	795	Turkmenistani Manat (old)	2	m	Turkmenistan	withdrawn	false				2009-01	2009-01	2009-01	2009-12-31	https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_142.pdf	2027-06-30	2009-01	TMT	5000.0	Turkmenistan Manat		true	
+TJR	762	Tajikistani Ruble	0		Tajikistan	withdrawn	false				2001-04	2001-04	2001-04			2028-06-30	2001-04	TJS	1000.0	Tajik Ruble		true	
+TMM	795	Turkmenistani Manat (old)	2	m	Turkmenistan	withdrawn	false				2009-01	2009-01	2009-01	2009-12-31	https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_142.pdf	2028-06-30	2009-01	TMT	5000.0	Turkmenistan Manat		true	
 TPE	626	Portuguese Timorese Escudo	0	$	East Timor	withdrawn	false				2002-11	2002-11	2002-11			2027-06-30	2002-11	USD		Timor Escudo		true	
-TRL	792	Turkish Lira (old)	0	TL	Turkey	withdrawn	false				2005-12	2005-12	2005-12	2005-12-31	https://www3.tcmb.gov.tr/ytlkampanya/ytlsitedokuman/tcmb/YTLHUKUKIBOYUTDokuman.pdf	2027-06-30	2005-12	TRY	1000000.0	Old Turkish Lira	https://www3.tcmb.gov.tr/ytlkampanya/ytlsitedokuman/tcmb/YTLHUKUKIBOYUTDokuman.pdf	true	replacement
-UAK	804	Ukrainian Karbovanets	2		Ukraine	withdrawn	false				1996-09	1996-09	1996-09	1996-09-16	https://bank.gov.ua/en/archive-news/all/21195748-the-ukrainian-hryvnia-marks-its-19th-anniversary	2027-06-30	1996-09	UAH	100000.0	Karbovanet	https://bank.gov.ua/en/archive-news/all/21195748-the-ukrainian-hryvnia-marks-its-19th-anniversary	true	replacement
-UGS	800	Ugandan Shilling (old)	0		Uganda	withdrawn	false				1987-05	1987-05	1987-05			2027-06-30	1987-05	UGX	100.0	Uganda Shilling		true	
-UGW	800	Old Shilling	0		Uganda	withdrawn	false				1989 to 1990	1989-01	1990-12			2027-06-30	1990-12	UGX	100.0	Old Shilling		true	
-USS	998	US Dollar (same day)	2		United States	withdrawn	false				2014-03	2014-03	2014-03		https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf	2027-06-30	2014-03	USD	1.0	US Dollar (Same day)		false	
-UYN	858	Uruguayan Peso (old)	2		Uruguay	withdrawn	false				1989-12	1989-12	1989-12			2027-06-30	1989-12	UYP	1000.0	Old Uruguay Peso	https://www.impo.com.uy/bases/decretos-ley/14316-1974	true	replacement
-UYP	858	Uruguayan New Peso	0		Uruguay	withdrawn	false				1993-03	1993-03	1993-03			2027-06-30	1993-03	UYU	1000.0	Uruguayan Peso	https://www.impo.com.uy/bases/decretos/636-1992	true	replacement
-VEB	862	Venezuelan Bolívar (old)	2	Bs	Venezuela	withdrawn	false				2008-01	2008-01	2008-01			2027-06-30	2008-01	VEF	1000.0	Bolivar	https://bcv.org.ve/system/files/documentos/avisopibi080307.pdf	true	replacement
-VEF	937	Venezuelan Bolívar Fuerte	2	Bs.F	Venezuela	withdrawn	false				2018-08	2018-08	2018-08			2027-06-30	2018-08	VES	100000.0	Bolívar		true	
-VNC	704	Vietnamese Dong (old)	0	₫	Vietnam	withdrawn	false				1989-1990	1989-01	1990-12			2027-06-30	1990-12	VND		Old Dong		true	
-XEU	954	European Currency Unit	0	ECU	European Union	withdrawn	false				1999-01	1999-01	1999-01			2027-06-30	1999-01	EUR	1.0	European Currency Unit (E.C.U)	https://eur-lex.europa.eu/eli/reg/1997/1103/oj	true	replacement
-XFO	955	Gold Franc	0		Bank for International Settlements	withdrawn	false				2006-10	2006-10	2006-10			2027-06-30	2006-10	EUR		Gold-Franc		true	
+TRL	792	Turkish Lira (old)	0	TL	Turkey	withdrawn	false				2005-12	2005-12	2005-12	2005-12-31	https://www3.tcmb.gov.tr/ytlkampanya/ytlsitedokuman/tcmb/YTLHUKUKIBOYUTDokuman.pdf	2028-06-30	2005-12	TRY	1000000.0	Old Turkish Lira	https://www3.tcmb.gov.tr/ytlkampanya/ytlsitedokuman/tcmb/YTLHUKUKIBOYUTDokuman.pdf	true	replacement
+UAK	804	Ukrainian Karbovanets	2		Ukraine	withdrawn	false				1996-09	1996-09	1996-09	1996-09-16	https://bank.gov.ua/en/archive-news/all/21195748-the-ukrainian-hryvnia-marks-its-19th-anniversary	2028-06-30	1996-09	UAH	100000.0	Karbovanet	https://bank.gov.ua/en/archive-news/all/21195748-the-ukrainian-hryvnia-marks-its-19th-anniversary	true	replacement
+UGS	800	Ugandan Shilling (old)	0		Uganda	withdrawn	false				1987-05	1987-05	1987-05			2028-06-30	1987-05	UGX	100.0	Uganda Shilling		true	
+UGW	800	Old Shilling	0		Uganda	withdrawn	false				1989 to 1990	1989-01	1990-12			2028-06-30	1990-12	UGX	100.0	Old Shilling		true	
+USS	998	US Dollar (same day)	2		United States	withdrawn	false				2014-03	2014-03	2014-03		https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_158.pdf	2028-06-30	2014-03	USD	1.0	US Dollar (Same day)		false	
+UYN	858	Uruguayan Peso (old)	2		Uruguay	withdrawn	false				1989-12	1989-12	1989-12			2028-06-30	1989-12	UYP	1000.0	Old Uruguay Peso	https://www.impo.com.uy/bases/decretos-ley/14316-1974	true	replacement
+UYP	858	Uruguayan New Peso	0		Uruguay	withdrawn	false				1993-03	1993-03	1993-03			2028-06-30	1993-03	UYU	1000.0	Uruguayan Peso	https://www.impo.com.uy/bases/decretos/636-1992	true	replacement
+VEB	862	Venezuelan Bolívar (old)	2	Bs	Venezuela	withdrawn	false				2008-01	2008-01	2008-01			2028-06-30	2008-01	VEF	1000.0	Bolivar	https://bcv.org.ve/system/files/documentos/avisopibi080307.pdf	true	replacement
+VEF	937	Venezuelan Bolívar Fuerte	2	Bs.F	Venezuela	withdrawn	false				2018-08	2018-08	2018-08			2028-06-30	2018-08	VES	100000.0	Bolívar		true	
+VNC	704	Vietnamese Dong (old)	0	₫	Vietnam	withdrawn	false				1989-1990	1989-01	1990-12			2028-06-30	1990-12	VND		Old Dong		true	
+XEU	954	European Currency Unit	0	ECU	European Union	withdrawn	false				1999-01	1999-01	1999-01			2028-06-30	1999-01	EUR	1.0	European Currency Unit (E.C.U)	https://eur-lex.europa.eu/eli/reg/1997/1103/oj	true	replacement
+XFO	955	Gold Franc	0		Bank for International Settlements	withdrawn	false				2006-10	2006-10	2006-10			2028-06-30	2006-10	EUR		Gold-Franc		true	
 XFU		UIC Franc			International Union of Railways	withdrawn	false				2013-11	2013-11	2013-11		https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-three.xml		2013-11	EUR		UIC-Franc		false	
-XRE	957	RINET Funds Code	0		RINET	withdrawn	false				1999-11	1999-11	1999-11		https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-three.xml	2027-06-30	1999-11	EUR		RINET Funds Code		false	
-YDD	720	South Yemeni Dinar	0	YD	Yemen (formerly South Yemen)	withdrawn	false				1991-09	1991-09	1991-09			2027-06-30	1991-09	YER	26.0	Yemeni Dinar		true	
-YUD	890	Yugoslav Dinar (1966)	2	din.	Yugoslavia	withdrawn	false				1990-01	1990-01	1990-01			2027-06-30	1990-01	YUN	10000.0	New Yugoslavian Dinar		true	
-YUM	891	Yugoslav Novi Dinar	2	din.	Yugoslavia	withdrawn	false				2003-07	2003-07	2003-07			2027-06-30	2003-07	CSD		New Dinar		true	
-YUN	890	Yugoslav Convertible Dinar	2	din.	Yugoslavia	withdrawn	false				1995-11	1995-11	1995-11			2027-06-30	1995-11	YUR	10.0	Yugoslavian Dinar		true	
-ZAL	991	South African Financial Rand	2		South Africa	withdrawn	false				1995-03	1995-03	1995-03		https://www.resbank.co.za/en/home/about-us/history	2027-06-30	1995-03	ZAR		Financial Rand		false	
-ZMK	894	Zambian Kwacha (1968)	2	ZK	Zambia	withdrawn	false				2012-12	2012-12	2012-12	2013-06-30	https://www.parliament.gov.zm/node/3128	2027-06-30	2012-12	ZMW	1000.0	Zambian Kwacha	https://www.parliament.gov.zm/node/3128	true	replacement
+XRE	957	RINET Funds Code	0		RINET	withdrawn	false				1999-11	1999-11	1999-11		https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-three.xml	2028-06-30	1999-11	EUR		RINET Funds Code		false	
+YDD	720	South Yemeni Dinar	0	YD	Yemen (formerly South Yemen)	withdrawn	false				1991-09	1991-09	1991-09			2028-06-30	1991-09	YER	26.0	Yemeni Dinar		true	
+YUD	890	Yugoslav Dinar (1966)	2	din.	Yugoslavia	withdrawn	false				1990-01	1990-01	1990-01			2028-06-30	1990-01	YUN	10000.0	New Yugoslavian Dinar		true	
+YUM	891	Yugoslav Novi Dinar	2	din.	Yugoslavia	withdrawn	false				2003-07	2003-07	2003-07			2028-06-30	2003-07	CSD		New Dinar		true	
+YUN	890	Yugoslav Convertible Dinar	2	din.	Yugoslavia	withdrawn	false				1995-11	1995-11	1995-11			2028-06-30	1995-11	YUR	10.0	Yugoslavian Dinar		true	
+ZAL	991	South African Financial Rand	2		South Africa	withdrawn	false				1995-03	1995-03	1995-03		https://www.resbank.co.za/en/home/about-us/history	2028-06-30	1995-03	ZAR		Financial Rand		false	
+ZMK	894	Zambian Kwacha (1968)	2	ZK	Zambia	withdrawn	false				2012-12	2012-12	2012-12	2013-06-30	https://www.parliament.gov.zm/node/3128	2028-06-30	2012-12	ZMW	1000.0	Zambian Kwacha	https://www.parliament.gov.zm/node/3128	true	replacement
 ZRN	180	Zairean New Zaire	2	NZ	Democratic Republic of the Congo	withdrawn	false				1999-06	1999-06	1999-06			2027-06-30	1999-06	CDF	100000.0	New Zaire		true	
-ZRZ	180	Zairean Zaire	2	Z	Democratic Republic of the Congo	withdrawn	false				1994-02	1994-02	1994-02			2027-06-30	1994-02	ZRN	3000000.0	Zaire		true	
-ZWC	716	Rhodesian Dollar	2	R$	Zimbabwe	withdrawn	false				1989-12	1989-12	1989-12			2027-06-30	1989-12	ZWD		Rhodesian Dollar		true	
-ZWD	716	Zimbabwean Dollar (1980)	2	Z$	Zimbabwe	withdrawn	false				2008-08	2008-08	2008-08			2027-06-30	2008-08	ZWR	10000000000.0	Zimbabwe Dollar		true	
-ZWL	932	Zimbabwean Dollar (2009)	2	Z$	Zimbabwe	withdrawn	false				2024-09	2024-09	2024-09			2027-06-30	2024-09	ZWG	2498.7242	Zimbabwe Dollar		true	
-ZWN	942	Zimbabwean Dollar (2006)	2	Z$	Zimbabwe	withdrawn	false				2006-09	2006-09	2006-09		https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_133.pdf	2027-06-30	2006-09	ZWD	1.0	Zimbabwe Dollar (new)	https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_133.pdf	true	renaming
-ZWR	935	Zimbabwean Dollar (2008)	2	Z$	Zimbabwe	withdrawn	false				2009-06	2009-06	2009-06			2027-06-30	2009-06	ZWL	1000000000000.0	Zimbabwe Dollar		true	
-ARL	032	Argentine Peso Ley	2	$L	Argentina	historical_non_iso	false									2027-06-30	1983-06-01	ARP	10000.0		https://www.argentina.gob.ar/normativa/nacional/norma-266066/texto	true	replacement
-ARM	032	Argentine Peso Moneda Nacional	2	m$n	Argentina	historical_non_iso	false									2027-06-30	1970-01-01	ARL	100.0		https://www.bcra.gob.ar/billetes-y-monedas-emisiones-anteriores/	true	replacement
-MCF	250	Monégasque Franc	2	F	France	historical_non_iso	false									2027-06-30	2002-02-17	EUR				true	
+ZRZ	180	Zairean Zaire	2	Z	Democratic Republic of the Congo	withdrawn	false				1994-02	1994-02	1994-02			2028-06-30	1994-02	ZRN	3000000.0	Zaire		true	
+ZWC	716	Rhodesian Dollar	2	R$	Zimbabwe	withdrawn	false				1989-12	1989-12	1989-12			2028-06-30	1989-12	ZWD		Rhodesian Dollar		true	
+ZWD	716	Zimbabwean Dollar (1980)	2	Z$	Zimbabwe	withdrawn	false				2008-08	2008-08	2008-08			2028-06-30	2008-08	ZWR	10000000000.0	Zimbabwe Dollar		true	
+ZWL	932	Zimbabwean Dollar (2009)	2	Z$	Zimbabwe	withdrawn	false				2024-09	2024-09	2024-09			2028-06-30	2024-09	ZWG	2498.7242	Zimbabwe Dollar		true	
+ZWN	942	Zimbabwean Dollar (2006)	2	Z$	Zimbabwe	withdrawn	false				2006-09	2006-09	2006-09		https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_133.pdf	2028-06-30	2006-09	ZWD	1.0	Zimbabwe Dollar (new)	https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_133.pdf	true	renaming
+ZWR	935	Zimbabwean Dollar (2008)	2	Z$	Zimbabwe	withdrawn	false				2009-06	2009-06	2009-06			2028-06-30	2009-06	ZWL	1000000000000.0	Zimbabwe Dollar		true	
+ARL	032	Argentine Peso Ley	2	$L	Argentina	historical_non_iso	false									2028-06-30	1983-06-01	ARP	10000.0		https://www.argentina.gob.ar/normativa/nacional/norma-266066/texto	true	replacement
+ARM	032	Argentine Peso Moneda Nacional	2	m$n	Argentina	historical_non_iso	false									2028-06-30	1970-01-01	ARL	100.0		https://www.bcra.gob.ar/billetes-y-monedas-emisiones-anteriores/	true	replacement
+MCF	250	Monégasque Franc	2	F	France	historical_non_iso	false									2028-06-30	2002-02-17	EUR				true	
 MKN	807	Macedonian Denar (old)	0		North Macedonia	historical_non_iso	false									2027-06-30	1993-05-20	MKD	100.0		https://www.nbrm.mk/WBStorage/Files/annual_report_1993.pdf	true	replacement
-MXN_OLD	484	Mexican Peso (pre-1993)		$	Mexico	historical_non_iso	false									2027-06-30		MXN	1000.0		https://www.banxico.org.mx/billetes-y-monedas/d/%7BDCC42A73-34E2-0488-6A0E-008B43768CA9%7D.pdf	true	replacement
-YUR	890	Yugoslav Reformed Dinar	2	din.	Yugoslavia	historical_non_iso	false									2027-06-30	1993-10-01					true	
+MXN_OLD	484	Mexican Peso (pre-1993)		$	Mexico	historical_non_iso	false									2028-06-30		MXN	1000.0		https://www.banxico.org.mx/billetes-y-monedas/d/%7BDCC42A73-34E2-0488-6A0E-008B43768CA9%7D.pdf	true	replacement
+YUR	890	Yugoslav Reformed Dinar	2	din.	Yugoslavia	historical_non_iso	false									2028-06-30	1993-10-01					true	

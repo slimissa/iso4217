@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from recheck_reasons import recheck  # noqa: E402  (2.0.0 R1, decision D1)
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
@@ -97,7 +98,7 @@ class TestMinorUnitSourcesOrDeadlines:
     def test_uss_cites_amendment_158_whose_row_states_the_minor_unit(self):
         uss = WITHDRAWN["USS"]
         # 2.0.0 C3 (owner decision P4): the rate of 1.0 has no quoted source, so the recheck date is back.
-        assert (uss["minor_units"], uss["minor_units_source"], uss["recheck_date"]) == (2, A158, RECHECK)
+        assert (uss["minor_units"], uss["minor_units_source"], uss["recheck_date"]) == (2, A158, recheck(uss["code"]))
         assert (uss["conversion_rate"], uss["conversion_rate_source"]) == (1.0, None)
         assert 'amendment 158\'s row reads "UNITED STATES  US Dollar (Same day)  USS  998  2", minor unit 2' in uss["note"]
 
@@ -106,7 +107,7 @@ class TestMinorUnitSourcesOrDeadlines:
         # "cents" are the Caribbean guilder's (XCG).
         for code in ("CUC", "ANG"):
             r = WITHDRAWN[code]
-            assert (r["minor_units_source"], r["recheck_date"]) == (None, RECHECK), code
+            assert (r["minor_units_source"], r["recheck_date"]) == (None, recheck(r["code"])), code
             assert r["legal_tender_end"] is not None, code  # their day stays sourced
 
 
@@ -121,7 +122,7 @@ def test_recheck_date_is_null_only_when_the_day_and_the_minor_unit_are_both_sour
         sourced = sourced and (r["conversion_rate"] is None or r["conversion_rate_source"] is not None)
         assert (r["recheck_date"] is None) == sourced, r["code"]
         if not sourced:
-            assert r["recheck_date"] == RECHECK, r["code"]
+            assert r["recheck_date"] == recheck(r["code"]), r["code"]
 
 
 # --- 05: the last legal-tender day of the twelve (brief, Part 2, B1 and B2) --------------------------------------------
@@ -190,7 +191,7 @@ class TestTheEuroChangeoverDays:
     def test_monaco_stays_null(self):
         # MCF (historical_non_iso): no allowed source states Monaco's day; it is not derived from the French franc's.
         mcf = HISTORICAL["MCF"]
-        assert (mcf["legal_tender_end"], mcf["legal_tender_end_source"], mcf["recheck_date"]) == (None, None, RECHECK)
+        assert (mcf["legal_tender_end"], mcf["legal_tender_end_source"], mcf["recheck_date"]) == (None, None, recheck(mcf["code"]))
 
 
 # --- 06: the irrevocable rates (brief, Part 2, B3) ---------------------------------------------------------------------
@@ -246,7 +247,7 @@ class TestTheEuroLegacyMinorUnits:
         assert len(others) == 10
         for code in others:
             r = WITHDRAWN[code]
-            assert (r["minor_units_source"], r["recheck_date"]) == (None, RECHECK), code
+            assert (r["minor_units_source"], r["recheck_date"]) == (None, recheck(r["code"])), code
             assert "Minor unit (2.0.0 C1)" not in r["note"], code
 
     def test_a_minor_unit_source_is_never_iso_org_and_matches_the_value(self):
@@ -280,7 +281,7 @@ class TestTheDocsStateTheProgress:
         na = sum(1 for r in list(WITHDRAWN.values()) + list(HISTORICAL.values()) if r["legal_tender_applicable"] is False)
         # 2.0.0 C6 (decision D2): a renaming has no day either, but its source is set; it is not "unsourced".
         renamed = sum(1 for r in list(WITHDRAWN.values()) + list(HISTORICAL.values()) if r.get("succession") == "renaming")
-        assert f"{n - w_day - h_day - na - renamed} of the {n} are null and unsourced, each with `recheck_date` 2027-06-30" in README
+        assert f"{n - w_day - h_day - na - renamed} of the {n} are null and unsourced, each with a `recheck_date` (2027-06-30 or 2028-06-30, by what blocks it" in README  # R1 (D1)
         assert f"Since 2.0.0 C4, {na} of the {n} are not applicable (`legal_tender_applicable` false" in README
         assert f"The minor unit is sourced on {mus} of the {n}." in README
         assert f"Set on {mus} of the {n} records" in README

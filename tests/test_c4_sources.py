@@ -39,6 +39,7 @@ RECHECK = "2027-06-30"
 SCHEMA = json.loads((ROOT / "schema.json").read_text(encoding="utf-8"))
 sys.path.insert(0, str(ROOT / "tools"))
 import validate  # noqa: E402
+from recheck_reasons import recheck  # noqa: E402  (2.0.0 R1, decision D1)
 
 
 # --- 01: SLL from the Bank of Sierra Leone's notice (owner decision P1) ------------------------------------------------
@@ -101,7 +102,7 @@ class TestAzmFromTheDecree:
         r = WITHDRAWN["AZM"]
         assert (r["legal_tender_end"], r["conversion_rate"]) == ("2006-12-31", 5000.0)
         assert r["legal_tender_end_source"] == r["conversion_rate_source"] == AZ_DECREE
-        assert (r["iso_withdrawn"]["text"], r["recheck_date"]) == ("2005-12", RECHECK)  # minor unit still unsourced
+        assert (r["iso_withdrawn"]["text"], r["recheck_date"]) == ("2005-12", recheck(r["code"]))  # minor unit still unsourced
 
     def test_points_1_and_2_in_azerbaijani_with_a_gloss(self):
         note = WITHDRAWN["AZM"]["note"]
@@ -337,7 +338,7 @@ class TestTheCodesThatWereNeverCash:
 
     def test_uss_keeps_its_removal_date_in_the_note(self):
         uss = WITHDRAWN["USS"]
-        assert uss["recheck_date"] == RECHECK  # its rate's source is still null
+        assert uss["recheck_date"] == recheck(uss["code"])  # its rate's source is still null
         assert "amendment 158 (SIX, 28 March 2014), with immediate effect" in uss["note"]
         assert "Until 2.0.0 C4 legal_tender_end read 2014-03-28" in uss["note"]
 
@@ -348,7 +349,7 @@ class TestTheCodesThatWereNeverCash:
 
     def test_the_others_keep_their_recheck_date(self):
         for code in ("XRE", "ZAL", "CHC", "ESB"):
-            assert WITHDRAWN[code]["recheck_date"] == RECHECK, code
+            assert WITHDRAWN[code]["recheck_date"] == recheck(WITHDRAWN[code]["code"]), code
 
 
 # --- 09: the README records C4 -----------------------------------------------------------------------------------------

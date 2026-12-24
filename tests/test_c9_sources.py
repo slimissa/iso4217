@@ -19,6 +19,7 @@ import json
 from pathlib import Path
 
 import pytest
+from recheck_reasons import recheck  # noqa: E402  (2.0.0 R1, decision D1)
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
@@ -88,7 +89,7 @@ class TestPesAndPeh:
     def test_the_fields(self, code):
         r = WITHDRAWN[code]
         assert (r["replaced_by"], r["conversion_rate"], r["conversion_rate_source"], r["succession"],
-                r["legal_tender_end"], r["recheck_date"]) == ("PEI", 1000.0, None, None, None, RECHECK)
+                r["legal_tender_end"], r["recheck_date"]) == ("PEI", 1000.0, None, None, None, recheck(r["code"]))
 
     def test_one_passage(self):
         a, b = passage("PES", self.HEAD), passage("PEH", self.HEAD)
@@ -157,7 +158,7 @@ class TestLegalTender:
     def test_no_day_and_a_reason(self, code):
         r = WITHDRAWN[code]
         assert (r["legal_tender_end"], r["legal_tender_end_source"], r["legal_tender_applicable"], r["recheck_date"]) == \
-            (None, None, True, RECHECK)
+            (None, None, True, recheck(code))  # 2.0.0 R1 (D1)
         assert lt_head(code) in r["note"] and "legal_tender_end is null" in passage(code, lt_head(code))
 
     def test_the_quotes(self):

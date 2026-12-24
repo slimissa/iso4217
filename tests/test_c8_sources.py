@@ -19,6 +19,7 @@ import json
 from pathlib import Path
 
 import pytest
+from recheck_reasons import recheck  # noqa: E402  (2.0.0 R1, decision D1)
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
@@ -119,7 +120,7 @@ class TestBatchDays:
     @pytest.mark.parametrize("code", BATCH)
     def test_no_day_and_the_reason(self, code):
         r = ALL[code]
-        assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == (None, None, RECHECK)
+        assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == (None, None, recheck(r["code"]))
         assert "Legal tender (2.0.0 C8): " in r["note"]
 
     def test_bop_both_readings(self):

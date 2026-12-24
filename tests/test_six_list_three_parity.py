@@ -21,6 +21,7 @@ from datetime import date
 from pathlib import Path
 
 import pytest
+from recheck_reasons import recheck  # noqa: E402  (2.0.0 R1, decision D1)
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
@@ -135,7 +136,7 @@ class TestHistoricalNonIso:
     def test_no_day_without_an_issuer_source(self, code):
         rec = HISTORICAL[code]
         assert (rec["legal_tender_end"], rec["legal_tender_end_source"], rec["recheck_date"]) == (
-            None, None, "2027-06-30")
+            None, None, recheck(code))  # 2.0.0 R1 (D1)
         assert "withdrawn_date" not in rec  # removed in 2.0.0
 
     @pytest.mark.parametrize("code", sorted(HISTORICAL))
@@ -190,7 +191,7 @@ class TestAYM:
         aym = WITHDRAWN["AYM"]
         for field in ("minor_units", "replaced_by", "conversion_rate", "legal_tender_end", "legal_tender_end_source"):
             assert aym[field] is None, field
-        assert aym["recheck_date"] == "2027-06-30"
+        assert aym["recheck_date"] == "2028-06-30"  # 2.0.0 R1 (D1): no-text-found
         assert "no minor unit and no replacement" in aym["note"]
 
 
