@@ -336,6 +336,28 @@ version that is not `x.y.z`.
 **A pin must exist for every OS its job runs on.** Check the setup action's version manifest for each `runs-on` before
 pinning: CPython 3.12.16 has no win32-x64 build, which is why the Windows jobs pin 3.12.10.
 
+**A pinned commit must stay on a branch or tag.** A SHA pin is only as durable as the ref that keeps it: GitHub may
+collect a commit no branch or tag contains. dtolnay/rust-toolchain publishes no release tags, and its `stable` branch was
+force-moved off the commit pinned in 2.0.0 C3 (686976e); since 2.0.0 C11 both Rust steps pin d915a31, the head of
+`master` on 2026-12-23, and keep `toolchain: 1.100.1` (action.yml at d915a31: `toolchain`, `required: true`).
+`tests/test_ci_supply_chain.py` (`EXPECTED_BRANCH`) records the branch each third-party SHA is expected on and fails if a
+step leaves it; it reads no network, so re-check by hand before bumping, and after any report that a branch moved:
+
+```
+gh api repos/dtolnay/rust-toolchain/branches/master --jq .commit.sha
+gh api repos/dtolnay/rust-toolchain/branches/stable --jq .commit.sha
+gh api repos/dtolnay/rust-toolchain/compare/686976e191b89faba57d3206551f0f330d8cb249...stable --jq '.status, .behind_by'
+gh api repos/dtolnay/rust-toolchain/compare/d915a31d3cb64096b97269d1c7dd6373c82e7d31...master --jq '.status, .behind_by'
+```
+
+The pinned SHA must be `identical` to, or `behind` (an ancestor of), the branch the record names. On 2026-12-23 the
+first printed d915a31d3cb64096b97269d1c7dd6373c82e7d31, the second e3de266d830a87de7ef0d2a8fd0427848d6e58f1, and the
+third `diverged`, `1`.
+
+**Go needs no `check-latest`.** `go-version: '1.27.5'` names one patch release, so actions/setup-go cannot fall back to an
+older patch release from the runner's tool cache; iso10383's advice to add `check-latest: true` applies to a minor-only
+spec such as `'1.27'`, which this repository refuses.
+
 **Applying a security fix to a toolchain** (for example a Go advisory that govulncheck reports in the standard library):
 one commit that bumps the pin, in every workflow file that names it, and nothing else, as ac9b82d did for
 GO-2026-7038 (Go 1.27.4 → 1.27.5). Its message names the advisory. Do not widen a pin back to a minor version to pick up

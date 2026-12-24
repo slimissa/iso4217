@@ -342,9 +342,12 @@ jobs:
 
       - name: Set up Rust
         if: matrix.language == 'rust'
-        uses: dtolnay/rust-toolchain@686976e191b89faba57d3206551f0f330d8cb249 # stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           components: rustfmt
+          # 2.0.0 C11: the SHA is the head of the action's `master` branch on 2026-12-23; the `stable` branch was
+          # force-moved off 686976e (compare: diverged), which no branch keeps. action.yml at d915a31 still declares
+          # `toolchain` with `required: true` (CONTRIBUTING.md, "Toolchain pins").
           # 2.0.0 C3: the version `stable` installed in Validate run 49414096516 (rustc 1.100.1, 2026-11-25). The input is
           # `toolchain` (action.yml at this SHA); an x.y.z value is passed to `rustup toolchain install` unchanged.
           toolchain: 1.100.1
@@ -412,7 +415,7 @@ jobs:
           cache-dependency-path: wrappers/go/go.sum
 
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@686976e191b89faba57d3206551f0f330d8cb249 # stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           # 2.0.0 C3: see validate-wrappers.
           toolchain: 1.100.1

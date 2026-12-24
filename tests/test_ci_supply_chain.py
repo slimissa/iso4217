@@ -41,6 +41,108 @@ class TestActionsArePinned:
             assert not re.search(r"uses:\s*\S+@(stable|main|master|latest)\b", line), f"{name}:{number}"
 
 
+
+# 2.0.0 C11: a pinned commit must be the head or an ancestor of a branch or tag that keeps it. dtolnay/rust-toolchain
+# was pinned to 686976e, then the head of its `stable` branch; `stable` was force-moved, and
+# `compare/686976e...stable` reports "diverged" (behind_by 1), so no branch keeps 686976e and GitHub may collect it.
+# The record below names, for each third-party action whose branch was checked, the SHA and the branch it is expected
+# on, and when (the maintainer's `gh api` output of 2026-12-23, C11's S4). No network: CONTRIBUTING.md, "Toolchain
+# pins", gives the commands that re-check it by hand.
+EXPECTED_BRANCH = {
+    "dtolnay/rust-toolchain": ("d915a31d3cb64096b97269d1c7dd6373c82e7d31", "master", "2026-12-23"),
+}
+RUST_TOOLCHAIN_SHA = EXPECTED_BRANCH["dtolnay/rust-toolchain"][0]
+
+
+def _rust():
+    """RUST, as tests/test_ci_toolchain_pins.py records it (one place for the version)."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("_toolchain_pins", ROOT / "tests" / "test_ci_toolchain_pins.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.RUST
+
+
+def rust_toolchain_problems(text: str, name: str, rust: str) -> tuple[list[str], int]:
+    """(problems, steps checked): every rust-toolchain step uses the recorded SHA, says `# master`, pins `rust`."""
+    found, checked = [], 0
+    lines = text.splitlines()
+    for index, line in enumerate(lines):
+        match = re.search(r"\buses:\s*dtolnay/rust-toolchain@(\S+)(.*)$", line)
+        if not match:
+            continue
+        checked += 1
+        sha, rest = match.groups()
+        if sha != RUST_TOOLCHAIN_SHA:
+            found.append(f"{name}:{index + 1}: dtolnay/rust-toolchain@{sha} is not {RUST_TOOLCHAIN_SHA}")
+        if rest.strip() != "# " + EXPECTED_BRANCH["dtolnay/rust-toolchain"][1]:
+            found.append(f"{name}:{index + 1}: the comment is {rest.strip()!r}, not '# master'")
+        indent = len(line) - len(line.lstrip())
+        if line.lstrip().startswith("- "):
+            indent += 2
+        values = []
+        for later in lines[index + 1 :]:
+            if later.strip() and len(later) - len(later.lstrip()) < indent:
+                break
+            if later.strip().startswith("- ") and len(later) - len(later.lstrip()) <= indent:
+                break
+            m = re.match(r"^\s+toolchain:\s*['\"]?([^'\"\s#]+)", later)
+            if m:
+                values.append(m.group(1))
+        if values != [rust]:
+            found.append(f"{name}:{index + 1}: toolchain inputs {values}, expected [{rust!r}]")
+    return found, checked
+
+
+class TestPinnedCommitsStayOnABranch:
+    def test_the_record_names_the_rust_toolchain_branch(self):
+        assert EXPECTED_BRANCH["dtolnay/rust-toolchain"] == (
+            "d915a31d3cb64096b97269d1c7dd6373c82e7d31",
+            "master",
+            "2026-12-23",
+        )
+
+    def test_every_rust_toolchain_step_uses_the_master_head_and_rust(self):
+        rust, found, checked = _rust(), [], 0
+        for path in WORKFLOWS:
+            more, count = rust_toolchain_problems(path.read_text(encoding="utf-8"), path.name, rust)
+            found += more
+            checked += count
+        assert checked == 2, f"{checked} rust-toolchain steps found, expected 2 (validate.yml)"
+        assert not found, "\n".join(found)
+
+    def test_the_old_stable_sha_is_gone(self):
+        text = "\n".join(p.read_text(encoding="utf-8") for p in WORKFLOWS)
+        assert "686976e191b89faba57d3206551f0f330d8cb249" not in text
+
+    def test_the_manual_check_is_written_down(self):
+        contributing = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
+        section = contributing.split("## Toolchain pins", 1)[1].split("\n## ", 1)[0]
+        for command in (
+            "gh api repos/dtolnay/rust-toolchain/branches/master --jq .commit.sha",
+            "gh api repos/dtolnay/rust-toolchain/branches/stable --jq .commit.sha",
+            "gh api repos/dtolnay/rust-toolchain/compare/686976e191b89faba57d3206551f0f330d8cb249...stable",
+        ):
+            assert command in section, command
+
+    def test_the_checker_refuses_each_regression(self):
+        good = (
+            "      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master\n"
+            "        with:\n          toolchain: 1.100.1\n      - run: rustc --version\n"
+        )
+        assert rust_toolchain_problems(good, "t.yml", "1.100.1") == ([], 1)
+        bad = {
+            "old SHA": good.replace("d915a31d3cb64096b97269d1c7dd6373c82e7d31", "686976e191b89faba57d3206551f0f330d8cb249"),
+            "# stable": good.replace("# master", "# stable"),
+            "no toolchain": good.replace("        with:\n          toolchain: 1.100.1\n", ""),
+            "toolchain stable": good.replace("toolchain: 1.100.1", "toolchain: stable"),
+            "another version": good.replace("toolchain: 1.100.1", "toolchain: 1.99.0"),
+        }
+        for label, text in bad.items():
+            found, checked = rust_toolchain_problems(text, "t.yml", "1.100.1")
+            assert checked == 1 and found, label
+
 class TestInstallsArePinned:
     def test_pip_never_upgrades_itself(self):
         for name, number, line in _lines():
