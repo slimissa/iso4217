@@ -997,6 +997,66 @@ def validate_recheck_date(registry: Dict) -> List[ValidationError]:
     return errors
 
 
+# 2.0.0 R1 (owner decision D1, ADR 0018 amendment of 2026-12-24): the reason a record keeps a recheck_date.
+RECHECK_CATEGORIES = {"retry-source": "2027-06-30", "mirror-only": "2027-06-30",
+                      "two-readings": "2028-06-30", "no-text-found": "2028-06-30"}
+_RECHECK_PASSAGE = re.compile(r"Recheck \((\d+\.\d+\.\d+ [A-Z]+\d+)\): ([a-z-]+(?:, [a-z-]+)*)\.")
+
+
+def validate_recheck_reason(registry: Dict) -> List[ValidationError]:
+    """
+    2.0.0 R1 (owner decision D1, ADR 0018 amendment of 2026-12-24): a record with a recheck_date carries exactly one
+    note passage "Recheck (2.0.0 R1): <category>[, <category>...]." naming what blocks it; recheck_date is the earliest
+    date of those categories; a record with recheck_date null carries no such passage.
+    """
+    errors: List[ValidationError] = []
+    sections = (("currencies.withdrawn", registry.get("currencies", {}).get("withdrawn", [])),
+                ("historical_non_iso", registry.get("historical_non_iso", [])))
+
+    def err(section, i, code, kind, message):
+        errors.append(ValidationError(severity="error", category="integrity",
+                                      field=f"{section}[{i}] ({code}).note", code=kind,
+                                      message=message + " (ADR 0018, amendment of 2026-12-24)."))
+
+    for section, records in sections:
+        for i, rec in enumerate(records):
+            if not isinstance(rec, dict) or "recheck_date" not in rec:
+                continue
+            code = rec.get("code", f"[index {i}]")
+            note = rec.get("note") or ""
+            when = rec.get("recheck_date")
+            found = _RECHECK_PASSAGE.findall(note)
+            if note.count("Recheck (") != len(found):
+                err(section, i, code, "RECHECK_REASON_MALFORMED",
+                    f"{code}'s note has a \"Recheck (\" passage not of the form "
+                    f"\"Recheck (2.0.0 R1): <category>[, <category>...].\"")
+                continue
+            if when is None:
+                if found:
+                    err(section, i, code, "RECHECK_REASON_WITHOUT_DATE",
+                        f"{code} has recheck_date null but its note gives a recheck reason")
+                continue
+            if not found:
+                err(section, i, code, "RECHECK_REASON_MISSING",
+                    f"{code} has recheck_date {when} but its note says not what blocks it")
+                continue
+            if len(found) > 1:
+                err(section, i, code, "RECHECK_REASON_REPEATED", f"{code}'s note gives {len(found)} recheck reasons")
+                continue
+            cats = found[0][1].split(", ")
+            bad = [c for c in cats if c not in RECHECK_CATEGORIES]
+            if bad or len(set(cats)) != len(cats):
+                err(section, i, code, "RECHECK_REASON_UNKNOWN",
+                    f"{code}'s recheck reason names {', '.join(cats)}; each must be one of "
+                    f"{', '.join(RECHECK_CATEGORIES)}, once")
+                continue
+            due = min(RECHECK_CATEGORIES[c] for c in cats)
+            if when != due:
+                err(section, i, code, "RECHECK_REASON_DATE",
+                    f"{code} has recheck_date {when}, but its categories ({', '.join(cats)}) give {due}")
+    return errors
+
+
 def _has_non_iso_disclaimer(note: str) -> bool:
     """True if `note` contains a recognized non-ISO-4217 disclaimer phrase."""
     lowered = note.lower()

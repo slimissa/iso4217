@@ -357,3 +357,34 @@ that text is kept as approved, marked as amended.
    `conversion_rate_source`, so it meets the amended definition; it is outside session C8's batch and stays null until
    the owner decides it (2.0.0 C8 SPEC.md).
 
+## Amendment (2026-12-24): `recheck_date` by what blocks the record
+
+**Status:** decided by the owner on 2026-12-24 (decision D1); written in 2.0.0, session R1. It amends point 1 of the
+amendment of 2026-12-13 ("what `recheck_date` waits for"), which reads: "`recheck_date` says when to look again because
+**at least one source field of the record is still null**: `legal_tender_end_source`, `minor_units_source`, and
+`numeric_source` where the record has one (List Three gives no numeric)." Its point 2 ("**Both ways.** A record with a
+`recheck_date` has at least one null source field; a record whose source fields are all set has `recheck_date` null.")
+stands unchanged; both texts are kept as approved, point 1 marked as amended.
+
+1. **When it is set: unchanged.** `recheck_date` is set exactly while a source field of the record is null
+   (`validate_recheck_date`, both ways). This amendment changes the date it holds and makes its reason readable.
+2. **Why: one passage of fixed form.** Every record with a `recheck_date` carries exactly one dated note passage
+   `Recheck (2.0.0 R1): <category>[, <category>...].`, listing each category that blocks one of its null source
+   fields, once each. A record whose `recheck_date` is null carries none. The categories:
+   - `retry-source`: an issuer or gazette document is known but was unreachable or only partly read (a reading tool's
+     fragments) → **2027-06-30**;
+   - `mirror-only`: the text was read only on a mirror, not on the issuer's or the gazette's own copy → **2027-06-30**;
+   - `two-readings`: a text exists, but its wording leaves the last day (or the ratio) ambiguous → **2028-06-30**;
+   - `no-text-found`: no tier 1-3 text (the issuer, the official gazette, the ECB) was found after a search → **2028-06-30**.
+3. **The date.** A record blocked by several categories takes the earliest of their dates and lists each.
+4. **No URL in the note.** The brief of session R1 asked for the exact URL of a `retry-source` document in the note;
+   ADR 0005 says a note never contains a URL (NOTE_CONTAINS_URL). ADR 0005 stands: the note names the document (its
+   title, number and publisher) and the session's SPEC.md lists its URL for the maintainer.
+5. **Checked both ways.** `tools/validate.py` (`validate_recheck_reason`) fails when a record with a `recheck_date` has
+   no passage (RECHECK_REASON_MISSING) or more than one (RECHECK_REASON_REPEATED), when a record with `recheck_date`
+   null has one (RECHECK_REASON_WITHOUT_DATE), when a passage is not of the fixed form (RECHECK_REASON_MALFORMED),
+   names a category outside the four or names one twice (RECHECK_REASON_UNKNOWN), or when `recheck_date` is not the
+   earliest date of the categories it names (RECHECK_REASON_DATE). Applies to withdrawn and `historical_non_iso`
+   records.
+6. **The session tag.** The passage carries the session that last set it (`2.0.0 R1` here); the validator reads any
+   `<version> <session>` tag of that shape, so a later session re-dates a record by rewriting its one passage.
