@@ -5471,7 +5471,7 @@
         "replaced_by": "YUN",
         "conversion_rate": 10000.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 10000:1 into the Convertible Dinar (YUN) on 1990-01-01. Part of the Yugoslav currency chain: YUD → YUN → YUR → (October and January Dinars) → YUM → CSD → RSD; the codes YUO and YUG were removed in v2.0.0 (no source for their existence)."
+        "note": "Revalued at 10000:1 into the Convertible Dinar (YUN) on 1990-01-01. Part of the Yugoslav currency chain: YUD → YUN → YUR → (October and January Dinars) → YUM → CSD → RSD; the codes YUO and YUG were removed in v2.0.0 (no source for their existence). Legal tender (2.0.0 C11): for the dinar List Three names \"New Yugoslavian Dinar\" (withdrawn 1990-01), no text of the Narodna banka Srbije (the National Bank of Yugoslavia's successor) or of the Službeni list read states it; the NBS page \"History of money in Serbia\" names no denomination of 1990, 1992 or 1993, so legal_tender_end is null."
       },
       {
         "code": "YUN",
@@ -5496,7 +5496,7 @@
         "replaced_by": "YUR",
         "conversion_rate": 10.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 10:1 into the Reformed Dinar (YUR) on 1992-07-01."
+        "note": "Revalued at 10:1 into the Reformed Dinar (YUR) on 1992-07-01. Legal tender (2.0.0 C11): for the dinar List Three names \"Yugoslavian Dinar\" (withdrawn 1995-11), no text of the Narodna banka Srbije (the National Bank of Yugoslavia's successor) or of the Službeni list read states it; the NBS page \"History of money in Serbia\" names no denomination of 1990, 1992 or 1993, so legal_tender_end is null."
       },
       {
         "code": "YUM",
@@ -5621,7 +5621,7 @@
         "replaced_by": "BGK",
         "conversion_rate": 1000.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 1000:1 into the Lev (BGK) on 1997-07-05. Part of the Bulgarian currency chain: BGJ → BGK → BGL → BGN."
+        "note": "Revalued at 1000:1 into the Lev (BGK) on 1997-07-05. Part of the Bulgarian currency chain: BGJ → BGK → BGL → BGN. Legal tender (2.0.0 C11): no text of the Bulgarian National Bank or of the Darzhaven vestnik read states when the lev List Three names \"Lev A/52\" stopped being legal tender, nor which lev that name is; List Three's \"1989 to 1990\" is not a day, so legal_tender_end is null."
       },
       {
         "code": "BGK",
@@ -5646,7 +5646,7 @@
         "replaced_by": "BGL",
         "conversion_rate": 1000.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 1000:1 into the Lev (BGL) on 1999-07-05."
+        "note": "Revalued at 1000:1 into the Lev (BGL) on 1999-07-05. Legal tender (2.0.0 C11): no text of the Bulgarian National Bank or of the Darzhaven vestnik read states when the lev List Three names \"Lev A/62\" stopped being legal tender, nor which lev that name is; List Three's \"1989 to 1990\" is not a day, so legal_tender_end is null."
       },
       {
         "code": "BGL",
@@ -5696,7 +5696,7 @@
         "replaced_by": "CZK",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Replaced at 1:1 by the Czech Koruna (CZK) and Slovak Koruna (SKK) on 1993-02-08 after the dissolution of Czechoslovakia. Part of the chain: CSK → CSJ → CZK/SKK. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
+        "note": "Replaced at 1:1 by the Czech Koruna (CZK) and Slovak Koruna (SKK) on 1993-02-08 after the dissolution of Czechoslovakia. Part of the chain: CSK → CSJ → CZK/SKK. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 C11): the Česká národní banka, \"Malé výročí velké události\" (Bankovnictví, 22 February 2008, on cnb.cz): \"Platnost federálních bankovek nižších hodnot, kolkovaných federálních bankovek vyšších hodnot a bývalých federálních mincí končila v průběhu roku 1993\" (the validity of the lower federal notes, the stamped higher federal notes and the federal coins ended during 1993), their exchange ending in 1994. A year is not a day, and the Zákon č. 60/1993 Sb. o oddělení měny was not read in its enacted text (e-Sbírka refused the fetch), so legal_tender_end is null."
       },
       {
         "code": "CSJ",
@@ -5721,7 +5721,7 @@
         "replaced_by": "CZK",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Short-lived transitional code used during the dissolution of Czechoslovakia in early 1993. Replaced at 1:1 by CZK and SKK. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
+        "note": "Short-lived transitional code used during the dissolution of Czechoslovakia in early 1993. Replaced at 1:1 by CZK and SKK. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 C11): no text read separates CSJ from CSK. List Three names CSJ \"Krona A/53\" (withdrawn \"1989 to 1990\") and CSK \"Koruna\" (1993-03); no text of the Česká národní banka, the Národná banka Slovenska or the Sbírka zákonů read says which koruna CSJ was, or that its code changed, so legal_tender_end is null."
       },
       {
         "code": "ARP",
@@ -6422,7 +6422,7 @@
         "replaced_by": "DEM",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Replaced at 1:1 by the Deutsche Mark (DEM) on 1990-07-01 during German reunification. The DEM was later replaced by EUR in 1999. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
+        "note": "Replaced at 1:1 by the Deutsche Mark (DEM) on 1990-07-01 during German reunification. The DEM was later replaced by EUR in 1999. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 C11): two texts, two days. The Vertrag über die Schaffung einer Währungs-, Wirtschafts- und Sozialunion of 18 May 1990 (BGBl. 1990 II S. 537; gesetze-im-internet.de, the federal legal database), Article 10(5), makes the Deutsche Mark legal tender in the GDR from 1 July 1990, which ends the Mark der DDR notes on 30 June 1990; but the Bekanntmachung über die Außerkurssetzung der im Beitrittsgebiet noch gültigen Umlaufmünzen der ehemaligen DDR of 23 May 1991 (BGBl. I S. 1200; same database) says those 1, 5, 10, 20 and 50 Pfennig coins are \"mit Wirkung vom 1. Juli 1991 außer Kurs gesetzt. Die Münzen verlieren damit ihre Gültigkeit.\", so they were valid until 30 June 1991. No text read says whether the coins kept that validity as Mark der DDR or as Pfennig of the Deutsche Mark, so the record holds both readings (1990-06-30, 1991-06-30) and legal_tender_end is null."
       },
       {
         "code": "LAJ",
@@ -6597,7 +6597,7 @@
         "replaced_by": "BAM",
         "conversion_rate": 100.0,
         "conversion_rate_source": null,
-        "note": "Replaced at 100:1 by the Convertible Mark (BAM) on 1998-06-22 after the Dayton Agreement. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"BAD\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
+        "note": "Replaced at 100:1 by the Convertible Mark (BAM) on 1998-06-22 after the Dayton Agreement. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"BAD\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Legal tender (2.0.0 C11): the Centralna banka Bosne i Hercegovine, \"20 Years Anniversary Since Putting The Convertible Mark In Circulation\": \"The first banknotes of KM were issued on 22 June 1998\". That is the convertible mark's first day, not the dinar's last; no text read states the dinar's last day or a ratio, so legal_tender_end is null."
       },
       {
         "code": "BOP",
@@ -6797,7 +6797,7 @@
         "replaced_by": "HRK",
         "conversion_rate": 1000.0,
         "conversion_rate_source": null,
-        "note": "Replaced at 1000:1 by the Croatian Kuna (HRK) on 1994-05-30. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"HRD\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. The Hrvatska narodna banka names a collectors' \"Set of 12 Croatian Dinar Banknotes (HRD)\" but writes no amount with the code; a label is not a sign."
+        "note": "Replaced at 1000:1 by the Croatian Kuna (HRK) on 1994-05-30. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"HRD\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. The Hrvatska narodna banka names a collectors' \"Set of 12 Croatian Dinar Banknotes (HRD)\" but writes no amount with the code; a label is not a sign. Legal tender (2.0.0 C11): the Government's decision of 12 May 1994 ending the decision that introduced the hrvatski dinar (Narodne novine 37/1994, item 665), point I: it \"prestaje važiti dana 30. svibnja 1994. godine\"; point II allows payments in dinar notes for a period ending \"do 5. lipnja 1994. godine\" (until 5 June 1994). \"do\" does not say whether 5 June is the last day or the first day without, so the record holds both readings (1994-06-04, 1994-06-05) and legal_tender_end is null."
       },
       {
         "code": "LTT",
@@ -7550,7 +7550,7 @@
         "replaced_by": "ALL",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "Replaced at 1:1 by the Albanian Lek (ALL) on 1965-08-16. ALL remains Albania's current currency. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates)."
+        "note": "Replaced at 1:1 by the Albanian Lek (ALL) on 1965-08-16. ALL remains Albania's current currency. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 C11): the Bank of Albania, \"Albanian Banknotes Historical Symbols\" (2024), page 3, dates the reform by its year only: in 1965 \"the value between the albanian Lek in use since 1947 and the new Lek issued that year was divided by 10\". No text read gives a day, and none says which lek List Three's \"Old Lek\" is (ALK was withdrawn in 1989-12, 24 years after that reform), so legal_tender_end is null."
       },
       {
         "code": "AZM",
@@ -7750,7 +7750,7 @@
         "replaced_by": "ROL",
         "conversion_rate": 100.0,
         "conversion_rate_source": null,
-        "note": "Revalued at 100:1 into the Romanian Leu (ROL) on 1952-01-28. ROL was later revalued into RON in 2005."
+        "note": "Revalued at 100:1 into the Romanian Leu (ROL) on 1952-01-28. ROL was later revalued into RON in 2005. Legal tender (2.0.0 C11): no text of the Banca Naţională a României or of the Monitorul Oficial read states when the leu List Three names \"Leu A/52\" stopped being legal tender, nor which leu that name is; List Three's \"1989 to 1990\" is not a day, so legal_tender_end is null."
       },
       {
         "code": "CUC",
@@ -8046,7 +8046,7 @@
     "replaced_by": "MKD",
     "conversion_rate": 100.0,
     "conversion_rate_source": null,
-    "note": "Replaced at 100:1 by the Macedonian Denar (MKD) on 1993-05-05. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"MKN\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place."
+    "note": "Replaced at 100:1 by the Macedonian Denar (MKD) on 1993-05-05. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"MKN\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Legal tender (2.0.0 C11): Narodna banka na Republika Makedonija, Annual Report 1993, section III (\"Realized goals and objectives of the monetary policy\"): \"Definite banknotes and coins were put in circulation on May 10, 1993\"; from that day the coupons left in circulation counted at one hundredth of their face value (Conversion rate, below), and they left in stages: the 50, 100 and 500 denar coupons \"ceased to be a legal tender on August 31, 1993\", the 1,000, 5,000 and 10,000 denar coupons \"ceased to be a legal tender on November 30, 1993\". \"ceased ... on\" does not say whether 30 November was the last day or the first day without, so the record holds both readings (1993-11-29, 1993-11-30) and legal_tender_end is null."
   },
   {
     "code": "YUR",
@@ -8068,7 +8068,7 @@
     "replaced_by": null,
     "conversion_rate": null,
     "conversion_rate_source": null,
-    "note": "Revalued at 1000000:1 into the October Dinar on 1993-10-01. The October Dinar's code, YUO, was removed in v2.0.0 (no source for its existence), so replaced_by is null and conversion_rate is null."
+    "note": "Revalued at 1000000:1 into the October Dinar on 1993-10-01. The October Dinar's code, YUO, was removed in v2.0.0 (no source for its existence), so replaced_by is null and conversion_rate is null. Legal tender (2.0.0 C11): for the reformed dinar of 1992 (Unicode CLDR's YUR), no text of the Narodna banka Srbije (the National Bank of Yugoslavia's successor) or of the Službeni list read states it; the NBS page \"History of money in Serbia\" names no denomination of 1990, 1992 or 1993, so legal_tender_end is null."
   },
   {
     "code": "MXN_OLD",
