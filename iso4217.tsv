@@ -232,7 +232,7 @@ GQE	226	Equatorial Guinean Ekwele	0	E	Equatorial Guinea	withdrawn	false				1986-
 GRD	300	Greek Drachma	0	Δρχ	Greece	withdrawn	false				2002-03	2002-03	2002-03	2002-02-28	https://www.ecb.europa.eu/press/key/date/2002/html/sp020228.en.html	2027-06-30	2002-03	EUR	340.75	Drachma	https://eur-lex.europa.eu/eli/reg/2000/1478/oj	true	replacement
 GWE	624	Guinean Escudo	0		Guinea-Bissau	withdrawn	false				1978 to 1981	1978-01	1981-12			2027-06-30	1981-12	GWP		Guinea Escudo		true	
 GWP	624	Guinea-Bissau Peso	2	PG	Guinea-Bissau	withdrawn	false				1997-05	1997-05	1997-05			2027-06-30	1997-05	XOF	65.0	Guinea-Bissau Peso		true	
-HRD	191	Croatian Dinar	0		Croatia	withdrawn	false				1995-01	1995-01	1995-01			2027-06-30	1995-01	HRK	1000.0	Croatian Dinar		true	
+HRD	191	Croatian Dinar	0		Croatia	withdrawn	false				1995-01	1995-01	1995-01			2027-06-30	1995-01	HRK	1000.0	Croatian Dinar	https://narodne-novine.nn.hr/clanci/sluzbeni/1994_05_37_682.html	true	replacement
 HRK	191	Croatian Kuna	2	kn	Croatia	withdrawn	false				2023-01	2023-01	2023-01	2023-01-14	https://narodne-novine.nn.hr/clanci/sluzbeni/2022_07_85_1302.html		2023-01	EUR	7.5345	Kuna	https://eur-lex.europa.eu/eli/reg/2022/1208/oj	true	replacement
 IEP	372	Irish Pound	2	£	Ireland	withdrawn	false				2002-03	2002-03	2002-03	2002-02-09	https://centralbank.ie/docs/default-source/consumer-hub-library/the-irish-pound-from-origins-to-emu.pdf?sfvrsn=2		2002-03	EUR	0.787564	Irish Pound	https://eur-lex.europa.eu/eli/reg/1998/2866/oj	true	replacement
 ILP	376	Israeli Pound	0		Israel	withdrawn	false				1978 to 1981	1978-01	1981-12			2027-06-30	1981-12	ILR	10.0	Pound		true	
@@ -309,6 +309,6 @@ ZWR	935	Zimbabwean Dollar (2008)	2	Z$	Zimbabwe	withdrawn	false				2009-06	2009-0
 ARL	032	Argentine Peso Ley	2	$L	Argentina	historical_non_iso	false									2027-06-30	1983-06-01	ARP	10000.0		https://www.argentina.gob.ar/normativa/nacional/norma-266066/texto	true	replacement
 ARM	032	Argentine Peso Moneda Nacional	2	m$n	Argentina	historical_non_iso	false									2027-06-30	1970-01-01	ARL	100.0		https://www.bcra.gob.ar/billetes-y-monedas-emisiones-anteriores/	true	replacement
 MCF	250	Monégasque Franc	2	F	France	historical_non_iso	false									2027-06-30	2002-02-17	EUR				true	
-MKN	807	Macedonian Denar (old)	0		North Macedonia	historical_non_iso	false									2027-06-30	1993-05-20	MKD	100.0			true	
+MKN	807	Macedonian Denar (old)	0		North Macedonia	historical_non_iso	false									2027-06-30	1993-05-20	MKD	100.0		https://www.nbrm.mk/WBStorage/Files/annual_report_1993.pdf	true	replacement
 MXN_OLD	484	Mexican Peso (pre-1993)		$	Mexico	historical_non_iso	false									2027-06-30		MXN	1000.0		https://www.banxico.org.mx/billetes-y-monedas/d/%7BDCC42A73-34E2-0488-6A0E-008B43768CA9%7D.pdf	true	replacement
 YUR	890	Yugoslav Reformed Dinar	2	din.	Yugoslavia	historical_non_iso	false									2027-06-30	1993-10-01					true	
