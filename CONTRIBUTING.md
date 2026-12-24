@@ -54,6 +54,13 @@ Withdrawn currencies must have been valid ISO 4217 codes. Include:
 - `conversion_rate_source` (since 2.0.0 C3): the URL of the text that fixes that rate (EUR-Lex for an EU regulation,
   else the gazette or the central bank), quoted in the note's dated "Conversion rate (" passage; null where the rate
   is null, or with a `recheck_date` while no text is quoted (ADR 0018, amendment of 2026-12-15)
+- `recheck_date` (since 2.0.0 R1): set exactly while a source field is null, with one dated note passage
+  "Recheck (2.0.0 R1): <category>[, <category>...]." naming what blocks each null field: `retry-source` (an issuer
+  or gazette document known but unreachable or only partly read; name it in the note, which carries no URL) or
+  `mirror-only` (read only on a mirror) give 2027-06-30, `two-readings` or `no-text-found` 2028-06-30, the earliest
+  of those named (ADR 0018, amendment of 2026-12-24; `tools/validate.py` checks it both ways)
+- then `python3 tools/sourcing_progress.py --write`: the README's sourcing counters are generated from the registry,
+  and `tools/check_readme_drift.py` fails until they are (2.0.0 R1, owner decision D3)
 
 **Adding non-ISO currencies:**
 
