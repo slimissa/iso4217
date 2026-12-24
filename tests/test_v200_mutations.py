@@ -51,7 +51,8 @@ the symbol sweep (P3), o04 the withdrawn_format fixture (P3), o05 batch C10's da
 its notes, o08 the docs. C11 items ("pin to what will still exist"): p01 the rust-toolchain pin on `master` and its
 manual check (O1-O3), p02 the apply.sh template's scratch pass (O4), p03 LVR's and ROL's symbols null (P1), p04 batch
 C11's null days and their readings, p05 its two sourced rates (HRD, MKN) and DDM's two ratios, p06 its notes, p07 the
-docs.
+docs. C12 items ("the last batch leaves a map, not a guess"): q01 batch C12's null days (ISJ's re-read named, TPE's
+regulation), q02 its three sourced rates (ILP, ILR, ISJ) and MTP's renaming, q03 its notes, q04 the docs.
 
 Kinds: "pytest" (a test file, optionally -k), "shell" (a command run from the copy's root), "go" (go test -run in
 wrappers/go) and "cargo" (cargo test --lib with a name filter in wrappers/rust). The machinery is the v1.9.6
@@ -1703,6 +1704,37 @@ MUTANTS += [
       [("README.md", "Batch C11 (central and south-eastern Europe:", "Batch C11 (")], C11_T, "TestTheDocsRecordC11"),
 ]
 
+# Session C12 (q01 to q04)
+C12_T = "tests/test_c12_sources.py"
+MUTANTS += [
+    # q01: batch C12's legal tender.
+    M("Q01-isj-reading-taken-as-day", "q01", "ISJ takes the day its fragments suggest",
+      [(REG, '"entity": "Iceland",\n        "legal_tender_applicable": true,\n        "succession": "replacement",\n        "legal_tender_end": null,',
+        '"entity": "Iceland",\n        "legal_tender_applicable": true,\n        "succession": "replacement",\n        "legal_tender_end": "1981-06-30",')],
+      C12_T, "TestLegalTender"),
+    M("Q02-tpe-escudo-unsaid", "q01", "TPE's note no longer says the regulation leaves the escudo out",
+      [(REG, "(Section 3.2) but not the escudo, and says", "(Section 3.2), and says")], C12_T, "TestLegalTender"),
+    # q02: batch C12's successors and rates.
+    M("Q03-isj-one-to-one-again", "q02", "ISJ back to the false 1:1",
+      [(REG, '"replaced_by": "ISK",\n        "conversion_rate": 100.0,', '"replaced_by": "ISK",\n        "conversion_rate": 1.0,')],
+      C12_T, "TestSuccessors"),
+    M("Q04-mtp-a-replacement", "q02", "MTP called a replacement, not a renaming",
+      [(REG, '"entity": "Malta",\n        "legal_tender_applicable": true,\n        "succession": "renaming",',
+        '"entity": "Malta",\n        "legal_tender_applicable": true,\n        "succession": "replacement",')],
+      C12_T, "TestSuccessors"),
+    M("Q05-ilr-rate-unsourced", "q02", "ILR's rate loses the Bank of Israel page",
+      [(REG, '"conversion_rate_source": "https://boi.org.il/en/economic-roles/notes/first-series-of-the-new-sheqel"',
+        '"conversion_rate_source": null')], C12_T, "TestSuccessors"),
+    # q03: batch C12's notes.
+    M("Q06-vnc-opening-back", "q03", "VNC's note opens with the unsourced sentence again",
+      [(REG, '"note": "ISO List Three (SIX, published 2026-01-01) names it \\"Old Dong\\"',
+        '"note": "Replaced at 1:1 by the Vietnamese Dong (VND) on 1978-05-03. ISO List Three (SIX, published 2026-01-01) names it \\"Old Dong\\"')],
+      C12_T, "TestNotes"),
+    # q04: the docs.
+    M("Q07-readme-batch-unsaid", "q04", "the README does not name batch C12",
+      [("README.md", "Batch C12, the last legal-tender batch (Asia,", "Batch C12 (Asia,")], C12_T, "TestTheDocsRecordC12"),
+]
+
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
 A07_ID = "A07-region-export-not-regenerated"
 
@@ -1794,8 +1826,10 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     c9 = {f"n{n:02d}" for n in range(1, 9)} - {"n06"}  # patches 01 to 08 of session C9; 06 (batch C9's rates) was empty
     c10 = {f"o{n:02d}" for n in range(1, 9)}  # patches 01 to 08 of session C10
     c11 = {f"p{n:02d}" for n in range(1, 8)}  # patches 01 to 07 of session C11 (08 is this sweep)
-    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9 | c10 | c11, (
-        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C10 and C11 item that changed something needs a mutant")
+    c12 = {f"q{n:02d}" for n in range(1, 5)}  # patches 01 to 04 of session C12 (05 is this sweep)
+    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9 | c10 | c11 | c12, (
+        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11 and C12 item that changed something needs a "
+        "mutant")
 
 
 def test_every_target_file_exists():
