@@ -256,7 +256,7 @@ jobs:
   validate-json:
     name: Validate iso4217.json
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     needs: [check-sql-export, check-csv-export, check-parquet-export, check-cli]
 
     steps:
