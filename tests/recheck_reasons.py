@@ -38,7 +38,7 @@ RECHECK_REASONS = {
     "MLF": ("retry-source", "no-text-found"),
     "STD": ("two-readings", "no-text-found"),
     "SUR": ("mirror-only", "no-text-found"),
-    "ALK": ("retry-source", "no-text-found"),
+    "ALK": NT,  # 2.0.0 R2: page 3 read in full
     "ILP": ("retry-source", "no-text-found"),
     "ILR": NT,  # 2.0.0 R2: First Series of the New Sheqel read in full
     "MKN": ("two-readings", "no-text-found"),  # 2.0.0 R2: the Annual Report 1993 read in full

@@ -7543,7 +7543,7 @@
         "succession": null,
         "legal_tender_end": null,
         "legal_tender_end_source": null,
-        "recheck_date": "2027-06-30",
+        "recheck_date": "2028-06-30",
         "iso_withdrawn": {"text": "1989-12", "from": "1989-12", "to": "1989-12", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ALBANIA", "numeric": "008", "text": "1989-12"}
@@ -7551,7 +7551,7 @@
         "replaced_by": "ALL",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Old Lek\", entity ALBANIA, numeric 008, withdrawn 1989-12. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 C11): the Bank of Albania, \"Albanian Banknotes Historical Symbols\" (2024), page 3, dates the reform by its year only: in 1965 \"the value between the albanian Lek in use since 1947 and the new Lek issued that year was divided by 10\". No text read gives a day, and none says which lek List Three's \"Old Lek\" is (ALK was withdrawn in 1989-12, 24 years after that reform), so legal_tender_end is null. Until 2.0.0 C11 this note began \"Replaced at 1:1 by the Albanian Lek (ALL) on 1965-08-16. ALL remains Albania's current currency.\", a ratio and a day no text read states: the Bank of Albania divides the 1947 lek by 10 in 1965 (above), and no text read says ALK is either lek; conversion_rate stays null and replaced_by ALL, unsourced. Reading (2.0.0 R1): the quotes above from the Bank of Albania's \"Albanian Banknotes Historical Symbols\" are fragments returned by a reading tool; a second reading in 2.0.0 R1 returned the same words, but the document was not read in full (its host refuses this sandbox's shell), so they stay fragments until it is. Recheck (2.0.0 R1): retry-source, no-text-found."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Old Lek\", entity ALBANIA, numeric 008, withdrawn 1989-12. No source in the registry states a conversion rate, so conversion_rate is null (ADR 0018: no placeholder rates). Legal tender (2.0.0 C11): the Bank of Albania, \"Albanian Banknotes Historical Symbols\" (2024), page 3, dates the reform by its year only: in 1965 \"the value between the albanian Lek in use since 1947 and the new Lek issued that year was divided by 10 Lek (issues of 1947, 1957) = 1 Lek (1964 and following).\" No text read gives a day, and none says which lek List Three's \"Old Lek\" is (ALK was withdrawn in 1989-12, 24 years after that reform), so legal_tender_end is null. Until 2.0.0 C11 this note began \"Replaced at 1:1 by the Albanian Lek (ALL) on 1965-08-16. ALL remains Albania's current currency.\", a ratio and a day no text read states: the Bank of Albania divides the 1947 lek by 10 in 1965 (above), and no text read says ALK is either lek; conversion_rate stays null and replaced_by ALL, unsourced. Reading (2.0.0 R2): the Bank of Albania's \"Albanian Banknotes Historical Symbols\" read in full from a copy saved on 2026-12-25 (text layer): the quote above stands as printed on page 3, now with the rest of its sentence, which gives 10 lek of the 1947 and 1957 issues for 1 lek of 1964 and after. It names no day and no code, and nothing in it says List Three's \"Old Lek\", withdrawn 1989-12, is the 1947 lek; conversion_rate stays null until a text ties ALK to one of them. Recheck (2.0.0 R2): no-text-found."
       },
       {
         "code": "AZM",

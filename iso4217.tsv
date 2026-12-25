@@ -179,7 +179,7 @@ ZMW	967	Zambian Kwacha	2	ZK	Zambia	active	true													Zambian Kwacha
 ZWG	924	Zimbabwe Gold	2	ZiG	Zimbabwe	active	true													Zimbabwe Gold			
 ADP	020	Andorran Peseta	0	Pts	Andorra	withdrawn	false				2003-07	2003-07	2003-07			2028-06-30	2003-07	EUR	166.386	Andorran Peseta		true	
 AFA	004	Afghan Afghani (old)	2	؋	Afghanistan	withdrawn	false				2003-01	2003-01	2003-01			2028-06-30	2003-01	AFN	1000.0	Afghani		true	
-ALK	008	Albanian Lek (old)	0	L	Albania	withdrawn	false				1989-12	1989-12	1989-12			2027-06-30	1989-12	ALL		Old Lek		true	
+ALK	008	Albanian Lek (old)	0	L	Albania	withdrawn	false				1989-12	1989-12	1989-12			2028-06-30	1989-12	ALL		Old Lek		true	
 ANG	532	Netherlands Antillean Guilder	2	ƒ	Curaçao and Sint Maarten	withdrawn	false				2025-03	2025-03	2025-03	2025-06-30	https://www.caribbean-guilder.com/faq	2028-06-30	2025-03	XCG	1.0	Netherlands Antillean Guilder	https://www.caribbean-guilder.com/faq	true	replacement
 AOK	024	Angolan Kwanza (1977)	0	Kz	Angola	withdrawn	false				1991-03	1991-03	1991-03			2028-06-30	1991-03	AON		Kwanza		true	
 AON	024	Angolan Novo Kwanza	0	Kz	Angola	withdrawn	false				2000-02	2000-02	2000-02			2028-06-30	2000-02	AOR	1000.0	New Kwanza		true	

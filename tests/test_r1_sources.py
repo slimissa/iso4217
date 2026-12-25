@@ -66,7 +66,7 @@ class TestIsj:
 STILL_FRAGMENTS = ["HRD", "MKN", "BAD", "ALK", "DDM", "CSK", "MTP", "TPE", "ILP", "ILR"]
 # 2.0.0 R2: the records whose saved documents R2 read; each R1 "Reading" passage became an R2 one
 # (tests/test_r2_sources.py says what each reading found).
-READ_IN_R2 = {"DDM", "HRD", "ILP", "ILR", "MKN", "MTP"}
+READ_IN_R2 = {"ALK", "DDM", "HRD", "ILP", "ILR", "MKN", "MTP"}
 
 
 class TestTheFragments:
@@ -169,10 +169,10 @@ class TestTheRecheckReasons:
 
     def test_the_counts(self):
         dates = [r["recheck_date"] for r in self.OPEN.values()]
-        assert (len(dates), dates.count("2027-06-30"), dates.count("2028-06-30")) == (126, 14, 112)  # 2.0.0 R2: HRD, MKN, ILR read in full
+        assert (len(dates), dates.count("2027-06-30"), dates.count("2028-06-30")) == (126, 13, 113)  # 2.0.0 R2: HRD, MKN, ILR, ALK read in full
         cats = [c for v in RECHECK_REASONS.values() for c in v]
         assert {k: cats.count(k) for k in CATEGORY_DATE} == {
-            "retry-source": 10, "mirror-only": 5, "two-readings": 7, "no-text-found": 126}
+            "retry-source": 9, "mirror-only": 5, "two-readings": 7, "no-text-found": 126}
 
 
 # --- 06: D2 --------------------------------------------------------------------------------------------------------------
