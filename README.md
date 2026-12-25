@@ -350,9 +350,9 @@ Counts over the 129 withdrawn and 6 `historical_non_iso` records (135), from `is
 | Rate sourced (`conversion_rate_source`) | 61 of the 103 records with a rate; the other 42 keep a `recheck_date` |
 | Minor unit sourced (`minor_units_source`) | 14 of the 135 |
 | Every source set (`recheck_date` null) | 9 of the 135 |
-| `recheck_date` 2027-06-30 | 17 of the 135 |
-| `recheck_date` 2028-06-30 | 109 of the 135 |
-| What blocks them (ADR 0018, amendment of 2026-12-24; a record may name several) | no-text-found 126, retry-source 13, two-readings 7, mirror-only 5 |
+| `recheck_date` 2027-06-30 | 14 of the 135 |
+| `recheck_date` 2028-06-30 | 112 of the 135 |
+| What blocks them (ADR 0018, amendment of 2026-12-24; a record may name several) | no-text-found 126, retry-source 10, two-readings 7, mirror-only 5 |
 
 <!-- sourcing-progress:end -->
 

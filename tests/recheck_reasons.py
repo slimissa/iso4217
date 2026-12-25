@@ -33,15 +33,15 @@ RECHECK_REASONS = {
     "BAD": ("retry-source", "no-text-found"),
     "BOP": ("retry-source", "mirror-only", "two-readings", "no-text-found"),
     "GEK": ("two-readings", "no-text-found"),
-    "HRD": ("retry-source", "two-readings", "no-text-found"),
+    "HRD": ("two-readings", "no-text-found"),  # 2.0.0 R2: items 665 and 682 read in full
     "MGF": ("retry-source", "no-text-found"),
     "MLF": ("retry-source", "no-text-found"),
     "STD": ("two-readings", "no-text-found"),
     "SUR": ("mirror-only", "no-text-found"),
     "ALK": ("retry-source", "no-text-found"),
     "ILP": ("retry-source", "no-text-found"),
-    "ILR": ("retry-source", "no-text-found"),
-    "MKN": ("retry-source", "two-readings", "no-text-found"),
+    "ILR": NT,  # 2.0.0 R2: First Series of the New Sheqel read in full
+    "MKN": ("two-readings", "no-text-found"),  # 2.0.0 R2: the Annual Report 1993 read in full
 }
 
 

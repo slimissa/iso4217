@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -63,6 +64,9 @@ class TestIsj:
 # --- 02: P2 --------------------------------------------------------------------------------------------------------------
 
 STILL_FRAGMENTS = ["HRD", "MKN", "BAD", "ALK", "DDM", "CSK", "MTP", "TPE", "ILP", "ILR"]
+# 2.0.0 R2: the records whose saved documents R2 read; each R1 "Reading" passage became an R2 one
+# (tests/test_r2_sources.py says what each reading found).
+READ_IN_R2 = {"HRD", "ILP", "ILR", "MKN", "MTP"}
 
 
 class TestTheFragments:
@@ -82,11 +86,16 @@ class TestTheFragments:
 
     def test_exactly_ten_records_still_rest_on_fragments(self):
         marked = sorted(c for c, r in ALL.items() if "Reading (2.0.0 R1):" in (r["note"] or ""))
-        assert marked == sorted(STILL_FRAGMENTS)
+        assert marked == sorted(set(STILL_FRAGMENTS) - READ_IN_R2)
+        r2 = sorted(c for c, r in ALL.items() if "Reading (2.0.0 R2):" in (r["note"] or ""))
+        assert r2 == sorted(READ_IN_R2)
 
     @pytest.mark.parametrize("code", STILL_FRAGMENTS)
     def test_each_says_its_quotes_are_fragments(self, code):
         n = ALL[code]["note"]
+        if code in READ_IN_R2:
+            assert n.count("Reading (2.0.0 R2):") == 1 and "Reading (2.0.0 R1):" not in n
+            return
         assert n.count("Reading (2.0.0 R1): the quotes above from ") == 1
         assert "are fragments returned by a reading tool; a second reading in 2.0.0 R1 returned the same words" in n
 
@@ -151,15 +160,17 @@ class TestTheRecheckReasons:
     @pytest.mark.parametrize("code", sorted(RECHECK_REASONS))
     def test_the_passage_names_the_tables_categories(self, code):
         r = ALL[code]
-        assert f"Recheck (2.0.0 R1): {', '.join(RECHECK_REASONS[code])}." in r["note"]
+        # 2.0.0 R2: a later session rewrites the passage under its own tag (ADR 0018, amendment of 2026-12-24, point 6).
+        assert re.search(r"Recheck \(2\.0\.0 R[12]\): " + re.escape(", ".join(RECHECK_REASONS[code])) + r"\.",
+                         r["note"])
         assert r["recheck_date"] == recheck(code) == min(CATEGORY_DATE[c] for c in RECHECK_REASONS[code])
 
     def test_the_counts(self):
         dates = [r["recheck_date"] for r in self.OPEN.values()]
-        assert (len(dates), dates.count("2027-06-30"), dates.count("2028-06-30")) == (126, 17, 109)
+        assert (len(dates), dates.count("2027-06-30"), dates.count("2028-06-30")) == (126, 14, 112)  # 2.0.0 R2: HRD, MKN, ILR read in full
         cats = [c for v in RECHECK_REASONS.values() for c in v]
         assert {k: cats.count(k) for k in CATEGORY_DATE} == {
-            "retry-source": 13, "mirror-only": 5, "two-readings": 7, "no-text-found": 126}
+            "retry-source": 10, "mirror-only": 5, "two-readings": 7, "no-text-found": 126}
 
 
 # --- 06: D2 --------------------------------------------------------------------------------------------------------------
