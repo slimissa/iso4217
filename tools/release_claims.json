@@ -2419,6 +2419,113 @@
       "contains": "X19-the-stale-count-is-back"
     }
   ],
+  "2.0.0": [
+    {
+      "file": "VERSION",
+      "contains": "2.0.0"
+    },
+    {
+      "file": "iso4217.json",
+      "contains": "\"version\": \"2.0.0\""
+    },
+    {
+      "file": "CHANGELOG.md",
+      "contains": "## [2.0.0] — 20",
+      "absent": "## [2.0.0] — Unreleased"
+    },
+    {
+      "file": "README.md",
+      "contains": "registry-2.0.0"
+    },
+    {
+      "file": "wrappers/python/setup.py",
+      "contains": "VERSION = \"2.0.0\""
+    },
+    {
+      "file": "wrappers/javascript/package.json",
+      "contains": "\"version\": \"2.0.0\""
+    },
+    {
+      "file": "wrappers/rust/Cargo.toml",
+      "contains": "version = \"2.0.0\""
+    },
+    {
+      "file": "schema.json",
+      "contains": "/v2.0.0/schema.json"
+    },
+    {
+      "file": "iso4217.json",
+      "contains": "\"schema_version\": \"2.0.0\""
+    },
+    {
+      "file": "iso4217.json",
+      "absent": "\"withdrawn_date\""
+    },
+    {
+      "file": "schema.json",
+      "absent": "\"withdrawn_date\": {"
+    },
+    {
+      "file": "iso4217.json",
+      "contains": "\"legal_tender_applicable\":"
+    },
+    {
+      "file": "iso4217.json",
+      "contains": "\"succession\":"
+    },
+    {
+      "file": "iso4217.json",
+      "contains": "\"conversion_rate_source\":"
+    },
+    {
+      "file": "iso4217.json",
+      "contains": "\"recheck_date\":"
+    },
+    {
+      "file": "iso4217.json",
+      "contains": "\"historical_non_iso\": ["
+    },
+    {
+      "file": "README.md",
+      "contains": "| **Active ISO 4217 currencies** | 178 — every code SIX's List One lists"
+    },
+    {
+      "file": "tools/validate.py",
+      "contains": "NOTE_HAS_TODO"
+    },
+    {
+      "file": ".github/workflows/validate.yml",
+      "contains": "uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31"
+    },
+    {
+      "file": "docs/decisions/country-currency-taxonomy.md",
+      "contains": "**Status:** Accepted 2026-12-25 by the owner.",
+      "absent": "OBP page not read this session"
+    },
+    {
+      "file": "docs/decisions/wrapper-lookup-contract.md",
+      "contains": "**Status:** Accepted 2026-12-25 by the owner."
+    },
+    {
+      "file": "docs/decisions/wrapper-numeric-contract.md",
+      "contains": "### Deferred (not blocking acceptance)"
+    },
+    {
+      "file": "docs/decisions/verification-doc-history.md",
+      "contains": "**Status:** Accepted 2026-12-25 by the owner."
+    },
+    {
+      "file": "docs/decisions/rules-numbering.md",
+      "contains": "the owner kept it Proposed at the 2.0.0 release"
+    },
+    {
+      "file": "CHANGELOG.md",
+      "contains": "### Known open items"
+    },
+    {
+      "file": "tests/test_r3_release.py"
+    }
+  ],
   "doc-facts": [
     {
       "file": "tools/vendor_iso3166.py",
