@@ -66,7 +66,7 @@ class TestIsj:
 STILL_FRAGMENTS = ["HRD", "MKN", "BAD", "ALK", "DDM", "CSK", "MTP", "TPE", "ILP", "ILR"]
 # 2.0.0 R2: the records whose saved documents R2 read; each R1 "Reading" passage became an R2 one
 # (tests/test_r2_sources.py says what each reading found).
-READ_IN_R2 = {"HRD", "ILP", "ILR", "MKN", "MTP"}
+READ_IN_R2 = {"DDM", "HRD", "ILP", "ILR", "MKN", "MTP"}
 
 
 class TestTheFragments:
@@ -79,8 +79,10 @@ class TestTheFragments:
     def test_ddm_quotes_article_10_5(self):
         n = WITHDRAWN["DDM"]["note"]
         assert ('Article 10(5): "Mit Wirkung vom 1. Juli 1990 wird die Deutsche Mark als Währung in der Deutschen '
-                'Demokratischen Republik eingeführt."') in n
-        assert "was returned only in a reading tool's paraphrase" in n
+                'Demokratischen Republik eingeführt.') in n
+        # 2.0.0 R2: the paraphrased rest of the paragraph is now quoted as printed (tests/test_r2_sources.py).
+        assert "was returned only in a reading tool's paraphrase" not in n
+        assert "alleiniges gesetzliches Zahlungsmittel." in n
         assert "Article 10(5), makes the Deutsche Mark legal tender" not in n
         assert WITHDRAWN["DDM"]["legal_tender_end"] is None and WITHDRAWN["DDM"]["conversion_rate"] is None
 
