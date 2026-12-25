@@ -1057,6 +1057,41 @@ def validate_recheck_reason(registry: Dict) -> List[ValidationError]:
     return errors
 
 
+# 2.0.0 R2: a note never ships a to-do ("Nothing ships that says it is unchecked").
+_NOTE_TODO = re.compile(r"\b(VERIFY|TODO|FIXME|TBD)\b")
+
+
+def validate_note_todos(registry: Dict) -> List[ValidationError]:
+    """
+    2.0.0 R2: no note in any section (active, withdrawn, historical_non_iso, every non_iso group) contains the words
+    VERIFY, TODO, FIXME or TBD (case-sensitive, whole word). A note says what a text shows or that no text was found; a
+    to-do is neither (NOTE_HAS_TODO).
+    """
+    errors: List[ValidationError] = []
+    sections = [("currencies.active", registry.get("currencies", {}).get("active", [])),
+                ("currencies.withdrawn", registry.get("currencies", {}).get("withdrawn", [])),
+                ("historical_non_iso", registry.get("historical_non_iso", []))]
+    non_iso = registry.get("non_iso", {})
+    if isinstance(non_iso, dict):
+        sections += [(f"non_iso.{k}", v) for k, v in non_iso.items() if isinstance(v, list)]
+    for section, records in sections:
+        for i, rec in enumerate(records):
+            if not isinstance(rec, dict):
+                continue
+            note = rec.get("note")
+            if not isinstance(note, str):
+                continue
+            found = sorted(set(_NOTE_TODO.findall(note)))
+            if found:
+                code = rec.get("code", f"[index {i}]")
+                errors.append(ValidationError(
+                    severity="error", category="integrity", field=f"{section}[{i}] ({code}).note",
+                    code="NOTE_HAS_TODO",
+                    message=f"{code}'s note ships a to-do ({', '.join(found)}): check the field against a text and "
+                            "quote it, or say that no text was found."))
+    return errors
+
+
 def _has_non_iso_disclaimer(note: str) -> bool:
     """True if `note` contains a recognized non-ISO-4217 disclaimer phrase."""
     lowered = note.lower()
@@ -1967,6 +2002,8 @@ def validate(registry_path: Path, schema_path: Optional[Path] = None, allow_part
     result.errors.extend(validate_recheck_date(registry))
     # 2.0.0 R1 (owner decision D1): and its one note passage says what blocks it, with the matching date
     result.errors.extend(validate_recheck_reason(registry))
+    # 2.0.0 R2: no note ships a to-do
+    result.errors.extend(validate_note_todos(registry))
     result.errors.extend(validate_conversion_rate_source(registry))
     result.errors.extend(validate_legal_tender_applicable(registry))
     result.errors.extend(validate_six_legal_tender_day(registry))

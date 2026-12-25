@@ -8129,7 +8129,7 @@
         "entity": "Ripple Labs",
         "introduced": "2012-06-01",
         "market_cap_rank": 5,
-        "note": "Not an ISO 4217 code. Included due to widespread financial market usage. VERIFY: introduced date and rank before commit. Symbol (2.0.0 R1, owner decision D2): \"XRP\", the code, kept: the XRP Ledger's own documentation (xrpl.org, \"Reserves\") writes amounts with it: \"Base reserve: 1 XRP\".",
+        "note": "Not an ISO 4217 code. Included due to widespread financial market usage. Introduced (2.0.0 R2): the XRP Ledger's own history page (xrpl.org, \"History\") gives the month only: \"The XRP Ledger first launched in June 2012.\" The schema requires a full date, so introduced keeps 2012-06-01, the first of that month; the day is not sourced. Market cap rank (2.0.0 R2): 5 is the snapshot this record has carried since v1.4.0 (2026-09-14), the release that added tools/refresh_market_caps.py, which writes the field from CoinGecko; 2.0.0 R2 could not rerun it (CoinGecko refuses this sandbox), so the value is that snapshot, not a check. Symbol (2.0.0 R1, owner decision D2): \"XRP\", the code, kept: the XRP Ledger's own documentation (xrpl.org, \"Reserves\") writes amounts with it: \"Base reserve: 1 XRP\".",
         "is_independent": true
       },
       {
@@ -8141,7 +8141,7 @@
         "entity": "Solana Foundation",
         "introduced": "2020-03-16",
         "market_cap_rank": 7,
-        "note": "Not an ISO 4217 code. Included due to widespread financial market usage. VERIFY: introduced date and rank before commit. Symbol (2.0.0 R1, owner decision D2): \"SOL\", the code, kept: Solana's own documentation (solana.com, \"Understanding Solana Transaction Fees\") writes amounts with it: \"Every transaction pays a base fee of 0.000005 SOL (5,000 lamports).\".",
+        "note": "Not an ISO 4217 code. Included due to widespread financial market usage. Introduced (2.0.0 R2): the Solana Foundation's newsletter of 24 June 2020 (solana.com, \"May Newsletter\") says Solana Labs built \"the proper infrastructure to launch Mainnet Beta on March 16th\"; introduced is 2020-03-16. Market cap rank (2.0.0 R2): 7 is the snapshot this record has carried since v1.4.0 (2026-09-14), the release that added tools/refresh_market_caps.py, which writes the field from CoinGecko; 2.0.0 R2 could not rerun it (CoinGecko refuses this sandbox), so the value is that snapshot, not a check. Symbol (2.0.0 R1, owner decision D2): \"SOL\", the code, kept: Solana's own documentation (solana.com, \"Understanding Solana Transaction Fees\") writes amounts with it: \"Every transaction pays a base fee of 0.000005 SOL (5,000 lamports).\".",
         "is_independent": true
       },
       {
@@ -8153,7 +8153,7 @@
         "entity": "Binance",
         "introduced": "2017-07-14",
         "market_cap_rank": 4,
-        "note": "Not an ISO 4217 code. 18 minor units follows the BEP20 (BSC) convention; the BEP2 (Binance Chain) variant uses 8. VERIFY before commit. Symbol (2.0.0 R1, owner decision D2): \"BNB\", the code, kept: BNB Chain's own documentation (docs.bnbchain.org, \"BSC Staking Overview\") writes amounts with it: \"becoming a validator on the BSC requires a minimum self-delegation of 2000 BNB\".",
+        "note": "Not an ISO 4217 code. 18 minor units follows the BEP20 (BSC) convention; the BEP2 (Binance Chain) variant uses 8. Minor units (2.0.0 R2): no text of the project read states BNB's decimals: BNB Chain's documentation (docs.bnbchain.org, \"BSC FAQs: tokens\") says only that BEP20 \"contains more interfaces, such as getOwner and decimals\". The schema requires an integer, so minor_units keeps 18, unsourced. Market cap rank (2.0.0 R2): 4 is the snapshot this record has carried since v1.4.0 (2026-09-14), the release that added tools/refresh_market_caps.py, which writes the field from CoinGecko; 2.0.0 R2 could not rerun it (CoinGecko refuses this sandbox), so the value is that snapshot, not a check. Symbol (2.0.0 R1, owner decision D2): \"BNB\", the code, kept: BNB Chain's own documentation (docs.bnbchain.org, \"BSC Staking Overview\") writes amounts with it: \"becoming a validator on the BSC requires a minimum self-delegation of 2000 BNB\".",
         "is_independent": true
       },
       {
@@ -8165,7 +8165,7 @@
         "entity": "Cardano Foundation",
         "introduced": "2017-09-29",
         "market_cap_rank": 19,
-        "note": "Not an ISO 4217 code. Included due to widespread financial market usage. VERIFY: introduced date and rank before commit. Symbol (2.0.0 R1, owner decision D2): \"ADA\", the code, kept: Cardano's own developer documentation (developers.cardano.org, \"Register Stake Keys\") writes amounts with it: \"This costs a deposit (currently 2 ADA on mainnet, returned when you deregister)\".",
+        "note": "Not an ISO 4217 code. Included due to widespread financial market usage. Introduced (2.0.0 R2): cardano.org's glossary (\"genesis block\"): \"Cardano's genesis launched the Byron era on September 29, 2017\"; introduced is 2017-09-29. Market cap rank (2.0.0 R2): 19 is the snapshot this record has carried since v1.4.0 (2026-09-14), the release that added tools/refresh_market_caps.py, which writes the field from CoinGecko; 2.0.0 R2 could not rerun it (CoinGecko refuses this sandbox), so the value is that snapshot, not a check. Symbol (2.0.0 R1, owner decision D2): \"ADA\", the code, kept: Cardano's own developer documentation (developers.cardano.org, \"Register Stake Keys\") writes amounts with it: \"This costs a deposit (currently 2 ADA on mainnet, returned when you deregister)\".",
         "is_independent": true
       },
       {
@@ -8177,7 +8177,7 @@
         "entity": "Decentralized",
         "introduced": "2013-12-06",
         "market_cap_rank": 12,
-        "note": "Not an ISO 4217 code. Included due to widespread financial market usage. VERIFY: introduced date and rank before commit.",
+        "note": "Not an ISO 4217 code. Included due to widespread financial market usage. Introduced (2.0.0 R2): dogecoin.com's Dogepedia (\"History of Dogecoin\"): \"On December 6th, 2013, Dogecoin was launched\"; introduced is 2013-12-06. Market cap rank (2.0.0 R2): 12 is the snapshot this record has carried since v1.4.0 (2026-09-14), the release that added tools/refresh_market_caps.py, which writes the field from CoinGecko; 2.0.0 R2 could not rerun it (CoinGecko refuses this sandbox), so the value is that snapshot, not a check.",
         "is_independent": true
       }
     ],
@@ -8257,7 +8257,7 @@
         "market_cap_rank": 167,
         "pegged_to": "USD",
         "peg_mechanism": "Hybrid",
-        "note": "Not an ISO 4217 code. Partially algorithmic stablecoin. VERIFY: rank before commit. Symbol (2.0.0 R1, owner decision D2): until 2.0.0 R1 symbol was \"FRAX\", the code itself; no text of the issuer read writes the code as the sign of amounts, so symbol is null and format prints the code in its place."
+        "note": "Not an ISO 4217 code. Partially algorithmic stablecoin. Market cap rank (2.0.0 R2): 167 is the snapshot this record has carried since v1.4.0 (2026-09-14), the release that added tools/refresh_market_caps.py, which writes the field from CoinGecko; 2.0.0 R2 could not rerun it (CoinGecko refuses this sandbox), so the value is that snapshot, not a check. Symbol (2.0.0 R1, owner decision D2): until 2.0.0 R1 symbol was \"FRAX\", the code itself; no text of the issuer read writes the code as the sign of amounts, so symbol is null and format prints the code in its place."
       },
       {
         "code": "TUSD",
@@ -8265,12 +8265,12 @@
         "minor_units": 18,
         "symbol": null,
         "type": "stablecoin",
-        "entity": "Archblock (formerly TrustToken)",
+        "entity": "TrueUSD",
         "introduced": "2018-03-05",
         "market_cap_rank": 107,
         "pegged_to": "USD",
         "peg_mechanism": "Fiat-collateralized",
-        "note": "Not an ISO 4217 code. Regulated US dollar stablecoin. VERIFY: rank and issuer name before commit. Symbol (2.0.0 R1, owner decision D2): until 2.0.0 R1 symbol was \"TUSD\", the code itself; no text of the issuer read writes the code as the sign of amounts, so symbol is null and format prints the code in its place."
+        "note": "Not an ISO 4217 code. Regulated US dollar stablecoin. Entity (2.0.0 R2): until 2.0.0 R2 entity was \"Archblock (formerly TrustToken)\". The issuer's own site (tusd.io) names no company: it signs \"© 2026 TrueUSD. All rights reserved.\" and names only its accounting firm. Reports by others name a later owner, leads only; entity is the name the issuer's site gives, \"TrueUSD\". Market cap rank (2.0.0 R2): 107 is the snapshot this record has carried since v1.4.0 (2026-09-14), the release that added tools/refresh_market_caps.py, which writes the field from CoinGecko; 2.0.0 R2 could not rerun it (CoinGecko refuses this sandbox), so the value is that snapshot, not a check. Symbol (2.0.0 R1, owner decision D2): until 2.0.0 R1 symbol was \"TUSD\", the code itself; no text of the issuer read writes the code as the sign of amounts, so symbol is null and format prints the code in its place."
       }
     ]
   }
