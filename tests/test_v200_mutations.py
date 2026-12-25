@@ -56,7 +56,10 @@ regulation), q02 its three sourced rates (ILP, ILR, ISJ) and MTP's renaming, q03
 ("release what is proven; date what is not"): r01 ISJ's day from Lög nr. 35/1979, r02 the fragments re-read, r03
 the eleven codes no batch covered, r04 ADR 0018's amendment of 2026-12-24 and validate_recheck_reason, r05 the
 Recheck passages and their dates, r06 the active and non_iso symbols (D2), r07 the active_non_iso_format group, r08
-the generated README counters (D3), r09 the docs.
+the generated README counters (D3), r09 the docs. R2 items ("nothing ships that says it is unchecked"): s01 USDP's
+symbol (a formula's code), s02 the non_iso to-dos and the NOTE_HAS_TODO rule, s03 HRD, MKN, ILP, ILR, MTP and XEU read
+in full, s04 DDM from the Staatsvertrag and the 1991 coin notice, s05 ALK's booklet read in full (its rate kept null),
+s06 BAD's and TPE's recheck reasons, s07 the docs.
 
 Kinds: "pytest" (a test file, optionally -k), "shell" (a command run from the copy's root), "go" (go test -run in
 wrappers/go) and "cargo" (cargo test --lib with a name filter in wrappers/rust). The machinery is the v1.9.6
@@ -1794,6 +1797,56 @@ MUTANTS += [
       R1_T, "TestTheDocs"),
 ]
 
+# Session R2 (s01 to s07)
+R2_T = "tests/test_r2_sources.py"
+MUTANTS += [
+    # s01: USDP's symbol, a formula's code.
+    M("S01-usdp-symbol-back", "s01", "USDP's symbol is its code again",
+      [(REG, '"name": "Pax Dollar",\n        "minor_units": 18,\n        "symbol": null,',
+        '"name": "Pax Dollar",\n        "minor_units": 18,\n        "symbol": "USDP",')],
+      R2_T, "TestUsdp"),
+    # s02: the non_iso to-dos and the rule against them.
+    M("S02-todo-rule-unwired", "s02", "tools/validate.py no longer runs the to-do rule",
+      [("tools/validate.py", "    result.errors.extend(validate_note_todos(registry))\n", "")],
+      "tests/test_note_todos.py", "TestTheRegistry"),
+    M("S03-todo-rule-misses-tbd", "s02", "the to-do rule no longer catches TBD",
+      [("tools/validate.py", 'r"\\b(VERIFY|TODO|FIXME|TBD)\\b"', 'r"\\b(VERIFY|TODO|FIXME)\\b"')],
+      "tests/test_note_todos.py", "TestBothWays"),
+    M("S04-tusd-entity-back", "s02", "TUSD's entity is Archblock again, a name its site does not give",
+      [(REG, '"entity": "TrueUSD"', '"entity": "Archblock (formerly TrustToken)"')],
+      R2_T, "TestTheToDos"),
+    # s03: HRD, MKN, ILP, ILR, MTP and XEU read in full.
+    M("S05-hrd-retry-again", "s03", "HRD still names retry-source after its items were read in full",
+      [(REG, "was not among the saved copies. Recheck (2.0.0 R2): two-readings, no-text-found.",
+        "was not among the saved copies. Recheck (2.0.0 R2): retry-source, two-readings, no-text-found.")],
+      R2_T, "TestReadInFull"),
+    M("S06-ilp-page-said-to-state-it", "s03", "ILP's note says the Sheqel Series page states the ratio",
+      [(REG, "which implies 10 to 1 but does not say it", "which states 10 to 1")],
+      R2_T, "TestReadInFull"),
+    # s04: DDM from Article 10 and the 1991 coin notice.
+    M("S07-ddm-paraphrase-back", "s04", "DDM's Article 10(5) loses its printed second sentence",
+      [(REG, " Die von der Deutschen Bundesbank ausgegebenen, auf Deutsche Mark lautenden Banknoten und die von der "
+             "Bundesrepublik Deutschland ausgegebenen, auf Deutsche Mark oder Pfennig lautenden Bundesmünzen sind vom "
+             "1. Juli 1990 an alleiniges gesetzliches Zahlungsmittel.", "")],
+      R2_T, "TestDdm"),
+    # s05: ALK's booklet read in full, its rate kept null.
+    M("S08-alk-rate-guessed", "s05", "ALK takes the 1965 ratio of 10, though no text says it is the 1947 lek",
+      [(REG, '"replaced_by": "ALL",\n        "conversion_rate": null,', '"replaced_by": "ALL",\n        "conversion_rate": 10.0,')],
+      R2_T, "TestAlk"),
+    # s06: BAD and TPE.
+    M("S09-tpe-retry-again", "s06", "TPE still names retry-source for a document that answers 404",
+      [(REG, "names the escudo's last day. Recheck (2.0.0 R2): no-text-found.",
+        "names the escudo's last day. Recheck (2.0.0 R2): retry-source, no-text-found.")],
+      R2_T, "TestBadAndTpe"),
+    # s07: the docs.
+    M("S10-log-loses-r2", "s07", "docs/sourcing-log.md no longer has its R2 section",
+      [("docs/sourcing-log.md", "## 2.0.0 R2: nothing ships that says it is unchecked", "## Later")],
+      R2_T, "TestTheDocs"),
+    M("S11-readme-r2-row-a-day", "s07", "the README's R2 row claims a day sourced",
+      [("README.md", "7 non_iso to-dos | 0 | 0 | none |", "7 non_iso to-dos | 1 | 0 | none |")],
+      "tests/test_sourcing_progress.py", "TestTheSessions"),
+]
+
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
 A07_ID = "A07-region-export-not-regenerated"
 
@@ -1887,8 +1940,9 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     c11 = {f"p{n:02d}" for n in range(1, 8)}  # patches 01 to 07 of session C11 (08 is this sweep)
     c12 = {f"q{n:02d}" for n in range(1, 5)}  # patches 01 to 04 of session C12 (05 is this sweep)
     r1 = {f"r{n:02d}" for n in range(1, 10)}  # patches 01 to 09 of session R1 (10 is this sweep)
-    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9 | c10 | c11 | c12 | r1, (
-        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12 and R1 item that changed something "
+    r2 = {f"s{n:02d}" for n in range(1, 8)}  # patches 01 to 07 of session R2 (08 is this sweep)
+    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9 | c10 | c11 | c12 | r1 | r2, (
+        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, R1 and R2 item that changed something "
         "needs a "
         "mutant")
 
