@@ -626,11 +626,14 @@ tag_release() {
     step "Tagging release"
 
     local message msgfile recorded
+    # awk stops after fifteen lines itself. A `| head -15` here killed the real
+    # v2.0.0 run with exit 141: under `set -o pipefail`, awk took SIGPIPE once
+    # head stopped reading a section larger than the pipe buffer.
     message="$(awk -v v="$VERSION" '
         $0 ~ "^## \\[" v "\\]" { capturing=1; next }
         capturing && /^## \[/ { exit }
-        capturing && NF { print }
-    ' "$CHANGELOG" | head -15 | sed 's/[[:space:]]*$//')"
+        capturing && NF { print; if (++n == 15) exit }
+    ' "$CHANGELOG" | sed 's/[[:space:]]*$//')"
 
     if [[ -z "$message" ]]; then
         message="Release $TAG"

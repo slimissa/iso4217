@@ -154,6 +154,18 @@ class TestMessage:
         _run(work, long)
         assert len([l for l in _recorded(git).split("\n") if l]) == 15
 
+    def test_a_section_longer_than_a_pipe_buffer_does_not_kill_the_release(self, repo):
+        # v2.0.0's real run died here with exit 141: the message was built with
+        # `awk ... | head -15` under `set -o pipefail`; head stopped reading after
+        # fifteen lines, awk took SIGPIPE on a section larger than the pipe buffer
+        # (64 KiB), and the failed substitution ended the script before the tag.
+        work, origin, git = repo
+        big = "## [9.9.9] \u2014 2026-01-01\n" + "".join(f"- line {i} " + "x" * 60 + "\n" for i in range(5000))
+        code, out, err = _run(work, big)
+        assert code == 0, (code, err)
+        assert "tagged and pushed: v9.9.9" in out
+        assert len([l for l in _recorded(git).split("\n") if l]) == 15
+
     def test_an_empty_section_falls_back_to_the_release_name(self, repo):
         work, origin, git = repo
         _run(work, "## [9.9.9] \u2014 2026-01-01\n\n## [9.9.8] \u2014 old\n")
