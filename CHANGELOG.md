@@ -6,6 +6,1024 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [2.0.0] — Unreleased
+
+2.0.0 breaks the 1.9.x data contract once, here, so that every date says where it comes from or says that it does
+not know. ADR 0018 splits a withdrawn currency's `withdrawn_date` into ISO's month (`iso_withdrawn`, copied from SIX's List
+Three) and the issuer's last legal-tender day (`legal_tender_end`, sourced or null, with a `recheck_date` while it is
+null). The fourteen X-codes of SIX's List One are active ISO codes, so `currencies.active` is exactly List One. Every
+export and every wrapper carries the new fields. The owner accepted on 2026-12-25 the decision records this release
+rests on; ADR 0016 stays Proposed (see Known open items). The release was built in sessions A1 to C12, R1, R2 and R3
+(`docs/sourcing-log.md`).
+
+**For consumers.** `all_active()` has 178 entries, `all_withdrawn()` 129 and the new `historical_non_iso` list 6;
+every export has 313 rows. `legal_tender_end` has a day on 35 of the 135 withdrawn and historical records and
+is null on 100: 99 of them carry a `recheck_date`, and XFU, never notes or coins
+(`legal_tender_applicable` false) and fully sourced, needs none. 103 carry a `conversion_rate`, 61 of them with the
+`conversion_rate_source` that states it. Read Breaking changes before upgrading.
+
+### Breaking changes
+
+2.0.0 breaks the data contract of 1.9.x once, here, instead of across two releases (owner decisions O1 and O2,
+2026-12-07). Each item says what to do instead.
+
+- **`withdrawn_date` is removed** (C0, O2): from the schema, every withdrawn and `historical_non_iso` record, every
+  export (the SQL, CSV/TSV and Parquet column) and all four wrappers (Python `withdrawn_date`, JavaScript
+  `withdrawnDate`, Go `WithdrawnDate`, Rust `withdrawn_date`). ADR 0018 decision 3 planned it as an alias through a
+  v1.10.x line; the amendment of 2026-12-07 removes it in the release that introduces `legal_tender_end`.
+  **Migration:** read `legal_tender_end`, the last legal-tender day an issuer states, or null. It holds the same day
+  the alias held (CUC 2021-06-30, ANG 2025-06-30; USS's 2014-03-28 until C4, which found USS was never cash) and
+  null where the alias was null; `recheck_date`
+  says when a null is checked again, and `iso_withdrawn` gives ISO's month. Positional readers of the CSV or Parquet:
+  every column after `recheck_date` moves one place left.
+- **`non_iso.commodities` is gone** (B, O1): XAU, XAG, XPT and XPD are active ISO codes, as List One lists them.
+  `non_iso()`/`NonISO()`/`nonIso()` of an X-code returns nothing. **Migration:** look them up with `currency()` or
+  `active()`; `classification` is `precious_metal` (`supranational_unit`, `bond_market_unit`, `testing`,
+  `no_currency` for the other X-codes).
+- **`symbol`, `central_bank` and `is_independent` may be null** (B, O1), and the Go and Rust types change:
+  Go `Symbol *string`, `CentralBank *string`, `IsIndependent *bool`; Rust `Option<String>`, `Option<String>`,
+  `Option<bool>`. Python returns None, JavaScript null. **Migration:** test for nil/None/null; call `format()` for
+  display (it prints the code where there is no symbol, in all four wrappers).
+- **Fourteen active codes have no country** (B, O1): the X-codes, `countries` `[]`. **Migration:** do not assume an
+  active code maps to a country; check `classification` (only `circulating`, `indexation` and `settlement` codes
+  must have one).
+- **`minor_units` may be null** (A2/A3, B, C1): AYM and XFU (withdrawn) and thirteen X-codes. Go `MinorUnits *int`, Rust
+  `Option<u8>`; conversions refuse instead of guessing a scale. **Migration:** handle the refusal or check for null.
+- **`numeric` may be null on a withdrawn record, and `numeric_code` in the exports** (C0, O4; C1): XFU only, after SIX
+  amendment 157 showed the UIC-Franc had no numeric code. SQL `numeric_code` drops `NOT NULL`; Parquet's field is
+  nullable. In the wrappers (C1, owner decision of 2026-12-08): Python `numeric` returns None, JavaScript `numeric`
+  null (`string | null` in index.d.ts), Go `Numeric *string` (was `string`), Rust `numeric: Option<String>` (was
+  `String`). A non-ISO entry, which has no numeric, still reads `""` (Go and Rust: a pointer to, or `Some`, `""`).
+  **Migration:** do not key withdrawn codes by numeric without a null check; Go `if c.Numeric != nil { n = *c.Numeric }`,
+  Rust `c.numeric.as_deref().unwrap_or("")`.
+- **The ADR 0018 export columns are nine** (C0): SQL 17 columns, CSV/TSV and Parquet 21 (1.9.7: 7 and 11; the A3 plan
+  was 17/21 plus `withdrawn_date`); with `conversion_rate_source` (C3), SQL 18 and CSV/TSV and Parquet 22; with
+  `legal_tender_applicable` (C4), SQL 19 and CSV/TSV and Parquet 23; with `succession` (C6), last, SQL 20 and CSV/TSV
+  and Parquet 24.
+  **Migration:** read by name.
+- **Schema 2.0.0** (C0): `$id` `…/v2.0.0/schema.json`. Withdrawn and historical records are closed objects, so a
+  record that still carries `withdrawn_date` is refused, and `minor_units_source` (and, since C3,
+  `conversion_rate_source`; since C4, `legal_tender_applicable`; since C6, `succession`) is required on them.
+- **New required keys** (schema 2.0.0, closed records): a withdrawn record must carry `conversion_rate_source`, `iso_entries`, `iso_name`, `iso_withdrawn`, `legal_tender_applicable`, `legal_tender_end`, `legal_tender_end_source`, `minor_units_source`, `recheck_date`, `succession`
+  (and no longer `withdrawn_date`); a `historical_non_iso` record `code`, `code_lifetime`, `conversion_rate`, `conversion_rate_source`, `entity`, `iso_equivalent`, `legal_tender_applicable`, `legal_tender_end`, `legal_tender_end_source`, `minor_units`, `minor_units_source`, `name`, `numeric`, `origin`, `recheck_date`, `replaced_by`, `succession`, `symbol`, `synthetic`; an
+  active record `iso_name`. **Migration:** a registry file written for 1.9.x does not validate
+  against schema 2.0.0; regenerate it from this release.
+- **Nullable types in the four wrappers**, in one list (each item above says why): `numeric`, `minor_units`, `symbol`,
+  `central_bank`, `is_independent` and `code_lifetime.to`. Go: `*string`, `*int`, `*string`, `*string`, `*bool`,
+  `*string`; Rust: `Option<String>`, `Option<u8>`, `Option<String>`, `Option<String>`, `Option<bool>`,
+  `Option<String>`; Python: `Optional`, None; JavaScript: `null` (index.d.ts). The new fields (`iso_name`,
+  `legal_tender_end`, `legal_tender_end_source`, `recheck_date`, `conversion_rate_source`, `legal_tender_applicable`,
+  `succession`) are nullable in all four; `minor_units_source` is in the JSON only, not in the exports or the wrappers.
+- **`symbol` is null where 1.9.7 gave the code itself** (53 records): BAD, BOV, CHC, CHE, CHW, CLF, COU, CSD, FRAX, GEK, GWE, HRD, ILP, LTT, LUC, LUL, LVR, MKN, MLF, MXV, MZE, PLZ, ROL, RUR, SDD, SDP, SRG, SUR, TJR, TUSD, UAK, UGS, UGW, USDP, USN, USS, UYI, UYN, UYP, UYW, VED, XAD, XAG, XAU, XDR, XFO, XFU, XPD, XPT, XRE, XSU, XUA, ZAL. A code is not a sign
+  (C10, C11, R1, R2). **Migration:** call `format()`, which prints the code in the symbol's place.
+
+### What consumers read
+
+Every date says where it comes from, or says that it doesn't know, and nothing the registry knows is lost on the way
+out. ADR 0018 (Accepted 2026-11-29) splits a withdrawn currency's single `withdrawn_date` into two fields:
+- **what ISO says:** SIX's List Three, copied exactly (`iso_withdrawn`, `iso_entries`);
+- **what the issuer says:** the last legal-tender day, sourced or null (`legal_tender_end`).
+
+- `withdrawn_date` is removed (C0; see Breaking changes). `legal_tender_end` has a day on 35 records whose issuer
+  states that day (listed under Changed, batch by batch) and is **null on the other 100**, 99 of them with a
+  `recheck_date` (see Known open items). Read
+  `iso_withdrawn` for ISO's month. Never treat a null as "still legal tender".
+- **`code_lifetime.to` is ISO's month** (ADR 0006 Amendment 1): `iso_withdrawn.to`, as YYYY-MM, on every withdrawn
+  record. **134 values change** (listed under Changed), e.g. FRF 1999-01-01 → 2002-03.
+- **`minor_units` may be null** on a withdrawn record: AYM's is, because List Three gives none; XFU's (C1), because SIX
+  amendment 157 gives "---". Conversions in every
+  wrapper refuse instead of guessing a scale (see Changed for the Rust and Go type change).
+- `replaced_by` and `conversion_rate` may be null: **32 rates are null**: 31 that 1.9.7 set (22 of them placeholders of 1.0) and AYM's, new in 2.0.0.
+- **Six codes that ISO never listed leave `currencies.withdrawn`** for the new top-level `historical_non_iso` list:
+  ARL, ARM, MCF, MKN, YUR (each citing Unicode CLDR release-49) and MXN_OLD (synthetic, ADR 0001).
+- **Five codes are removed**: ADF, SML, VAL, YUG, YUO (see Removed).
+- **AYM is added** to `currencies.withdrawn`, which has 129 records (was 139); all 129 carry `iso_withdrawn` and
+  `iso_entries`.
+- **The 14 X-codes of List One are active ISO codes** (B): XAU, XAG, XPT, XPD, XDR, XUA, XSU and XAD move from
+  `non_iso` to `currencies.active`, and XBA, XBB, XBC, XBD, XTS and XXX are added. `currencies.active` has 178 records
+  (was 164), exactly List One. `non_iso.commodities` is gone; `non_iso()`/`NonISO()` no longer finds XAU.
+- **`symbol` may be null** (B, C1): never the empty string. AYM, USDC and DAI change from "" to null; XFU from its code,
+  "XFU", to null (C1: amendment 157 states none); the 14 X-codes have
+  none. `format()` prints the code in the symbol's place in all four wrappers ("XAD1,000.00").
+- **`central_bank`, `is_independent` and `minor_units` may be null on an active record** (B), on the X-codes only.
+  Rust and Go types change (see Changed).
+- **`iso_name`** (B) is ISO's own name: List One's for active codes, List Three's latest for withdrawn ones. `name`
+  stays the registry's common English name; the two differ on 179 records.
+- **Every export carries the new fields and the historical rows.**
+  - SQL (four dialects), CSV/TSV (four dialects) and Parquet: 313 rows (was 303), 178 active, 129 withdrawn and 6
+    `historical_non_iso`.
+  - Ten new columns: nine ADR 0018 columns and `iso_name` (A3 added ten, B `iso_name`, C0 removed `withdrawn_date`).
+  - The PostgreSQL, MySQL and SQLite files run in a transaction.
+- **Every wrapper** exposes the new fields, a `historical_non_iso` lookup and collection, and finds those codes through
+  `currency()`; `all_currencies` lists them last.
+- `meta.schema_version` is 2.0.0 (was 1.4.0).
+- **`minor_units_source`** (C0) on every withdrawn and `historical_non_iso` record: where the minor unit comes from, or
+  null for not yet sourced. Set on 14 (ARP, BGN, CYP, GNE, GNS, HRK, IEP, LTL, NLG, PEI, SIT, SKK, USS, XFU; each listed under Changed), null on 121. Active minor
+  units are List One's.
+- **`recheck_date` waits for every source field** (C1, owner decision P4; C2, owner decision P1 and ADR 0018 amendment
+  of 2026-12-13): it is set exactly while `legal_tender_end_source`, `minor_units_source` or (where the record has one)
+  `numeric_source` is null, and null once all are set: IEP, NLG and (C2) SIT, CYP, SKK, LTL, HRK, BGN. Since C3
+  (owner decision P4, ADR 0018 amendment of 2026-12-15) `conversion_rate_source` counts too where the rate is set, so
+  USS, whose rate of 1.0 no quoted text states, carries 2027-06-30 again. `validate.py` refuses either breach. CUC and ANG, whose day is sourced, carry 2027-06-30 for their unsourced minor
+  unit; so do ten of the twelve 2002 euro currencies and MTL, EEK and LVL.
+- **MCF has no conversion rate** (C2, owner decision P2): its 6.55957 was derived from the French franc's rate, and no
+  regulation states one for Monaco. A conversion from MCF is refused, as for the other null rates.
+- **XFU has no numeric, minor unit or symbol** (C0, C1): null, citing SIX amendment 157 in `numeric_source` and
+  `minor_units_source`; every wrapper refuses a conversion in XFU, as for AYM. XFO (955) and XRE (957) keep theirs,
+  marked unsourced. XBB's `numeric_reused` becomes false.
+
+### Added
+
+- **`iso_withdrawn` on every withdrawn record** (A1): `{"text", "from", "to", "list_published"}`.
+  - `text` is List Three's WthdrwlDt for the code's latest entry, copied exactly.
+  - `from` and `to` are the months it covers. "1989 to 1990" and "1989-1990" cover 1989-01 to 1990-12; "1990-07 to
+    1990-09" covers those three months.
+  - `list_published` is List Three's publication date, 2026-01-01.
+  - It is not a legal-tender date.
+- **`iso_entries` on the same records** (A1): every List Three entry for the code (entity, numeric, WthdrwlDt), in List
+  Three's order.
+  - Ten codes have several entries: FRF 12, RUR 11, ANG, ITL and VEF 3 each, ESP, FIM, HRK, ZAL and ZWD 2 each.
+  - The numeric is null where List Three gives none (XFO, XFU, XRE).
+- **`legal_tender_end`, `legal_tender_end_source` and `recheck_date` on every withdrawn record** (A2). A day only where
+  an issuer document states that exact day:
+  - CUC 2021-06-30, SIX amendment 178 (the Gaceta Oficial No. 73 Extraordinaria, Resolución 177/2020, stays the source
+    of the 1/24 rate and gives no day);
+  - USS 2014-03-28, SIX amendment 158 ("With immediate effect", 28 March 2014); C4 removed it: USS was a funds
+    code, and that date is ISO's removal of the code (see C4 under Changed);
+  - ANG 2025-06-30, the Centrale Bank van Curaçao en Sint Maarten's FAQ.
+  Every other record: null, null, `recheck_date` 2027-06-30. No day is derived from ISO's month.
+- **AYM** (A3, owner decision O1), from List Three:
+  - 945, "Azerbaijan Manat", entity Azerbaijan, `iso_withdrawn` 2005-10;
+  - `minor_units`, `replaced_by`, `conversion_rate` and `legal_tender_end` are null, with a note saying List Three
+    gives no minor unit and no replacement.
+  - The last List Three parity exception is gone: every List Three code is withdrawn or active.
+- **The top-level `historical_non_iso` list** (A2, A3): 6 records, each with `synthetic`, `iso_equivalent` and `origin`
+  and no iso.org URL.
+  - MXN_OLD is synthetic (ADR 0001), with `iso_equivalent` "MXP".
+  - ARL, ARM, MCF, MKN and YUR cite Unicode CLDR at the release-49 tag. `origin.source` is the code's line in
+    `common/bcp47/currency.xml`. `origin.cldr` copies the description, region, from and to of its
+    `supplementalData.xml` currencyData element, and links that line.
+  - `code_lifetime.to` is CLDR's `to` for those five, and null for MXN_OLD.
+- **Export columns** (A3, ADR 0002 Amendment 1 and ADR 0018 "Exports"):
+  - SQL, CSV/TSV and Parquet gain ten columns, in this order: `iso_withdrawn_text`, `iso_withdrawn_from`,
+    `iso_withdrawn_to`, `legal_tender_end`, `legal_tender_end_source`, `recheck_date`, `withdrawn_date`,
+    `code_lifetime_to`, `replaced_by`, `conversion_rate`.
+  - With `iso_name` (B) and without `withdrawn_date` (C0): SQL has 17 columns, CSV and Parquet 21; C3 appends
+    `conversion_rate_source` after `iso_name`: 18 and 22; C4 appends `legal_tender_applicable` after it: 19 and 23; C6
+    appends `succession` after that: 20 and 24.
+  - A null is SQL NULL, an empty CSV field, or a Parquet null.
+  - Parquet types the three days as `date32`; months and List Three's text stay strings.
+  - `status` takes `historical_non_iso`.
+- **Transactions in the SQL files** (A3): PostgreSQL `BEGIN;`/`COMMIT;`, MySQL `START TRANSACTION;`/`COMMIT;`, SQLite
+  `BEGIN TRANSACTION;`/`COMMIT;`. The ANSI file has none, since no statement is portable.
+- **`tools/check_sql_dialects.py`** (A3) loads every SQL file into SQLite and, with `--postgres`/`--mysql`, into
+  PostgreSQL and MySQL, and reads the rows back. CI job `check-sql-dialects` runs it against postgres:16 and mysql:8.0
+  with `--require postgres,mysql`.
+- **`tests/test_exports_cross_format.py`** (A3): every export gives the same value or the same null for every row and
+  column.
+- **Wrapper API** (A3, ADR 0015 Amendment 2), in Python, JavaScript, Go and Rust:
+  - accessors for `iso_withdrawn`, `iso_entries`, `legal_tender_end`, `legal_tender_end_source`, `recheck_date`,
+    `synthetic`, `iso_equivalent` and `origin`;
+  - a `historical_non_iso` lookup and collection;
+  - `currency()` resolves active, withdrawn, non-ISO, then historical_non_iso (the earliest section wins);
+  - `all_currencies` lists them in that order.
+  - The CLI gains `--historical`; `--all` includes it.
+  - A cross-language fixture group (`adr0018_fields`, 123 vectors: B's `iso_name` added five, C0's removal of
+    `withdrawn_date` took five, C1's `numeric` field and XFU record added twenty-five) is run identically by all four.
+- **Schema 1.5.0** (A1), **1.6.0** (A2) and **1.7.0** (A3), all minor:
+  - the fields above;
+  - `withdrawn_date`, `conversion_rate`, `minor_units` and `replaced_by` nullable on withdrawn records;
+  - `iso_withdrawn`, `iso_entries`, `legal_tender_end`, `legal_tender_end_source` and `recheck_date` required on
+    withdrawn records (the last three may be null);
+  - `code_lifetime.to` a date or a month;
+  - `historical_non_iso` at the top level, with `origin.cldr`.
+- **`tools/six_facts.py --list three`** (A1) writes `tests/fixtures/six_list_three_facts.json`: 169 rows, 137 codes, from
+  SIX's List Three XML, which is not committed. `--check` compares.
+- **`tools/fill_iso_withdrawn.py`** (A1, A3) writes `iso_withdrawn`, `iso_entries` and (A3) `code_lifetime.to` from that
+  fixture. `--check` fails on any hand edit. It runs in CI and in the release gate, which had 32 steps after A3 (33
+  after B).
+- **`tests/test_six_list_three_parity.py`** (A1 to A3):
+  - Every withdrawn record carries List Three's values.
+  - Every List Three code is either withdrawn or active.
+  - Eight List Three codes are active, because List Three records an old denomination or an old entity of a current
+    code: EUR, IDR, MWK, PEN, RON, SDG, SZL, TRY.
+- **ADR 0018 enforcement** (A2, A3):
+  - `check_provenance.py` requires a non-iso.org source for every `legal_tender_end`, and refuses iso.org in
+    `historical_non_iso`.
+  - It also requires every `historical_non_iso` record to have an `origin`. That origin cites CLDR at a release tag,
+    never a branch, or, for a synthetic record, names a withdrawn ISO code.
+  - `check_registry_freshness.py` fails the day after a `recheck_date`.
+  - `enrich_field.py --check` re-derives values already set (`numeric_reused`, `code_lifetime.to`).
+  - A test refuses a day on the first or last of ISO's month without an issuer source.
+  - `validate.py` checks `historical_non_iso`.
+- **401 mutants in `tests/test_v200_mutations.py`** (25 in A1, 20 in A2, 30 in A3, 28 in B, 25 in C0, 25 in C1, 27 in C2, 25 in C3, 32 in C4, 18 in C5, 34 in C6, 18 in C7, 17 in C8, 17 in C9, 17 in C10, 15 in C11, 7 in C12, 10 in R1, 11 in R2,
+  including the Go and Rust wrappers), all killed. The file was `tests/test_v1100_mutations.py` until C0.
+
+- **List One's fourteen X-codes in `currencies.active`** (B, brief D1), built from List One (published 2026-09-17)
+  only:
+  - XAU, XAG, XPT, XPD, XDR, XUA, XSU and XAD move from `non_iso` (`commodities`, `special_purpose`);
+  - XBA, XBB, XBC, XBD, XTS and XXX are new to the registry.
+  - `name` is List One's CcyNm, `numeric` its CcyNbr, `minor_units` its CcyMnrUnts (null for "N.A.", 2 for XAD),
+    `entity` its CtryNm made readable; `symbol`, `central_bank`, `pegged_to` and `is_independent` are null and
+    `countries` is empty, since List One states none of them. `note` quotes List One's entry.
+  - The active set is exactly List One's 178 codes.
+- **Five classification values** (B, brief D2; ADR 0003 Amendment 1, Accepted 2026-12-25): `precious_metal` (XAU, XAG, XPT, XPD),
+  `supranational_unit` (XDR, XUA, XSU), `bond_market_unit` (XBA, XBB, XBC, XBD), `testing` (XTS), `no_currency` (XXX).
+  XAD is `fund`, as List One's IsFund="true" says. Active: 154 circulating, 10 fund, 1 indexation, 4, 3, 4, 1 and 1.
+- **`iso_name` on every active and withdrawn record** (B, brief D4): ISO's own name, trailing spaces trimmed.
+  - Active: List One's CcyNm. Withdrawn: the CcyNm of the code's latest List Three row. Absent from `non_iso` and
+    `historical_non_iso`.
+  - 307 records; it differs from `name` on 185 (81 active, 104 withdrawn), e.g. JPY "Japanese Yen" / "Yen".
+  - **`tools/fill_iso_name.py`** writes it from the List One and List Three fixtures; `--check` fails on a hand edit.
+    CI job `check-iso-name` (in version-and-hygiene.yml, in parallel) and release-gate step 33 run it.
+  - `tools/six_facts.py` records `name` (both lists) and `is_fund` (List One), and refuses to write a fixture in which a
+    code has two names.
+  - Export column `iso_name`, last (SQL 17 columns, CSV/TSV and Parquet 21 after C0); null on `historical_non_iso`
+    rows.
+  - Wrappers: Python `iso_name`, JavaScript `isoName`, Go `IsoName *string`, Rust `iso_name: Option<String>`; the
+    CLI's lookup fields.
+- **Cross-language fixture group `x_codes`** (B): 60 vectors on XAU, XTS, XXX and XAD (lookup, nine fields, `format`,
+  refused conversions), run by all four wrappers. `test_vectors` gains a USDC `format` vector (null symbol).
+- **Validation of the X-codes** (B): `validate.py` refuses a null `minor_units`, `central_bank` or `is_independent` on
+  a circulating, indexation or settlement code (`NULL_ON_A_CURRENCY`), and still refuses an empty `countries` on one;
+  the schema states all four with an `if`/`then`.
+- **28 B mutants**, all killed (counted in the 289 above).
+- **`minor_units_source`** (C0, owner decision O3): required on withdrawn and `historical_non_iso` records. A URL of the
+  document that states the minor unit, or null for not yet sourced; sessions C fill it with each legal-tender day.
+  `tools/check_provenance.py` refuses a non-URL or an iso.org source.
+- **`numeric_source`** (C0, owner decision O4): on the three withdrawn records whose numeric List Three does not give.
+  XFU cites SIX ISO 4217 amendment 157 (its numeric is null); XFO and XRE carry null (unsourced; each note names them
+  candidate questions to the ISO 4217 Maintenance Agency). The schema requires a source for a null numeric.
+- **`vendor_iso3166.py --check --offline`** (C0): checks the snapshot's SHA-256 against the meta file only, with no
+  network. Every test and mutant control uses it; CI and the release gate run the full `--check`.
+- **Offline runs** (C0): with `ISO4217_OFFLINE=1`, `tests/conftest.py` points cargo, go and npm at their local caches.
+  No test needs the network; the Rust mutants need crates fetched once.
+- **`workflow_dispatch` on Version and Hygiene** (C0): it can be re-run by hand, like Validate Registry. A push runs
+  the same jobs as before; CI time per push is unchanged.
+- **25 C0 mutants**, all killed (counted in the 289 above).
+
+- **The first legal-tender sourcing batch** (C1, brief Part 2): the twelve currencies replaced by euro cash on
+  1 January 2002 get `legal_tender_end` and `legal_tender_end_source`, each from the issuer's own publication, the gazette
+  that published the law, or the ECB (in that order of preference); each note quotes the sentence. Values under Changed.
+  MCF (`historical_non_iso`) stays null: no allowed source states Monaco's day.
+- **`tests/test_c1_sources.py`** (C1): every value C1 sets is held to the document that states it (the twelve days and
+  sources, the rates as Article 1 prints them, the minor-unit sources, XFU's and XFO's records), the rule that
+  `recheck_date` is null only when day and minor unit are both sourced, and the README's sourcing counts, computed from
+  `iso4217.json`.
+- **A `numeric` field and an XFU record in the `adr0018_fields` fixture group** (C1): all four runners read XFU's null.
+- **25 C1 mutants**, all killed (counted in the 289 above).
+- **The second legal-tender sourcing batch** (C2, brief Part 2): the nine currencies replaced by the euro from 2007 to
+  2026 (SIT, CYP, MTL, SKK, EEK, LVL, LTL, HRK, BGN) get `legal_tender_end` and `legal_tender_end_source`: eight from the
+  ECB's changeover pages, HRK from Narodne novine 85/2022. Each note quotes the source, cites the Council Regulation that
+  fixed the rate and, for six, the issuer's statement of the subdivision. Values under Changed.
+- **`tests/test_c2_sources.py`** (C2): the recheck rule both ways, MCF, the re-read C1 quotes, and every value C2 sets,
+  held to the document that states it.
+- **`validate_recheck_date` in `tools/validate.py`** (C2): `RECHECK_WITHOUT_NULL_SOURCE` and
+  `NULL_SOURCE_WITHOUT_RECHECK`.
+- **Exact CI toolchain pins** (C2, P5; C3, P1): Python 3.12.16 and Node 20.20.2 in all three workflow files (were `3.12`
+  and `20`), Go 1.27.5 kept, and (C3) Rust 1.100.1 in both Rust jobs, the version `stable` installed in Validate run
+  49414096516, each followed by a step printing `rustc --version && cargo --version`; `tests/test_ci_toolchain_pins.py`
+  fails on any other version spec (C2's dated Rust exception is gone). CONTRIBUTING.md says how a security fix is
+  applied (one commit bumping the pin) and that a pin must exist for every OS its job runs on.
+- **27 C2 mutants**, all killed (counted in the 289 above).
+- **`conversion_rate_source`** (C3, owner decision P4, ADR 0018 amendment of 2026-12-15) on every withdrawn and
+  `historical_non_iso` record, next to `conversion_rate`: the URL of the text that fixes the rate (EUR-Lex ELI for an EU
+  regulation, else the gazette or the central bank), null where the rate is null. A set rate with a null source keeps a
+  `recheck_date`. `tools/validate.py` refuses a source without a rate (`CONVERSION_RATE_SOURCE_WITHOUT_RATE`) and a
+  source the note does not quote (`CONVERSION_RATE_SOURCE_NOT_QUOTED`). Set on 27 of the 103 records with a rate: the 21
+  euro predecessors, CUC (the Gaceta), ANG (the CBCS), and TRL, MZM, ZMK, SLL (C3's batch). In all four wrappers (Python
+  `conversion_rate_source`, JavaScript `conversionRateSource`, Go `ConversionRateSource *string`, Rust
+  `conversion_rate_source: Option<String>`), the `adr0018_fields` fixture group (129 vectors), the CLI and every export
+  (the last column).
+- **The third legal-tender sourcing batch** (C3, brief Part 2): the ten 2005-2023 redenominations (ROL, TRL, AZM, MZM,
+  GHC, ZMK, BYR, MRO, STD, SLL). Four get `legal_tender_end`, its source, the ratio's source and a note quoting both:
+  TRL (the Central Bank of Turkey on Law No 5083), MZM (the Banco de Moçambique's Aviso 3/GGBM/2006 and Lei 7/2005), ZMK
+  (the Re-Denomination of Currency Act 2012), SLL (the Bank of Sierra Leone (Amendment) Act 2024 and the Bank's 2022
+  guidelines). The other six stay null with their recheck date. No minor unit is sourced. Values under Changed.
+- **`tests/test_c3_sources.py`** (C3): every value C3 sets, held to the document that states it, and the new field both
+  ways.
+- **25 C3 mutants**, all killed (counted in the 289 above).
+- **`legal_tender_applicable`** (C4, owner decision A, ADR 0018 amendment of 2026-12-15), a required boolean on every
+  withdrawn and `historical_non_iso` record: true if the code was issued as notes or coins with legal-tender status,
+  false if it never was (a funds code, an account, a unit of account). False means `legal_tender_end` is null because
+  there is no such day, not because none is sourced yet, and `legal_tender_end_source` is the text that shows what the
+  code is, quoted in the note under a dated "Not legal tender (2.0.0 C4):" passage; it then counts as sourced for legal
+  tender in the `recheck_date` rule. `tools/validate.py` (`validate_legal_tender_applicable`) refuses a false with a
+  day, without a source or without the passage, and, the other way, a true record with a source but no day. In all
+  four wrappers (Python `legal_tender_applicable`, JavaScript `legalTenderApplicable`, Go `LegalTenderApplicable *bool`,
+  Rust `legal_tender_applicable: Option<bool>`; null on active and non-ISO entries), the `adr0018_fields` fixture group
+  (135 vectors), the CLI and every export (the last column: SQL `BOOLEAN`, SQLite `INTEGER` 0/1, CSV `true`/`false`,
+  Parquet `bool`; null on active rows). False on 6 of 135: USS, XRE, XFU, ZAL, CHC, ESB (values under Changed).
+- **`tests/test_c4_sources.py`** (C4): every value C4 sets, held to the document that states it, and the new field both
+  ways.
+- **32 C4 mutants**, all killed (counted in the 289 above).
+- **`tests/test_c5_sources.py`** (C5): every value C5 sets or keeps, held to the document that states it.
+- **18 C5 mutants**, all killed (counted in the 289 above).
+- **`succession`** (C6, owner decision D2, ADR 0018 amendment of 2026-12-21), a required key on every withdrawn and
+  `historical_non_iso` record: "renaming" (the same currency under a new code, no exchange of notes and coins:
+  `replaced_by` the new code, `conversion_rate` 1 with its source, `legal_tender_end` null because the notes did not stop
+  being legal tender, `legal_tender_end_source` the text that shows the renaming, quoted under a dated "Renamed (2.0.0
+  C6):" passage), "replacement" (new notes and coins exchanged; set only where the note quotes the text that fixes the
+  ratio, `conversion_rate_source`) or null (not established, the default). `tools/validate.py` (`validate_succession`)
+  checks it both ways, and C4's "a source with no day is an error" gets its one exception, a renaming. In the four
+  wrappers (Python `succession: Optional[str]`, JavaScript `succession: string | null`, Go `Succession *string`, Rust
+  `succession: Option<String>`; null on active and non-ISO entries), the `adr0018_fields` fixture group (141 vectors),
+  the CLI and every export (the last column: SQL `VARCHAR(20)`, SQLite `TEXT` with a CHECK, CSV text, Parquet string;
+  null on active rows). Renaming on 2 (GHP, ZWN), replacement on 30, null on 97 withdrawn and the 6
+  `historical_non_iso` records.
+- **SIX sources a day only by quoting the issuer** (C6, owner decision D1, ADR 0018 amendment of 2026-12-21):
+  `tools/validate.py` (`validate_six_legal_tender_day`) requires a dated "Issuer's text, as SIX quotes it (2.0.0 C6):"
+  passage, with the quotation, for a day sourced on a SIX amendment, and "Issuer's text, as SIX hosts it (2.0.0 C6):" for
+  a day sourced on a document SIX only hosts; either marker without such a day is an error.
+- **`tests/test_c6_sources.py`** (C6): every value C6 sets or keeps, held to the document that states it, and both rules
+  both ways.
+- **34 C6 mutants**, all killed (counted in the 307 above).
+- **`tests/test_c7_sources.py`** (C7): every value C7 sets, keeps or removes, held to the text that states it; a
+  successor existed when each batch code ended, and the Brazilian, Argentine and Peruvian chains have no loop.
+- **18 C7 mutants**, all killed (counted in the 401 above).
+- **`tests/test_c8_sources.py`** (C8): every value C8 sets, keeps or removes, held to the text that states it; no doc
+  states the old "replacement" wording; MXP and MXN_OLD agree.
+- **17 C8 mutants**, all killed (counted in the 401 above).
+- **`tests/test_c9_sources.py`** (C9): every value C9 sets, keeps or removes, held to the text that states it; PES and
+  PEH, GNS and GNE, UGS and UGW agree field by field and carry one passage per pair; MXP and MXN_OLD differ only in the
+  fields ADR 0001 and ADR 0006 make differ; no name calls a code an alternative.
+- **17 C9 mutants**, all killed (counted in the 401 above).
+- **`tests/test_c10_sources.py`** (C10): every value C10 sets, keeps or removes, held to the text that states it; no
+  withdrawn or historical symbol is its own code but SIT, ROL and LVR; the active codes whose symbol is their code are
+  pinned as they are, for an owner decision.
+- **`withdrawn_format` fixture group** (C10): a withdrawn code with a null symbol formats with its code, read by the
+  Python, JavaScript, Go and Rust suites (PLZ 1000.5 → "PLZ1,000.50", GEK 500 → "GEK500").
+- **17 C10 mutants**, all killed (counted in the 401 above).
+- **`tests/test_c11_sources.py`** (C11): the rust-toolchain pin and its manual check, the apply.sh template, LVR's and
+  ROL's null symbols, batch C11's null days and readings, its two sourced rates, its notes, the README.
+- **`EXPECTED_BRANCH`** in `tests/test_ci_supply_chain.py` (C11): the branch each checked third-party action SHA is
+  expected on (dtolnay/rust-toolchain: `master`, checked 2026-12-23); every rust-toolchain step must use that SHA with
+  the comment `# master` and `toolchain:` equal to the Rust pin. No network.
+- **15 C11 mutants**, all killed (counted in the 401 above).
+- **`tests/test_c12_sources.py`** (C12): batch C12's null days (ISJ's re-read named), its three sourced rates and MTP's
+  renaming, the unsourced values left unchanged, its notes, the README.
+- **7 C12 mutants**, all killed (counted in the 401 above).
+- **`recheck_date` says why** (R1, owner decision D1; ADR 0018, amendment of 2026-12-24): every record with a
+  `recheck_date` carries one note passage "Recheck (2.0.0 R1): <category>[, <category>...]." naming what blocks its null
+  source fields: `retry-source` or `mirror-only` (2027-06-30), `two-readings` or `no-text-found` (2028-06-30), the
+  earliest of those named. `tools/validate.py` (`validate_recheck_reason`) checks it both ways (RECHECK_REASON_MISSING,
+  _REPEATED, _WITHOUT_DATE, _MALFORMED, _UNKNOWN, _DATE). Notes still carry no URL (ADR 0005): a `retry-source`
+  document is named in the note.
+- **`tools/sourcing_progress.py`** (R1, D3): writes the README's sourcing counters from `iso4217.json` between two
+  markers (`--check`, `--write`); `tools/check_readme_drift.py` runs the same comparison (its `progress` check).
+- **`docs/sourcing-log.md`** (R1, D3): the README's "Sourcing progress" paragraph, word for word, and R1's record.
+- **Cross-language fixture group `active_non_iso_format`** (R1, D2): BOV, CLF, VED, USN and TUSD, read by the four
+  wrappers: an active or non_iso code whose symbol is null formats with its code.
+- **`tests/test_r1_sources.py`, `tests/test_recheck_reason.py`, `tests/test_sourcing_progress.py`,
+  `tests/recheck_reasons.py`** (R1): each record's recheck categories are pinned in `tests/recheck_reasons.py`.
+- **10 R1 mutants**, all killed (counted in the 401 above).
+- **No note carries a to-do** (R2): `tools/validate.py` (`validate_note_todos`) fails with NOTE_HAS_TODO when a note in
+  any section (active, withdrawn, `historical_non_iso`, every `non_iso` group) carries VERIFY, TODO, FIXME or TBD as a
+  word (case-sensitive). `tests/test_note_todos.py` checks it both ways.
+- **`tests/test_r2_sources.py`** (R2): USDP's symbol, the seven non_iso records, the documents read in full, DDM, ALK,
+  BAD, TPE and the docs.
+- **11 R2 mutants**, all killed (counted in the 401 above).
+
+### Changed
+
+- **`minor_units` is nullable in the Rust and Go wrappers** (A3).
+  - This is **source-incompatible** for anyone building them from a clone: Rust `Currency.minor_units` is
+    `Option<u8>` (was `u8`), Go `Currency.MinorUnits` is `*int` (was `int`), on every record type.
+  - These wrappers are not published (the README says "install from a clone", and the Go module path is not this
+    repository), so no released consumer breaks.
+  - Migration: `c.minor_units.unwrap_or(...)` in Rust; a nil check before `*c.MinorUnits` in Go.
+  - `try_to_minor`/`try_from_minor`/`try_format` (Rust) and `ToMinorChecked`/`FromMinorChecked`/`FormatChecked` (Go)
+    return `MinorError::UnknownMinorUnits` / `ErrUnknownMinorUnits` for AYM. The plain forms panic with
+    "AYM has no known minor unit" instead of using a wrong scale.
+  - Python raises ValueError and JavaScript throws Error with the same message.
+  - There is no "known" flag: a 0 that meant "unknown" could not be told apart from JPY's real 0.
+- **`code_lifetime.to` is a month in the Rust and Go wrappers too** (A3): `CodeLifetime.to` is `Option<String>` /
+  `*string`, since a historical record may have none.
+- **`code_lifetime.to` → `iso_withdrawn.to` on 134 records** (A3; ADR 0006 Amendment 1, Accepted 2026-12-25; `*` = now in
+  `historical_non_iso`, whose `to` is CLDR's or null). By new value, with the old value in brackets:
+  - → 1970-01-01: ARM* (1969-12-31)
+  - → 1979-12: LAJ (1979-12-31)
+  - → 1981-12: ESA (1999-01-01), GWE (1975-01-01), ILP (1980-02-23), MZE (1980-06-15), RHD (1980-04-17)
+  - → 1983-06: MTP (1972-05-30)
+  - → 1983-06-01: ARL* (1983-05-31)
+  - → 1984-11: MLF (1984-01-01)
+  - → 1985-05: LSM (1985-01-01)
+  - → 1985-07: ARP (1985-06-14)
+  - → 1986-02: GNS (1985-12-31), PES (1985-01-31)
+  - → 1986-03: BRB (1986-02-28)
+  - → 1986-06: GQE (1985-01-01)
+  - → 1987-02: BOP (1986-12-31)
+  - → 1987-05: UGS (1987-05-14)
+  - → 1989-02: BRC (1989-01-15)
+  - → 1989-12: ALK (1965-08-15), GNE (1985-12-31), MVQ (1981-01-31), UYN (1975-06-30), ZWC (1980-04-17)
+  - → 1990-01: YUD (1989-12-31)
+  - → 1990-02: BUK (1989-06-17)
+  - → 1990-03: BEC (1999-01-01), BEL (1999-01-01), BRN (1990-03-15), LUC (1999-01-01), LUL (1999-01-01)
+  - → 1990-09: DDM (1990-06-30)
+  - → 1990-10: NIC (1991-04-30)
+  - → 1990-12: ARY (1983-05-31), BGJ (1997-07-04), BGK (1999-07-04), CSJ (1993-02-07), ILR (1985-12-31), ISJ (1980-12-31), PEH (1985-01-31), ROK (1952-01-27), SUR (1991-12-25), UGW (1987-05-14), VNC (1978-05-02)
+  - → 1991-03: AOK (1990-09-24)
+  - → 1991-07: PEI (1991-06-30)
+  - → 1991-09: YDD (1990-05-21)
+  - → 1992-01: ARA (1991-12-31)
+  - → 1993-01: MXP (1992-12-31)
+  - → 1993-03: BRE (1993-08-01), CSK (1993-02-07), UYP (1992-12-31)
+  - → 1993-05-20: MKN* (1993-05-04)
+  - → 1993-07: LTT (1993-06-24)
+  - → 1993-10-01: YUR* (1993-09-30)
+  - → 1994-02: ZRZ (1993-10-31)
+  - → 1994-07: BRR (1994-07-01)
+  - → 1994-12: ESB (1999-01-01), LVR (1993-03-04)
+  - → 1995-01: HRD (1994-05-29)
+  - → 1995-03: ZAL (1995-03-12)
+  - → 1995-10: GEK (1995-10-01)
+  - → 1995-11: YUN (1992-06-30)
+  - → 1996-09: UAK (1996-09-01)
+  - → 1997-01: PLZ (1994-12-31)
+  - → 1997-05: GWP (1997-05-01)
+  - → 1998-06: SDP (1992-01-08)
+  - → 1998-07: BAD (1998-06-21)
+  - → 1999-01: XEU (1998-12-31)
+  - → 1999-06: ZRN (1997-06-30)
+  - → 1999-11: XRE (1999-12-31)
+  - → 2000-02: AON (1995-06-30), AOR (1999-11-30)
+  - → 2000-09: ECS (2000-03-12), ECV (2000-03-12)
+  - → 2001-01: BYB (1999-12-31)
+  - → 2001-04: TJR (2000-10-29)
+  - → 2002-02-17: MCF* (1999-01-01)
+  - → 2002-03: ATS (1999-01-01), BEF (1999-01-01), DEM (1999-01-01), ESP (1999-01-01), FIM (1999-01-01), FRF (1999-01-01), GRD (2001-01-01), IEP (1999-01-01), ITL (1999-01-01), LUF (1999-01-01), NLG (1999-01-01), PTE (1999-01-01)
+  - → 2002-11: TPE (2002-01-01)
+  - → 2003-01: AFA (2003-01-01)
+  - → 2003-07: ADP (1999-01-01), YUM (2003-06-30)
+  - → 2003-11: BGL (1999-12-31)
+  - → 2003-12: SRG (2003-12-31)
+  - → 2004-01: RUR (1998-01-01)
+  - → 2004-11: CHC (2004-12-31)
+  - → 2004-12: MGF (2004-12-31)
+  - → 2005-06: ROL (2005-07-01)
+  - → 2005-12: AZM (2006-12-31), TRL (2005-01-01)
+  - → 2006-06: MZM (2006-06-30)
+  - → 2006-09: ZWN (2008-07-31)
+  - → 2006-10: CSD (2006-10-24), XFO (2003-12-31)
+  - → 2007-01: SIT (2007-01-01)
+  - → 2007-06: GHP (2007-06-30)
+  - → 2007-07: SDD (2007-01-09)
+  - → 2008-01: CYP (2008-01-01), GHC (2007-06-30), MTL (2008-01-01), VEB (2007-12-31)
+  - → 2008-08: ZWD (2006-07-31)
+  - → 2009-01: SKK (2009-01-01), TMM (2008-12-31)
+  - → 2009-06: ZWR (2009-02-01)
+  - → 2011-01: EEK (2011-01-01)
+  - → 2012-12: ZMK (2012-12-31)
+  - → 2013-11: XFU (2013-12-31)
+  - → 2014-01: LVL (2014-01-01)
+  - → 2014-03: USS (2014-03-28)
+  - → 2014-12: LTL (2015-01-01)
+  - → 2017-01: BYR (2016-06-30)
+  - → 2017-12: MRO (2017-12-31), STD (2017-12-31)
+  - → 2018-08: VEF (2018-08-19)
+  - → 2021-06: CUC (2021-06-30)
+  - → 2023-01: HRK (2023-01-01)
+  - → 2023-12: SLL (2021-12-31)
+  - → 2024-09: ZWL (2009-04-11)
+  - → 2025-03: ANG (2025-06-30)
+  - → 2026-01: BGN (2026-01-01)
+  - → null: MXN_OLD* (1993-01-01)
+- **`withdrawn_date` → null on 131 records** (A2; `*` = now in `historical_non_iso`), by old value. C0 then removed the
+  field; `legal_tender_end` is null on the same records, except the twenty-one that C1 and C2 sourced (listed next):
+  - 1952-01-27 → null: ROK
+  - 1965-08-15 → null: ALK
+  - 1969-12-31 → null: ARM*
+  - 1972-05-30 → null: MTP
+  - 1975-01-01 → null: GWE
+  - 1975-06-30 → null: UYN
+  - 1978-05-02 → null: VNC
+  - 1979-12-31 → null: LAJ
+  - 1980-02-23 → null: ILP
+  - 1980-04-17 → null: RHD, ZWC
+  - 1980-06-15 → null: MZE
+  - 1980-12-31 → null: ISJ
+  - 1981-01-31 → null: MVQ
+  - 1983-05-31 → null: ARL*, ARY
+  - 1984-01-01 → null: MLF
+  - 1985-01-01 → null: GQE, LSM
+  - 1985-01-31 → null: PEH, PES
+  - 1985-06-14 → null: ARP
+  - 1985-12-31 → null: GNE, GNS, ILR
+  - 1986-02-28 → null: BRB
+  - 1986-12-31 → null: BOP
+  - 1987-05-14 → null: UGS, UGW
+  - 1989-01-15 → null: BRC
+  - 1989-06-17 → null: BUK
+  - 1989-12-31 → null: YUD
+  - 1990-03-15 → null: BRN
+  - 1990-05-21 → null: YDD
+  - 1990-06-30 → null: DDM
+  - 1990-09-24 → null: AOK
+  - 1991-04-30 → null: NIC
+  - 1991-06-30 → null: PEI
+  - 1991-12-25 → null: SUR
+  - 1991-12-31 → null: ARA
+  - 1992-01-08 → null: SDP
+  - 1992-06-30 → null: YUN
+  - 1992-12-31 → null: MXP, UYP
+  - 1993-01-01 → null: MXN_OLD*
+  - 1993-02-07 → null: CSJ, CSK
+  - 1993-03-04 → null: LVR
+  - 1993-05-04 → null: MKN*
+  - 1993-06-24 → null: LTT
+  - 1993-08-01 → null: BRE
+  - 1993-09-30 → null: YUR*
+  - 1993-10-31 → null: ZRZ
+  - 1994-05-29 → null: HRD
+  - 1994-07-01 → null: BRR
+  - 1994-12-31 → null: PLZ
+  - 1995-03-12 → null: ZAL
+  - 1995-06-30 → null: AON
+  - 1995-10-01 → null: GEK
+  - 1996-09-01 → null: UAK
+  - 1997-05-01 → null: GWP
+  - 1997-06-30 → null: ZRN
+  - 1997-07-04 → null: BGJ
+  - 1998-01-01 → null: RUR
+  - 1998-06-21 → null: BAD
+  - 1998-12-31 → null: XEU
+  - 1999-01-01 → null: ADP, ATS, BEC, BEF, BEL, DEM, ESA, ESB, ESP, FIM, FRF, IEP, ITL, LUC, LUF, LUL, MCF*, NLG, PTE
+  - 1999-07-04 → null: BGK
+  - 1999-11-30 → null: AOR
+  - 1999-12-31 → null: BGL, BYB, XRE
+  - 2000-03-12 → null: ECS, ECV
+  - 2000-10-29 → null: TJR
+  - 2001-01-01 → null: GRD
+  - 2002-01-01 → null: TPE
+  - 2003-01-01 → null: AFA
+  - 2003-06-30 → null: YUM
+  - 2003-12-31 → null: SRG, XFO
+  - 2004-12-31 → null: CHC, MGF
+  - 2005-01-01 → null: TRL
+  - 2005-07-01 → null: ROL
+  - 2006-06-30 → null: MZM
+  - 2006-07-31 → null: ZWD
+  - 2006-10-24 → null: CSD
+  - 2006-12-31 → null: AZM
+  - 2007-01-01 → null: SIT
+  - 2007-01-09 → null: SDD
+  - 2007-06-30 → null: GHC, GHP
+  - 2007-12-31 → null: VEB
+  - 2008-01-01 → null: CYP, MTL
+  - 2008-07-31 → null: ZWN
+  - 2008-12-31 → null: TMM
+  - 2009-01-01 → null: SKK
+  - 2009-02-01 → null: ZWR
+  - 2009-04-11 → null: ZWL
+  - 2011-01-01 → null: EEK
+  - 2012-12-31 → null: ZMK
+  - 2013-12-31 → null: XFU
+  - 2014-01-01 → null: LVL
+  - 2015-01-01 → null: LTL
+  - 2016-06-30 → null: BYR
+  - 2017-12-31 → null: MRO, STD
+  - 2018-08-19 → null: VEF
+  - 2021-12-31 → null: SLL
+  - 2023-01-01 → null: HRK
+  - 2026-01-01 → null: BGN
+- **`conversion_rate` → null on 30 records** (A2, A3), no source stating a rate:
+  - 1.0 → null: BRN, YUM, AOK, CSK, CSJ, GNE, GWE, GNS, ECV, ZWL, ZWC, BUK, DDM, TPE, VNC, CSD, MTP, MVQ, MZE, RHD, SUR,
+    ZAL, ALK, ISJ, LSM, XEU, XFO, XFU, XRE;
+  - 1000000.0 → null: YUR*, whose target YUO is removed (its `replaced_by` YUO → null too).
+  - USS (funds code of USD), ANG (1:1, stated by the CBCS) and CHC (WIR funds code replaced by CHW) keep 1.0.
+- **Six records move from `currencies.withdrawn` to `historical_non_iso`** (A2, A3): ARL, ARM, MCF, MKN, MXN_OLD, YUR.
+  - They lose `source_url` (it was iso.org, which never listed them).
+  - In the exports their `status` is `historical_non_iso` (was `withdrawn`).
+- **MKD's `numeric_reused` is false** (A2): MKN, which shared 807, is no longer a withdrawn ISO code.
+- **The vendored ISO 3166 snapshot is v1.14.1** (A1, was v1.8.0). `tools/vendor_iso3166.py` accepts its schema 1.1.0 as
+  well as 1.0.0. Effects:
+  - One row of `currencies_by_region.parquet` changes: (Americas, XCD) has subregion "Latin America and the Caribbean". It
+    was null, because Anguilla's subregion was "Caribbean" until ISO 3166 v1.9.0.
+  - GE, BQ and BY now also exist as withdrawn ISO 3166 entries, as AI and SK do. They still resolve to Georgia, Bonaire and
+    Belarus.
+  - PU and FX exist only as withdrawn entries.
+- **The four CW/SX allow-list entries of v1.9.7 are removed** (A1). ISO 3166 v1.14.1 lists XCG for Curaçao and Sint
+  Maarten, so the two registries agree.
+- **The CLI's lookup output** (A3) has the export's columns, 21 after B and C0, and `status` may be `historical_non_iso`.
+- **ADR 0018**:
+  - Facts (A2): FRF has twelve List Three entries, not ten; CUC's day is stated by SIX amendment 178, not by the
+    Gaceta.
+  - Outcomes (A3): the codes CLDR lists, the five removed, and AYM's nulls.
+
+- **`symbol` is null where no source states one, never ""** (B, brief D3): AYM, USDC and DAI change from
+  "" to null. In the exports a null symbol is SQL NULL, an empty CSV field, a Parquet null.
+  - **`format()` without a symbol prints the code**, with no space, identically in Python, JavaScript, Go and Rust:
+    `XAD 1000` → "XAD1,000.00", `USDC 1000` → "USDC1,000.000000". Pinned in the cross-language fixture.
+- **Source-incompatible wrapper types** (B), as A3's `minor_units` change, for anyone building from a clone:
+  - Go: `Symbol *string`, `CentralBank *string`, `IsIndependent *bool` (were `string`, `string`, `bool`) on the public
+    types; new `IsoName *string`.
+  - Rust: `symbol: Option<String>`, `central_bank: Option<String>`, `is_independent: Option<bool>` (were `String`,
+    `String`, `bool`); new `iso_name: Option<String>`. The loader keeps an explicit null for `central_bank` and
+    `is_independent` instead of defaulting it.
+  - Python: `symbol`, `central_bank` and `is_independent` are `Optional`. JavaScript: `symbol`, `centralBank` and
+    `isIndependent` may be `null` (index.d.ts).
+  - Migration: Go `if c.Symbol != nil { s = *c.Symbol }`; Rust `c.symbol.as_deref().unwrap_or(&c.code)`; or call
+    `format()`, which already does this.
+  - `NonISO("XAU")` / `non_iso("XAU")` returns nil/None/null; `Currency("XAU")` and `active` find it.
+  - The summary's minor-unit distribution skips the X-codes whose minor unit is unknown.
+- **Exports** (B): 313 rows (were 299 after A3): 178 active, 129 withdrawn, 6 `historical_non_iso`. `is_independent`
+  is null (SQL NULL, empty CSV field, Parquet null) where the registry says null; an absent value still exports false.
+- **`tests/test_six_list_one_parity.py` has no exceptions** (B, brief D6): the active codes are exactly List One's,
+  numeric and minor units agree, funds follow IsFund, `iso_name` equals CcyNm. The expiry clause is gone, and a test
+  refuses any exception table or date literal in the file.
+- **`source.verified_against`** lists only what the repository can show was checked: List One and List Three (B removed
+  two entries; C0 removed the central-bank one, owner decision O3).
+- **XAD cites SIX ISO 4217 amendment 179** (C0): its `source_url` is the amendment's PDF, and its note names the
+  amendment (02 May 2025, effective 12 May 2025) and quotes its row. Values unchanged: the amendment and List One agree.
+- **`validate.py`** (C0) checks `legal_tender_end` itself (future or invalid day; `code_lifetime.to`), not its removed
+  alias. `update_from_iso.py` no longer dates a moved code with today.
+- **Contributor source lists** (C0): CONTRIBUTING.md and the currency-update issue template ask for List One, List
+  Three, the SIX amendment, and the issuer's own document for a legal-tender day or a withdrawn minor unit; PROVENANCE's
+  source table names the fixtures and parity tests that check them.
+- **schema.json describes `name` as the registry's common English name**, not ISO's official one (B). ISO's is
+  `iso_name`.
+- **Docs** (B): README counts and classification table, ADR 0003 Amendment 1 (Accepted 2026-12-25), PROVENANCE, AUDIT,
+  WRAPPER_VALIDATION, parquet-schema, withdrawal-dates, CONTRIBUTING and the wrapper READMEs.
+- **Docs** (C0): every mention of the unreleased work says 2.0.0; ADR 0018's text as approved keeps v1.10.0, marked
+  as planned, with a dated amendment of decision 3; ADR 0018 "Exports" and ADR 0002 Amendment 2 record the dropped
+  column and the nullable `numeric_code`; ADR 0006 notes the removal.
+
+- **`legal_tender_end` of the 2002 euro changeover** (C1). By currency: v1.9.7's `withdrawn_date` → 2.0.0's
+  `legal_tender_end` (the last legal-tender day), and its source:
+  - DEM 1999-01-01 → **2001-12-31**: Deutsche Bundesbank; DM-Beendigungsgesetz § 1 ("Mit Ablauf des
+    31. Dezember 2001").
+    The Bundesbank also says cash payments in DM were possible until 28 February 2002: acceptance, not legal tender.
+  - NLG 1999-01-01 → **2002-01-27**: Staatsblad 2001, 652 ("met ingang van 28 januari 2002").
+  - IEP 1999-01-01 → **2002-02-09**: Central Bank of Ireland; S.I. No. 313/2001.
+  - FRF 1999-01-01 → **2002-02-17**: décrets n° 2002-191 and 2002-192 ("à compter du 18 février 2002").
+  - ATS, ESP, FIM, ITL, LUF, PTE 1999-01-01 and GRD 2001-01-01 → **2002-02-28**: the Eurogesetz (BGBl. I Nr. 72/2000),
+    the Banco de España, Suomen Pankki, the Banca d'Italia, the Banque centrale du Luxembourg, the Banco de Portugal;
+    GRD, and BEF (1999-01-01 → **2002-02-28**), from the ECB's speech of 28 February 2002.
+  - Each record's `recheck_date` stays 2027-06-30 while its minor unit is unsourced (all but IEP and NLG).
+- **Conversion rates cite their regulation** (C1): each of the twelve notes names Council Regulation (EC) No 2866/98,
+  Article 1 (GRD: as inserted by Council Regulation (EC) No 1478/2000) and the rate it prints. No value changes: every
+  rate already equalled the regulation's.
+- **`legal_tender_end` of the 2007-2026 euro adopters** (C2). v1.9.7's `withdrawn_date` (the changeover day) → 2.0.0's
+  `legal_tender_end` (the last day of the dual circulation, by law):
+  - SIT 2007-01-01 → **2007-01-14**, CYP and MTL 2008-01-01 → **2008-01-31**, SKK 2009-01-01 → **2009-01-16**,
+    EEK 2011-01-01 → **2011-01-14**, LVL 2014-01-01 → **2014-01-14**, LTL 2015-01-01 → **2015-01-15**: the ECB's
+    changeover pages (MTL also the Central Bank of Malta).
+  - HRK 2023-01-01 → **2023-01-14**: Narodne novine 85/2022, point II, and NN 57/2022, art. 3(8).
+  - BGN 2026-01-01 → **2026-01-31**: the ECB; the Law on the Introduction of the Euro, art. 24 (one month).
+  - `recheck_date` → null where the minor unit is sourced too (SIT, CYP, SKK, LTL, HRK, BGN); MTL, EEK, LVL keep it.
+- **Their conversion rates cite their regulation** (C2): each note names the Council Regulation that inserted the rate
+  into Article 1 of Regulation 2866/98 (SIT 1086/2006, CYP 1135/2007, MTL 1134/2007, SKK 694/2008, EEK 671/2010, LVL
+  870/2013, LTL 851/2014, HRK 2022/1208, BGN 2025/1409). No value changes.
+- **The C1 quotes for IEP, ITL, LUF, BEF and GRD** (C2, P3) were re-read in the documents: no day changes; each note now
+  names the page or section, IEP's cites the Euro Changeover (Amounts) Act 2001 ("the day immediately following"), and
+  LUF's quotes the government's statement, one day earlier than the central bank's, beside it.
+- **SKK's and HRK's notes quote Article 1** of Council Regulations (EC) No 694/2008 (OJ L 195, 24.7.2008, p. 3) and (EU)
+  2022/1208 (OJ L 187, 14.7.2022, p. 18) (C3, P2), read in the Official Journal; C2's "was not read" is gone. No value
+  changes (30.126 and 7.5345 are the regulations').
+- **LTL's day is sourced to its law** (C3, P3): Law No XII-828, Article 26(1) (15 calendar days of legal tender from the
+  euro's adoption), with the ECB as a second quote; BGN's note says 31 January 2026 is the registry's reading of Article
+  24's "one month". No day changes.
+- **`legal_tender_end` of four 2005-2023 redenominations** (C3). v1.9.7's `withdrawn_date` → 2.0.0's `legal_tender_end`:
+  - TRL **2005-12-31**: the Central Bank of Turkey; the lira lost legal tender status from 1 January 2006.
+  - MZM **2012-12-31**: the Banco de Moçambique's Aviso 3/GGBM/2006, art. 5 (loss of "poder liberatório"), and the
+    Governor's speech of 17 May 2017; not the end of the 2006 simultaneous circulation.
+  - ZMK **2013-06-30**: the Re-Denomination of Currency Act 2012, s. 6(2).
+  - SLL **2023-12-31**: the Bank of Sierra Leone (Amendment) Act 2024, s. 26(4), the last of three decisions (30 September
+    2022, 31 March 2023).
+  - Their notes' unsourced "Revalued at …" sentence is replaced by the quoted ratio (SLL's gave 2022-01-01; the Bank's
+    guidelines say 1 July 2022). No ratio changes.
+- **XFO's note** (C1) states List Three's row (ZZ01_Gold-Franc, Gold-Franc, no numeric, 2006-10). It described the
+  railways' UIC-Franc and said "withdrawn 2003".
+- **USS's minor unit cites SIX amendment 158**, whose row gives minor unit 2 (C1).
+- **`iso4217 list --sort numeric_code`** (C1) sorts XFU's null numeric last. It raised TypeError once C0 made it null.
+- **Docs** (C1): the README's field table, counts and a "Sourcing progress" paragraph (15 of 129 withdrawn days sourced,
+  4 of 135 minor units); PROVENANCE's rows for minor units, `minor_units_source`, `legal_tender_end`, `recheck_date` and
+  the eurozone rates; the wrapper READMEs' `numeric` types.
+
+- **Docs** (C2): ADR 0018 amendment of 2026-12-13 (what `recheck_date` waits for); the README's recheck rule and counts
+  (24 of 129 days, 10 of 135 minor units); PROVENANCE's rows for minor units, the eurozone rates, `conversion_rate`,
+  `legal_tender_end`, `minor_units_source` and `recheck_date`; CONTRIBUTING.md's "Toolchain pins".
+
+- **Docs** (C3): ADR 0018 amendment of 2026-12-15 (`conversion_rate_source`); the README's field table, export shape and
+  counts (28 of 129 days, 27 of 103 rate sources, 8 of 135 records fully sourced); PROVENANCE's rows for
+  `conversion_rate_source`, `legal_tender_end` and `recheck_date`; CONTRIBUTING.md's withdrawn fields and toolchain pins;
+  the wrapper READMEs and `docs/WRAPPER_VALIDATION.md`.
+
+- **SLL's day cites the Bank of Sierra Leone's notice** (C4, P1): the public notice of 10 March 2023 (attached by SIX
+  to ISO 4217 amendment 175), points 1 and 2 quoted, with the Bank of Sierra Leone (Amendment) Act 2024, s. 26(4), as
+  second quote. The day stays 2023-12-31.
+- **ZMK cites the National Assembly** (C4, P2): `legal_tender_end_source` and `conversion_rate_source` move from the
+  laws.africa mirror to the National Assembly's page for the Re-Denomination of Currency Act 2012; the note quotes
+  ss. 3, 4(2) and 6(2) with their pages (pp. 184-185). Day and ratio unchanged.
+- **AZM's last day and ratio are sourced** (C4, P3): `legal_tender_end` null → **2006-12-31**, from Presidential
+  Decree No. 189 of 7 February 2005, point 2 (e-qanun.az, the official legal database); the ratio 5000 from point 1.
+  The note's 2007-01-01 for the revaluation is corrected to 1 January 2006.
+- **CUC's note says its source is a mirror** (C4, P5) of Gaceta Oficial No. 73 Extraordinaria (GOC-2020-856-EX73) on a
+  Cuban university's site; the Gaceta's own site could not be reached. TRL is unchanged (P4): the Resmî Gazete and the
+  legislation database could not be reached.
+- **Six codes were never notes or coins** (C4, R3), `legal_tender_applicable` false:
+  - USS: amendment 158 removes it from Table A.2, "Funds codes registered with the Maintenance Agency".
+    `legal_tender_end` 2014-03-28 → **null**: that date is ISO's removal of the code, and stays in the note as such.
+  - XRE and XFU: List Three flags them as funds (`IsFund="WAHR"`); XFU's note adds amendment 157. XFU then has every
+    source set, so its `recheck_date` 2027-06-30 → null.
+  - ZAL: the South African Reserve Bank's history of the dual rand system (a rate for non-residents' capital).
+  - CHC: List Three's name, "WIR Franc (for electronic)".
+  - ESB: List Three's name, ""A" Account (convertible Peseta Account)".
+  BEC, BEL, LUC, LUL, ESA, ADP, ECV, XEU, XFO and AYM stay true: no tier 1-4 text read says they were never cash.
+- **Docs** (C4): ADR 0018 amendment of 2026-12-15 (codes that were never notes or coins); the README's field table,
+  export shape and counts (28 of 129 days, 6 of 135 not applicable, 101 null and unsourced, 28 of 103 rate sources, 9 of
+  135 records fully sourced); PROVENANCE's rows for `legal_tender_applicable` and `legal_tender_end`; CONTRIBUTING.md's
+  withdrawn fields; the wrapper READMEs and `docs/WRAPPER_VALIDATION.md`.
+- **No successor before it existed** (C5, owner decision P1; ADR 0018 amendment of 2026-12-21): BEC, BEL, LUC, LUL
+  (List Three 1990-03), ESA (1978 to 1981) and ESB (1994-12) lose `replaced_by` EUR and their euro rates (40.3399,
+  166.386) → **null** and null: ISO withdrew them before the euro existed, and no text read names another successor or a
+  rate. Their notes lose the false "withdrawn alongside ... when ... adopted the Euro" sentences and the "pegged 1:1"
+  claims; the four Belgian and Luxembourg codes quote the Banque Nationale de Belgique on the end of the dual exchange
+  market (5 March 1990).
+- **ESA's and ESB's notes** (C5, P2) say only what List Three and the Orden of 23 January 1981 say: ESB's "Account B"
+  (List Three: '"A" Account (convertible Peseta Account)') and ESA's "Account A" (List Three: "Spanish Peseta") go.
+- **STD keeps a null day** (C5, P3): its note quotes the two texts of the Banco Central de São Tomé e Príncipe that give
+  two last days, NAP 20/2017, Article 4 (29 June 2018) and its reform page (30 June 2018).
+- **Batch C5, the 1998-2018 redenominations** (AFA, BGL, SRG, RUR, MGF, GHP, SDD, VEB, VEF, TMM, YUM, CSD):
+  - RUR: `legal_tender_end` null → **1998-12-31** and its rate's source, from the Bank of Russia's Annual Report 1998
+    (parallel circulation throughout 1998; 1000:1); RUR had no note and has one, written from that report and List Three.
+  - VEB: its rate of 1000 gets its source, a Comunicado of the Banco Central de Venezuela.
+  - The other ten keep a null day; GHP waits for an owner decision (amendment 139: the new cedi's first code, renamed GHS).
+- **Docs** (C5): the README's sourcing progress (29 of 129 days, 100 of 135 null and unsourced, 30 of 97 rate sources);
+  PROVENANCE's `replaced_by`, `legal_tender_end` and `conversion_rate_source` rows.
+- **CUC's day under the SIX rule** (C6, D1): `legal_tender_end_source` ISO 4217 amendment 178 → **the Gaceta Oficial's
+  own copy of No. 51 Extraordinaria (21 June 2021)**, Decreto-Ley 37/2021, Artículo 2 (from 1 July 2021 the peso
+  convertible "deja de tener aceptación"); the day stays 2021-06-30. Amendment 178 describes the withdrawal in SIX's own
+  words, so it no longer sources the day; its sentence stays in the note as ISO's description. ADR 0018's line 46 is
+  corrected in place, its old wording quoted.
+- **TMM** (C6, D1): `legal_tender_end` null → **2009-12-31**, from ISO 4217 amendment 142, which quotes in quotation
+  marks the transition rules of the Central Bank of Turkmenistan ("will cease to be legal tender after 31 December
+  2009"). SLL's note says its source is the Bank of Sierra Leone's notice that SIX hosts.
+- **The renamings** (C6, D2): GHP (ISO 4217 amendment 139: "The Bank of Ghana requested that we change the alpha code
+  from GHP to GHS") `conversion_rate` 10000 → **1**, `succession` "renaming", its "alternative code for the old cedi" note
+  rewritten; ZWN (amendment 133: the Reserve Bank of Zimbabwe could not adopt ZWN, and "ZWD will remain the valid currency
+  code for the time being") `replaced_by` ZWR → **ZWD**, `conversion_rate` 10,000,000,000 → **1**, "renaming"; ZWD
+  `replaced_by` ZWN → **ZWR**, `conversion_rate` 1000 → **10,000,000,000** (amendment 141's factor, no rate source).
+  YUM, CSD, MGF, RHD, ZWC and AOK stay null: no tier 1-4 text read shows a renaming.
+- **ESA's and ESB's names** (C6, C5's leftover L1): "Spanish Peseta (Account A)" → **"Spanish Peseta"** and "Spanish
+  Peseta (Account B)" → **'"A" Account (convertible Peseta Account)'**, List Three's.
+- **Batch C6, Zimbabwe and Angola** (RHD, ZWC, ZWD, ZWN, ZWR, ZWL, AOK, AON, AOR): no last day found.
+  - ZWL: `replaced_by` USD → **ZWG** and `conversion_rate` null → **2498.7242**, from ISO 4217 amendment 177 ("the new
+    currency ZWG will replace the old currency ZWL", "1:2498.7242 (ZWG:ZWL)"); no Reserve Bank text read, so no rate
+    source. The 2009 multi-currency system and the 2015 demonetisation are other events; neither ended the code.
+  - MGF: its rate of 5 gets its source, Loi n° 94-004, Article 7 (the ariary "valant cinq francs Malgaches");
+    `succession` stays null (a change of unit, neither a renaming nor a shown replacement).
+- **Docs** (C6): the README's sourcing progress (30 of 129 days, 97 of 135 null and unsourced, 2 renamings, 33 of 98 rate sources,
+  succession's counts); the withdrawn row no longer says `replaced_by` is null only for AYM; PROVENANCE's
+  `legal_tender_end`, `conversion_rate_source` and new `succession` rows; CONTRIBUTING.md; the wrapper READMEs and
+  `docs/WRAPPER_VALIDATION.md`; ADR 0018 amendments of 2026-12-21 (the SIX rule; renamings, a field).
+- **CUC's note** (C7): Decreto-Ley 37/2021, Artículo 2, cites "Artículo 3.2 del Decreto-Ley 17" (shops take the peso
+  convertible during the 180-day term), where the note cited only 2.2 and 2.3 (the term and its end); the note now gives
+  both decrees' numbering as printed (Decreto-Ley 17: "Artículo 2.1." then "2." and "3."; "Artículo 3.1." then "2.") and
+  says Decreto-Ley 17 was read only on a mirror (the Gaceta answers 403). The day, its source and the chain stay.
+- **Batch C7, Brazil, Argentina and Peru** (BRB, BRC, BRN, BRE, BRR, ARP, ARA, ARY, PES, PEH, PEI; ARL and ARM in
+  `historical_non_iso`): no last day found. The texts give a term (Decreto-Lei 2.284: twelve months; Lei 9.069: 30 days),
+  leave the dates to the central bank (Lei 8.024, Lei 8.697, Ley 22.707, Ley 25295), say "até 15.09.94" (Circular
+  2.471: last day or first day without), or list an undefined per-denomination date (the BCRA). Each note says so.
+  - Rates sourced, `succession` "replacement": BRB 1000 (Decreto-Lei 2.284), BRC 1000 (Resolução 1.565), BRE 1000
+    (Resolução 2.010), BRR 2750 (the Banco Central do Brasil's page on the monetary standard), ARP 1000 and ARM 100 (the
+    BCRA's page on earlier issues), ARA 10000 (Decreto 2128/1991), ARL 10000 (Ley 22.707), PEI 1000000 (the Banco
+    Central de Reserva del Perú's communiqué of 18 June 1991).
+  - BRN: `conversion_rate` null → **1**, `succession` **"renaming"**, `legal_tender_end_source` and
+    `conversion_rate_source` Resolução 1.689 (Lei 8.024, art. 1: the national currency renamed cruzeiro, "O cruzeiro
+    corresponde a um cruzado novo"; the cruzado novo notes kept legal tender as cruzeiros).
+  - ARY: `replaced_by` ARP → **null**, `conversion_rate` 10000 → **null** (List Three withdrew ARP in 1985-07, before
+    ARY's "1989 to 1990"). PEH: `replaced_by` PEI → **null**, `conversion_rate` 1000 → **null** (the inti replaced one
+    sol; PES, withdrawn 1986-02, fits; nothing ties PEH to it). PES keeps PEI at 1000, unsourced.
+  - ARP: `minor_units_source` null → **Ley 22.707** (Artículo 1: the centavo is the hundredth of the peso argentino).
+  - Notes: each batch note opens with List Three's name, entity, numeric and month; the unsourced openings ("Revalued at
+    N:1 into X on D", and ARY's and PES's "Alternative ISO 4217 code" claims) are quoted at the end where they said
+    something no text supports. ARY's and PES's `name` fields and PEI's `minor_units` (0, against the BCRP's "Divisible
+    en 100 céntimos") wait for an owner decision.
+- **ADR 0018, "replacement"** (C8, owner decision P2): a dated amendment of 2026-12-22 quotes the old wording ("new
+  notes and coins exchanged for the old ones") and redefines it as a change of monetary unit at a ratio a quoted text
+  states, whether the old notes and coins were exchanged or carried on at the new value. The README, PROVENANCE,
+  CONTRIBUTING, the schema's description, the validator's docstring and the four wrappers' docs follow. No record changed
+  value; MGF meets the new wording and waits for an owner decision.
+- **BRN** (C8, P1): the renaming stays; the note says the later loss of legal tender of the cruzado novo notes (Lei
+  8.024, art. 2 § 2) is an end for those notes as cruzeiros, not an end of BRN.
+- **PEI** (C8, P3): `minor_units` 0 → **2**, `minor_units_source` the Banco Central de Reserva del Perú's book on its notes
+  ("Divisible en 100 céntimos", p. 186).
+- **ARY, PES** (C8, P4): `name` "Argentine Peso Ley (alternative code)" → **"Peso"**, "Peruvian Sol (alternative code)" →
+  **"Sol"**, List Three's names, in every export.
+- **PES** (C8, P5): its note quotes the Banco Central de Reserva del Perú's "Regulación Inti No. 001-85-EF/90 - Ley
+  24064" of 25 January 1985 (a scan filed under Ley 24064 in the Congreso's archive; not the law's text): the inti from
+  1 February 1985, soles de oro "de aceptación forzosa" with no end. `replaced_by` PEI is now named by that text; C7's
+  choice by List Three's months is withdrawn; the regulation cannot tell PES from PEH and gives no ratio, so the rate
+  stays unsourced and `succession` null.
+- **ECV** (C8, P6): unchanged; no text of the Banco Central del Ecuador or of the law that created the UVC was found.
+- **Batch C8, Uruguay, Bolivia, Nicaragua, Mexico and Ecuador** (UYN, UYP, BOP, NIC, MXP, ECS; MXN_OLD in
+  `historical_non_iso`): no last day found. Decreto-Ley 14.316 and Ley 16.226 keep the old notes legal tender until the
+  Banco Central del Uruguay orders an exchange; Ley 901's day (legal tender ending 1 January 1988) was moved by Leyes 956
+  and 1033, read only on unofficial copies; the Banco de México's 1995 demonetisation covers coins only; no official text
+  was read for Nicaragua or Ecuador.
+  - Rates sourced, `succession` "replacement": UYN 1000 (Decreto-Ley 14.316), UYP 1000 (Decreto 636/992), BOP 1000000
+    (Ley 901), MXP and MXN_OLD 1000 (the Banco de México's "Familias de monedas").
+  - NIC (5000000) and ECS (25000): rates stay unsourced; their notes say why.
+  - Notes: each opens with List Three's facts; quoted as unsourced: UYP's "1993-01-01" (Decreto 636/992 gives 1 March
+    1993), NIC's ratio and day, MXN_OLD's "The code MXN was reintroduced", ECS's day and "since 1884".
+- **Batch C12, the last legal-tender batch** (LAJ, ILP, ILR, MTP, BUK, VNC, ISJ, MVQ, YDD, TPE; MCF in
+  `historical_non_iso`): no last day; four rates sourced:
+  - ILP: rate 10 sourced (the Bank of Israel: one sheqel worth 10 Israeli pounds from 24 February 1980), "replacement";
+  - ILR: rate 1000 sourced (the Bank of Israel: the new sheqel worth 1,000 old sheqalim, 4 September 1985),
+    "replacement";
+  - ISJ: rate null → **100** (Lög nr. 35/1979, 2. gr.: one new króna worth one hundred old ones), "replacement"; the
+    note's 1:1 was false. Its last day, 1981-06-30 if 7. gr. reads as its fragments suggest, waits for a full reading;
+  - MTP: **renaming** to MTL, rate null → **1** (Malta's Act No. XIII of 1983, s. 4 and 5(2): a change in the English
+    name of the currency only); `legal_tender_end_source` the Act, `legal_tender_end` null;
+  - TPE: UNTAET Regulation No. 2000/7 made the US dollar official from 24 January 2000 and does not name the escudo;
+  - LAJ, BUK, VNC, MVQ, YDD, MCF: no issuer or gazette text found; LAJ's and YDD's unsourced rates kept with
+    `recheck_date`; MCF's note no longer states an unsourced 1:1 peg to the French franc;
+  - notes open with List Three's facts; the unsourced openings are quoted.
+- **ISJ's last day** (R1): `legal_tender_end` null → **1981-06-30**, `legal_tender_end_source` null → Lög nr.
+  35/1979 (Alþingi's Lagasafn PDF), 7. gr., read in full: "Frá og með 1. júlí 1981 skulu seðlar þeir og mynt, sem út
+  var gefin fyrir 1. janúar 1981, hætta að vera lögmætur gjaldmiðill í lögskiptum manna." Days sourced 34 → 35.
+- **XEU** (R1): `conversion_rate` null → **1**, `conversion_rate_source` null → Council Regulation (EC) No 1103/97
+  (EUR-Lex), `succession` null → "replacement" (Article 2(1): "at a rate of one euro to one ECU"). Rates sourced
+  60 → 61 of 103; replacements 51 → 52.
+- **Fragment quotes re-read** (R1): ISJ's 2. gr. quoted to the end of its sentence, read in full; DDM's Article 10(5)
+  quoted in its first sentence (C11 had a paraphrase); HRD, MKN, BAD, ALK, DDM, CSK, MTP, TPE, ILP and ILR: a dated
+  "Reading (2.0.0 R1)" passage says their quotes are a reading tool's fragments. No value changed.
+- **ADP, SDP, ECV, AYM notes** (R1): ADP's note no longer says Regulation 2866/98, "ECB", fixes its rate (it is the
+  Council's and names no Andorran peseta; 166.386 stays unsourced); SDP's and ECV's unsourced openings are quoted as
+  former text; AYM's note says List Three's entry carries AZN's name. BEC, BEL, LUC, LUL, ESA, XFO: a dated passage
+  says no text was found for a last day or for "never notes or coins".
+- **`recheck_date`** (R1, D1): 2027-06-30 → **2028-06-30** on 109 of the 126 records that have one (no-text-found or
+  two-readings only); 17 stay 2027-06-30 (retry-source or mirror-only: ALK, BAD, BOP, BYB, CSK, DDM, ECS, GWP, HRD, ILP,
+  ILR, MGF, MKN, MLF, SUR, TPE, ZRN).
+- **Symbols of active and non_iso records** (R1, D2), for users: `format` now prints the code where these are null,
+  as before for the code itself, so the formatted text does not change; `symbol` does:
+  - BOV, CHE, CHW, CLF, COU, MXV, USN, UYI, UYW, VED: `"<code>"` → **null**;
+  - FRAX, TUSD (stablecoins): `"<code>"` → **null**;
+  - kept, each with the quote in its note: CHF (the Swiss National Bank: "CHF 26.1 billion"), XRP, SOL, BNB, ADA (each
+    project's documentation).
+- **USDP's symbol** (R2): `"USDP"` → **null**. R1 had kept it on Paxos' "1 USDP = 1 USD", a conversion formula that
+  writes two codes, not a sign (the reason LVR and ROL went null in C11). `format` prints the code, as before.
+- **TUSD's entity** (R2): "Archblock (formerly TrustToken)" → **"TrueUSD"**, the name the issuer's own site gives
+  ("© 2026 TrueUSD. All rights reserved."); it names no company.
+- **The seven non_iso to-dos** (R2: XRP, SOL, BNB, ADA, DOGE, FRAX, TUSD): each "VERIFY" note is replaced by what was
+  checked. `introduced` quoted from the project's own pages for SOL (2020-03-16), ADA (2017-09-29) and DOGE
+  (2013-12-06), no value changed; XRP's 2012-06-01 keeps a day the page does not give (June 2012; the schema needs a
+  date); BNB's minor unit 18 is unsourced; each `market_cap_rank` is said to be the v1.4.0 snapshot of
+  `tools/refresh_market_caps.py`, not rerun.
+- **Saved documents read in full** (R2), no value changed: HRD (Narodne novine 37/1994, items 665 and 682), MKN (the
+  NBRM's Annual Report 1993), ILR and ILP (the Bank of Israel's series pages), MTP (Act No. XIII of 1983, section 5(2)
+  on the page images), XEU (Regulation 1103/97), ALK (the Bank of Albania's booklet: the 1965 sentence quoted whole),
+  BAD (the CBBH), and DDM: Article 10(5) of the Staatsvertrag quoted as printed where R1 had a paraphrase, the 1991
+  coin notice's "Gemäß Artikel 1 Abs. 4 der Anlage I" quoted, both days still held (that article unread). ILP's rate
+  still rests on "The Israeli currency system", read in fragments. ALK's rate stays null: nothing read ties List
+  Three's "Old Lek" (withdrawn 1989-12) to the 1947 lek. TPE's regulation now answers 404.
+- **`recheck_date`** (R2): 2027-06-30 → **2028-06-30** on HRD, MKN, ILR, ALK, BAD and TPE (retry-source gone); 11 stay
+  2027-06-30, 115 are 2028-06-30.
+- **Docs** (R2): `docs/sourcing-log.md` gains R2's section; the README its R2 row; CONTRIBUTING.md the session tag of the
+  recheck passage and the to-do rule; PROVENANCE's `symbol` row (null on 13, kept on 5).
+- **README** (R1, D3): the sourcing progress is a generated counter table and one row per session (C0 to C12, R1); the
+  paragraph moved to `docs/sourcing-log.md`.
+- **Docs** (C12): the README's sourcing progress (34 days, 91 null and unsourced, 60 of 102 rates, 14 minor units, 4
+  renamings, 51 withdrawn and 4 historical replacements) records C12.
+- **CI: dtolnay/rust-toolchain** (C11): pinned to d915a31, the head of its `master` branch on 2026-12-23, with the
+  comment `# master`; `toolchain: 1.100.1` unchanged. The pin it replaces, 686976e, was the head of `stable`, which was
+  force-moved so that no branch keeps it (`compare 686976e...stable`: diverged). CONTRIBUTING's "Toolchain pins" gives
+  the `gh api` commands that re-check it, and says why Go's exact `'1.27.5'` needs no `check-latest`.
+- **Patch bundles** (C11): CONTRIBUTING's "Applying a patch bundle" holds the `apply.sh` template every bundle ships:
+  it applies all patches in a scratch worktree, checking each tree against `trees.txt`, before it touches the real tree.
+- **LVR, ROL** (C11, P1): `symbol` "LVR"/"ROL" → **null**: in "1 LVL = 200 LVR" and "Symbol: RON (prev: ROL, …)" the
+  issuers write ISO codes, not signs (the registry gives the lats "Ls", the leu "lei"); an ISO code written by an issuer
+  is a code, not a sign. SIT keeps "SIT". The `withdrawn_format` fixture adds LVR and ROL.
+- **Batch C11** (ROK, BGJ, BGK, CSJ, CSK, DDM, HRD, BAD, YUD, YUN, YUR, MKN, ALK): no last day; two rates sourced, both
+  replacements:
+  - HRD: rate 1000 sourced (the Narodna banka Hrvatske, Narodne novine 37/1994, item 682: 1 kuna worth 1000 dinars);
+  - MKN: rate 100 sourced (the Narodna banka na Republika Makedonija, Annual Report 1993: the denar reduced 100:1);
+  - DDM, HRD, MKN null with two readings each quoted; DDM's treaty gives two ratios (1:1 and 2:1), so its rate stays
+    null; CSK, BAD and ALK quote a year or a first day, not a last day;
+  - ROK, BGJ, BGK, CSJ, BAD, YUD, YUN, YUR: no issuer or gazette text found; unsourced rates kept with `recheck_date`;
+  - notes open with List Three's facts (CLDR's for YUR and MKN); the unsourced openings are quoted.
+- **Docs** (C11): the README's sourcing progress (34 days, 92 null and unsourced, 56 of 100 rates, 14 minor units, 48
+  withdrawn and 4 historical replacements) records C11; PROVENANCE's `symbol` row says SIT alone keeps its code.
+- **GNS, GNE** (C10, owner decision P1): from the Banque Centrale de la République de Guinée's "Histoire de la monnaie
+  Guinéenne" (printed pp. 28-29: "le nouveau franc guinéen (GNF) remplace le syli sur la base de 1 syli = 1 GNF", new
+  notes exchanged from 2 to 28 January 1986): `succession` null → **replacement**, `conversion_rate` null → **1**,
+  `conversion_rate_source` the book; `minor_units` 0 (no source) → **2**, `minor_units_source` the book (printed pp. 12
+  and 21: the syli "divisé en 100 cauris"). `legal_tender_end` stays null: the book gives a reform start, an exchange
+  window and an issue date, never the syli's last legal-tender day.
+- **MXP, MXN_OLD** (C10, P2): `symbol` null → **"$"**: the Decreto of 22 June 1992 says the unit "continuará
+  representándose con el símbolo "$"". `minor_units` stays null.
+- **Symbols that were codes** (C10, P3): of the 32 withdrawn and `historical_non_iso` records whose `symbol` was their
+  own code, 29 → **null** (BAD, CHC, CSD, GEK, GWE, HRD, ILP, LTT, LUC, LUL, MKN, MLF, MZE, PLZ, RUR, SDD, SDP, SRG, SUR,
+  TJR, UAK, UGS, UGW, USS, UYN, UYP, XFO, XRE, ZAL), each note with a dated Symbol passage; SIT, ROL and LVR keep theirs,
+  their issuers writing amounts with the code (quoted). `format` prints the code where the symbol is null. Active and
+  `non_iso` codes are out of scope (an owner decision before the tag).
+- **Batch C10** (SUR, GEK, UAK, LTT, LVR, TJR, BYB, PLZ): four last days and four rates, each a replacement:
+  - UAK: `legal_tender_end` **1996-09-16**, rate 100000 sourced (the National Bank of Ukraine);
+  - LTT: **1993-07-20**, rate 100 sourced (Lietuvos bankas, on the Lito komitetas resolution of 14 June 1993);
+  - LVR: **1993-10-17** (Latvijas Bankas rīkojums Nr. 11, Latvijas Vēstnesis 1993: no longer a means of payment from 18
+    October), rate 200 sourced (Latvijas Banka);
+  - PLZ: **1996-12-31**, rate 10000 sourced (Ustawa of 7 July 1994 o denominacji złotego, Dz.U. 1994 Nr 84 poz. 386);
+  - GEK and TJR null, their texts admitting two readings; BYB and SUR null, read only on mirrors (SUR covers the USSR);
+  - notes open with List Three's facts; the unsourced openings are quoted.
+- **Docs** (C10): the README's sourcing progress (34 days, 92 null and unsourced, 54 of 100 rates, 14 minor units, 47
+  withdrawn replacements) records C10; PROVENANCE's `symbol` row states the P3 rule.
+- **MGF** (C9, owner decision P1): `succession` stays null. The note says Loi n° 94-004, Article 7, admits the ariary as
+  a denomination worth five francs, and that the 2005 change of monetary unit is in Loi n° 2003-004, which was not read
+  (the Assemblée nationale's copy did not answer), so no text read states the change of unit "replacement" requires.
+- **PES, PEH** (C9, P2): one story. PEH: `replaced_by` null → **PEI**, `conversion_rate` null → **1000** (unsourced).
+  Both: `conversion_rate_source` null, `succession` null, `legal_tender_end` null, and one Successor passage (List
+  Three's two "Sol" entries with numeric 604; the 1985 Inti regulation names no ISO code and no ratio, so it cannot
+  tell PES from PEH; neither List Three month decides). C7's null for PEH ("nothing read ties PEH to the inti") is
+  withdrawn and quoted.
+- **MXP, MXN_OLD** (C9, P3): one story. No tier 1-2 text read states the old peso's minor unit or sign (the Banco de
+  México's "Familias de monedas" lists centavo coins of the old unit without their number to the peso; the Decreto of 22
+  June 1992 divides and signs the new unit only; the Ley Monetaria, Artículo 1, states no division). MXP: `minor_units`
+  0 → **null**, `symbol` "$" → **null**; MXN_OLD: `minor_units` 2 → **null**, `symbol` "MXP" → **null**,
+  `conversion_rate` 1000 → **1000.0** (the same value, written as every other rate). Both notes carry one quoted
+  passage. In every export the two rows have NULL minor units and symbol.
+- **GNS, UGW** (C9, P4): `name` "Guinean Syli (alternative code)" → **"Syli"**, "Ugandan Shilling (old, alternative)" →
+  **"Old Shilling"**, List Three's names, in every export. A sweep of every section found no other name calling a code
+  an alternative.
+- **Batch C9, Africa** (ZRZ, ZRN, GWE, GWP, MZE, MLF, GQE, GNS, GNE, LSM, UGS, UGW): no last day and no rate found.
+  The BEAC (Equatorial Guinea in its zone from 1 January 1985), the Banco de Moçambique (Lei 2/80 created the metical
+  "to replace the Portuguese Escudo"), the Banque Centrale de la République de Guinée (the nouveau franc guinéen
+  replaced the syli in 1985 - 1986) and the Bank of Uganda (a new currency after 1986) name what came next without a
+  ratio or a last day; the BCEAO's texts on Mali and Guinea-Bissau did not answer or could not be read to the page;
+  ZRN's 1998 Décret-loi was read only on a private mirror. Successors and rates are unchanged and stay unsourced.
+  - GNS and GNE, and UGS and UGW: two codes for one currency each, with one Legal tender and one Successor passage per
+    pair; nothing read tells the codes of a pair apart.
+  - GQE: the BEAC names the bipkwele (1979 to 1985) as the currency in issue before the CFA franc; List Three calls GQE
+    "Ekwele"; the note says nothing read tells which GQE stood for.
+  - Notes: each opens with List Three's facts; quoted as unsourced: the days of ZRZ, ZRN, GWE, GWP, MLF, GQE, LSM and
+    UGS, the 1:1 ratios of GWE, MZE and LSM, GNS's and UGW's "alternative code" claims, GNE's 1971 date and its
+    franc-zone return in 1985.
+- **Docs** (C9): the README's sourcing progress (rate sources 48 of 98) records C9; PROVENANCE's `minor_units` and
+  `symbol` rows say where the value itself is null and why.
+- **Docs** (C8): the README's sourcing progress (rate sources 48 of 97, minor-unit sources 12, succession 3 renamings and
+  41 replacements of 129, 3 of 6 historical); PROVENANCE's rate-source and minor-unit rows.
+- **Docs** (C7): the README's sourcing progress (30 of 129 days, 96 of 135 null and unsourced, 3 renamings, 43 of 97 rate
+  sources, 11 minor-unit sources, succession's counts: 3 renamings and 37 replacements of 129, 2 of 6 historical);
+  PROVENANCE's `minor_units_source` and `conversion_rate_source` rows.
+
+### Fixed
+
+- **`check_release_claims.py` checks a released version's claims at its tag** (A2).
+  - It works in a temporary worktree, and checks doc-facts against the working tree; HEAD is checked when no tag
+    exists.
+  - This fixes main's red "Release claims hold" job (run 46320454899).
+  - CI checks out with `fetch-depth: 0` where the tags are needed.
+- **`tools/enrich_field.py` corrects a value already set** (C0): its write path only inserted missing fields, so it
+  printed "NO CHANGES" while `--check` printed "WRONG". It now rewrites the one line and reports what it corrected.
+
+### Removed
+
+- **ADF, SML, VAL, YUG and YUO** (A3, owner decision O3): no source for its existence. ISO's List Three does not list
+  them, and Unicode CLDR release-49 does not list them either: ADF is absent; SML, VAL, YUG and YUO appear only in
+  comments of `supplementalData.xml`. They are gone from the JSON, every wrapper and every export (303 → 299 rows,
+  with AYM added).
+- **`non_iso.commodities`** (B): its four codes are active ISO codes. The schema's `commodity` definition goes, and
+  `source.commodity_source` leaves the JSON (the schema keeps the property, described as removed, so an older
+  registry still validates). The four records' former values go with them: names "(troy ounce)", minor units 2, the
+  code as symbol, and their notes. XDR, XUA, XSU and XAD lose their `special_purpose` values the same way, including
+  XAD's amendment-179 note and minor units 0 on XDR, XUA and XSU.
+- **Two `verified_against` entries** (B, brief D5): "SWIFT ISO 4217 public table" and "SIX Group amendment summaries".
+  Nothing in the repository records a check against either.
+- **The List One parity exceptions** (B): the six `DEFERRED` entries for XBA, XBB, XBC, XBD, XTS and XXX, the
+  `not_active` entries for the eight others, and the 2027-03-31 expiry.
+- **`withdrawn_date`** (C0, owner decision O2): see Breaking changes.
+- **"Central bank official websites for minor unit verification"** from `verified_against` (C0, owner decision O3):
+  nothing in the repository records such a check.
+- **XFU's numeric 956** (C0): no source gave it; SIX amendment 157 shows none.
+- **XFU's minor unit 0 and symbol "XFU"** (C1): no source gave them; SIX amendment 157 gives the minor unit as "---" and
+  states no symbol.
+- **Three sentences of XFO's note** (C1), which no primary source supports: "Special settlement currency used by the BIS
+  for international rail transport liabilities.", "Withdrawn from ISO 4217 in 2003." and "Withdrawn without a direct
+  currency successor."
+- **PROVENANCE's claim that the eurozone rates were "cross-checked against each member state's central bank
+  announcement"** (C1): nothing in the repository recorded such a check. The row now names the check that exists, and the
+  regulation as the Council's, not the ECB's.
+- **MCF's conversion rate 6.55957** (C2, owner decision P2), derived from the French franc's, and its note's attribution
+  to "ECB Council Regulation (EC) No 2866/98", which has no line for Monaco.
+
+### Known open items
+
+- **`recheck_date`** is set on 126 records: 11 on 2027-06-30 and 115 on 2028-06-30. By what blocks them
+  (a record can name several; ADR 0018, amendment of 2026-12-24): retry-source 7 (2027-06-30), mirror-only
+  5 (2027-06-30), two-readings 7 (2028-06-30), no-text-found 126 (2028-06-30). A null `legal_tender_end`
+  means not yet sourced, never "still legal tender".
+- **ADR 0016** (`docs/decisions/rules-numbering.md`) stays Proposed: its open items are in the Exchange Calendar and ISO
+  10383 repositories.
+- **XRP's `introduced`** is 2012-06-01, although its project's text gives only "June 2012"; the schema needs a full date.
+  A precision field for such dates is proposed after 2.0.0.
+- **GS and XK** (ADR 0010): List One names no currency for South Georgia and the South Sandwich Islands ("No
+  universal currency"); the registry keeps GS under GBP as a territory and both GS atoms on the allow-list until ISO
+  3166 changes GS. XK, a user-assigned code that List One does not list, stays on the allow-list as EUR `adopting`.
+- **`market_cap_rank`** on the crypto and stablecoin records is the snapshot of v1.4.0 (2026-09-14);
+  `tools/refresh_market_caps.py` was not rerun for 2.0.0.
+- **The Dependabot branch** is not merged in 2.0.0.
+
+---
 ## [1.9.7] — 2026-11-28
 
 The registry says what the maintenance agency says, and a test now says when it does not. SIX's List One (published
