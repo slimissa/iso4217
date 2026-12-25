@@ -59,7 +59,9 @@ Recheck passages and their dates, r06 the active and non_iso symbols (D2), r07 t
 the generated README counters (D3), r09 the docs. R2 items ("nothing ships that says it is unchecked"): s01 USDP's
 symbol (a formula's code), s02 the non_iso to-dos and the NOTE_HAS_TODO rule, s03 HRD, MKN, ILP, ILR, MTP and XEU read
 in full, s04 DDM from the Staatsvertrag and the 1991 coin notice, s05 ALK's booklet read in full (its rate kept null),
-s06 BAD's and TPE's recheck reasons, s07 the docs.
+s06 BAD's and TPE's recheck reasons, s07 the docs. R3 items ("sign what is proven, list what is open"): t01 the
+owner's decisions on the Proposed ADRs, t02 ADR 0010's six rows against List One, t03 the CHANGELOG's 2.0.0 section,
+t04 the 2.0.0 release claims.
 
 Kinds: "pytest" (a test file, optionally -k), "shell" (a command run from the copy's root), "go" (go test -run in
 wrappers/go) and "cargo" (cargo test --lib with a name filter in wrappers/rust). The machinery is the v1.9.6
@@ -1847,6 +1849,48 @@ MUTANTS += [
       "tests/test_sourcing_progress.py", "TestTheSessions"),
 ]
 
+# Session R3 (t01 to t04)
+R3_T = "tests/test_r3_release.py"
+ADR10 = "docs/decisions/country-currency-taxonomy.md"
+ADR13 = "docs/decisions/wrapper-numeric-contract.md"
+ADR16 = "docs/decisions/rules-numbering.md"
+CLAIMS = "tools/release_claims.json"
+MUTANTS += [
+    # t01: the owner's decisions of 2026-12-25.
+    M("T01-adr-0013-proposed-again", "t01", "ADR 0013's status line is Proposed again",
+      [(ADR13, "**Status:** Accepted 2026-12-25 by the owner. Evidence: `tests/test_wrapper_numeric_contract.py`",
+        "**Status:** Proposed. Evidence: `tests/test_wrapper_numeric_contract.py`")],
+      R3_T, "TestOwnerDecisions"),
+    M("T02-adr-0016-reason-dropped", "t01", "ADR 0016 loses the line that says why it stays Proposed",
+      [(ADR16, "**2026-12-25:** the owner kept it Proposed at the 2.0.0 release.", "**2026-12-25:**")],
+      R3_T, "TestOwnerDecisions"),
+    # t02: ADR 0010's six rows against List One.
+    M("T03-as-row-likely-again", "t02", "AS's row is tagged [Likely] again",
+      [(ADR10, 'CcyNm "US Dollar", Ccy USD, CcyNbr 840 | Add AS to USD `countries[]` as `territory`. | [Confirmed] |',
+        'CcyNm "US Dollar", Ccy USD, CcyNbr 840 | Add AS to USD `countries[]` as `territory`. | [Likely] |')],
+      R3_T, "TestAdr0010"),
+    M("T04-gs-tag-overclaims", "t02", "GS's row claims its GBP outcome is confirmed",
+      [(ADR10, "| [Confirmed] for List One's entry; GBP as the de facto currency rests on no list |", "| [Confirmed] |")],
+      R3_T, "TestAdr0010"),
+    # t03: the CHANGELOG.
+    # The anchor is the heading's prefix, so the mutant applies before release.sh dates the heading and after (the
+    # release gate runs this file on the bumped tree).
+    M("T05-changelog-heading-altered", "t03", "the 2.0.0 heading is neither Unreleased nor dated",
+      [("CHANGELOG.md", "## [2.0.0] — ", "## [2.0.0] — soon ")],
+      R3_T, "TestChangelog"),
+    M("T06-known-open-count-drifts", "t03", "Known open items miscounts the 2027-06-30 recheck dates",
+      [("CHANGELOG.md", "is set on 126 records: 11 on 2027-06-30", "is set on 126 records: 12 on 2027-06-30")],
+      R3_T, "TestChangelog"),
+    # t04: the release claims.
+    M("T07-claim-broken", "t04", "a 2.0.0 data claim names a string the tree does not hold",
+      [(CLAIMS, '"contains": "NOTE_HAS_TODO"', '"contains": "NOTE_HAS_TODOS"')],
+      R3_T, "TestClaims"),
+    M("T08-version-claim-dropped", "t04", "the 2.0.0 entry loses its CHANGELOG-heading claim",
+      [(CLAIMS, '"contains": "## [2.0.0] — 20",\n      "absent": "## [2.0.0] — Unreleased"',
+        '"contains": "## [2.0.0]"')],
+      R3_T, "TestClaims"),
+]
+
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
 A07_ID = "A07-region-export-not-regenerated"
 
@@ -1941,8 +1985,9 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     c12 = {f"q{n:02d}" for n in range(1, 5)}  # patches 01 to 04 of session C12 (05 is this sweep)
     r1 = {f"r{n:02d}" for n in range(1, 10)}  # patches 01 to 09 of session R1 (10 is this sweep)
     r2 = {f"s{n:02d}" for n in range(1, 8)}  # patches 01 to 07 of session R2 (08 is this sweep)
-    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9 | c10 | c11 | c12 | r1 | r2, (
-        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, R1 and R2 item that changed something "
+    r3 = {f"t{n:02d}" for n in range(1, 5)}  # patches 01 to 04 of session R3 (05 is this sweep)
+    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9 | c10 | c11 | c12 | r1 | r2 | r3, (
+        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, R1, R2 and R3 item that changed something "
         "needs a "
         "mutant")
 
