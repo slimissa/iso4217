@@ -41,7 +41,7 @@ OLD_SECTION_CODES = [
     "UGW", "USS", "UYN", "UYP", "VEB", "VEF", "VNC", "XEU", "XFO", "XFU", "XRE", "YDD", "YUD", "YUM",
     "YUN", "YUR", "ZAL", "ZMK", "ZRN", "ZRZ", "ZWC", "ZWD", "ZWG", "ZWL", "ZWN", "ZWR",
 ]
-SESSIONS = ["C0", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "C12", "R1"]
+SESSIONS = ["C0", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "C12", "R1", "R2"]  # 2.0.0 R2 adds its row
 
 
 def _run(root, *args):
@@ -117,6 +117,9 @@ class TestTheSessions:
 
     def test_r1s_row(self):
         assert self.ROWS["R1"][1:] == ["1", "1", "D1 to D3"]
+
+    def test_r2s_row(self):
+        assert self.ROWS["R2"][1:] == ["0", "0", "none"]
 
 
 class TestTheLog:

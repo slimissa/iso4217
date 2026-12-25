@@ -215,5 +215,6 @@ class TestTheDocs:
             assert s in r1, s
 
     def test_contributing_states_the_recheck_passage_and_the_generator(self):
-        assert '"Recheck (2.0.0 R1): <category>[, <category>...]."' in CONTRIBUTING
+        # 2.0.0 R2: the tag names the session that last wrote the passage (ADR 0018, amendment of 2026-12-24).
+        assert '"Recheck (<version> <session>): <category>[, <category>...]."' in CONTRIBUTING
         assert "python3 tools/sourcing_progress.py --write" in CONTRIBUTING

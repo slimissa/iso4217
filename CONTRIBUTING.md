@@ -55,7 +55,7 @@ Withdrawn currencies must have been valid ISO 4217 codes. Include:
   else the gazette or the central bank), quoted in the note's dated "Conversion rate (" passage; null where the rate
   is null, or with a `recheck_date` while no text is quoted (ADR 0018, amendment of 2026-12-15)
 - `recheck_date` (since 2.0.0 R1): set exactly while a source field is null, with one dated note passage
-  "Recheck (2.0.0 R1): <category>[, <category>...]." naming what blocks each null field: `retry-source` (an issuer
+  "Recheck (<version> <session>): <category>[, <category>...]." (the session that last wrote it) naming what blocks each null field: `retry-source` (an issuer
   or gazette document known but unreachable or only partly read; name it in the note, which carries no URL) or
   `mirror-only` (read only on a mirror) give 2027-06-30, `two-readings` or `no-text-found` 2028-06-30, the earliest
   of those named (ADR 0018, amendment of 2026-12-24; `tools/validate.py` checks it both ways)
@@ -73,6 +73,10 @@ Non-ISO currencies are accepted under these guidelines:
 | Special purpose | IMF units, offshore variants | `type` explaining the category, `iso_status`, `note` explaining ISO relationship |
 
 All non-ISO currencies must have a `note` field clearly stating they are not ISO 4217 codes.
+
+No note, in any section, may carry VERIFY, TODO, FIXME or TBD as a word: verify the field against its issuer's or
+project's text and quote it, name the tool that writes it, or set it null where the schema allows. `tools/validate.py`
+fails with `NOTE_HAS_TODO` (since 2.0.0 R2).
 
 ### 2. Schema (`schema.json`)
 
