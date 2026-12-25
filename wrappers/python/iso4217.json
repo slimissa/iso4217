@@ -6515,7 +6515,7 @@
         "succession": null,
         "legal_tender_end": null,
         "legal_tender_end_source": null,
-        "recheck_date": "2027-06-30",
+        "recheck_date": "2028-06-30",
         "iso_withdrawn": {"text": "2002-11", "from": "2002-11", "to": "2002-11", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "TIMOR-LESTE", "numeric": "626", "text": "2002-11"}
@@ -6523,7 +6523,7 @@
         "replaced_by": "USD",
         "conversion_rate": null,
         "conversion_rate_source": null,
-        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Timor Escudo\", entity TIMOR-LESTE, numeric 626, withdrawn 2002-11. No official rate: USD was adopted as the transitional currency with no fixed conversion rate, so conversion_rate is null (ADR 0018; it was a 1.0 placeholder). Legal tender (2.0.0 C12): UNTAET Regulation No. 2000/7 on the Establishment of a Legal Tender for East Timor, Section 1.1: \"The official currency of East Timor shall be the currency of the United States of America, the US dollar.\"; Section 6: it entered into force on 24 January 2000. It names the rupiah (Section 3.2) but not the escudo, and says no other currency ceases to be legal tender, so legal_tender_end is null (fragments returned by a reading tool, beside Section 1.1 read in the search extract). Until 2.0.0 C12 this note began \"Replaced by the US Dollar on 2002-01-01 after East Timor's independence.\", a day no text read states: UNTAET Regulation No. 2000/7 made the US dollar the official currency from 24 January 2000 (above). Reading (2.0.0 R1): the quotes above from UNTAET Regulation No. 2000/7 are fragments returned by a reading tool; a second reading in 2.0.0 R1 returned the same words, but the document was not read in full (its host refuses this sandbox's shell), so they stay fragments until it is. Recheck (2.0.0 R1): retry-source, no-text-found."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Timor Escudo\", entity TIMOR-LESTE, numeric 626, withdrawn 2002-11. No official rate: USD was adopted as the transitional currency with no fixed conversion rate, so conversion_rate is null (ADR 0018; it was a 1.0 placeholder). Legal tender (2.0.0 C12): UNTAET Regulation No. 2000/7 on the Establishment of a Legal Tender for East Timor, Section 1.1: \"The official currency of East Timor shall be the currency of the United States of America, the US dollar.\"; Section 6: it entered into force on 24 January 2000. It names the rupiah (Section 3.2) but not the escudo, and says no other currency ceases to be legal tender, so legal_tender_end is null (fragments returned by a reading tool, beside Section 1.1 read in the search extract). Until 2.0.0 C12 this note began \"Replaced by the US Dollar on 2002-01-01 after East Timor's independence.\", a day no text read states: UNTAET Regulation No. 2000/7 made the US dollar the official currency from 24 January 2000 (above). Reading (2.0.0 R2): the quotes above from UNTAET Regulation No. 2000/7 are fragments returned by a reading tool. The United Nations' copy of the regulation now answers \"not found\" (HTTP 404), so there is no document left to retry; the quotes stay fragments, and no other text read names the escudo's last day. Recheck (2.0.0 R2): no-text-found."
       },
       {
         "code": "VNC",
@@ -6590,7 +6590,7 @@
         "succession": null,
         "legal_tender_end": null,
         "legal_tender_end_source": null,
-        "recheck_date": "2027-06-30",
+        "recheck_date": "2028-06-30",
         "iso_withdrawn": {"text": "1998-07", "from": "1998-07", "to": "1998-07", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "BOSNIA AND HERZEGOVINA", "numeric": "070", "text": "1998-07"}
@@ -6598,7 +6598,7 @@
         "replaced_by": "BAM",
         "conversion_rate": 100.0,
         "conversion_rate_source": null,
-        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Dinar\", entity BOSNIA AND HERZEGOVINA, numeric 070, withdrawn 1998-07. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"BAD\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Legal tender (2.0.0 C11): the Centralna banka Bosne i Hercegovine, \"20 Years Anniversary Since Putting The Convertible Mark In Circulation\": \"The first banknotes of KM were issued on 22 June 1998\". That is the convertible mark's first day, not the dinar's last; no text read states the dinar's last day or a ratio, so legal_tender_end is null. Until 2.0.0 C11 this note began \"Replaced at 100:1 by the Convertible Mark (BAM) on 1998-06-22 after the Dayton Agreement.\", a ratio no text read states and a day that is the convertible mark's first (above); conversion_rate keeps the registry's value, which no text read states (recheck_date). Reading (2.0.0 R1): the quotes above from the Centralna banka Bosne i Hercegovine's anniversary page are fragments returned by a reading tool; a second reading in 2.0.0 R1 returned the same words, but the document was not read in full (its host refuses this sandbox's shell), so they stay fragments until it is. Recheck (2.0.0 R1): retry-source, no-text-found."
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Dinar\", entity BOSNIA AND HERZEGOVINA, numeric 070, withdrawn 1998-07. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"BAD\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Legal tender (2.0.0 C11): the Centralna banka Bosne i Hercegovine, \"20 Years Anniversary Since Putting The Convertible Mark In Circulation\": \"The first banknotes of KM were issued on 22 June 1998\". That is the convertible mark's first day, not the dinar's last; no text read states the dinar's last day or a ratio, so legal_tender_end is null. Until 2.0.0 C11 this note began \"Replaced at 100:1 by the Convertible Mark (BAM) on 1998-06-22 after the Dayton Agreement.\", a ratio no text read states and a day that is the convertible mark's first (above); conversion_rate keeps the registry's value, which no text read states (recheck_date). Reading (2.0.0 R2): the Centralna banka Bosne i Hercegovine's anniversary page read in full from a copy saved on 2026-12-25 (two pages, text layer): the quote above stands as printed. The page also says \"by the end of 1999, it became one and only legal tender\", of the convertible mark: a year, not a day, and it does not name the dinar. It states no ratio to the dinar, so conversion_rate keeps the registry's value, unsourced. Recheck (2.0.0 R2): no-text-found."
       },
       {
         "code": "BOP",

@@ -29,8 +29,8 @@ RECHECK_REASONS = {
     "ZRN": ("mirror-only", "no-text-found"),
     "DDM": ("retry-source", "two-readings", "no-text-found"),
     "TJR": ("two-readings", "no-text-found"),
-    "TPE": ("retry-source", "no-text-found"),
-    "BAD": ("retry-source", "no-text-found"),
+    "TPE": NT,  # 2.0.0 R2: the regulation's copy answers 404
+    "BAD": NT,  # 2.0.0 R2: the CBBH page read in full
     "BOP": ("retry-source", "mirror-only", "two-readings", "no-text-found"),
     "GEK": ("two-readings", "no-text-found"),
     "HRD": ("two-readings", "no-text-found"),  # 2.0.0 R2: items 665 and 682 read in full
