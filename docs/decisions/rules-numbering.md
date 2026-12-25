@@ -1,6 +1,7 @@
 # ADR 0016 - One numbering for the release rules
 
 **Status:** Proposed. It becomes Accepted when `tools/check_rules_refs.py` passes on the tree with every mutant killed and the owner commits it.
+**2026-12-25:** the owner kept it Proposed at the 2.0.0 release. `tools/check_rules_refs.py` passes on this tree ("OK: 21 rule(s) in docs/rules.md match RELEASE_PATTERN.md; 51 citation(s) checked", 2.0.0 R2), but the items under "Verification owed" (the Exchange Calendar and ISO 10383 pattern files, the EC reading) are work in those repositories, not done.
 **Date:** 2026-10-29
 **Context:** v1.9.5 - closing P5-10 and EC of the third audit pass.
 

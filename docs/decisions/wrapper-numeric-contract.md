@@ -1,6 +1,6 @@
 # ADR 0013 - Wrapper numeric contract
 
-**Status:** Proposed. It becomes Accepted when the contract tests pass on all four wrappers and the owner commits it.
+**Status:** Accepted 2026-12-25 by the owner. Evidence: `tests/test_wrapper_numeric_contract.py`, "175 passed", and `tools/check_cross_language.sh`, "OK: all 4 wrapper suites passed" (2.0.0 R2, and the owner's run on his tree at 71d932c). The items under "Verification still owed" are deferred designs and do not block it.
 **Date:** 2026-10-27
 **Context:** v1.9.3 - closing P5-04. Spine sentence: "The four wrappers produce identical numbers for every input."
 
@@ -188,6 +188,8 @@ a consumer can observe; whether that is a patch or a minor for the registry rele
 decided here.
 
 ## Verification still owed
+
+### Deferred (not blocking acceptance)
 
 - **[Guess]** Council Regulation 1103/97 Art. 5 as the source for half-up on exact halves. Not read this session.
 - **No thousands separator for 0-decimal currencies:** all four wrappers print `¥1234567` today, while 2-decimal currencies

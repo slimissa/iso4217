@@ -194,7 +194,7 @@ have. They are logged as v1.7.0+ candidates.
 
 ## Amendment 1 (v2.0.0): the ADR 0018 columns and the historical rows
 
-**Status:** Proposed. ADR 0018 (Accepted 2026-11-29) asked every export to carry its fields and nulls; this is the
+**Status:** Accepted 2026-12-25 by the owner. Evidence: `tests/test_exports_cross_format.py`, "54 passed" (2.0.0 R2). ADR 0018 (Accepted 2026-11-29) asked every export to carry its fields and nulls; this is the
 Parquet half. The SQL and CSV shape is recorded in ADR 0018's "Exports" section.
 
 **Columns.** Twenty-two: the eleven above, unchanged in name, type and order, then ten ADR 0018 columns appended, in the
@@ -233,7 +233,7 @@ Parquet) and requires the same rows, the same order and the same value, nulls in
 
 ## Amendment 2 (2.0.0, session C0, 2026-12-07): `withdrawn_date` removed, `numeric_code` nullable
 
-**Status:** Proposed, with the 2.0.0 release (owner decisions O1, O2, O4 of 2026-12-07).
+**Status:** Accepted 2026-12-25 by the owner, with the 2.0.0 release (owner decisions O1, O2, O4 of 2026-12-07). Evidence: `tests/test_exports_cross_format.py`, "54 passed" (2.0.0 R2).
 
 - **`withdrawn_date` is removed** from the Parquet file, as from the SQL and CSV exports (ADR 0018 "Exports"): the
   release that introduces `legal_tender_end` removes its deprecated alias instead of carrying it through a v1.10.x line.

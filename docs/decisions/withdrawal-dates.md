@@ -101,7 +101,7 @@ The SIX XML files are not committed; only facts derived from them are (code, num
 
 ## Exports (amendment, v2.0.0)
 
-**Status:** Proposed (v2.0.0, third session; planned then as v1.10.0). It records the SQL and CSV shape; ADR 0002 Amendment 1 records the
+**Status:** Accepted 2026-12-25 by the owner (v2.0.0, third session; planned then as v1.10.0). Evidence: `tests/test_exports_cross_format.py`, "54 passed", and `tools/check_sql_dialects.py` on SQLite, PostgreSQL and MySQL, "178 active + 129 withdrawn + 6 historical_non_iso rows, nulls and samples as in iso4217.json" (2.0.0 R2). It records the SQL and CSV shape; ADR 0002 Amendment 1 records the
 Parquet shape. All three carry the same ten columns, in the same order, after the columns they already had:
 
 `iso_withdrawn_text`, `iso_withdrawn_from`, `iso_withdrawn_to`, `legal_tender_end`, `legal_tender_end_source`,

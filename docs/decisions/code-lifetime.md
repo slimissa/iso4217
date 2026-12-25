@@ -66,7 +66,7 @@ currency within a single amendment. There is no reliable mapping.
 - ADR 0001 — withdrawn code conventions
 ## Amendment 1 (v2.0.0): `to` is a fact of ISO's lists
 
-**Status:** Proposed (owner decision O2, 2026-11-30)
+**Status:** Accepted 2026-12-25 by the owner (owner decision O2, 2026-11-30). Evidence: `tools/fill_iso_withdrawn.py --check`, "OK: 129 withdrawn records carry List Three's values and code_lifetime.to", and `tools/enrich_field.py --field code_lifetime --check`, "OK: code_lifetime is up to date" (2.0.0 R2).
 
 ADR 0018 split `withdrawn_date` into what ISO says (`iso_withdrawn`, from List Three) and what the issuer says
 (`legal_tender_end`, sourced or null), and made `withdrawn_date` an alias of the second. That left this ADR ambiguous:

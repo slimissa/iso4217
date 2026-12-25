@@ -1,6 +1,6 @@
 # ADR 0017 - The audit's documents are held to the same standard as its code
 
-**Status:** Proposed. It becomes Accepted when every test and mutant named below passes and the owner commits it.
+**Status:** Accepted 2026-12-25 by the owner. Evidence: `tools/check_verification_doc.py --all` on the owner's tree at 71d932c, "OK: 39 verification doc(s) clean, 2 grandfathered", `tools/check_doc_paths.py`, "OK: 322 path(s) cited in 65 file(s); all exist", the tests, "179 passed", and the tests/test_v195_mutations.py, tests/test_v196_mutations.py and tests/test_release_harness_mutations.py mutants, all killed (2.0.0 R2).
 **Date:** 2026-10-29
 **Context:** v1.9.5 - closing P5-11, the rename of the audit document, and the decisions carried from v1.9.4.
 
@@ -119,3 +119,4 @@ in a clean virtual environment, not from memory (rule F).
 
 - Re-run `check_verification_doc.py --all` on the maintainer's tree; the counts above are from the archive.
 - Confirm in the release that the generated doc passes the checker, with the dry-run's doc stage as the prediction.
+- **Answered 2026-12-25 (the first item):** the owner reran it on his tree at 71d932c: "OK: 39 verification doc(s) clean, 2 grandfathered: docs/v1.5.0-verification.md, docs/v1.5.4-verification.md". The second item is the 2.0.0 release's own check.

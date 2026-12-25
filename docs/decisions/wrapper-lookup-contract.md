@@ -1,6 +1,6 @@
 # ADR 0015 - Wrapper lookup contract
 
-**Status:** Proposed. It becomes Accepted when the lookup vectors pass on all four wrappers, every mutant is killed, and the owner commits it.
+**Status:** Accepted 2026-12-25 by the owner. Evidence: the lookup vectors (`tests/test_wrapper_lookup_contract.py`, `tests/test_wrapper_collection_order.py`, `tests/test_wrapper_adr0018_fields.py`), "130 passed", every mutant killed (tests/test_v195_mutations.py, tests/test_v197_mutations.py; 2.0.0 R2), and `tools/check_cross_language.sh` on the maintainer's tree at 71d932c: "OK: all 4 wrapper suites passed".
 **Date:** 2026-10-29
 **Context:** v1.9.5 - closing P5-09 of the third audit pass. Spine sentence: "The audit's documents are held to the same standard as its code."
 
@@ -86,7 +86,7 @@ missing, so deleting a vector is itself a failure.
 
 ## Amendment 1 (v1.9.6): collection order
 
-**Status:** Proposed, like the ADR it amends; accepted with it.
+**Status:** Accepted 2026-12-25 by the owner, with the ADR it amends. Evidence: `tests/test_wrapper_collection_order.py` (in the 130 above) and the tests/test_v196_mutations.py mutants, all killed (2.0.0 R2).
 
 **Decision:** every collection accessor returns its entries in **file order** in all four languages: the order of the entries in
 `iso4217.json`, section by section, one entry per code. `all_currencies()` is active, then withdrawn, then non-ISO
@@ -106,7 +106,7 @@ of `wrappers/rust/src/lib.rs`; mutants W01 to W12 of `tests/test_v196_mutations.
 
 ## Amendment 2 (v2.0.0): historical_non_iso, the last section
 
-**Status:** Proposed (owner decision D2 of the v2.0.0 A3 brief, 2026-11-30).
+**Status:** Accepted 2026-12-25 by the owner (owner decision D2 of the v2.0.0 A3 brief, 2026-11-30). Evidence: `tests/test_wrapper_adr0018_fields.py` (in the 130 above, 2.0.0 R2).
 
 **Context:** ADR 0018 moved the codes ISO never listed out of `currencies.withdrawn` into a top-level list,
 `historical_non_iso`, and promised that "a lookup by code still finds them". v2.0.0's third session removed the five that
@@ -156,3 +156,4 @@ YUR).
 
 - Run `tools/check_cross_language.sh` on the maintainer's machine (Go 1.27.3, Rust 1.99.1, Node 22 were used here).
 - Four mutants per behavior (one per wrapper) put the v1.9.4 behavior back; all must be killed.
+- **Answered 2026-12-25:** the owner ran `tools/check_cross_language.sh` on his tree at 71d932c: "OK: all 4 wrapper suites passed". The mutants are killed (tests/test_v195_mutations.py and tests/test_v197_mutations.py, 2.0.0 R2).

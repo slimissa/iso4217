@@ -1,6 +1,6 @@
 # ADR 0003 — Classification enum for active currencies
 
-**Status:** Accepted; Amendment 1 (v2.0.0, List One's X-codes) Proposed
+**Status:** Accepted; Amendment 1 (v2.0.0, List One's X-codes) Accepted 2026-12-25 by the owner
 **Date:** 2026-09-26
 **Context:** v1.6.0 — separating circulating currencies from fund and indexation units
 
@@ -68,7 +68,7 @@ information. Revisit if future fund codes need finer discrimination.
 
 ## Amendment 1 (v2.0.0): List One's X-codes
 
-**Status:** Proposed (v2.0.0, session B). It becomes Accepted when the owner commits it.
+**Status:** Accepted 2026-12-25 by the owner (v2.0.0, session B). Evidence: the guard it cites, `tests/test_six_list_one_parity.py`, "16 passed" (2.0.0 R2).
 
 **Context.** ADR 0018 decision 1 (approved 2026-11-29) moves the fourteen codes that SIX's List One lists outside
 `active` into `active`: XAU, XAG, XPT, XPD (until now `non_iso.commodities`); XDR, XUA, XSU, XAD (until now

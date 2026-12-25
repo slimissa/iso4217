@@ -226,7 +226,7 @@ def test_the_docs_state_the_b_counts():
                  "3. **Runs a 33-check gate:**"):
         assert line in readme, line
     adr3 = (ROOT / "docs" / "decisions" / "classification-enum.md").read_text(encoding="utf-8")
-    assert "## Amendment 1 (v2.0.0): List One's X-codes" in adr3 and "Amendment 1 (v2.0.0, List One's X-codes) Proposed" in adr3
+    assert "## Amendment 1 (v2.0.0): List One's X-codes" in adr3 and "Amendment 1 (v2.0.0, List One's X-codes) Accepted 2026-12-25 by the owner" in adr3  # 2.0.0 R3
     schema = json.loads((ROOT / "schema.json").read_text(encoding="utf-8"))
     for d in ("activeCurrency", "withdrawnCurrency"):
         assert "common English name" in schema["definitions"][d]["properties"]["name"]["description"]
