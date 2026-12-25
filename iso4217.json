@@ -8237,14 +8237,14 @@
         "code": "USDP",
         "name": "Pax Dollar",
         "minor_units": 18,
-        "symbol": "USDP",
+        "symbol": null,
         "type": "stablecoin",
         "entity": "Paxos Trust Company",
         "introduced": "2018-09-10",
         "market_cap_rank": 700,
         "pegged_to": "USD",
         "peg_mechanism": "Fiat-collateralized",
-        "note": "Not an ISO 4217 code. Regulated US dollar stablecoin issued by Paxos. Market cap rank as of 2026-09-14: 700 (below top 250, not fetched by tools/refresh_market_caps.py by default). Symbol (2.0.0 R1, owner decision D2): \"USDP\", the code, kept: its issuer's documentation (docs.paxos.com, \"USDP Overview\") writes amounts with it: \"1 USDP  = 1 USD\"."
+        "note": "Not an ISO 4217 code. Regulated US dollar stablecoin issued by Paxos. Market cap rank as of 2026-09-14: 700 (below top 250, not fetched by tools/refresh_market_caps.py by default). Symbol (2.0.0 R2): until 2.0.0 R2 symbol was \"USDP\", the code itself. 2.0.0 R1 kept it on its issuer's documentation (Paxos, \"USDP Overview\"): \"USDP is always fully redeemable from Paxos on a one-to-one basis for US dollars (1 USDP = 1 USD)\". \"1 USDP = 1 USD\" is a conversion formula: it writes two codes, not a sign, the reason LVR and ROL went null in 2.0.0 C11 (their issuers write \"LVL\" and \"RON\" in such formulas). No text of the issuer read writes an amount with USDP as its sign, so symbol is null and format prints the code in its place."
       },
       {
         "code": "FRAX",

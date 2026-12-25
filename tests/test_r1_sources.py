@@ -165,12 +165,12 @@ class TestTheRecheckReasons:
 # --- 06: D2 --------------------------------------------------------------------------------------------------------------
 
 NULLED = ["BOV", "CHE", "CHW", "CLF", "COU", "MXV", "USN", "UYI", "UYW", "VED", "FRAX", "TUSD"]
+# 2.0.0 R2 (P1): USDP left KEPT: "1 USDP = 1 USD" is a formula of codes, not a sign (tests/test_r2_sources.py).
 KEPT = {"CHF": '"The Swiss National Bank reports a profit of CHF 26.1 billion for 2025"',
         "XRP": '"Base reserve: 1 XRP"',
         "SOL": '"Every transaction pays a base fee of 0.000005 SOL (5,000 lamports)."',
         "BNB": '"becoming a validator on the BSC requires a minimum self-delegation of 2000 BNB"',
-        "ADA": '"This costs a deposit (currently 2 ADA on mainnet, returned when you deregister)"',
-        "USDP": '"1 USDP  = 1 USD"'}
+        "ADA": '"This costs a deposit (currently 2 ADA on mainnet, returned when you deregister)"'}
 
 
 class TestTheSymbols:
