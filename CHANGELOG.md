@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [2.0.1] — Unreleased
+
+CI maintenance after 2.0.0. No registry data, schema, export or wrapper code changes.
+
+- **Node 26.15.1 in CI** (was 20.20.2, past its end of life on 2026-04-30): the newest 26.x Node.js marks LTS
+  ('Lithium', end of life 2029-04-30), pinned exactly in `validate.yml`, `tests/test_ci_toolchain_pins.py` and
+  CONTRIBUTING.md. `wrappers/javascript/package.json` keeps `"engines": ">=12.0.0"`, the floor for the package's users.
+- **Dependabot's action updates of 2026-12-21**: actions/setup-python v7.1.0, actions/setup-node v7.2.0,
+  actions/setup-go v7.1.0, Swatinem/rust-cache v2.9.3, taiki-e/install-action v2.91.3, each SHA the commit of its tag.
+  dtolnay/rust-toolchain stays at d915a31 (master) with Rust 1.100.1.
+- **CI floors raised** in `requirements-ci.txt`: build >=1.6.1, pandas >=3.1.0, pytest >=9.2.0, wheel >=0.48.0 (no upper
+  bound moves).
+- **duckdb 2.0.0 is not taken in 2.0.1.** It is a major version, `requirements-ci.txt` pins duckdb exactly because
+  `tests/test_stores_200.py` asserts exact figures, and the Parquet exports are written with it. Taking it needs its own
+  session that proves `tests/test_stores_200.py`'s figures, the Parquet and aggregated-Parquet exports byte-identical (or
+  every difference explained), and the SQL dialect tests. Dependabot's branch stays open until then.
+
+---
 ## [2.0.0] — 2026-12-25
 
 2.0.0 breaks the 1.9.x data contract once, here, so that every date says where it comes from or says that it does

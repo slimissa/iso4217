@@ -27,6 +27,8 @@ ADR = {name: (D / f"{name}.md").read_text(encoding="utf-8") for name in (
 ACCEPTED = "Accepted 2026-12-25 by the owner"
 CHANGELOG = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
 VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+# 2.0.1 M1: these tests run in every later release gate too, so they compare versions instead of naming 2.0.0 alone.
+V = tuple(int(x) for x in VERSION.split("."))
 REGISTRY = json.loads((ROOT / "iso4217.json").read_text(encoding="utf-8"))
 PAST = REGISTRY["currencies"]["withdrawn"] + REGISTRY["historical_non_iso"]
 
@@ -124,8 +126,12 @@ def section():
 class TestChangelog:
     def test_the_heading_is_unreleased_until_release_sh_dates_it(self):
         m, _ = section()
-        assert CHANGELOG.index("## [") == m.start(), "2.0.0 is the first section"
-        assert (m.group(1) == "Unreleased") == (VERSION != "2.0.0")
+        # 2.0.1 M1: sections above 2.0.0 are later versions, staged ("— Unreleased") or released (RELEASE_PATTERN.md,
+        # "The `[Unreleased]` rule"); before 2.0.0 was released, nothing dated sat above it.
+        for h in re.findall(r"^## \[([\d.]+)\] — (.+)$", CHANGELOG[:m.start()], re.M):
+            assert tuple(int(x) for x in h[0].split(".")) > (2, 0, 0), h
+            assert h[1] == "Unreleased" or V > (2, 0, 0), h
+        assert (m.group(1) == "Unreleased") == (V < (2, 0, 0))
 
     def test_the_headings(self):
         _, s = section()
@@ -191,5 +197,10 @@ class TestClaims:
                 assert crc.check_claim(claim)[0], claim
 
     def test_the_version_claims_hold_only_after_the_release(self):
-        held = [crc.check_claim(c)[0] for c in self.CLAIMS if written_by_release_sh(c)]
-        assert all(held) if VERSION == "2.0.0" else not any(held)
+        held = {c["file"] + " " + c.get("contains", ""): crc.check_claim(c)[0] for c in self.CLAIMS if written_by_release_sh(c)}
+        if V == (2, 0, 0):
+            assert all(held.values()), held
+        elif V < (2, 0, 0):
+            assert not any(held.values()), held
+        else:  # 2.0.1 M1: a later release rewrote the version strings; only 2.0.0's dated heading stays
+            assert held == {k: k == "CHANGELOG.md ## [2.0.0] — 20" for k in held}, held

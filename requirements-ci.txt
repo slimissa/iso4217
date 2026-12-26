@@ -8,6 +8,7 @@
 # produced by the stores-200 demo, and a query-engine change could move them.
 # The others are compatible ranges: a new major version is a decision, not an
 # accident.
+# duckdb 2.0.0 (Dependabot, 2026-10-26) is not taken in 2.0.1: a major version needs its own session (CHANGELOG 2.0.1).
 duckdb==1.5.6
 jsonschema>=4.26,<5
 pandas>=3.1.0,<4
