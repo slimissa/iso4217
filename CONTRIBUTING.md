@@ -338,7 +338,8 @@ A PR that touches `iso4217.json` but doesn't regenerate the eight flat-file arti
 ## Toolchain pins
 
 Every toolchain in the three workflow files is pinned to an exact version (2.0.0): Python `3.12.16` (Linux) and `3.12.10` (Windows: the newest 3.12 that
-actions/python-versions builds for win32-x64; 3.12.11 and later are source-only), Node `20.20.2`, Go `1.27.5`,
+actions/python-versions builds for win32-x64; 3.12.11 and later are source-only), Node `26.15.1` (2.0.1 M1: the newest 26.x Node.js marks LTS, end of life 2029-04-30; 20.20.2 reached end of
+life on 2026-04-30; the first green Validate run after the change confirms it), Go `1.27.5`,
 Rust `1.100.1` (the `toolchain` input of dtolnay/rust-toolchain), the versions the last green runs installed. Both jobs
 that install Rust then run `rustc --version && cargo --version`, so each log shows the pin took effect. A spec such as
 `'3.12'` or `'20'` resolves to the newest release on the day CI runs, so CI would change without a commit. `tests/test_ci_toolchain_pins.py` fails on any

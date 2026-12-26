@@ -108,7 +108,11 @@ class TestTheWorkflows:
                 want = {"3.12.10"} if re.search(r"runs-on:\s*windows", job) else {"3.12.16"}
                 assert pins == want, f"{path.name}: {job.splitlines()[0].strip()} pins {pins}, expected {want}"
         assert set(re.findall(r"python-version:\s*['\"]?([\w.]+)", text)) == {"3.12.16", "3.12.10"}
-        assert set(re.findall(r"node-version:\s*['\"]?([\w.]+)", text)) == {"20.20.2"}
+        # Node (2.0.1 M1): 26.15.1, the newest 26.x Node.js marks LTS ('Lithium', end of life 2029-04-30). 20.20.2
+        # reached end of life on 2026-04-30. Source: nodejs/node doc/changelogs/CHANGELOG_V26.md, "## 2026-12-17,
+        # Version 26.15.1 'Lithium' (LTS)", and the build actions/setup-node downloads, actions/node-versions tag
+        # 26.15.1-50210310702. The first green Validate run after the change is the run that proves it.
+        assert set(re.findall(r"node-version:\s*['\"]?([\w.]+)", text)) == {"26.15.1"}
         assert set(re.findall(r"go-version:\s*['\"]?([\w.]+)", text)) == {"1.27.5"}
         assert set(re.findall(r"^\s+toolchain:\s*['\"]?([\w.]+)", text, re.M)) == {RUST}
 

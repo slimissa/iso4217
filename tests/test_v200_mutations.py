@@ -802,7 +802,7 @@ MUTANTS += [
     M("G02-node-major-only-again", "g01", "the cross-language job asks for Node '20' again",
       [(".github/workflows/validate.yml",
         "      - name: Set up Node.js\n        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0\n"
-        "        with:\n          node-version: '20.20.2'",
+        "        with:\n          node-version: '26.15.1'",  # 2.0.1 M1: re-anchored on the Node 26 pin
         "      - name: Set up Node.js\n        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0\n"
         "        with:\n          node-version: '20'")],
       PINS_T, "every_toolchain_version_is_exact"),
