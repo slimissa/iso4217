@@ -14,8 +14,9 @@ CI maintenance after 2.0.0. No registry data, schema, export or wrapper code cha
   ('Lithium', end of life 2029-04-30), pinned exactly in `validate.yml`, `tests/test_ci_toolchain_pins.py` and
   CONTRIBUTING.md. `wrappers/javascript/package.json` keeps `"engines": ">=12.0.0"`, the floor for the package's users.
 - **Dependabot's action updates of 2026-12-21**: actions/setup-python v7.1.0, actions/setup-node v7.2.0,
-  actions/setup-go v7.1.0, Swatinem/rust-cache v2.9.3, taiki-e/install-action v2.91.3, each SHA the commit of its tag.
-  dtolnay/rust-toolchain stays at d915a31 (master) with Rust 1.100.1.
+  actions/setup-go v7.1.0, Swatinem/rust-cache v2.9.3, taiki-e/install-action v2.91.7 (v2.91.3 in that group, v2.91.7 in
+  Dependabot's next run, PR 16), each SHA the commit of its tag. dtolnay/rust-toolchain stays at d915a31 (master) with
+  Rust 1.100.1.
 - **CI floors raised** in `requirements-ci.txt`: build >=1.6.1, pandas >=3.1.0, pytest >=9.2.0, wheel >=0.48.0 (no upper
   bound moves).
 - **duckdb 1.5.6 -> 2.0.0 in CI** (Dependabot, 2026-10-26). duckdb is used only by the stores-200 demo
