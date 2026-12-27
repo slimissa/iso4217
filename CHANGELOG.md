@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
-## [2.0.1] — Unreleased
+## [2.0.1] — 2026-12-27
 
 CI maintenance after 2.0.0, and the ISO 3166 snapshot's vendoring metadata brought to QLF Sentinel's client contract
 CC-2. No registry data, schema, export or wrapper code changes. The data work first planned after 2.0.0 (the 11
