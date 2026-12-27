@@ -10,6 +10,16 @@ release. Its vendoring metadata (source_version, vendored_at, vendored_from,
 review_by, refresh_cadence, notes) lives in the sibling
 tools/iso3166_snapshot.meta.json, so the copy itself is never edited.
 
+The sibling follows QLF Sentinel's client contract CC-2 (2.0.1): its "meta"
+object carries source, source_version, vendored_at, refresh_cadence and
+review_by. The top-level source, source_version and vendored_at stay, for the
+tools and tests that read them there; build_vendored() writes both copies from
+one dict, so they cannot drift. refresh_cadence is one of tools/cadence.py's
+CADENCE_MONTHS (monthly, quarterly, yearly), and review_by is always
+cadence.review_by(vendored_at, refresh_cadence), never set by hand. A meta file
+with no refresh_cadence, or one outside that vocabulary, is an error (exit 2);
+the first vendoring names one with --refresh-cadence.
+
 Nothing here re-serialises the copy. No serialization setting (key order,
 indentation, escaping, newline) can therefore differ between two runs, and no
 clock, locale or machine detail enters the bytes that --check compares. The one
@@ -17,7 +27,7 @@ file this tool does serialise, the meta file, takes every setting from
 serialize_meta() and nowhere else.
 
 Modes:
-    python3 tools/vendor_iso3166.py --version 1.6.9 --vendored-at YYYY-MM-DD [--source PATH]
+    python3 tools/vendor_iso3166.py --version 1.6.9 --vendored-at YYYY-MM-DD [--refresh-cadence yearly] [--source PATH]
     python3 tools/vendor_iso3166.py --check [--source PATH]
     python3 tools/vendor_iso3166.py --check --offline
     python3 tools/vendor_iso3166.py --check-upstream [--upstream-url URL]
@@ -52,6 +62,7 @@ Exit codes:
        vendored release behind the latest upstream tag (or not an upstream tag at all)
     2  usage or fatal error (unreadable file, invalid JSON, unknown source schema,
        no such tag, version mismatch on write, --check with no valid snapshot_sha256 in the meta file,
+       a refresh_cadence missing or outside monthly/quarterly/yearly,
        --offline without --check or with --source,
        --check-upstream with no stable tags upstream or combined with another mode)
     3  could not run: the source could not be fetched after three attempts, or the upstream tag list could not be
@@ -72,6 +83,11 @@ import urllib.request
 from datetime import date
 from pathlib import Path
 from typing import Any, Callable
+
+try:  # imported as tools.vendor_iso3166 (the tests) or run as a script from tools/
+    from tools.cadence import CADENCE_MONTHS, review_by as cadence_review_by
+except ImportError:  # pragma: no cover - script mode
+    from cadence import CADENCE_MONTHS, review_by as cadence_review_by
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOT_REL = "tools/iso3166_snapshot.json"
@@ -188,23 +204,26 @@ def fetch_source(version: str, attempts: int = 3, timeout: float = 20.0) -> byte
 # Building
 # ---------------------------------------------------------------------------
 
-def merge_existing_meta(existing: dict[str, Any] | None) -> dict[str, Any]:
+def merge_existing_meta(existing: dict[str, Any] | None, refresh_cadence: str | None = None) -> dict[str, Any]:
     """The preservation branch: carry hand-set vendoring metadata across a re-vendor.
 
-    Preserved verbatim: $comment, source, meta (review_by, refresh_cadence), notes.
-    Without an existing meta file, or without one of those keys, the default applies.
+    Preserved verbatim: $comment, source, meta.refresh_cadence, notes. review_by is not preserved: build_vendored()
+    derives it from vendored_at and the cadence. `refresh_cadence` (--refresh-cadence) replaces the stored cadence.
+    There is no default cadence (2.0.1): a missing one, or one outside CADENCE_MONTHS, raises Fatal.
     """
     preserved = copy.deepcopy(existing) if existing else {}
     meta = preserved.get("meta")
-    if not isinstance(meta, dict):
-        meta = {}
-    meta.setdefault("review_by", None)
-    meta.setdefault("refresh_cadence", "rare")
+    cadence = refresh_cadence if refresh_cadence is not None else (meta.get("refresh_cadence") if isinstance(meta, dict) else None)
+    if cadence is None:
+        raise Fatal(f"{META_REL} has no meta.refresh_cadence; name one with --refresh-cadence "
+                    f"({', '.join(CADENCE_MONTHS)})")
+    if cadence not in CADENCE_MONTHS:
+        raise Fatal(f"refresh_cadence {cadence!r} is not one of {', '.join(CADENCE_MONTHS)} (tools/cadence.py)")
     notes = preserved.get("notes")
     return {
         "$comment": preserved.get("$comment", DEFAULT_COMMENT),
         "source": preserved.get("source", "iso3166"),
-        "meta": meta,
+        "refresh_cadence": cadence,
         "notes": notes if isinstance(notes, list) else [],
     }
 
@@ -219,11 +238,13 @@ def build_vendored(
     version: str,
     existing_meta: dict[str, Any] | None,
     vendored_at: str | None,
+    refresh_cadence: str | None = None,
 ) -> tuple[bytes, dict[str, Any]]:
     """Return (snapshot bytes, meta dict) for the ISO 3166 release `version`.
 
     The write path and --check both call this and nothing else to decide what the
-    vendored files should contain.
+    vendored files should contain. source, source_version and vendored_at are built
+    once, in `identity`, and written both at the top level and in "meta" (CC-2).
     """
     try:
         doc = json.loads(source_bytes)
@@ -233,15 +254,19 @@ def build_vendored(
     if doc["meta"]["version"] != version:
         raise VersionMismatch(version, doc["meta"]["version"])
     snapshot_bytes = source_bytes
-    kept = merge_existing_meta(existing_meta)
+    kept = merge_existing_meta(existing_meta, refresh_cadence)
+    identity = {"source": kept["source"], "source_version": version, "vendored_at": vendored_at}
+    cadence = kept["refresh_cadence"]
     final = {
         "$comment": kept["$comment"],
-        "source": kept["source"],
-        "source_version": version,
-        "vendored_at": vendored_at,
+        **identity,
         "vendored_from": blob_url(version),
         "snapshot_sha256": snapshot_sha256(snapshot_bytes),
-        "meta": kept["meta"],
+        "meta": {
+            **identity,
+            "refresh_cadence": cadence,
+            "review_by": cadence_review_by(vendored_at, cadence) if vendored_at else None,
+        },
         "notes": kept["notes"],
     }
     return snapshot_bytes, final
@@ -370,21 +395,23 @@ def _run_write(args: argparse.Namespace, root: Path) -> int:
         raise Fatal(f"--vendored-at {vendored_at!r} is not an ISO date") from exc
     source_bytes = _source_bytes(args, version)
     try:
-        snapshot_bytes, meta = build_vendored(source_bytes, version, existing_meta, vendored_at)
+        snapshot_bytes, meta = build_vendored(source_bytes, version, existing_meta, vendored_at, args.refresh_cadence)
     except VersionMismatch as exc:
         raise Fatal(str(exc)) from exc
     snapshot_path.parent.mkdir(parents=True, exist_ok=True)
-    snapshot_path.write_bytes(snapshot_bytes)
-    meta_path.write_bytes(serialize_meta(meta))
+    # Both files are written beside their targets first and then moved into place, so a failure leaves the old pair.
+    tmp_snapshot, tmp_meta = snapshot_path.with_suffix(".json.tmp"), meta_path.with_suffix(".json.tmp")
+    tmp_snapshot.write_bytes(snapshot_bytes)
+    tmp_meta.write_bytes(serialize_meta(meta))
+    tmp_snapshot.replace(snapshot_path)
+    tmp_meta.replace(meta_path)
     print(f"  wrote {SNAPSHOT_REL} ({len(snapshot_bytes)} bytes, ISO 3166 v{version})")
     print(f"  wrote {META_REL}")
     if old_snapshot is not None:
         for line in summarize_diff(old_snapshot, snapshot_bytes):
             print(f"    {line}")
-    if meta["meta"].get("review_by") is None:
-        print("  note: meta.review_by is unset; set it by hand once, later runs preserve it", file=sys.stderr)
-    else:
-        print(f"  preserved meta.review_by {meta['meta']['review_by']}; move it by hand if this re-vendor is a re-verification")
+    m = meta["meta"]
+    print(f"  meta.review_by {m['review_by']} = vendored_at {m['vendored_at']} + 1 {m['refresh_cadence']} period (tools/cadence.py)")
     return EXIT_OK
 
 
@@ -447,6 +474,8 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     ap.add_argument("--check", action="store_true", help="verify the committed snapshot against its source")
     ap.add_argument("--version", help="ISO 3166 release to vendor, for example 1.6.9 (write mode)")
     ap.add_argument("--vendored-at", help="date to record, YYYY-MM-DD (required in write mode; the tool never reads the clock)")
+    ap.add_argument("--refresh-cadence", choices=sorted(CADENCE_MONTHS),
+                    help="write mode: set meta.refresh_cadence (required when the meta file has none)")
     ap.add_argument("--source", help="read iso3166.json from this path instead of fetching the tag")
     ap.add_argument("--offline", action="store_true",
                     help="with --check: check snapshot_sha256 against the meta file only, with no network")
@@ -457,7 +486,7 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     base = Path(args.root) if args.root else (root or PROJECT_ROOT)
     try:
         if args.check_upstream:
-            if args.check or args.version or args.vendored_at or args.source or args.offline:
+            if args.check or args.version or args.vendored_at or args.source or args.offline or args.refresh_cadence:
                 raise Fatal("--check-upstream does not combine with --check, --version, --vendored-at, --source or --offline")
             return _run_check_upstream(args, base)
         if args.upstream_url:
@@ -467,8 +496,9 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
         if args.offline and args.source:
             raise Fatal("--offline skips the source comparison; --source makes it local. Use one or the other")
         if args.check:
-            if args.version or args.vendored_at:
-                raise Fatal("--check reads the version from the meta file; --version and --vendored-at are write-mode flags")
+            if args.version or args.vendored_at or args.refresh_cadence:
+                raise Fatal("--check reads the version from the meta file; --version, --vendored-at and --refresh-cadence "
+                            "are write-mode flags")
             return _run_check(args, base)
         if not args.version:
             raise Fatal("write mode needs --version (or use --check)")

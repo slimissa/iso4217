@@ -78,10 +78,14 @@ which writes `iso_name` from the committed List One and List Three facts fixture
 
 | Tool | `--check` | CI | Gate |
 |------|-----------|----|------|
+| `cadence.py` | — | — | — |
 | `parse_source.py` | — | — | — |
 | `six_facts.py` | `--check` | — | — |
 | `sourcing_progress.py` | `--check` | — | — |
 
+`cadence.py` (2.0.1) is a module, not a command: the review_by rule of QLF Sentinel's CC-2, ported from ISO 3166.
+`vendor_iso3166.py` imports it to write review_by, and `tests/test_snapshot_meta.py` to check it, so it runs wherever
+they do.
 `parse_source.py` is the source-table classifier, run by hand; unlike the category C tools, no decision records why it
 runs nowhere. `six_facts.py` (v1.9.7) derives `tests/fixtures/six_list_one_facts.json` from a downloaded copy of SIX's
 List One XML, which is not committed, so neither CI nor the gate can run it; the fixture it writes is what both check,

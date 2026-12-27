@@ -6,8 +6,11 @@
   "vendored_from": "https://github.com/slimissa/iso3166/blob/v1.14.1/iso3166.json",
   "snapshot_sha256": "3c307760af70f226149956ca91e8a3fff4398d9af54578f80f9dd5deab39610c",
   "meta": {
-    "review_by": "2027-10-15",
-    "refresh_cadence": "rare"
+    "source": "iso3166",
+    "source_version": "1.14.1",
+    "vendored_at": "2026-11-29",
+    "refresh_cadence": "yearly",
+    "review_by": "2027-11-29"
   },
   "notes": [
     "The underlying data — alpha-2 codes, names, statuses — changes on the order of years.",

@@ -71,7 +71,10 @@ META_WITH_REVIEW = {
     "source_version": "9.9.8",
     "vendored_at": "2026-01-01",
     "vendored_from": "https://github.com/slimissa/iso3166/blob/v9.9.8/iso3166.json",
-    "meta": {"review_by": "2099-12-31", "refresh_cadence": "rare"},
+    # 2.0.1 M2: was {"review_by": "2099-12-31", "refresh_cadence": "rare"}. "rare" is outside the ecosystem's vocabulary
+    # (tools/cadence.py), and review_by is now derived from vendored_at and the cadence (QLF Sentinel CC-2).
+    "meta": {"source": "iso3166", "source_version": "9.9.8", "vendored_at": "2026-01-01",
+             "refresh_cadence": "yearly", "review_by": "2027-01-01"},
     "notes": ["a note that must survive"],
 }
 
@@ -109,7 +112,7 @@ def test_every_known_schema_has_a_fixture_and_every_fixture_a_schema():
 def test_each_schema_fixture_is_recognised_and_vendored_verbatim(name):
     data = FIXTURES[name]()
     assert v.detect_schema(json.loads(data)) == name
-    snapshot, meta = v.build_vendored(data, "9.9.9", None, "2026-02-02")
+    snapshot, meta = v.build_vendored(data, "9.9.9", None, "2026-02-02", "yearly")  # 2.0.1 M2: no default cadence
     assert snapshot == data
     assert meta["source_version"] == "9.9.9"
     assert meta["vendored_from"] == "https://github.com/slimissa/iso3166/blob/v9.9.9/iso3166.json"
@@ -145,7 +148,7 @@ def test_an_unknown_schema_is_fatal(doc):
 def test_the_copy_is_verbatim_even_when_json_dumps_could_not_reproduce_it():
     data = _fixture_v167_plus()
     assert (json.dumps(json.loads(data), indent=2, ensure_ascii=False) + "\n").encode() != data
-    assert v.build_vendored(data, "9.9.9", None, "2026-02-02")[0] == data
+    assert v.build_vendored(data, "9.9.9", None, "2026-02-02", "yearly")[0] == data  # 2.0.1 M2: no default cadence
 
 
 def test_write_then_check_passes(tmp_path):
@@ -189,24 +192,43 @@ def test_check_fails_when_source_version_disagrees_with_the_sources_own_version(
 def test_a_re_vendor_preserves_hand_set_metadata():
     data = _fixture_v167_plus()
     snapshot, meta = v.build_vendored(data, "9.9.9", dict(META_WITH_REVIEW), "2026-02-02")
-    assert meta["meta"] == {"review_by": "2099-12-31", "refresh_cadence": "rare"}
+    # 2.0.1 M2: the cadence is preserved; review_by follows vendored_at by the rule instead of being carried over.
+    assert meta["meta"] == {"source": "iso3166", "source_version": "9.9.9", "vendored_at": "2026-02-02",
+                            "refresh_cadence": "yearly", "review_by": "2027-02-02"}
     assert meta["notes"] == ["a note that must survive"]
     assert meta["$comment"] == "kept comment"
     assert meta["source_version"] == "9.9.9" and meta["vendored_at"] == "2026-02-02"
 
 
-def test_existing_meta_without_review_by_gets_the_default():
+def test_existing_meta_without_a_cadence_is_an_error_not_a_default():
+    # 2.0.1 M2: was test_existing_meta_without_review_by_gets_the_default ({"review_by": None, "refresh_cadence":
+    # "rare"}). A missing cadence is now an error the tool reports; --refresh-cadence names one.
     existing = {k: val for k, val in META_WITH_REVIEW.items() if k != "meta"}
-    meta = v.build_vendored(_fixture_v167_plus(), "9.9.9", existing, "2026-02-02")[1]
-    assert meta["meta"] == {"review_by": None, "refresh_cadence": "rare"}
+    with pytest.raises(v.Fatal, match="no meta.refresh_cadence"):
+        v.build_vendored(_fixture_v167_plus(), "9.9.9", existing, "2026-02-02")
+    meta = v.build_vendored(_fixture_v167_plus(), "9.9.9", existing, "2026-02-02", "quarterly")[1]
+    assert meta["meta"] == {"source": "iso3166", "source_version": "9.9.9", "vendored_at": "2026-02-02",
+                            "refresh_cadence": "quarterly", "review_by": "2026-05-02"}
     assert meta["notes"] == ["a note that must survive"]
 
 
+@pytest.mark.parametrize("word", ["rare", "annual"])
+def test_a_cadence_outside_the_vocabulary_is_an_error(word):
+    bad = {**META_WITH_REVIEW, "meta": {**META_WITH_REVIEW["meta"], "refresh_cadence": word}}
+    with pytest.raises(v.Fatal, match="is not one of monthly, quarterly, yearly"):
+        v.build_vendored(_fixture_v167_plus(), "9.9.9", bad, "2026-02-02")
+
+
 def test_no_existing_meta_builds_the_defaults():
-    meta = v.build_vendored(_fixture_v167_plus(), "9.9.9", None, "2026-02-02")[1]
-    assert meta["meta"]["review_by"] is None and meta["notes"] == [] and meta["source"] == "iso3166"
+    # 2.0.1 M2: with no meta file the first vendoring names its cadence (there is no default).
+    with pytest.raises(v.Fatal, match="no meta.refresh_cadence"):
+        v.build_vendored(_fixture_v167_plus(), "9.9.9", None, "2026-02-02")
+    meta = v.build_vendored(_fixture_v167_plus(), "9.9.9", None, "2026-02-02", "yearly")[1]
+    assert meta["meta"]["review_by"] == "2027-02-02" and meta["notes"] == [] and meta["source"] == "iso3166"
     assert list(meta) == ["$comment", "source", "source_version", "vendored_at", "vendored_from", "snapshot_sha256",
                           "meta", "notes"]
+    assert list(meta["meta"]) == ["source", "source_version", "vendored_at", "refresh_cadence", "review_by"]
+    assert all(meta[k] == meta["meta"][k] for k in ("source", "source_version", "vendored_at"))
 
 
 @pytest.mark.parametrize("mode", ["write", "check"])
