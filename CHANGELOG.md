@@ -18,10 +18,10 @@ CI maintenance after 2.0.0. No registry data, schema, export or wrapper code cha
   dtolnay/rust-toolchain stays at d915a31 (master) with Rust 1.100.1.
 - **CI floors raised** in `requirements-ci.txt`: build >=1.6.1, pandas >=3.1.0, pytest >=9.2.0, wheel >=0.48.0 (no upper
   bound moves).
-- **duckdb 2.0.0 is not taken in 2.0.1.** It is a major version, `requirements-ci.txt` pins duckdb exactly because
-  `tests/test_stores_200.py` asserts exact figures, and the Parquet exports are written with it. Taking it needs its own
-  session that proves `tests/test_stores_200.py`'s figures, the Parquet and aggregated-Parquet exports byte-identical (or
-  every difference explained), and the SQL dialect tests. Dependabot's branch stays open until then.
+- **duckdb 1.5.6 -> 2.0.0 in CI** (Dependabot, 2026-10-26). duckdb is used only by the stores-200 demo
+  (`examples/stores-200/analyze.py`) and its test, `tests/test_stores_200.py`; no export tool, wrapper or workflow
+  imports it (the Parquet exports are written with pyarrow). The demo test's exact figures hold under 2.0.0, so the
+  pin moves and stays exact.
 
 ---
 ## [2.0.0] — 2026-12-25
