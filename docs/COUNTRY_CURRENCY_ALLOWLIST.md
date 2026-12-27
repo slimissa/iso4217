@@ -15,7 +15,7 @@ disagreement, so this file cannot rot.
 
 ```json
 {
-  "snapshot_version": "1.14.1",
+  "snapshot_version": "1.15.10",
   "entries": [
     {
       "country": "BO",

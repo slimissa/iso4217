@@ -99,8 +99,8 @@ def test_the_sibling_meta_satisfies_cc2_and_the_cadence_rule():
 def test_the_sibling_meta_values():
     # The two dates are the day the owner vendored (2.0.1 M2 apply.sh 02 writes them from the meta file it produced).
     meta = json.loads((TOOLS / META).read_text(encoding="utf-8"))["meta"]
-    assert (meta["source"], meta["source_version"], meta["refresh_cadence"]) == ("iso3166", "1.14.1", "yearly")
-    assert (meta["vendored_at"], meta["review_by"]) == ("2026-11-29", "2027-11-29")
+    assert (meta["source"], meta["source_version"], meta["refresh_cadence"]) == ("iso3166", "1.15.10", "yearly")
+    assert (meta["vendored_at"], meta["review_by"]) == ("2026-12-27", "2027-12-27")
 
 
 ALL_META = sorted(p.name for p in TOOLS.glob("*.meta.json"))

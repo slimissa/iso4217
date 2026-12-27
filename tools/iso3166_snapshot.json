@@ -250,7 +250,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "hye"
         ],
@@ -525,7 +525,7 @@
         "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Caribbean",
-        "introduced": null,
+        "introduced": "1986-07-14",
         "languages": [
           "nld",
           "pap"
@@ -600,7 +600,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "aze"
         ],
@@ -638,7 +638,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-09-30",
         "languages": [
           "bos",
           "hrv",
@@ -813,7 +813,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Western Africa",
-        "introduced": null,
+        "introduced": "1984-11-30",
         "languages": [
           "fra"
         ],
@@ -1544,7 +1544,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Middle Africa",
-        "introduced": null,
+        "introduced": "1997-07-14",
         "languages": [
           "fra",
           "lin",
@@ -2200,7 +2200,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1993-06-15",
         "languages": [
           "ces"
         ],
@@ -2560,7 +2560,7 @@
         ],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "est"
         ],
@@ -2672,7 +2672,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Eastern Africa",
-        "introduced": null,
+        "introduced": "1993-07-16",
         "languages": [
           "ara",
           "eng",
@@ -2964,7 +2964,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1986-07-14",
         "languages": [
           "eng"
         ],
@@ -3224,7 +3224,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-08-28",
         "languages": [
           "kat"
         ],
@@ -3647,7 +3647,7 @@
         "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "South America",
-        "introduced": null,
+        "introduced": "1993-07-23",
         "languages": [
           "eng"
         ],
@@ -3965,7 +3965,7 @@
         ],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "hrv"
         ],
@@ -5040,7 +5040,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "kaz",
           "rus"
@@ -5364,7 +5364,7 @@
         ],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "lit"
         ],
@@ -5483,7 +5483,7 @@
         ],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "lav"
         ],
@@ -5640,7 +5640,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "ron"
         ],
@@ -5781,7 +5781,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1986-07-14",
         "languages": [
           "eng",
           "mah"
@@ -5822,7 +5822,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1993-07-16",
         "languages": [
           "mkd"
         ],
@@ -5904,7 +5904,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1989-12-15",
         "languages": [
           "mya"
         ],
@@ -6012,7 +6012,7 @@
         "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1986-07-14",
         "languages": [
           "cha",
           "eng"
@@ -7419,7 +7419,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1986-07-14",
         "languages": [
           "eng",
           "pau"
@@ -7676,7 +7676,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "rus"
         ],
@@ -8053,7 +8053,7 @@
         ],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1993-06-15",
         "languages": [
           "slv"
         ],
@@ -8147,7 +8147,7 @@
         ],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1993-06-15",
         "languages": [
           "slk"
         ],
@@ -8792,7 +8792,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "rus",
           "tgk"
@@ -8904,7 +8904,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "rus",
           "tuk"
@@ -9315,7 +9315,7 @@
         "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1986-07-14",
         "languages": [
           "eng"
         ],
@@ -9427,7 +9427,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "rus",
           "uzb"
@@ -9849,7 +9849,7 @@
         "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Eastern Africa",
-        "introduced": null,
+        "introduced": "1993-07-12",
         "languages": [
           "fra"
         ],
@@ -10090,7 +10090,7 @@
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Burma",
-        "note": "source: https://unstats.un.org/unsd/methodology/m49/\nISO 3166-1 status: Transitionally reserved. Reserved from 1989-12 to 2039-12. (https://www.iso.org/obp/ui/#iso:code:3166:BU)",
+        "note": "source: https://unstats.un.org/unsd/methodology/m49/\nISO 3166-1 status: Transitionally reserved. Reserved from 1989-12 to 2039-12. (https://www.iso.org/obp/ui/#iso:code:3166:BU)\nwithdrawal_date before v1.15.0: 1989-12-05",
         "numeric": "104",
         "official_name": null,
         "region": null,
@@ -10101,7 +10101,7 @@
         "status": "withdrawn",
         "subregion": "South-eastern Asia",
         "tlds": null,
-        "withdrawal_date": "1989-12-05"
+        "withdrawal_date": "1989-12-15"
       },
       {
         "alpha_2": "BY",
@@ -10193,7 +10193,7 @@
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "German Democratic Republic",
-        "note": "source: https://unstats.un.org/unsd/methodology/m49/\nname before v1.14.0: East Germany",
+        "note": "source: https://unstats.un.org/unsd/methodology/m49/\nname before v1.14.0: East Germany\nwithdrawal_date before v1.15.0: 1990-10-03",
         "numeric": "278",
         "official_name": null,
         "region": null,
@@ -10204,7 +10204,7 @@
         "status": "withdrawn",
         "subregion": "Western Europe",
         "tlds": null,
-        "withdrawal_date": "1990-10-03"
+        "withdrawal_date": "1990-10-30"
       },
       {
         "alpha_2": "DY",
@@ -10324,7 +10324,7 @@
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Upper Volta",
-        "note": "source: https://unstats.un.org/unsd/methodology/m49/",
+        "note": "source: https://unstats.un.org/unsd/methodology/m49/\nwithdrawal_date before v1.15.0: 1984-08-04",
         "numeric": "854",
         "official_name": null,
         "region": null,
@@ -10335,7 +10335,7 @@
         "status": "withdrawn",
         "subregion": "Western Africa",
         "tlds": null,
-        "withdrawal_date": "1984-08-04"
+        "withdrawal_date": "1984-11-30"
       },
       {
         "alpha_2": "JT",
@@ -10350,7 +10350,7 @@
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Johnston Island",
-        "note": "source: https://www.iso.org/obp/ui/#iso:code:3166:JT\nnumeric before v1.14.0: 000",
+        "note": "source: https://www.iso.org/obp/ui/#iso:code:3166:JT\nnumeric before v1.14.0: 000\nwithdrawal_date before v1.15.0: 1986-01-01",
         "numeric": "396",
         "official_name": null,
         "region": null,
@@ -10359,7 +10359,7 @@
         "status": "withdrawn",
         "subregion": null,
         "tlds": null,
-        "withdrawal_date": "1986-01-01"
+        "withdrawal_date": "1986-07-14"
       },
       {
         "alpha_2": "MI",
@@ -10374,7 +10374,7 @@
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Midway Islands",
-        "note": "source: https://www.iso.org/obp/ui/#iso:code:3166:MI\nnumeric before v1.14.0: 000",
+        "note": "source: https://www.iso.org/obp/ui/#iso:code:3166:MI\nnumeric before v1.14.0: 000\nwithdrawal_date before v1.15.0: 1986-01-01",
         "numeric": "488",
         "official_name": null,
         "region": null,
@@ -10383,7 +10383,7 @@
         "status": "withdrawn",
         "subregion": null,
         "tlds": null,
-        "withdrawal_date": "1986-01-01"
+        "withdrawal_date": "1986-07-14"
       },
       {
         "alpha_2": "NH",
@@ -10450,7 +10450,7 @@
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Neutral Zone",
-        "note": "source: https://unstats.un.org/unsd/methodology/m49/\nISO 3166-1 status: Transitionally reserved. Reserved from 1993-07 to 2043-07. (https://www.iso.org/obp/ui/#iso:code:3166:NT)\nnumeric before v1.14.0: 000",
+        "note": "source: https://unstats.un.org/unsd/methodology/m49/\nISO 3166-1 status: Transitionally reserved. Reserved from 1993-07 to 2043-07. (https://www.iso.org/obp/ui/#iso:code:3166:NT)\nnumeric before v1.14.0: 000\nwithdrawal_date before v1.15.0: 1993-07-01",
         "numeric": "536",
         "official_name": null,
         "region": null,
@@ -10459,7 +10459,7 @@
         "status": "withdrawn",
         "subregion": "Western Asia",
         "tlds": null,
-        "withdrawal_date": "1993-07-01"
+        "withdrawal_date": "1993-07-12"
       },
       {
         "alpha_2": "PC",
@@ -10474,7 +10474,7 @@
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Pacific Islands (Trust Territory)",
-        "note": "source: https://unstats.un.org/unsd/methodology/m49/\nnumeric before v1.14.0: 000",
+        "note": "source: https://unstats.un.org/unsd/methodology/m49/\nnumeric before v1.14.0: 000\nwithdrawal_date before v1.15.0: 1986-11-03",
         "numeric": "582",
         "official_name": null,
         "region": null,
@@ -10488,7 +10488,7 @@
         "status": "withdrawn",
         "subregion": "Micronesia",
         "tlds": null,
-        "withdrawal_date": "1986-11-03"
+        "withdrawal_date": "1986-07-14"
       },
       {
         "alpha_2": "PU",
@@ -10503,7 +10503,7 @@
         "languages": null,
         "last_verified": "2026-11-25",
         "name": "United States Miscellaneous Pacific Islands",
-        "note": "source: ISO Online Browsing Platform, ISO 3166-3 entry PUUM (formerly used)\nISO 3166-3: United States Miscellaneous Pacific Islands are now part of the entry for US Minor Outlying Islands (UM, UMI, 581).\nindependent: not stated by ISO; false because the United States Miscellaneous Pacific Islands are United States territories",
+        "note": "source: ISO Online Browsing Platform, ISO 3166-3 entry PUUM (formerly used)\nISO 3166-3: United States Miscellaneous Pacific Islands are now part of the entry for US Minor Outlying Islands (UM, UMI, 581).\nindependent: not stated by ISO; false because the United States Miscellaneous Pacific Islands are United States territories\nwithdrawal_date before v1.15.0: null",
         "numeric": "849",
         "official_name": null,
         "region": null,
@@ -10514,7 +10514,7 @@
         "status": "withdrawn",
         "subregion": null,
         "tlds": null,
-        "withdrawal_date": null
+        "withdrawal_date": "1986-05-05"
       },
       {
         "alpha_2": "PZ",
@@ -10683,7 +10683,7 @@
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Wake Island",
-        "note": "source: https://www.iso.org/obp/ui/#iso:code:3166:WK\nnumeric before v1.14.0: 000",
+        "note": "source: https://www.iso.org/obp/ui/#iso:code:3166:WK\nnumeric before v1.14.0: 000\nwithdrawal_date before v1.15.0: 1986-01-01",
         "numeric": "872",
         "official_name": null,
         "region": null,
@@ -10692,7 +10692,7 @@
         "status": "withdrawn",
         "subregion": null,
         "tlds": null,
-        "withdrawal_date": "1986-01-01"
+        "withdrawal_date": "1986-07-14"
       },
       {
         "alpha_2": "YD",
@@ -10759,7 +10759,7 @@
         "languages": null,
         "last_verified": "2026-09-23",
         "name": "Zaire",
-        "note": "source: https://unstats.un.org/unsd/methodology/m49/\nISO 3166-1 status: Transitionally reserved. Reserved from 1997-07 to 2047-07. (https://www.iso.org/obp/ui/#iso:code:3166:ZR)",
+        "note": "source: https://unstats.un.org/unsd/methodology/m49/\nISO 3166-1 status: Transitionally reserved. Reserved from 1997-07 to 2047-07. (https://www.iso.org/obp/ui/#iso:code:3166:ZR)\nwithdrawal_date before v1.15.0: 1997-05-17",
         "numeric": "180",
         "official_name": null,
         "region": null,
@@ -10770,7 +10770,7 @@
         "status": "withdrawn",
         "subregion": "Middle Africa",
         "tlds": null,
-        "withdrawal_date": "1997-05-17"
+        "withdrawal_date": "1997-07-14"
       }
     ]
   },
@@ -10779,7 +10779,7 @@
     "count_withdrawn": 30,
     "schema_version": "1.1.0",
     "source": "ISO 3166-1:2020 (cross-checked against UN M49)",
-    "updated": "2026-11-29",
-    "version": "1.14.1"
+    "updated": "2026-12-27",
+    "version": "1.15.10"
   }
 }

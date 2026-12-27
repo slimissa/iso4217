@@ -196,7 +196,7 @@ MUTANTS = [
     # -- a02: the ISO 3166 v1.14.1 re-vendor ------------------------------------------------------------------------------
     M("A04-meta-still-names-1.8.0", "a02", "the meta file names v1.8.0 while the snapshot is v1.14.1",
       # 2.0.1 M2: the meta object repeats source_version (CC-2), so the anchor names the top-level line.
-      [(META, '"source": "iso3166",\n  "source_version": "1.14.1",', '"source": "iso3166",\n  "source_version": "1.8.0",')],
+      [(META, '"source": "iso3166",\n  "source_version": "1.15.10",', '"source": "iso3166",\n  "source_version": "1.8.0",')],
       VENDOR_T, "committed_meta"),
     M("A05-docstring-says-two-again", "a02", "export_aggregated.py's docstring still says the withdrawn list reuses two codes",
       [(AGG, "reuses five live alpha-2 codes", "reuses two live alpha-2 codes")],

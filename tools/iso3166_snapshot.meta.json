@@ -1,20 +1,21 @@
 {
   "$comment": "Vendoring metadata for tools/iso3166_snapshot.json. The snapshot itself stays byte-for-byte identical to ISO 3166's iso3166.json. Read by tools/check_snapshot_freshness.py, which looks for `meta.review_by` in this sibling file. The snapshot itself carries no `meta.review_by`; the vendoring metadata lives here so the byte-for-byte property is preserved.",
   "source": "iso3166",
-  "source_version": "1.14.1",
-  "vendored_at": "2026-11-29",
-  "vendored_from": "https://github.com/slimissa/iso3166/blob/v1.14.1/iso3166.json",
-  "snapshot_sha256": "3c307760af70f226149956ca91e8a3fff4398d9af54578f80f9dd5deab39610c",
+  "source_version": "1.15.10",
+  "vendored_at": "2026-12-27",
+  "vendored_from": "https://github.com/slimissa/iso3166/blob/v1.15.10/iso3166.json",
+  "snapshot_sha256": "a80c95eb57cdf98dd604aa4ffb3191b20a059b3f752780d242934ece3878e433",
   "meta": {
     "source": "iso3166",
-    "source_version": "1.14.1",
-    "vendored_at": "2026-11-29",
+    "source_version": "1.15.10",
+    "vendored_at": "2026-12-27",
     "refresh_cadence": "yearly",
-    "review_by": "2027-11-29"
+    "review_by": "2027-12-27"
   },
   "notes": [
     "The underlying data — alpha-2 codes, names, statuses — changes on the order of years.",
     "Re-vendored from v1.6.9 by tools/vendor_iso3166.py. Until then the snapshot was labelled v1.6.7 but was not byte-identical to any ISO 3166 tag: it was v1.6.7 with BG currency_codes edited by hand to [\"EUR\"]. Verify with `python3 tools/vendor_iso3166.py --check`.",
-    "When ISO 3166 ships an alpha-2 change, the notification rule fires and the snapshot is refreshed in the same PR."
+    "When ISO 3166 ships an alpha-2 change, the notification rule fires and the snapshot is refreshed in the same PR.",
+    "2.0.1 M2: refresh_cadence moved from \"rare\" to \"yearly\" for QLF Sentinel's client contract CC-2, whose vocabulary is monthly, quarterly and yearly. The fields this repository reads (status section, region, subregion, currency_codes) change on the order of years; \"quarterly\" would fail the freshness check four times a year for re-verifications that change nothing. review_by is vendored_at + 1 year (tools/cadence.py)."
   ]
 }
