@@ -2526,6 +2526,60 @@
       "file": "tests/test_r3_release.py"
     }
   ],
+  "2.0.1": [
+    {
+      "file": "CHANGELOG.md",
+      "contains": "## [2.0.1] — 20",
+      "absent": "## [2.0.1] — Unreleased"
+    },
+    {
+      "file": ".github/workflows/validate.yml",
+      "contains": "node-version: '26.15.1'",
+      "absent": "node-version: '20.20.2'"
+    },
+    {
+      "file": "tests/test_ci_toolchain_pins.py",
+      "contains": "{\"26.15.1\"}"
+    },
+    {
+      "file": "requirements-ci.txt",
+      "contains": "duckdb==2.0.0"
+    },
+    {
+      "file": ".github/workflows/validate.yml",
+      "contains": "uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7"
+    },
+    {
+      "file": ".github/workflows/validate.yml",
+      "contains": "uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master"
+    },
+    {
+      "file": "tools/cadence.py",
+      "contains": "CADENCE_MONTHS = {\"monthly\": 1, \"quarterly\": 3, \"yearly\": 12}"
+    },
+    {
+      "file": "tools/cadence.py",
+      "contains": "Copied verbatim from slimissa/iso3166 tag v1.15.10 (39241a9)"
+    },
+    {
+      "file": "tools/vendor_iso3166.py",
+      "contains": "cadence_review_by(vendored_at, cadence)",
+      "absent": "setdefault(\"refresh_cadence\", \"rare\")"
+    },
+    {
+      "file": "tools/iso3166_snapshot.meta.json",
+      "contains": "\"refresh_cadence\": \"yearly\"",
+      "absent": "\"refresh_cadence\": \"rare\""
+    },
+    {
+      "file": "tools/iso3166_snapshot.meta.json",
+      "contains": "\"source_version\": \"1.15.10\""
+    },
+    {
+      "file": "tests/test_snapshot_meta.py",
+      "contains": "def test_each_mutant_is_killed("
+    }
+  ],
   "doc-facts": [
     {
       "file": "tools/vendor_iso3166.py",

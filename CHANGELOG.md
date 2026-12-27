@@ -8,7 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## [2.0.1] — Unreleased
 
-CI maintenance after 2.0.0. No registry data, schema, export or wrapper code changes.
+CI maintenance after 2.0.0, and the ISO 3166 snapshot's vendoring metadata brought to QLF Sentinel's client contract
+CC-2. No registry data, schema, export or wrapper code changes. The data work first planned after 2.0.0 (the 11
+retry-source and mirror-only records, VED's classification, the `wrappers/python` dev extra's `pytest<9`) moves to
+2.0.2.
 
 - **Node 26.15.1 in CI** (was 20.20.2, past its end of life on 2026-04-30): the newest 26.x Node.js marks LTS
   ('Lithium', end of life 2029-04-30), pinned exactly in `validate.yml`, `tests/test_ci_toolchain_pins.py` and
@@ -23,6 +26,18 @@ CI maintenance after 2.0.0. No registry data, schema, export or wrapper code cha
   (`examples/stores-200/analyze.py`) and its test, `tests/test_stores_200.py`; no export tool, wrapper or workflow
   imports it (the Parquet exports are written with pyarrow). The demo test's exact figures hold under 2.0.0, so the
   pin moves and stays exact.
+- **One cadence rule, the ecosystem's** (QLF Sentinel CC-2). `tools/cadence.py` is the review_by rule, copied
+  verbatim from slimissa/iso3166 v1.15.10, which ported it from iso10383 v1.1.9: `refresh_cadence` is monthly, quarterly
+  or yearly, and `review_by` = `vendored_at` + 1 cadence period, same day, clamped to the target month's last day.
+  `tools/vendor_iso3166.py` writes source, source_version and vendored_at both at the top level of
+  `tools/iso3166_snapshot.meta.json` and in its `meta` object, from one value each, and writes `review_by` by the rule.
+  A missing cadence, or one outside the vocabulary, is now an error (exit 2), not a silent `"rare"`; a first vendoring
+  names one with `--refresh-cadence`. `tests/test_snapshot_meta.py` checks the contract on the committed files, with
+  seven mutants, all killed.
+- **The ISO 3166 snapshot is v1.15.10** (was v1.14.1), re-vendored byte for byte, with `refresh_cadence` "yearly" (was
+  "rare") and `review_by` one year after the vendoring day. The fields this repository reads (status section, region,
+  subregion, currency_codes) are the same in both releases, so `currencies_by_region.parquet` and the country-currency
+  check are unchanged.
 
 ---
 ## [2.0.0] — 2026-12-25
