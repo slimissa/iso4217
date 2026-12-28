@@ -2593,6 +2593,38 @@
     {
       "file": "scripts/release.sh",
       "contains": "python3 tools/gen_registry_release.py --stamp-released-at \"$TODAY\""
+    },
+    {
+      "file": "tools/http_retry.py",
+      "contains": "ATTEMPTS = 6"
+    },
+    {
+      "file": "tools/vendor_iso3166.py",
+      "contains": "http_retry.fetch("
+    },
+    {
+      "file": "registry_release.json",
+      "contains": "\"registry\": \"iso4217\""
+    },
+    {
+      "file": ".github/workflows/version-and-hygiene.yml",
+      "contains": "run: python3 tools/gen_registry_release.py --check"
+    },
+    {
+      "file": "tools/consumers.json",
+      "contains": "\"repo\": \"slimissa/corporate-actions\""
+    },
+    {
+      "file": ".github/workflows/monitor-amendments.yml",
+      "contains": "python3 tools/check_consumers_current.py || rc=$?"
+    },
+    {
+      "file": "tests/test_registry_release.py",
+      "contains": "def test_each_mutant_is_killed("
+    },
+    {
+      "file": "tests/test_release_manifest_step.py",
+      "contains": "def test_the_dry_run_manifest_is_the_released_tree("
     }
   ],
   "doc-facts": [

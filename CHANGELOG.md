@@ -8,11 +8,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## [2.0.2] — Unreleased
 
-QLF Sentinel onboarding: the release manifest (CC-1) and the list of consumers (CC-5). No registry data, schema, export
-or wrapper code changes.
+QLF Sentinel onboarding: a release now says what it contains (the release manifest, client contract CC-1) and the
+registry says who reads it (the consumers, CC-5); plus one CI robustness fix. No registry data, schema, export or
+wrapper code changes. The data work the 2.0.1 entry moved to 2.0.2 (the 11 retry-source and mirror-only records, VED's
+classification, the `wrappers/python` dev extra's `pytest<9`) moves to the next release.
 
+- **The ISO 3166 source fetch retries with backoff.** CI run 52147074836 failed on three 503 "Backend.max_conn reached"
+  answers in 4 seconds. `tools/http_retry.py` retries 429, every 5xx, timeouts and connection errors: six attempts,
+  exponential backoff with jitter, `Retry-After` honoured, about two minutes in all, each attempt logged. A 404, and any
+  other 4xx, is not retried. `vendor_iso3166.py` keeps its exit codes: 3 when the source cannot be reached, 2 when the
+  tag is not there, 1 when the snapshot differs. The comparison stays on every push (the owner's decision).
+- **`registry_release.json`, the release manifest (CC-1).** `tools/gen_registry_release.py`, ported from ISO 3166
+  v1.15.10 and checked against ISO 10383 v1.1.9, writes the registry, the version, the 19 published artifacts with their
+  size and SHA-256, the registry's counts (active, withdrawn, historical_non_iso, non_iso by group), the gate and claim
+  counts, and the vendored ISO 3166 snapshot read from its meta file. It is deterministic (no clock, network or git) and
+  checked against `registry_release.schema.json`; `--check` runs on every push (a new version-and-hygiene.yml job) and
+  in the release gate, and prints the diff when the committed file differs. The gate counts 34 steps.
 - **The release manifest is regenerated and gated by `scripts/release.sh`**: written after the other artifacts, checked
   with `gen_registry_release.py --check --release`, and its `released_at` stamped in the verification-doc commit.
+  RELEASE_PATTERN.md and CONTRIBUTING.md name it among the outputs.
+- **`tools/consumers.json`, who reads iso4217 (CC-5).** ISO 3166, Corporate Actions, Financial Conventions and
+  Settlement Calendar vendor a copy of `iso4217.json`, full or derived; each one's `fields_read` is taken from its own
+  code and resolves in `schema.json`. `tools/check_consumers_current.py`, ported from ISO 3166 v1.15.10, reports how far
+  behind each copy is, weekly in monitor-amendments.yml and never on push.
 
 ## [2.0.1] — 2026-12-27
 
