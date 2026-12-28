@@ -161,6 +161,11 @@ class TestSuccessorsAndRates:
     @pytest.mark.parametrize("code, succ, rate", [("NIC", "NIO", 5000000.0), ("ECS", "USD", 25000.0)])
     def test_unsourced_rates_stay_unsourced(self, code, succ, rate):
         r = WITHDRAWN[code]
+        if code == "ECS":  # 2.0.3 D1: the Congress's certified copy of the law (tests/test_d1_sources.py)
+            assert (r["replaced_by"], r["conversion_rate"], r["conversion_rate_source"], r["succession"]) == \
+                (succ, rate, "https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=56066", "replacement")
+            assert "is not sourced" in r["note"] and "Conversion rate (2.0.3 D1):" in r["note"]
+            return
         assert (r["replaced_by"], r["conversion_rate"], r["conversion_rate_source"], r["succession"]) == \
             (succ, rate, None, None)
         assert "is not sourced" in r["note"]
@@ -213,5 +218,5 @@ class TestTheDocsRecordC8:
     def test_the_provenance(self):
         sourced = [r for r in ALL.values() if r["conversion_rate_source"] is not None]
         p = text("docs/PROVENANCE.md")
-        assert len(sourced) == 63 and "Sourced on 63 records since 2.0.0 C3:" in p  # C11: + HRD, MKN; C12: + ILP, ILR, ISJ, MTP; R1: + XEU; 2.0.3 D1: + GWP, MLF
+        assert len(sourced) == 64 and "Sourced on 64 records since 2.0.0 C3:" in p  # C11: + HRD, MKN; C12: + ILP, ILR, ISJ, MTP; R1: + XEU; 2.0.3 D1: + GWP, MLF, ECS
         assert "and since 2.0.0 C8 UYN (Decreto-Ley 14.316, IMPO)" in p

@@ -215,7 +215,7 @@ CUC;931;Cuban Convertible Peso;2;CUC$;Cuba;withdrawn;false;;;;2021-06;2021-06;20
 CYP;196;Cypriot Pound;2;£;Cyprus;withdrawn;false;;;;2008-01;2008-01;2008-01;2008-01-31;https://www.ecb.europa.eu/euro/changeover/cyprus/html/index.en.html;;2008-01;EUR;0.585274;Cyprus Pound;https://eur-lex.europa.eu/eli/reg/2007/1135/oj;true;replacement
 DDM;278;East German Mark;0;M;German Democratic Republic;withdrawn;false;;;;1990-07 to 1990-09;1990-07;1990-09;;;2027-12-31;1990-09;DEM;;Mark der DDR;;true;
 DEM;276;German Mark;2;DM;Germany;withdrawn;false;;;;2002-03;2002-03;2002-03;2001-12-31;https://www.bundesbank.de/de/aufgaben/bargeld/haeufig-gestellte-fragen-faq-/haeufig-gestellte-fragen-zu-dm-muenzen;2028-06-30;2002-03;EUR;1.95583;Deutsche Mark;https://eur-lex.europa.eu/eli/reg/1998/2866/oj;true;replacement
-ECS;218;Ecuadorian Sucre;0;S/.;Ecuador;withdrawn;false;;;;2000-09;2000-09;2000-09;;;2027-06-30;2000-09;USD;25000.0;Sucre;;true;
+ECS;218;Ecuadorian Sucre;0;S/.;Ecuador;withdrawn;false;;;;2000-09;2000-09;2000-09;;;2028-06-30;2000-09;USD;25000.0;Sucre;https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=56066;true;replacement
 ECV;983;Ecuadorian Unidad de Valor Constante;2;UVC;Ecuador;withdrawn;false;;;;2000-09;2000-09;2000-09;;;2028-06-30;2000-09;USD;;Unidad de Valor Constante (UVC);;true;
 EEK;233;Estonian Kroon;2;kr;Estonia;withdrawn;false;;;;2011-01;2011-01;2011-01;2011-01-14;https://www.ecb.europa.eu/euro/changeover/estonia/html/index.en.html;2028-06-30;2011-01;EUR;15.6466;Kroon;https://eur-lex.europa.eu/eli/reg/2010/671/oj;true;replacement
 ESA;996;Spanish Peseta;0;Pts;Spain;withdrawn;false;;;;1978 to 1981;1978-01;1981-12;;;2028-06-30;1981-12;;;Spanish Peseta;;true;

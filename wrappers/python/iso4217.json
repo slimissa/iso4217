@@ -6011,18 +6011,18 @@
         "symbol": "S/.",
         "entity": "Ecuador",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": null,
         "legal_tender_end_source": null,
-        "recheck_date": "2027-06-30",
+        "recheck_date": "2028-06-30",
         "iso_withdrawn": {"text": "2000-09", "from": "2000-09", "to": "2000-09", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "ECUADOR", "numeric": "218", "text": "2000-09"}
         ],
         "replaced_by": "USD",
         "conversion_rate": 25000.0,
-        "conversion_rate_source": null,
-        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Sucre\", entity ECUADOR, numeric 218, withdrawn 2000-09. Ecuador adopted the US dollar (USD). conversion_rate 25000 is not sourced: the Ley para la Transformación Económica del Ecuador (Registro Oficial, Suplemento 34, 13 March 2000), Artículo 1, which states it, was read only in an unofficial copy, so conversion_rate_source is null and succession null. Legal tender (2.0.0 C8): no text of the Banco Central del Ecuador and no copy of the Registro Oficial was read for the end of the sucre. The Ley para la Transformación Económica del Ecuador (Registro Oficial, Suplemento 34, 13 March 2000) was read only in a copy on a ministry's site that reproduces a commercial publisher's text, a lead; the Banco Central's later exchange period is not the end of legal tender. So legal_tender_end is null. Until 2.0.0 C8 this note began \"Replaced at 25000:1 by the US Dollar on 2000-03-13 when Ecuador dollarized. The Sucre had been Ecuador's currency since 1884. USD remains Ecuador's official currency\", a day and a history (1884) that no official text read gives. Recheck (2.0.0 R1): mirror-only, no-text-found."
+        "conversion_rate_source": "https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=56066",
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Sucre\", entity ECUADOR, numeric 218, withdrawn 2000-09. Ecuador adopted the US dollar (USD). conversion_rate 25000 is not sourced: the Ley para la Transformación Económica del Ecuador (Registro Oficial, Suplemento 34, 13 March 2000), Artículo 1, which states it, was read only in an unofficial copy, so conversion_rate_source is null and succession null. Legal tender (2.0.0 C8): no text of the Banco Central del Ecuador and no copy of the Registro Oficial was read for the end of the sucre. The Ley para la Transformación Económica del Ecuador (Registro Oficial, Suplemento 34, 13 March 2000) was read only in a copy on a ministry's site that reproduces a commercial publisher's text, a lead; the Banco Central's later exchange period is not the end of legal tender. So legal_tender_end is null. Until 2.0.0 C8 this note began \"Replaced at 25000:1 by the US Dollar on 2000-03-13 when Ecuador dollarized. The Sucre had been Ecuador's currency since 1884. USD remains Ecuador's official currency\", a day and a history (1884) that no official text read gives. Conversion rate (2.0.3 D1): the Ley para la Transformación Económica del Ecuador as the Congreso Nacional's Secretaría General certified it (\"Libro auténtico de legislación ecuatoriana\", 54 scanned pages, the copy the International Labour Organization's Natlex database holds; the Congress's certificate is on its last page), read in full on the page images. Its Artículo 1, replacing Article 1 of the Ley de Régimen Monetario y Banco del Estado (page 2), says the Banco Central del Ecuador \"canjeará los sucres en circulación por dólares de los Estados Unidos de América a una relación fija e inalterable de veinticinco mil sucres por cada dólar\". That is the enacted text as its legislature certified it, not a publisher's copy, so conversion_rate 25000 is sourced and succession is \"replacement\". Legal tender (2.0.3 D1): the same law gives no day on which the sucre stopped being legal tender. Its eleventh transitional provision (page 48) gives the Banco Central 180 days from the law's entry into force to exchange the sucres in circulation, which is an exchange window, not legal tender, and its final provision puts the law in force on its publication in the Registro Oficial. legal_tender_end stays null. The 2.0.0 C8 passages above record what that session could read. Recheck (2.0.3 D1): no-text-found."
       },
       {
         "code": "ECV",

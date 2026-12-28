@@ -267,6 +267,6 @@ class TestTheDocsRecordC7:
         # 2.0.0 C10: + GNS, GNE, UAK, LTT, LVR, PLZ; C11: + HRD, MKN (tests/test_c11_sources.py).
         # 2.0.0 C12: + ILP, ILR, ISJ, MTP (tests/test_c12_sources.py).
         # 2.0.0 R1: + XEU (tests/test_r1_sources.py).
-        # 2.0.3 D1: + GWP, MLF (tests/test_d1_sources.py).
-        assert len(sourced) == 63 and "Sourced on 63 records since 2.0.0 C3:" in self.PROVENANCE
+        # 2.0.3 D1: + GWP, MLF, ECS (tests/test_d1_sources.py).
+        assert len(sourced) == 64 and "Sourced on 64 records since 2.0.0 C3:" in self.PROVENANCE
         assert "and since 2.0.0 C7 BRB (Decreto-Lei 2.284)" in self.PROVENANCE

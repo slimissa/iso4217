@@ -13,7 +13,7 @@ CATEGORY_DATE = {"retry-source": "2027-06-30", "mirror-only": "2027-06-30",
 # attempt (docs/sourcing-log.md) carries a "Recheck (2.0.3 D1):" passage, whose categories answer to this table.
 CATEGORY_DATE_AFTER_RETRY = {"retry-source": "2027-12-31", "mirror-only": "2027-12-31",
                              "two-readings": "2028-06-30", "no-text-found": "2028-06-30"}
-RECHECKED_IN_D1 = frozenset({"GWP", "MLF", "DDM"})
+RECHECKED_IN_D1 = frozenset({"GWP", "MLF", "DDM", "ECS"})
 
 NT = ("no-text-found",)
 RECHECK_REASONS = {
@@ -32,7 +32,7 @@ RECHECK_REASONS = {
     "CSK": ("retry-source", "no-text-found"),
     "GWP": ("no-text-found",),  # 2.0.3 D1: both BCEAO texts read in full, neither names a day
     "BYB": ("mirror-only", "no-text-found"),
-    "ECS": ("mirror-only", "no-text-found"),
+    "ECS": ("no-text-found",),  # 2.0.3 D1: the Congress's certified copy read in full; it names no day
     "ZRN": ("mirror-only", "no-text-found"),
     "DDM": ("retry-source", "two-readings", "no-text-found"),
     "TJR": ("two-readings", "no-text-found"),

@@ -1,7 +1,7 @@
 """2.0.3 D1 ("a retry is evidence too: record it, never round it up"): what session D1 read and what it changed.
 
 01 GWP and MLF from the BCEAO's texts (b43, b44, b56), with the recheck dates of owner decision D2; 02 DDM from
-Drucksache 11/7171 (b51). Each changed value
+Drucksache 11/7171 (b51); 03 ECS from the Libro auténtico (b53, scanned). Each changed value
 is pinned to its quote in the note and to the file it comes from: the file's SHA-256, URL and page in
 docs/sourcing-log.md. Each class is the guard its mutants in tests/test_v200_mutations.py are run against.
 """
@@ -37,6 +37,8 @@ FILES = {
             "https://www.bceao.int/sites/default/files/inline-files/TOME-II_Histoire_de_l-UMOA.pdf"),
     "b51": ("34f3ad46e838081bd570894e5ee7428a35238e6191fe069565c48b91ce4f60e8",
             "https://dserver.bundestag.de/btd/11/071/1107171.pdf"),
+    "b53": ("aaddf1027e824e1a9b22aa6a24f56033b2b29a16769c8a05eed34f7b10adb154",
+            "https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=56066"),
 }
 B56 = FILES["b56"][1]
 
@@ -46,6 +48,9 @@ CHANGED = [
      "pour compter du 1er juin 1984, le franc malien émis par la Banque Centrale du Mali est démonétisé"),
     ("MLF", "conversion_rate_source", B56, "b56", "l'échange se fera à la parité suivante : 2 FM = 1 F CFA"),
     ("GWP", "conversion_rate_source", B56, "b56", "le taux de 1 F CFA égal à 65 pesos est fixé pour l'échange"),
+    ("ECS", "conversion_rate_source", "https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=56066", "b53",
+     "canjeará los sucres en circulación por dólares de los Estados Unidos de América a una relación fija e inalterable "
+     "de veinticinco mil sucres por cada dólar"),
 ]
 
 
@@ -141,12 +146,32 @@ class TestDdm:
         assert "BGBl. 1990 II S. 537" in D1_LOG and "only the empty frame" in D1_LOG
 
 
+# --- 03: ECS ----------------------------------------------------------------------------------------------------------
+
+class TestEcs:
+    R = WITHDRAWN["ECS"]
+
+    def test_the_rate_and_the_succession(self):
+        assert (self.R["replaced_by"], self.R["conversion_rate"], self.R["conversion_rate_source"],
+                self.R["succession"]) == ("USD", 25000.0, FILES["b53"][1], "replacement")
+        p = passage(self.R["note"], "Conversion rate (2.0.3 D1):")
+        assert "read in full on the page images" in p and "(page 2)" in p
+        assert "the enacted text as its legislature certified it, not a publisher's copy" in p
+
+    def test_no_day(self):
+        assert (self.R["legal_tender_end"], self.R["legal_tender_end_source"]) == (None, None)
+        p = passage(self.R["note"], "Legal tender (2.0.3 D1):")
+        assert "180 days" in p and "(page 48)" in p and "an exchange window, not legal tender" in p
+        assert "legal_tender_end stays null." in p
+
+
 # --- D2: the recheck after a retry -------------------------------------------------------------------------------------
 
 D1_CATEGORIES = {
     "GWP": ("no-text-found",),
     "MLF": ("no-text-found",),
     "DDM": ("retry-source", "two-readings", "no-text-found"),
+    "ECS": ("no-text-found",),
 }
 
 

@@ -207,7 +207,7 @@ class TestBadAndTpe:
         open_ = [r["recheck_date"] for g in ("withdrawn",) for r in REGISTRY["currencies"][g] if r["recheck_date"]]
         open_ += [r["recheck_date"] for r in REGISTRY["historical_non_iso"] if r["recheck_date"]]
         # 2.0.3 D1: GWP and MLF move to 2028-06-30 (no-text-found only); the counts follow (tests/test_d1_sources.py).
-        assert (open_.count("2027-06-30"), open_.count("2027-12-31"), open_.count("2028-06-30")) == (8, 1, 117)  # + DDM
+        assert (open_.count("2027-06-30"), open_.count("2027-12-31"), open_.count("2028-06-30")) == (7, 1, 118)  # + DDM; ECS
         assert sum("retry-source" in v for v in RECHECK_REASONS.values()) == 5
 
 
