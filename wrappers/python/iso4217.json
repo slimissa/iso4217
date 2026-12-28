@@ -2062,7 +2062,7 @@
             "relationship": "issuing"
           }
         ],
-        "note": "Venezuelan Digital Bolívar — digital representation of VES. ISO-listed as a separate code. Market usage varies; treat with caution. Symbol (2.0.0 R1, owner decision D2): until 2.0.0 R1 symbol was \"VED\", the code itself; no text of the Banco Central de Venezuela read writes VED as the sign of amounts, so symbol is null and format prints the code in its place."
+        "note": "Venezuelan Digital Bolívar — digital representation of VES. ISO-listed as a separate code. Market usage varies; treat with caution. Symbol (2.0.0 R1, owner decision D2): until 2.0.0 R1 symbol was \"VED\", the code itself; no text of the Banco Central de Venezuela read writes VED as the sign of amounts, so symbol is null and format prints the code in its place. Classification (2.0.3 D1): ISO 4217 amendment 170 (SIX, 1 October 2021) says VED/926 \"is introduced on 1 October 2021 for any internal needs during the redenomination process, but is not replacing VES as the official currency code\", and that the Banco Central de Venezuela will not adopt the new codes. Checked against ADR 0003's definitions: not circulating (primary legal tender), which the central bank's refusal rules out; not fund, which follows List One's IsFund, false for VED; not settlement, a settlement unit beside a circulating currency, of which the amendment says nothing. Indexation is the class ADR 0003 wrote for VED, a separate unit for the redenominated bolívar, which is what the amendment describes (the new valuation, one VED for a million VES), so classification stays indexation."
       },
       {
         "code": "XOF",

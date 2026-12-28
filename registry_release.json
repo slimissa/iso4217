@@ -18,8 +18,8 @@
     {
       "path": "iso4217.json",
       "layer": "raw",
-      "bytes": 451265,
-      "sha256": "a49978db9a57f8c7b80d659415343ad91ef964ee4ae1cb0db641b81cfa034592"
+      "bytes": 452072,
+      "sha256": "4dc1e52f11237c2e393a3f548d5aaece66858799101d8959c311c89e0178f159"
     },
     {
       "path": "schema.json",
@@ -108,26 +108,26 @@
     {
       "path": "wrappers/python/iso4217.json",
       "layer": "curated",
-      "bytes": 451265,
-      "sha256": "a49978db9a57f8c7b80d659415343ad91ef964ee4ae1cb0db641b81cfa034592"
+      "bytes": 452072,
+      "sha256": "4dc1e52f11237c2e393a3f548d5aaece66858799101d8959c311c89e0178f159"
     },
     {
       "path": "wrappers/javascript/iso4217.json",
       "layer": "curated",
-      "bytes": 451265,
-      "sha256": "a49978db9a57f8c7b80d659415343ad91ef964ee4ae1cb0db641b81cfa034592"
+      "bytes": 452072,
+      "sha256": "4dc1e52f11237c2e393a3f548d5aaece66858799101d8959c311c89e0178f159"
     },
     {
       "path": "wrappers/go/iso4217.json",
       "layer": "curated",
-      "bytes": 451265,
-      "sha256": "a49978db9a57f8c7b80d659415343ad91ef964ee4ae1cb0db641b81cfa034592"
+      "bytes": 452072,
+      "sha256": "4dc1e52f11237c2e393a3f548d5aaece66858799101d8959c311c89e0178f159"
     },
     {
       "path": "wrappers/rust/iso4217.json",
       "layer": "curated",
-      "bytes": 451265,
-      "sha256": "a49978db9a57f8c7b80d659415343ad91ef964ee4ae1cb0db641b81cfa034592"
+      "bytes": 452072,
+      "sha256": "4dc1e52f11237c2e393a3f548d5aaece66858799101d8959c311c89e0178f159"
     }
   ],
   "counts": {

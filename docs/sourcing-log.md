@@ -87,6 +87,7 @@ identified by its SHA-256; a note quotes a file at most once per value it source
 | b59 | `a3dcd4115068212cdc376a36a2cf886a82f90290062b4c49e28132100185f24b` | Parliament's index page for vyhláška 158/1993 Sb. (effect from 1 June 1993) | https://psp.cz/sqw/sbirka.sqw?cz=158&r=1993 | all; not the decree's text |
 | b60 | `e5325cb5bdc6ffe23ffc20f9b4d0a76910bec1f339c3a3c580eb03eb7ae852eb` | Parliament's index page for vyhláška 159/1993 Sb. (effect from 1 July 1993) | https://psp.cz/sqw/sbirka.sqw?cz=159&r=1993 | all; not the decree's text |
 | b54 | `637c8752ad9752cda452de6d22540deaea6d4f2b1fe4c567e4ea123266cc2078` | Bank of Israel, "The Israeli currency system" (5 p.) | https://boi.org.il/en/economic-roles/coins/currency-system/ | all, text layer |
+| b55 | `a4d89c7c0c5cc042146bc19b197beb8e4f3a179484a8135db6ddee2ba5b7e1ca` | SIX, ISO 4217 Amendment 170 (1 October 2021), 1 p. | not given in the session's brief: the owner's own file | all, text layer |
 
 ### The records
 
@@ -127,3 +128,9 @@ identified by its SHA-256; a note quotes a file at most once per value it source
   droitcongolais.info. Each stays mirror-only; due 2027-12-31.
 - The sandbox could not reach any of the hosts that failed for the owner (bgbl.de, e-sbirka.cz, aplikace.mvcr.cz,
   gacetaoficialdebolivia.gob.bo, assemblee-nationale.mg), so none was retried from here.
+- **VED's classification** stays "indexation". b55 says VED/926 is introduced "for any internal needs during the
+  redenomination process, but is not replacing VES as the official currency code", and that the Banco Central de
+  Venezuela will not adopt it. Against ADR 0003's written definitions: not circulating (owner decision D3, and the
+  central bank does not adopt it), not fund (List One's IsFund is false for VED), not settlement (the amendment says
+  nothing of settlement); "indexation" is the class ADR 0003 wrote for VED, a separate unit for the rebased bolívar,
+  which is what the amendment describes. No value changed, so no consumer has to be told of this one.

@@ -2,7 +2,8 @@
 
 01 GWP and MLF from the BCEAO's texts (b43, b44, b56), with the recheck dates of owner decision D2; 02 DDM from
 Drucksache 11/7171 (b51); 03 ECS from the Libro auténtico (b53, scanned); 04 CSK and ILP read in full (b45, b54; b46,
-b57 to b60 are index pages), BOP, MGF, BYB, SUR and ZRN re-checked with logged attempts. Each changed value
+b57 to b60 are index pages), BOP, MGF, BYB, SUR and ZRN re-checked with logged attempts; 05 VED's classification
+against ADR 0003 with amendment 170 (b55). Each changed value
 is pinned to its quote in the note and to the file it comes from: the file's SHA-256, URL and page in
 docs/sourcing-log.md. Each class is the guard its mutants in tests/test_v200_mutations.py are run against.
 """
@@ -50,6 +51,8 @@ FILES = {
     "b60": ("e5325cb5bdc6ffe23ffc20f9b4d0a76910bec1f339c3a3c580eb03eb7ae852eb", "https://psp.cz/sqw/sbirka.sqw?cz=159&r=1993"),
     "b54": ("637c8752ad9752cda452de6d22540deaea6d4f2b1fe4c567e4ea123266cc2078",
             "https://boi.org.il/en/economic-roles/coins/currency-system/"),
+    # The brief gave no URL for amendment 170; the log says so.
+    "b55": ("a4d89c7c0c5cc042146bc19b197beb8e4f3a179484a8135db6ddee2ba5b7e1ca", "not given in the session's brief"),
 }
 B56 = FILES["b56"][1]
 
@@ -222,6 +225,34 @@ class TestTheLoggedRechecks:
 
     def test_sur_names_the_federation(self):
         assert "Telegram No. 131-93 covers the Russian Federation only." in WITHDRAWN["SUR"]["note"]
+
+
+# --- 05: VED --------------------------------------------------------------------------------------------------------
+
+CLASSES = {"circulating", "fund", "settlement", "indexation", "precious_metal", "supranational_unit", "bond_market_unit",
+           "testing", "no_currency"}
+
+
+class TestVed:
+    R = ACTIVE["VED"]
+
+    def test_still_indexation(self):
+        assert self.R["classification"] == "indexation"
+
+    def test_the_note_quotes_the_amendment_and_names_it(self):
+        p = passage(self.R["note"], "Classification (2.0.3 D1):")
+        quote = ("is introduced on 1 October 2021 for any internal needs during the redenomination process, but is not "
+                 "replacing VES as the official currency code")
+        assert f'"{quote}"' in p and len(quote.split()) < 30
+        assert p.startswith("Classification (2.0.3 D1): ISO 4217 amendment 170 (SIX, 1 October 2021)")
+        for c in ("not circulating", "not fund", "not settlement", "classification stays indexation"):
+            assert c in p
+
+    def test_the_enum_keeps_every_value(self):
+        schema = json.loads((ROOT / "schema.json").read_text(encoding="utf-8"))
+        assert set(schema["definitions"]["activeCurrency"]["properties"]["classification"]["enum"]) == CLASSES
+        # settlement keeps its place with no code (ADR 0003 Amendment 1: "defined and unused").
+        assert {r["classification"] for r in ACTIVE.values()} == CLASSES - {"settlement"}
 
 
 # --- D2: the recheck after a retry -------------------------------------------------------------------------------------
