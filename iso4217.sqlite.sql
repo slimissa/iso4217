@@ -1,5 +1,5 @@
 -- ISO 4217 Currency Registry — SQL Export (SQLite 3.37+)
--- Source:      iso4217.json v2.0.2
+-- Source:      iso4217.json v2.0.3
 -- Updated:     2026-12-28
 -- Amendment:   180
 -- Repository:  https://github.com/slimissa/iso4217

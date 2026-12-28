@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
-## [2.0.3] — Unreleased
+## [2.0.3] — 2026-12-28
 
 Data session D1: the eleven records due 2027-06-30 (retry-source and mirror-only) re-checked against the documents the
 owner saved on 2026-12-28, VED's classification re-checked, and the Python wrapper's dev extra aligned with CI. One last
