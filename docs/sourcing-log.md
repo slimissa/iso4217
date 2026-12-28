@@ -80,6 +80,13 @@ identified by its SHA-256; a note quotes a file at most once per value it source
 | b56 | `046ae7163a0d00a1f43e55459819cd35ee18e75ee3105e5daa689afc13038f96` | BCEAO, Histoire de l'UMOA, Tome II (638 p.) | https://www.bceao.int/sites/default/files/inline-files/TOME-II_Histoire_de_l-UMOA.pdf | pp. 535 to 566, text layer and page images; the printed page numbers are the PDF's |
 | b51 | `34f3ad46e838081bd570894e5ee7428a35238e6191fe069565c48b91ce4f60e8` | Deutscher Bundestag, Drucksache 11/7171 of 18 May 1990 (144 p.) | https://dserver.bundestag.de/btd/11/071/1107171.pdf | all, text layer; Anlage I from p. 70 |
 | b53 | `aaddf1027e824e1a9b22aa6a24f56033b2b29a16769c8a05eed34f7b10adb154` | Congreso Nacional del Ecuador, Secretaría General, Ley para la Transformación Económica del Ecuador, "Libro auténtico de legislación ecuatoriana" (54 p., scanned; ILO Natlex) | https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=56066 | all 54 page images (no text layer); Artículo 1 on page 2, the eleventh transitional provision on page 48, the final provision and the certificate on page 50 |
+| b45 | `d6bb1f7a1bf04079d911529e21448ce2df2f5b762396539be81c58645d111d05` | Česká národní banka, "Malé výročí velké události" (Bankovnictví, 22 February 2008), 4 p. | https://www.cnb.cz/cs/verejnost/servis-pro-media/autorske-clanky-rozhovory-s-predstaviteli-cnb/Male-vyroci-velke-udalosti-00001 | all, text layer |
+| b46 | `cb021a2870b68c1d369a87e28440cba23e944cb57278d1b420fcba2ea123fcdd` | Parliament's index page for Zákon č. 60/1993 Sb. (title, Částka, date of effect) | https://psp.cz/sqw/sbirka.sqw?cz=60&r=1993 | all; not the law's text |
+| b57 | `a0dc2b51518a2b9d13e3a1ce838c23a120f5ce33d7a256be11e0a57baad769b2` | Parliament's index page for vyhláška 62/1993 Sb. | https://psp.cz/sqw/sbirka.sqw?cz=62&r=1993 | all; not the decree's text |
+| b58 | `51311cd2f43ad5c2be056e081e2376485db69bbee3cfec5aeed6c931e77c73fc` | Parliament's index page for vyhláška 112/1993 Sb. (effect from 1 May 1993) | https://psp.cz/sqw/sbirka.sqw?cz=112&r=1993 | all; not the decree's text |
+| b59 | `a3dcd4115068212cdc376a36a2cf886a82f90290062b4c49e28132100185f24b` | Parliament's index page for vyhláška 158/1993 Sb. (effect from 1 June 1993) | https://psp.cz/sqw/sbirka.sqw?cz=158&r=1993 | all; not the decree's text |
+| b60 | `e5325cb5bdc6ffe23ffc20f9b4d0a76910bec1f339c3a3c580eb03eb7ae852eb` | Parliament's index page for vyhláška 159/1993 Sb. (effect from 1 July 1993) | https://psp.cz/sqw/sbirka.sqw?cz=159&r=1993 | all; not the decree's text |
+| b54 | `637c8752ad9752cda452de6d22540deaea6d4f2b1fe4c567e4ea123266cc2078` | Bank of Israel, "The Israeli currency system" (5 p.) | https://boi.org.il/en/economic-roles/coins/currency-system/ | all, text layer |
 
 ### The records
 
@@ -101,3 +108,22 @@ identified by its SHA-256; a note quotes a file at most once per value it source
   inalterable de veinticinco mil sucres por cada dólar"; succession is "replacement". The law's 180 days of exchange
   (page 48) are an exchange window; it names no last day of legal tender, so the day stays null and the record is
   no-text-found only (it was mirror-only: only a publisher's copy had been read).
+- **CSK**: b45 read in full; its sentence on 1993 stands as quoted, a year and no day. b46 and b57 to b60 are the
+  Parliament's index pages (titles, Částka, dates of effect), not the decrees. The texts were attempted on 2026-12-28
+  and failed: http://aplikace.mvcr.cz/sbirka-zakonu/ViewFile.aspx?type=c&id=2662, id=2674 and id=2685 (the Sbírka
+  scans of 62/1993, 112/1993, and 158 and 159/1993) and https://e-sbirka.cz/sb/1993/62, /112, /158 and /159, all
+  "connection reset". retry-source stays; due 2027-12-31.
+- **ILP**: b54 read in full; its "One Sheqel (IS) = 10 Israeli pounds" stands as printed, so the rate no longer rests
+  on fragments, and the page gives no last day of the pound. The record is now no-text-found only; due 2028-06-30.
+- **BOP**: on 2026-12-28 http://www.gacetaoficialdebolivia.gob.bo/normas/verGratis/8562 (Decreto Supremo 22400)
+  answered 404, and http://www.vicepresidencia.gob.bo/ (Ley 956, id_busca=956) gave "host not found". No new value;
+  due 2027-12-31.
+- **MGF**: on 2026-12-28 the Assemblée nationale's copy of Loi n° 2003-004
+  (https://www.assemblee-nationale.mg/wp-content/uploads/2020/11/, "Loi-n°-2003-004-...pdf") answered 403 Forbidden.
+  No new value; due 2027-12-31.
+- **BYB, SUR, ZRN**: the search of 2026-12-28 found no official online copy. BYB's Bank of Russia letter
+  29-5-10/534 (28 February 2000) is only on mirrors; SUR's telegram 131-93 is only on consultant.ru and covers the
+  Russian Federation only; ZRN's Décret-loi of 17 June 1998 (JO numéro spécial, 30 June 1998, pp. 7 to 11) is only on
+  droitcongolais.info. Each stays mirror-only; due 2027-12-31.
+- The sandbox could not reach any of the hosts that failed for the owner (bgbl.de, e-sbirka.cz, aplikace.mvcr.cz,
+  gacetaoficialdebolivia.gob.bo, assemblee-nationale.mg), so none was retried from here.

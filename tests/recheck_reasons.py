@@ -13,7 +13,7 @@ CATEGORY_DATE = {"retry-source": "2027-06-30", "mirror-only": "2027-06-30",
 # attempt (docs/sourcing-log.md) carries a "Recheck (2.0.3 D1):" passage, whose categories answer to this table.
 CATEGORY_DATE_AFTER_RETRY = {"retry-source": "2027-12-31", "mirror-only": "2027-12-31",
                              "two-readings": "2028-06-30", "no-text-found": "2028-06-30"}
-RECHECKED_IN_D1 = frozenset({"GWP", "MLF", "DDM", "ECS"})
+RECHECKED_IN_D1 = frozenset({"GWP", "MLF", "DDM", "ECS", "CSK", "ILP", "BOP", "MGF", "BYB", "SUR", "ZRN"})
 
 NT = ("no-text-found",)
 RECHECK_REASONS = {
@@ -46,7 +46,7 @@ RECHECK_REASONS = {
     "STD": ("two-readings", "no-text-found"),
     "SUR": ("mirror-only", "no-text-found"),
     "ALK": NT,  # 2.0.0 R2: page 3 read in full
-    "ILP": ("retry-source", "no-text-found"),
+    "ILP": ("no-text-found",),  # 2.0.3 D1: "The Israeli currency system" read in full; it gives no day
     "ILR": NT,  # 2.0.0 R2: First Series of the New Sheqel read in full
     "MKN": ("two-readings", "no-text-found"),  # 2.0.0 R2: the Annual Report 1993 read in full
 }

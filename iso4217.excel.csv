@@ -198,19 +198,19 @@ BGJ,100,Bulgarian Lev (1962),0,лв,Bulgaria,withdrawn,false,,,,1989 to 1990,198
 BGK,100,Bulgarian Lev (1997),0,лв,Bulgaria,withdrawn,false,,,,1989 to 1990,1989-01,1990-12,,,2028-06-30,1990-12,BGL,1000.0,Lev A/62,,true,
 BGL,100,Bulgarian Lev (1999),2,лв,Bulgaria,withdrawn,false,,,,2003-11,2003-11,2003-11,,,2028-06-30,2003-11,BGN,1000.0,Lev,,true,
 BGN,975,Bulgarian Lev,2,лв,Bulgaria,withdrawn,false,,,,2026-01,2026-01,2026-01,2026-01-31,https://www.ecb.europa.eu/euro/changeover/bulgaria/html/index.en.html,,2026-01,EUR,1.95583,Bulgarian Lev,https://eur-lex.europa.eu/eli/reg/2025/1409/oj,true,replacement
-BOP,068,Bolivian Peso,2,b$,Bolivia,withdrawn,false,,,,1987-02,1987-02,1987-02,,,2027-06-30,1987-02,BOB,1000000.0,Peso boliviano,https://www.bcb.gob.bo/webdocs/normativa/leyes/1986/LEY901.pdf,true,replacement
+BOP,068,Bolivian Peso,2,b$,Bolivia,withdrawn,false,,,,1987-02,1987-02,1987-02,,,2027-12-31,1987-02,BOB,1000000.0,Peso boliviano,https://www.bcb.gob.bo/webdocs/normativa/leyes/1986/LEY901.pdf,true,replacement
 BRB,076,Brazilian Cruzeiro,2,Cr$,Brazil,withdrawn,false,,,,1986-03,1986-03,1986-03,,,2028-06-30,1986-03,BRC,1000.0,Cruzeiro,https://www.planalto.gov.br/ccivil_03/decreto-lei/del2284.htm,true,replacement
 BRC,076,Brazilian Cruzado,2,Cz$,Brazil,withdrawn,false,,,,1989-02,1989-02,1989-02,,,2028-06-30,1989-02,BRN,1000.0,Cruzado,https://www.bcb.gov.br/pre/normativos/res/1989/pdf/res_1565_v2_l.pdf,true,replacement
 BRE,076,Brazilian Cruzeiro (1990),2,Cr$,Brazil,withdrawn,false,,,,1993-03,1993-03,1993-03,,,2028-06-30,1993-03,BRR,1000.0,Cruzeiro,https://normativos.bcb.gov.br/Lists/Normativos/Attachments/43582/Res_2010_v2_L.pdf,true,replacement
 BRN,076,Brazilian Cruzado Novo,2,NCz$,Brazil,withdrawn,false,,,,1990-03,1990-03,1990-03,,https://www.bcb.gov.br/pre/normativos/res/1990/pdf/res_1689_v2_l.pdf,2028-06-30,1990-03,BRE,1.0,New Cruzado,https://www.bcb.gov.br/pre/normativos/res/1990/pdf/res_1689_v2_l.pdf,true,renaming
 BRR,987,Brazilian Cruzeiro Real,2,CR$,Brazil,withdrawn,false,,,,1994-07,1994-07,1994-07,,,2028-06-30,1994-07,BRL,2750.0,Cruzeiro Real,https://www.bcb.gov.br/ingles/museu-espacos/refmone-i.asp?frame=1,true,replacement
 BUK,104,Burmese Kyat (old),0,K,Myanmar (formerly Burma),withdrawn,false,,,,1990-02,1990-02,1990-02,,,2028-06-30,1990-02,MMK,,Kyat,,true,
-BYB,112,Belarusian Ruble (1992),2,Br,Belarus,withdrawn,false,,,,2001-01,2001-01,2001-01,,,2027-06-30,2001-01,BYR,1000.0,Belarusian Ruble,,true,
+BYB,112,Belarusian Ruble (1992),2,Br,Belarus,withdrawn,false,,,,2001-01,2001-01,2001-01,,,2027-12-31,2001-01,BYR,1000.0,Belarusian Ruble,,true,
 BYR,974,Belarusian Ruble (2000),0,Br,Belarus,withdrawn,false,,,,2017-01,2017-01,2017-01,,,2028-06-30,2017-01,BYN,10000.0,Belarusian Ruble,,true,
 CHC,948,WIR Franc (electronic),2,,Switzerland,withdrawn,false,,,,2004-11,2004-11,2004-11,,https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-three.xml,2028-06-30,2004-11,CHW,1.0,WIR Franc (for electronic),,false,
 CSD,891,Serbian Dinar (2003),2,,Yugoslavia,withdrawn,false,,,,2006-10,2006-10,2006-10,,,2028-06-30,2006-10,RSD,,Serbian Dinar,,true,
 CSJ,203,Czechoslovak Koruna (1993),2,Kčs,Czechoslovakia,withdrawn,false,,,,1989 to 1990,1989-01,1990-12,,,2028-06-30,1990-12,CZK,,Krona A/53,,true,
-CSK,200,Czechoslovak Koruna,2,Kčs,Czechoslovakia,withdrawn,false,,,,1993-03,1993-03,1993-03,,,2027-06-30,1993-03,CZK,,Koruna,,true,
+CSK,200,Czechoslovak Koruna,2,Kčs,Czechoslovakia,withdrawn,false,,,,1993-03,1993-03,1993-03,,,2027-12-31,1993-03,CZK,,Koruna,,true,
 CUC,931,Cuban Convertible Peso,2,CUC$,Cuba,withdrawn,false,,,,2021-06,2021-06,2021-06,2021-06-30,https://www.gacetaoficial.gob.cu/sites/default/files/goc-2021-ex51.pdf,2028-06-30,2021-06,CUP,0.041666666666666664,Peso Convertible,https://latablilla.uo.edu.cu/wp-content/uploads/2020/12/goc-2020-ex73.pdf,true,replacement
 CYP,196,Cypriot Pound,2,£,Cyprus,withdrawn,false,,,,2008-01,2008-01,2008-01,2008-01-31,https://www.ecb.europa.eu/euro/changeover/cyprus/html/index.en.html,,2008-01,EUR,0.585274,Cyprus Pound,https://eur-lex.europa.eu/eli/reg/2007/1135/oj,true,replacement
 DDM,278,East German Mark,0,M,German Democratic Republic,withdrawn,false,,,,1990-07 to 1990-09,1990-07,1990-09,,,2027-12-31,1990-09,DEM,,Mark der DDR,,true,
@@ -235,7 +235,7 @@ GWP,624,Guinea-Bissau Peso,2,PG,Guinea-Bissau,withdrawn,false,,,,1997-05,1997-05
 HRD,191,Croatian Dinar,0,,Croatia,withdrawn,false,,,,1995-01,1995-01,1995-01,,,2028-06-30,1995-01,HRK,1000.0,Croatian Dinar,https://narodne-novine.nn.hr/clanci/sluzbeni/1994_05_37_682.html,true,replacement
 HRK,191,Croatian Kuna,2,kn,Croatia,withdrawn,false,,,,2023-01,2023-01,2023-01,2023-01-14,https://narodne-novine.nn.hr/clanci/sluzbeni/2022_07_85_1302.html,,2023-01,EUR,7.5345,Kuna,https://eur-lex.europa.eu/eli/reg/2022/1208/oj,true,replacement
 IEP,372,Irish Pound,2,£,Ireland,withdrawn,false,,,,2002-03,2002-03,2002-03,2002-02-09,https://centralbank.ie/docs/default-source/consumer-hub-library/the-irish-pound-from-origins-to-emu.pdf?sfvrsn=2,,2002-03,EUR,0.787564,Irish Pound,https://eur-lex.europa.eu/eli/reg/1998/2866/oj,true,replacement
-ILP,376,Israeli Pound,0,,Israel,withdrawn,false,,,,1978 to 1981,1978-01,1981-12,,,2027-06-30,1981-12,ILR,10.0,Pound,https://boi.org.il/en/economic-roles/coins/currency-system/,true,replacement
+ILP,376,Israeli Pound,0,,Israel,withdrawn,false,,,,1978 to 1981,1978-01,1981-12,,,2028-06-30,1981-12,ILR,10.0,Pound,https://boi.org.il/en/economic-roles/coins/currency-system/,true,replacement
 ILR,376,Israeli Shekel (old),2,IS,Israel,withdrawn,false,,,,1989 to 1990,1989-01,1990-12,,,2028-06-30,1990-12,ILS,1000.0,Old Shekel,https://boi.org.il/en/economic-roles/notes/first-series-of-the-new-sheqel,true,replacement
 ISJ,352,Icelandic Króna (old),2,kr,Iceland,withdrawn,false,,,,1989 to 1990,1989-01,1990-12,1981-06-30,https://www.althingi.is/lagasafn/pdf/122b/1979035.pdf,2028-06-30,1990-12,ISK,100.0,Old Krona,https://www.althingi.is/lagasafn/pdf/122b/1979035.pdf,true,replacement
 ITL,380,Italian Lira,0,₤,Italy,withdrawn,false,,,,2002-03,2002-03,2002-03,2002-02-28,https://www.bancaditalia.it/servizi-cittadino/servizi/cambio-banconote/cambio-lira-euro/,2028-06-30,2002-03,EUR,1936.27,Italian Lira,https://eur-lex.europa.eu/eli/reg/1998/2866/oj,true,replacement
@@ -248,7 +248,7 @@ LUF,442,Luxembourg Franc,2,F,Luxembourg,withdrawn,false,,,,2002-03,2002-03,2002-
 LUL,988,Luxembourg Financial Franc,0,,Luxembourg,withdrawn,false,,,,1990-03,1990-03,1990-03,,,2028-06-30,1990-03,,,Luxembourg Financial Franc,,true,
 LVL,428,Latvian Lats,2,Ls,Latvia,withdrawn,false,,,,2014-01,2014-01,2014-01,2014-01-14,https://www.ecb.europa.eu/euro/changeover/latvia/html/index.en.html,2028-06-30,2014-01,EUR,0.702804,Latvian Lats,https://eur-lex.europa.eu/eli/reg/2013/870/oj,true,replacement
 LVR,428,Latvian Rublis,2,,Latvia,withdrawn,false,,,,1994-12,1994-12,1994-12,1993-10-17,https://likumi.lv/ta/id/233443,2028-06-30,1994-12,LVL,200.0,Latvian Ruble,https://www.bank.lv/en/component/content/article/550-publications/3143-transition-from-latvian-ruble-to-lats,true,replacement
-MGF,450,Malagasy Franc,0,FMG,Madagascar,withdrawn,false,,,,2004-12,2004-12,2004-12,,,2027-06-30,2004-12,MGA,5.0,Malagasy Franc,https://www.assemblee-nationale.mg/wp-content/uploads/2020/11/Loi-n°-94-004-PORTANT-STATUTS-DE-LA-BANQUE-CENTRALE-DE-MADAGASCAR.pdf,true,
+MGF,450,Malagasy Franc,0,FMG,Madagascar,withdrawn,false,,,,2004-12,2004-12,2004-12,,,2027-12-31,2004-12,MGA,5.0,Malagasy Franc,https://www.assemblee-nationale.mg/wp-content/uploads/2020/11/Loi-n°-94-004-PORTANT-STATUTS-DE-LA-BANQUE-CENTRALE-DE-MADAGASCAR.pdf,true,
 MLF,466,Malian Franc,0,,Mali,withdrawn,false,,,,1984-11,1984-11,1984-11,1984-05-31,https://www.bceao.int/sites/default/files/inline-files/TOME-II_Histoire_de_l-UMOA.pdf,2028-06-30,1984-11,XOF,2.0,Mali Franc,https://www.bceao.int/sites/default/files/inline-files/TOME-II_Histoire_de_l-UMOA.pdf,true,replacement
 MRO,478,Mauritanian Ouguiya (old),2,UM,Mauritania,withdrawn,false,,,,2017-12,2017-12,2017-12,,,2028-06-30,2017-12,MRU,10.0,Ouguiya,,true,
 MTL,470,Maltese Lira,2,Lm,Malta,withdrawn,false,,,,2008-01,2008-01,2008-01,2008-01-31,https://www.ecb.europa.eu/euro/changeover/malta/html/index.en.html,2028-06-30,2008-01,EUR,0.4293,Maltese Lira,https://eur-lex.europa.eu/eli/reg/2007/1134/oj,true,replacement
@@ -275,7 +275,7 @@ SKK,703,Slovak Koruna,2,Sk,Slovakia,withdrawn,false,,,,2009-01,2009-01,2009-01,2
 SLL,694,Sierra Leonean Leone (old),2,Le,Sierra Leone,withdrawn,false,,,,2023-12,2023-12,2023-12,2023-12-31,https://www.six-group.com/dam/download/banking-services/interbank-clearing/en/news/public-notice-redenomination-leone.pdf,2028-06-30,2023-12,SLE,1000.0,Leone,"https://bsl.gov.sl/Currency%20Redenominaation,%202022-1.pdf",true,replacement
 SRG,740,Surinamese Guilder,2,,Suriname,withdrawn,false,,,,2003-12,2003-12,2003-12,,,2028-06-30,2003-12,SRD,1000.0,Surinam Guilder,,true,
 STD,678,São Tomé and Príncipe Dobra (old),2,Db,São Tomé and Príncipe,withdrawn,false,,,,2017-12,2017-12,2017-12,,,2028-06-30,2017-12,STN,1000.0,Dobra,,true,
-SUR,810,Soviet Union Ruble,0,,Russia,withdrawn,false,,,,1990-12,1990-12,1990-12,,,2027-06-30,1990-12,RUR,,Rouble,,true,
+SUR,810,Soviet Union Ruble,0,,Russia,withdrawn,false,,,,1990-12,1990-12,1990-12,,,2027-12-31,1990-12,RUR,,Rouble,,true,
 TJR,762,Tajikistani Ruble,0,,Tajikistan,withdrawn,false,,,,2001-04,2001-04,2001-04,,,2028-06-30,2001-04,TJS,1000.0,Tajik Ruble,,true,
 TMM,795,Turkmenistani Manat (old),2,m,Turkmenistan,withdrawn,false,,,,2009-01,2009-01,2009-01,2009-12-31,https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_142.pdf,2028-06-30,2009-01,TMT,5000.0,Turkmenistan Manat,,true,
 TPE,626,Portuguese Timorese Escudo,0,$,East Timor,withdrawn,false,,,,2002-11,2002-11,2002-11,,,2028-06-30,2002-11,USD,,Timor Escudo,,true,
@@ -299,7 +299,7 @@ YUM,891,Yugoslav Novi Dinar,2,din.,Yugoslavia,withdrawn,false,,,,2003-07,2003-07
 YUN,890,Yugoslav Convertible Dinar,2,din.,Yugoslavia,withdrawn,false,,,,1995-11,1995-11,1995-11,,,2028-06-30,1995-11,YUR,10.0,Yugoslavian Dinar,,true,
 ZAL,991,South African Financial Rand,2,,South Africa,withdrawn,false,,,,1995-03,1995-03,1995-03,,https://www.resbank.co.za/en/home/about-us/history,2028-06-30,1995-03,ZAR,,Financial Rand,,false,
 ZMK,894,Zambian Kwacha (1968),2,ZK,Zambia,withdrawn,false,,,,2012-12,2012-12,2012-12,2013-06-30,https://www.parliament.gov.zm/node/3128,2028-06-30,2012-12,ZMW,1000.0,Zambian Kwacha,https://www.parliament.gov.zm/node/3128,true,replacement
-ZRN,180,Zairean New Zaire,2,NZ,Democratic Republic of the Congo,withdrawn,false,,,,1999-06,1999-06,1999-06,,,2027-06-30,1999-06,CDF,100000.0,New Zaire,,true,
+ZRN,180,Zairean New Zaire,2,NZ,Democratic Republic of the Congo,withdrawn,false,,,,1999-06,1999-06,1999-06,,,2027-12-31,1999-06,CDF,100000.0,New Zaire,,true,
 ZRZ,180,Zairean Zaire,2,Z,Democratic Republic of the Congo,withdrawn,false,,,,1994-02,1994-02,1994-02,,,2028-06-30,1994-02,ZRN,3000000.0,Zaire,,true,
 ZWC,716,Rhodesian Dollar,2,R$,Zimbabwe,withdrawn,false,,,,1989-12,1989-12,1989-12,,,2028-06-30,1989-12,ZWD,,Rhodesian Dollar,,true,
 ZWD,716,Zimbabwean Dollar (1980),2,Z$,Zimbabwe,withdrawn,false,,,,2008-08,2008-08,2008-08,,,2028-06-30,2008-08,ZWR,10000000000.0,Zimbabwe Dollar,,true,

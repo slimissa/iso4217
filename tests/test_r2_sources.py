@@ -105,12 +105,13 @@ class TestReadInFull:
         ("HRD", ("two-readings", "no-text-found")),
         ("MKN", ("two-readings", "no-text-found")),
         ("ILR", ("no-text-found",)),
-        ("ILP", ("retry-source", "no-text-found")),
+        ("ILP", ("no-text-found",)),  # 2.0.3 D1: its page read in full (tests/test_d1_sources.py)
     ])
     def test_the_recheck_reasons(self, code, cats):
         r = OLD[code]
         assert RECHECK_REASONS[code] == cats
-        assert f"Recheck (2.0.0 R2): {', '.join(cats)}." in r["note"]
+        tag = "2.0.3 D1" if code == "ILP" else "2.0.0 R2"  # 2.0.3 D1 (owner decision D2)
+        assert f"Recheck ({tag}): {', '.join(cats)}." in r["note"]
         assert r["recheck_date"] == recheck(code)
 
     @pytest.mark.parametrize("code, rate", [("HRD", 1000.0), ("MKN", 100.0), ("ILP", 10.0), ("ILR", 1000.0)])
@@ -207,8 +208,8 @@ class TestBadAndTpe:
         open_ = [r["recheck_date"] for g in ("withdrawn",) for r in REGISTRY["currencies"][g] if r["recheck_date"]]
         open_ += [r["recheck_date"] for r in REGISTRY["historical_non_iso"] if r["recheck_date"]]
         # 2.0.3 D1: GWP and MLF move to 2028-06-30 (no-text-found only); the counts follow (tests/test_d1_sources.py).
-        assert (open_.count("2027-06-30"), open_.count("2027-12-31"), open_.count("2028-06-30")) == (7, 1, 118)  # + DDM; ECS
-        assert sum("retry-source" in v for v in RECHECK_REASONS.values()) == 5
+        assert (open_.count("2027-06-30"), open_.count("2027-12-31"), open_.count("2028-06-30")) == (0, 7, 119)  # 2.0.3 D1: all eleven re-checked
+        assert sum("retry-source" in v for v in RECHECK_REASONS.values()) == 4  # 2.0.3 D1: GWP, MLF, ILP
 
 
 # --- 07: the docs -----------------------------------------------------------------------------------------------------

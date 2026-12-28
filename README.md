@@ -350,10 +350,9 @@ Counts over the 129 withdrawn and 6 `historical_non_iso` records (135), from `is
 | Rate sourced (`conversion_rate_source`) | 64 of the 103 records with a rate; the other 39 keep a `recheck_date` |
 | Minor unit sourced (`minor_units_source`) | 14 of the 135 |
 | Every source set (`recheck_date` null) | 9 of the 135 |
-| `recheck_date` 2027-06-30 | 7 of the 135 |
-| `recheck_date` 2027-12-31 | 1 of the 135 |
-| `recheck_date` 2028-06-30 | 118 of the 135 |
-| What blocks them (ADR 0018, amendment of 2026-12-24; a record may name several) | no-text-found 126, retry-source 5, two-readings 7, mirror-only 4 |
+| `recheck_date` 2027-12-31 | 7 of the 135 |
+| `recheck_date` 2028-06-30 | 119 of the 135 |
+| What blocks them (ADR 0018, amendment of 2026-12-24; a record may name several) | no-text-found 126, retry-source 4, two-readings 7, mirror-only 4 |
 
 <!-- sourcing-progress:end -->
 
@@ -374,7 +373,7 @@ Counts over the 129 withdrawn and 6 `historical_non_iso` records (135), from `is
 | C12 | 11: Asia, the Middle East, Iceland, Malta, Monaco, Timor | 0 | 4 | none |
 | R1 | ISJ; 18 quotes re-read; the 11 codes no batch covered; 18 active and non_iso symbols | 1 | 1 | D1 to D3 |
 | R2 | 12 saved documents read in full (HRD, MKN, ILP, ILR, MTP, XEU, DDM, ALK, BAD); TPE; USDP's symbol; 7 non_iso to-dos | 0 | 0 | none |
-| D1 | 2.0.3: GWP and MLF re-checked from the BCEAO's texts; DDM from Drucksache 11/7171; ECS from the Libro auténtico | 1 | 3 | D1, D2 |
+| D1 | 2.0.3: the 11 records due 2027-06-30 re-checked (GWP, MLF, DDM, ECS from new texts; CSK, ILP read in full; BOP, MGF, BYB, SUR, ZRN logged) | 1 | 3 | D1, D2 |
 
 The non-ISO counts are inclusive: BTC and ETH are among the seven cryptocurrencies, not excluded from them. The selection rule is documented in the CHANGELOG entries for v1.4.0, which record which entries were excluded and why.
 

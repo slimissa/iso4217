@@ -1,7 +1,8 @@
 """2.0.3 D1 ("a retry is evidence too: record it, never round it up"): what session D1 read and what it changed.
 
 01 GWP and MLF from the BCEAO's texts (b43, b44, b56), with the recheck dates of owner decision D2; 02 DDM from
-Drucksache 11/7171 (b51); 03 ECS from the Libro auténtico (b53, scanned). Each changed value
+Drucksache 11/7171 (b51); 03 ECS from the Libro auténtico (b53, scanned); 04 CSK and ILP read in full (b45, b54; b46,
+b57 to b60 are index pages), BOP, MGF, BYB, SUR and ZRN re-checked with logged attempts. Each changed value
 is pinned to its quote in the note and to the file it comes from: the file's SHA-256, URL and page in
 docs/sourcing-log.md. Each class is the guard its mutants in tests/test_v200_mutations.py are run against.
 """
@@ -39,6 +40,16 @@ FILES = {
             "https://dserver.bundestag.de/btd/11/071/1107171.pdf"),
     "b53": ("aaddf1027e824e1a9b22aa6a24f56033b2b29a16769c8a05eed34f7b10adb154",
             "https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=56066"),
+    "b45": ("d6bb1f7a1bf04079d911529e21448ce2df2f5b762396539be81c58645d111d05",
+            "https://www.cnb.cz/cs/verejnost/servis-pro-media/autorske-clanky-rozhovory-s-predstaviteli-cnb/"
+            "Male-vyroci-velke-udalosti-00001"),
+    "b46": ("cb021a2870b68c1d369a87e28440cba23e944cb57278d1b420fcba2ea123fcdd", "https://psp.cz/sqw/sbirka.sqw?cz=60&r=1993"),
+    "b57": ("a0dc2b51518a2b9d13e3a1ce838c23a120f5ce33d7a256be11e0a57baad769b2", "https://psp.cz/sqw/sbirka.sqw?cz=62&r=1993"),
+    "b58": ("51311cd2f43ad5c2be056e081e2376485db69bbee3cfec5aeed6c931e77c73fc", "https://psp.cz/sqw/sbirka.sqw?cz=112&r=1993"),
+    "b59": ("a3dcd4115068212cdc376a36a2cf886a82f90290062b4c49e28132100185f24b", "https://psp.cz/sqw/sbirka.sqw?cz=158&r=1993"),
+    "b60": ("e5325cb5bdc6ffe23ffc20f9b4d0a76910bec1f339c3a3c580eb03eb7ae852eb", "https://psp.cz/sqw/sbirka.sqw?cz=159&r=1993"),
+    "b54": ("637c8752ad9752cda452de6d22540deaea6d4f2b1fe4c567e4ea123266cc2078",
+            "https://boi.org.il/en/economic-roles/coins/currency-system/"),
 }
 B56 = FILES["b56"][1]
 
@@ -165,6 +176,54 @@ class TestEcs:
         assert "legal_tender_end stays null." in p
 
 
+# --- 04: the logged rechecks -------------------------------------------------------------------------------------------
+
+class TestCskAndIlpReadInFull:
+    def test_csk_still_a_year(self):
+        r = WITHDRAWN["CSK"]
+        assert (r["legal_tender_end"], r["legal_tender_end_source"]) == (None, None)
+        p = passage(r["note"], "Reading (2.0.3 D1):")
+        assert "read in full from the copy the owner saved on 2026-12-28" in p and "the year 1993, not a day" in p
+        assert "they are not the texts" in p and "reset the" in p
+        assert "Platnost federálních bankovek nižších hodnot" in r["note"]
+
+    def test_ilp_rate_off_fragments_and_no_day(self):
+        r = WITHDRAWN["ILP"]
+        assert (r["conversion_rate"], r["conversion_rate_source"], r["succession"], r["legal_tender_end"]) == (
+            10.0, FILES["b54"][1], "replacement", None)
+        p = passage(r["note"], "Reading (2.0.3 D1):")
+        assert "the ratio quoted above stands as printed, so conversion_rate 10 no longer rests on fragments" in p
+        assert "gives no last day of the pound" in p
+        assert '"From February 24, 1980: One Sheqel (IS) = 10 Israeli pounds"' in r["note"]
+
+
+LOGGED = {  # each re-checked record without a new value: the attempt the sourcing log records
+    "BOP": ("gacetaoficialdebolivia.gob.bo/normas/verGratis/8562", "404"),
+    "MGF": ("assemblee-nationale.mg", "403 Forbidden"),
+    "BYB": ("29-5-10/534", "only on mirrors"),
+    "SUR": ("consultant.ru", "Russian Federation only"),
+    "ZRN": ("droitcongolais.info", "only on"),
+    "CSK": ("e-sbirka.cz/sb/1993/62", "connection reset"),
+    "DDM": ("bgbl.de archive viewer", "empty frame"),
+}
+
+
+class TestTheLoggedRechecks:
+    @pytest.mark.parametrize("code", sorted(LOGGED))
+    def test_the_log_records_the_attempt(self, code):
+        where, result = LOGGED[code]
+        assert where in D1_LOG and result in " ".join(D1_LOG.split())
+
+    @pytest.mark.parametrize("code", ["BOP", "MGF", "BYB", "SUR", "ZRN"])
+    def test_no_new_value(self, code):
+        r = WITHDRAWN[code]
+        assert r["legal_tender_end"] is None and r["legal_tender_end_source"] is None
+        assert "re-checked on 2026-12-28" in passage(r["note"], "Legal tender (2.0.3 D1):")
+
+    def test_sur_names_the_federation(self):
+        assert "Telegram No. 131-93 covers the Russian Federation only." in WITHDRAWN["SUR"]["note"]
+
+
 # --- D2: the recheck after a retry -------------------------------------------------------------------------------------
 
 D1_CATEGORIES = {
@@ -172,7 +231,18 @@ D1_CATEGORIES = {
     "MLF": ("no-text-found",),
     "DDM": ("retry-source", "two-readings", "no-text-found"),
     "ECS": ("no-text-found",),
+    "CSK": ("retry-source", "no-text-found"),
+    "ILP": ("no-text-found",),
+    "BOP": ("retry-source", "mirror-only", "two-readings", "no-text-found"),
+    "MGF": ("retry-source", "no-text-found"),
+    "BYB": ("mirror-only", "no-text-found"),
+    "SUR": ("mirror-only", "no-text-found"),
+    "ZRN": ("mirror-only", "no-text-found"),
 }
+
+
+def test_none_is_left_at_2027_06_30():
+    assert not [c for c, r in WITHDRAWN.items() if r["recheck_date"] == "2027-06-30"]
 
 
 class TestTheRecheck:

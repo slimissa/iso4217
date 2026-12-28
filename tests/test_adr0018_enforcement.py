@@ -116,9 +116,9 @@ def _freshness(today: str) -> subprocess.CompletedProcess:
 def test_recheck_dates_hold_until_the_deadline_and_fail_the_day_after():
     deadlines = {r["recheck_date"] for r in WITHDRAWN + REGISTRY["historical_non_iso"] if r.get("recheck_date")}
     # 2.0.0 R1 (decision D1): two deadlines, by what blocks each record; the earlier one fails first.
-    # 2.0.3 D1 (decision D2): a third, 2027-12-31, for the records re-checked after a dated attempt; each deadline holds
+    # 2.0.3 D1 (decision D2): 2027-12-31 for the records re-checked after a dated attempt; each deadline holds
     # on its day and fails the day after, before any later one.
-    assert deadlines == {"2027-06-30", "2027-12-31", "2028-06-30"}
+    assert deadlines == {"2027-12-31", "2028-06-30"}  # 2.0.3 D1: all eleven 2027-06-30 records re-checked
     first, *rest = sorted(deadlines)
     assert _freshness(first).returncode == 0
     for d in sorted(deadlines):

@@ -57,7 +57,7 @@ class TestTheRecheckRule:
     def test_every_recheck_date_is_the_batches_deadline(self):
         # 2.0.0 R1 (decision D1): two deadlines now, each record's by what blocks it (tests/recheck_reasons.py).
         # 2.0.3 D1 (decision D2): a record re-checked after a dated attempt waits until 2027-12-31 (tests/test_d1_sources.py).
-        assert {r["recheck_date"] for r in _records()} - {None} == {"2027-06-30", "2027-12-31", "2028-06-30"}
+        assert {r["recheck_date"] for r in _records()} - {None} == {"2027-12-31", "2028-06-30"}  # 2.0.3 D1: none left at 2027-06-30
         assert all(r["recheck_date"] == recheck(r["code"]) for r in _records() if r["recheck_date"] is not None)
 
     def test_the_source_fields_are_the_three_kinds(self):
