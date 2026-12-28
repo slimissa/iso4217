@@ -61,7 +61,9 @@ symbol (a formula's code), s02 the non_iso to-dos and the NOTE_HAS_TODO rule, s0
 in full, s04 DDM from the Staatsvertrag and the 1991 coin notice, s05 ALK's booklet read in full (its rate kept null),
 s06 BAD's and TPE's recheck reasons, s07 the docs. R3 items ("sign what is proven, list what is open"): t01 the
 owner's decisions on the Proposed ADRs, t02 ADR 0010's six rows against List One, t03 the CHANGELOG's 2.0.0 section,
-t04 the 2.0.0 release claims.
+t04 the 2.0.0 release claims. M3 items (2.0.2, "a release says what it contains; a registry says who reads it"):
+x01 the ISO 3166 fetch's retry policy, x02 the release manifest (CC-1), x03 release.sh's manifest steps, x04 the
+consumers (CC-5).
 
 Kinds: "pytest" (a test file, optionally -k), "shell" (a command run from the copy's root), "go" (go test -run in
 wrappers/go) and "cargo" (cargo test --lib with a name filter in wrappers/rust). The machinery is the v1.9.6
@@ -1892,6 +1894,17 @@ MUTANTS += [
       R3_T, "TestClaims"),
 ]
 
+# Session M3, 2.0.2 (x01 to x04)
+MUTANTS += [
+    # x01: the ISO 3166 fetch's retry policy (the owner's decision D1).
+    M("X01-a-404-retried", "x01", "tools/http_retry.py retries a 404 like a 5xx",
+      [("tools/http_retry.py", "            if exc.code == 404:\n", "            if exc.code == 4040:\n")],
+      "tests/test_http_retry.py", "test_a_404_fails_at_once or test_vendor_iso3166_maps_the_policy_to_its_exit_codes"),
+    M("X02-every-4xx-retried", "x01", "tools/http_retry.py retries every status",
+      [("tools/http_retry.py", "    return code == 429 or 500 <= code <= 599\n", "    return True\n")],
+      "tests/test_http_retry.py", "test_other_4xx_are_unreachable_at_once"),
+]
+
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
 A07_ID = "A07-region-export-not-regenerated"
 
@@ -1987,8 +2000,9 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     r1 = {f"r{n:02d}" for n in range(1, 10)}  # patches 01 to 09 of session R1 (10 is this sweep)
     r2 = {f"s{n:02d}" for n in range(1, 8)}  # patches 01 to 07 of session R2 (08 is this sweep)
     r3 = {f"t{n:02d}" for n in range(1, 5)}  # patches 01 to 04 of session R3 (05 is this sweep)
-    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9 | c10 | c11 | c12 | r1 | r2 | r3, (
-        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, R1, R2 and R3 item that changed something "
+    m3 = {"x01"}  # 2.0.2 M3: the patches with mutants (01 fetch, 02 manifest, 03 release.sh, 04 consumers)
+    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9 | c10 | c11 | c12 | r1 | r2 | r3 | m3, (
+        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, R1, R2, R3 and M3 item that changed something "
         "needs a "
         "mutant")
 

@@ -298,7 +298,8 @@ def test_write_mode_needs_a_version_and_check_refuses_write_flags(tmp_path):
 
 
 # ---------------------------------------------------------------------------
-# Fetching: three attempts, 404 is fatal, exhaustion is "could not run"
+# Fetching: tools/http_retry.py's policy (2.0.2 M3: six attempts within about two minutes), 404 is fatal,
+# exhaustion is "could not run"
 # ---------------------------------------------------------------------------
 
 class _Resp(io.BytesIO):
@@ -328,7 +329,8 @@ def test_the_fetch_retries_transient_failures_up_to_three_attempts(monkeypatch):
     assert len(attempts) == 3
 
 
-def test_the_fetch_gives_up_after_three_attempts_and_the_cli_exits_three(tmp_path, monkeypatch):
+def test_the_fetch_gives_up_after_six_attempts_and_the_cli_exits_three(tmp_path, monkeypatch):
+    # 2.0.2 M3: was "...after_three_attempts..." with len(attempts) == 3; D1 asks for at least five attempts.
     attempts = []
 
     def urlopen(req, timeout=None):
@@ -339,7 +341,7 @@ def test_the_fetch_gives_up_after_three_attempts_and_the_cli_exits_three(tmp_pat
     monkeypatch.setattr(v, "_sleep", lambda s: None)
     root = _repo(tmp_path, _fixture_v167_plus(), {**META_WITH_REVIEW, "source_version": "9.9.9"})
     assert v.main(["--check"], root=root) == 3
-    assert len(attempts) == 3
+    assert len(attempts) == 6
 
 
 def test_a_missing_tag_is_fatal_not_retried(monkeypatch):

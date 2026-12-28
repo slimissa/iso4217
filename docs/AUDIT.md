@@ -79,10 +79,14 @@ which writes `iso_name` from the committed List One and List Three facts fixture
 | Tool | `--check` | CI | Gate |
 |------|-----------|----|------|
 | `cadence.py` | — | — | — |
+| `http_retry.py` | — | — | — |
 | `parse_source.py` | — | — | — |
 | `six_facts.py` | `--check` | — | — |
 | `sourcing_progress.py` | `--check` | — | — |
 
+`http_retry.py` (2.0.2) is a module, not a command: the retry policy of the ISO 3166 source fetch (429, 5xx, timeouts
+and connection errors retried with backoff and jitter within about two minutes; a 404 at once). `vendor_iso3166.py`
+imports it, so it runs wherever that tool's `--check` does.
 `cadence.py` (2.0.1) is a module, not a command: the review_by rule of QLF Sentinel's CC-2, ported from ISO 3166.
 `vendor_iso3166.py` imports it to write review_by, and `tests/test_snapshot_meta.py` to check it, so it runs wherever
 they do.

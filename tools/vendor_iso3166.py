@@ -33,7 +33,8 @@ Modes:
     python3 tools/vendor_iso3166.py --check-upstream [--upstream-url URL]
 
 The source is the ISO 3166 tag vX.Y.Z (tags are immutable), fetched from GitHub
-with three attempts. --source reads a local iso3166.json instead.
+with tools/http_retry.py's policy (2.0.2): up to six attempts within about two minutes, retrying 429, 5xx, timeouts
+and connection errors with backoff and jitter, a 404 fatal at once. --source reads a local iso3166.json instead.
 
 --check first checks the stored snapshot_sha256 against the snapshot file, with no network, so a hand-edited
 snapshot fails before the tag is fetched. --check --offline stops there: it proves the snapshot is the one the meta file
@@ -65,8 +66,9 @@ Exit codes:
        a refresh_cadence missing or outside monthly/quarterly/yearly,
        --offline without --check or with --source,
        --check-upstream with no stable tags upstream or combined with another mode)
-    3  could not run: the source could not be fetched after three attempts, or the upstream tag list could not be
-       read after three attempts (or git is not installed)
+    3  could not run: the source could not be reached (retries or the two-minute budget exhausted, or an answer
+       that is not retried, such as 403), or the upstream tag list could not be read after three attempts (or git is
+       not installed)
 """
 from __future__ import annotations
 
@@ -85,8 +87,10 @@ from pathlib import Path
 from typing import Any, Callable
 
 try:  # imported as tools.vendor_iso3166 (the tests) or run as a script from tools/
+    from tools import http_retry
     from tools.cadence import CADENCE_MONTHS, review_by as cadence_review_by
 except ImportError:  # pragma: no cover - script mode
+    import http_retry  # type: ignore[no-redef]
     from cadence import CADENCE_MONTHS, review_by as cadence_review_by
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -181,23 +185,20 @@ def blob_url(version: str) -> str:
     return f"https://github.com/slimissa/iso3166/blob/v{version}/iso3166.json"
 
 
-def fetch_source(version: str, attempts: int = 3, timeout: float = 20.0) -> bytes:
+def fetch_source(version: str, attempts: int = http_retry.ATTEMPTS, timeout: float = http_retry.TIMEOUT) -> bytes:
+    """The tag's iso3166.json, fetched with tools/http_retry.py's policy (2.0.2 M3, the owner's decision D1).
+
+    429, 5xx, timeouts and connection errors are retried with backoff, jitter and Retry-After, within about two
+    minutes; a 404 is Fatal at once (no such tag, exit 2); every other failure is CannotRun (exit 3), never a mismatch.
+    """
     url = raw_url(version)
-    last: Exception | None = None
-    for attempt in range(1, attempts + 1):
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "iso4217-vendor-check"})
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return resp.read()
-        except urllib.error.HTTPError as exc:
-            if exc.code == 404:
-                raise Fatal(f"no ISO 3166 tag v{version} ({url} returned 404)") from exc
-            last = exc
-        except (urllib.error.URLError, TimeoutError, OSError) as exc:
-            last = exc
-        if attempt < attempts:
-            _sleep(attempt)
-    raise CannotRun(f"could not fetch {url} after {attempts} attempts: {last}")
+    try:
+        return http_retry.fetch(url, user_agent="iso4217-vendor-check", attempts=attempts, timeout=timeout,
+                                sleep=lambda seconds: _sleep(seconds))
+    except http_retry.FetchNotFound as exc:
+        raise Fatal(f"no ISO 3166 tag v{version} ({url} returned 404)") from exc
+    except http_retry.FetchUnreachable as exc:
+        raise CannotRun(str(exc)) from exc
 
 
 # ---------------------------------------------------------------------------
