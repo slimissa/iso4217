@@ -213,5 +213,5 @@ class TestTheDocsRecordC8:
     def test_the_provenance(self):
         sourced = [r for r in ALL.values() if r["conversion_rate_source"] is not None]
         p = text("docs/PROVENANCE.md")
-        assert len(sourced) == 61 and "Sourced on 61 records since 2.0.0 C3:" in p  # C11: + HRD, MKN; C12: + ILP, ILR, ISJ, MTP; R1: + XEU
+        assert len(sourced) == 63 and "Sourced on 63 records since 2.0.0 C3:" in p  # C11: + HRD, MKN; C12: + ILP, ILR, ISJ, MTP; R1: + XEU; 2.0.3 D1: + GWP, MLF
         assert "and since 2.0.0 C8 UYN (Decreto-Ley 14.316, IMPO)" in p

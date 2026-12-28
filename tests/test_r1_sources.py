@@ -33,7 +33,7 @@ LOG = (ROOT / "docs" / "sourcing-log.md").read_text(encoding="utf-8")
 CONTRIBUTING = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
 sys.path.insert(0, str(ROOT / "tools"))
 import validate  # noqa: E402
-from recheck_reasons import CATEGORY_DATE, RECHECK_REASONS, recheck  # noqa: E402
+from recheck_reasons import CATEGORY_DATE, CATEGORY_DATE_AFTER_RETRY, RECHECK_REASONS, RECHECKED_IN_D1, recheck  # noqa: E402
 
 IS35 = "https://www.althingi.is/lagasafn/pdf/122b/1979035.pdf"
 EL1103 = "https://eur-lex.europa.eu/eli/reg/1997/1103/oj"
@@ -163,16 +163,20 @@ class TestTheRecheckReasons:
     def test_the_passage_names_the_tables_categories(self, code):
         r = ALL[code]
         # 2.0.0 R2: a later session rewrites the passage under its own tag (ADR 0018, amendment of 2026-12-24, point 6).
-        assert re.search(r"Recheck \(2\.0\.0 R[12]\): " + re.escape(", ".join(RECHECK_REASONS[code])) + r"\.",
+        # 2.0.3 D1 (owner decision D2): a record re-checked with a dated attempt carries a "2.0.3 D1" passage and
+        # answers to the after-retry table (tests/test_d1_sources.py).
+        tag = r"2\.0\.3 D1" if code in RECHECKED_IN_D1 else r"2\.0\.0 R[12]"
+        assert re.search(r"Recheck \(" + tag + r"\): " + re.escape(", ".join(RECHECK_REASONS[code])) + r"\.",
                          r["note"])
-        assert r["recheck_date"] == recheck(code) == min(CATEGORY_DATE[c] for c in RECHECK_REASONS[code])
+        dates = CATEGORY_DATE_AFTER_RETRY if code in RECHECKED_IN_D1 else CATEGORY_DATE
+        assert r["recheck_date"] == recheck(code) == min(dates[c] for c in RECHECK_REASONS[code])
 
     def test_the_counts(self):
         dates = [r["recheck_date"] for r in self.OPEN.values()]
-        assert (len(dates), dates.count("2027-06-30"), dates.count("2028-06-30")) == (126, 11, 115)  # 2.0.0 R2: HRD, MKN, ILR, ALK, BAD, TPE
+        assert (len(dates), dates.count("2027-06-30"), dates.count("2028-06-30")) == (126, 9, 117)  # 2.0.3 D1: GWP, MLF; 2.0.0 R2: HRD, MKN, ILR, ALK, BAD, TPE
         cats = [c for v in RECHECK_REASONS.values() for c in v]
         assert {k: cats.count(k) for k in CATEGORY_DATE} == {
-            "retry-source": 7, "mirror-only": 5, "two-readings": 7, "no-text-found": 126}
+            "retry-source": 5, "mirror-only": 5, "two-readings": 7, "no-text-found": 126}  # 2.0.3 D1: GWP, MLF
 
 
 # --- 06: D2 --------------------------------------------------------------------------------------------------------------

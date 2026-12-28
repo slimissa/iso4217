@@ -64,3 +64,27 @@ rate were sourced; no value of a withdrawn record changed.
   read here (which only implies the 10:1), so it stays on fragments; CSK, and Anlage I of the Staatsvertrag, too. TPE's
   regulation now answers 404 and is no longer a document to retry.
 - **recheck_date**: 2027-06-30 on 11 records (17 before R2), 2028-06-30 on 115 (109); retry-source names 7 (13).
+
+## 2.0.3 D1: a retry is evidence too
+
+Session D1 re-checked the eleven records whose `recheck_date` was 2027-06-30 (retry-source and mirror-only), against
+the documents the owner saved in Firefox on 2026-12-28 and the attempts that failed that day. Each file below is
+identified by its SHA-256; a note quotes a file at most once per value it sources and never gives its URL (ADR 0005).
+
+### The files
+
+| File | SHA-256 | Document | URL | Pages read |
+|---|---|---|---|---|
+| b43 | `0e94d273462c5e7177452a9f2eb9c69f0d48bd877759d361b99a98031631c34b` | BCEAO, Rapport annuel 1997 (209 p.) | https://www.bceao.int/sites/default/files/2026-10/Rapport_annuel_de_la_BCEAO_1997.pdf | all, text layer; the 16 pages without text are photographs and blanks |
+| b44 | `c41e601970e7b13d25eb61427aa570910d2ba282c09b9963c88f038e6d18b4a2` | BCEAO, Rapport d'activité 1984, year to 30 September 1984 (287 p.) | https://www.bceao.int/sites/default/files/2026-08/Rapport%20d_activit%C3%A9%20de%20la%20BCEAO_1984.pdf | all, text layer; the 33 pages without text are covers, photographs and charts |
+| b56 | `046ae7163a0d00a1f43e55459819cd35ee18e75ee3105e5daa689afc13038f96` | BCEAO, Histoire de l'UMOA, Tome II (638 p.) | https://www.bceao.int/sites/default/files/inline-files/TOME-II_Histoire_de_l-UMOA.pdf | pp. 535 to 566, text layer and page images; the printed page numbers are the PDF's |
+
+### The records
+
+- **MLF's last day** is 1984-05-31: the BCEAO's communiqué, reproduced in b56 p. 551, demonetises the Mali franc
+  "pour compter du 1er juin 1984", the first day without; b56 p. 535 defines demonetisation as the end of legal tender.
+  The exchange to 31 August 1984 is an end of exchange (b44 PDF p. 163, printed p. 164, says it closed that day). Its
+  rate, 2 Mali francs to 1 franc CFA, is sourced from the same communiqué; succession is "replacement".
+- **GWP**: b43 (the accession effective 2 May 1997, the peso's conversion) and b56 pp. 554 to 564 (the exchange from
+  2 May to 31 July 1997) name no last day of legal tender; the day stays null and the record is now no-text-found
+  only. Its rate, 65 pesos to 1 franc CFA, is sourced from b56 p. 559; succession is "replacement".

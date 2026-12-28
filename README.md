@@ -328,7 +328,7 @@ Non-ISO fields vary by type; [`schema.json`](./schema.json) is the authority.
 |-------|-------|-------|
 | Active ISO currencies | 178 | 154 circulating, 10 fund, 1 indexation, 4 precious_metal, 3 supranational_unit, 4 bond_market_unit, 1 testing, 1 no_currency |
 | Pegged active currencies | 43 | 41 single-anchor (all with a numeric `peg_rate`), 1 basket (MAD), 1 undisclosed (KWD) |
-| Withdrawn ISO currencies | 129 | Every one has `replaced_by` (null for AYM, which List Three gives none, and since 2.0.0 C5 for BEC, BEL, LUC, LUL, ESA and ESB, which ISO withdrew before the euro, and since 2.0.0 C7 for ARY, whose former successor does not fit), `iso_withdrawn`, `legal_tender_end` (a sourced day on 35, null on 94) and `code_lifetime.to`; since 2.0.0 C4 `legal_tender_applicable` (false on 6, codes that were never notes or coins); since 2.0.0 C6 `succession` ("renaming" on 4 and "replacement" on 52 of the 129, null on the other 73; "replacement" on 4 of the 6 `historical_non_iso` records, null on the other 2) |
+| Withdrawn ISO currencies | 129 | Every one has `replaced_by` (null for AYM, which List Three gives none, and since 2.0.0 C5 for BEC, BEL, LUC, LUL, ESA and ESB, which ISO withdrew before the euro, and since 2.0.0 C7 for ARY, whose former successor does not fit), `iso_withdrawn`, `legal_tender_end` (a sourced day on 36, null on 93) and `code_lifetime.to`; since 2.0.0 C4 `legal_tender_applicable` (false on 6, codes that were never notes or coins); since 2.0.0 C6 `succession` ("renaming" on 4 and "replacement" on 54 of the 129, null on the other 71; "replacement" on 4 of the 6 `historical_non_iso` records, null on the other 2) |
 | Cryptocurrencies | 7 | Selected from the top 10 by market cap |
 | Stablecoins | 6 | Selected from the top stablecoins by market cap |
 | Special purpose | 1 | CNH, the offshore renminbi (the IMF, AfDB, SUCRE and Arab Monetary Fund units are active ISO codes since v2.0.0) |
@@ -341,18 +341,18 @@ Counts over the 129 withdrawn and 6 `historical_non_iso` records (135), from `is
 
 | Counter | Count |
 |---|---|
-| Last legal-tender day sourced | 35 of the 129 withdrawn records; 0 of the 6 `historical_non_iso` records |
+| Last legal-tender day sourced | 36 of the 129 withdrawn records; 0 of the 6 `historical_non_iso` records |
 | Not applicable (`legal_tender_applicable` false: never notes or coins) | 6 of the 135 |
 | Renamings (`succession` "renaming": no last day) | 4 of the 135 |
-| Last day null and unsourced | 90 of the 135 |
-| Replacements (`succession` "replacement") | 52 of the 129 withdrawn records; 4 of the 6 `historical_non_iso` records |
-| `succession` null | 73 withdrawn; 2 `historical_non_iso` |
-| Rate sourced (`conversion_rate_source`) | 61 of the 103 records with a rate; the other 42 keep a `recheck_date` |
+| Last day null and unsourced | 89 of the 135 |
+| Replacements (`succession` "replacement") | 54 of the 129 withdrawn records; 4 of the 6 `historical_non_iso` records |
+| `succession` null | 71 withdrawn; 2 `historical_non_iso` |
+| Rate sourced (`conversion_rate_source`) | 63 of the 103 records with a rate; the other 40 keep a `recheck_date` |
 | Minor unit sourced (`minor_units_source`) | 14 of the 135 |
 | Every source set (`recheck_date` null) | 9 of the 135 |
-| `recheck_date` 2027-06-30 | 11 of the 135 |
-| `recheck_date` 2028-06-30 | 115 of the 135 |
-| What blocks them (ADR 0018, amendment of 2026-12-24; a record may name several) | no-text-found 126, retry-source 7, two-readings 7, mirror-only 5 |
+| `recheck_date` 2027-06-30 | 9 of the 135 |
+| `recheck_date` 2028-06-30 | 117 of the 135 |
+| What blocks them (ADR 0018, amendment of 2026-12-24; a record may name several) | no-text-found 126, retry-source 5, two-readings 7, mirror-only 5 |
 
 <!-- sourcing-progress:end -->
 
@@ -373,6 +373,7 @@ Counts over the 129 withdrawn and 6 `historical_non_iso` records (135), from `is
 | C12 | 11: Asia, the Middle East, Iceland, Malta, Monaco, Timor | 0 | 4 | none |
 | R1 | ISJ; 18 quotes re-read; the 11 codes no batch covered; 18 active and non_iso symbols | 1 | 1 | D1 to D3 |
 | R2 | 12 saved documents read in full (HRD, MKN, ILP, ILR, MTP, XEU, DDM, ALK, BAD); TPE; USDP's symbol; 7 non_iso to-dos | 0 | 0 | none |
+| D1 | 2.0.3: GWP and MLF re-checked from the BCEAO's texts | 1 | 2 | D1, D2 |
 
 The non-ISO counts are inclusive: BTC and ETH are among the seven cryptocurrencies, not excluded from them. The selection rule is documented in the CHANGELOG entries for v1.4.0, which record which entries were excluded and why.
 

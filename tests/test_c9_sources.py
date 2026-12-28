@@ -158,6 +158,10 @@ class TestLegalTender:
     @pytest.mark.parametrize("code", BATCH)
     def test_no_day_and_a_reason(self, code):
         r = WITHDRAWN[code]
+        if code in D1_SOURCED:  # 2.0.3 D1: the BCEAO's communiqué (tests/test_d1_sources.py)
+            assert (r["legal_tender_end"], r["legal_tender_end_source"], r["recheck_date"]) == (*D1_SOURCED[code], recheck(code))
+            assert lt_head(code) in r["note"] and "legal_tender_end is null" in passage(code, lt_head(code))
+            return
         assert (r["legal_tender_end"], r["legal_tender_end_source"], r["legal_tender_applicable"], r["recheck_date"]) == \
             (None, None, True, recheck(code))  # 2.0.0 R1 (D1)
         assert lt_head(code) in r["note"] and "legal_tender_end is null" in passage(code, lt_head(code))
@@ -185,6 +189,10 @@ KEPT = {  # replaced_by, conversion_rate, conversion_rate_source, succession: no
     "MZE": ("MZM", None), "MLF": ("XOF", 2.0), "GQE": ("XAF", 4.0), "GNS": ("GNF", None), "GNE": ("GNF", None),
     "LSM": ("LSL", None), "UGS": ("UGX", 100.0), "UGW": ("UGX", 100.0),
 }
+# 2.0.3 D1: what the BCEAO's history of the UMOA, Tome II, read in full, sourced (tests/test_d1_sources.py).
+D1_B56 = "https://www.bceao.int/sites/default/files/inline-files/TOME-II_Histoire_de_l-UMOA.pdf"
+D1_SOURCED = {"MLF": ("1984-05-31", D1_B56)}
+D1_RATES = {"GWP": D1_B56, "MLF": D1_B56}
 S4 = "https://www.bcrg-guinee.org/wp-content/uploads/2023/02/DIgital_Revue-Monnaie_BCRG_23-04-2022-4-2.pdf"
 
 
@@ -192,6 +200,10 @@ class TestSuccessors:
     @pytest.mark.parametrize("code", BATCH)
     def test_kept_unsourced(self, code):
         r = WITHDRAWN[code]
+        if code in D1_RATES:  # 2.0.3 D1: the BCEAO's history of the UMOA, Tome II (tests/test_d1_sources.py)
+            assert (r["replaced_by"], r["conversion_rate"], r["conversion_rate_source"], r["succession"]) == \
+                (*KEPT[code], D1_RATES[code], "replacement")
+            return
         if code in C10_GN:  # 2.0.0 C10 (owner decision P1)
             assert (r["replaced_by"], r["conversion_rate"], r["conversion_rate_source"], r["succession"]) == \
                 ("GNF", 1.0, S4, "replacement")

@@ -73,6 +73,39 @@ class TestTheValidatorBothWays:
         assert _codes("No passage here.", "2028-06-30", historical=True) == ["RECHECK_REASON_MISSING"]
 
 
+class TestAfterARetry:
+    """2.0.3 D1 (owner decision D2): a passage tagged after 2.0.0 records a dated attempt; retry-source and mirror-only
+    then wait until 2027-12-31, and the R1 table still holds every 2.0.0 passage."""
+
+    def test_the_after_retry_table(self):
+        assert validate.RECHECK_CATEGORIES_AFTER_RETRY == {"retry-source": "2027-12-31", "mirror-only": "2027-12-31",
+                                                           "two-readings": "2028-06-30", "no-text-found": "2028-06-30"}
+
+    @pytest.mark.parametrize("cat,date", sorted(validate.RECHECK_CATEGORIES_AFTER_RETRY.items()))
+    def test_one_category_gives_its_date(self, cat, date):
+        assert _codes(f"Some text. Recheck (2.0.3 D1): {cat}.", date) == []
+
+    @pytest.mark.parametrize("cat", ["retry-source", "mirror-only"])
+    def test_a_2_0_3_passage_with_the_r1_date(self, cat):
+        assert _codes(f"Recheck (2.0.3 D1): {cat}.", "2027-06-30") == ["RECHECK_REASON_DATE"]
+
+    @pytest.mark.parametrize("cat", ["retry-source", "mirror-only"])
+    def test_a_2_0_0_passage_with_the_after_retry_date(self, cat):
+        assert _codes(f"Recheck (2.0.0 R1): {cat}.", "2027-12-31") == ["RECHECK_REASON_DATE"]
+
+    def test_several_take_the_earliest(self):
+        assert _codes("Recheck (2.0.3 D1): retry-source, two-readings, no-text-found.", "2027-12-31") == []
+        assert _codes("Recheck (2.0.3 D1): two-readings, no-text-found.", "2028-06-30") == []
+
+    def test_the_tag_still_needs_a_session(self):
+        assert _codes("Recheck (2.0.3): retry-source.", "2027-12-31") == ["RECHECK_REASON_MALFORMED"]
+
+    def test_the_table_follows_the_tag(self):
+        assert validate.recheck_table("2.0.0 R1") is validate.RECHECK_CATEGORIES
+        assert validate.recheck_table("2.0.0 R2") is validate.RECHECK_CATEGORIES
+        assert validate.recheck_table("2.0.3 D1") is validate.RECHECK_CATEGORIES_AFTER_RETRY
+
+
 class TestTheAdr:
     def test_the_amendment_quotes_the_rule_it_amends(self):
         a = ADR.split("## Amendment (2026-12-24): `recheck_date` by what blocks the record", 1)[1]

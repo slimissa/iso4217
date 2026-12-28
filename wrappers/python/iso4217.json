@@ -5836,18 +5836,18 @@
         "symbol": "PG",
         "entity": "Guinea-Bissau",
         "legal_tender_applicable": true,
-        "succession": null,
+        "succession": "replacement",
         "legal_tender_end": null,
         "legal_tender_end_source": null,
-        "recheck_date": "2027-06-30",
+        "recheck_date": "2028-06-30",
         "iso_withdrawn": {"text": "1997-05", "from": "1997-05", "to": "1997-05", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "GUINEA-BISSAU", "numeric": "624", "text": "1997-05"}
         ],
         "replaced_by": "XOF",
         "conversion_rate": 65.0,
-        "conversion_rate_source": null,
-        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Guinea-Bissau Peso\", entity GUINEA-BISSAU, numeric 624, withdrawn 1997-05. Legal tender (2.0.0 C9): the BCEAO's annual report for 1997 did not answer, and its history of the UMOA (Tome II, \"L'adhésion de la Guinée-Bissau\", p. 554) could not be read to that page, so no text read gives the peso's last day and legal_tender_end is null. Successor (2.0.0 C9): no BCEAO text on Guinea-Bissau's accession was read (above), so replaced_by XOF and conversion_rate 65 have no source and succession is null. Until 2.0.0 C9 this note began \"Replaced at 65:1 by the West African CFA Franc (XOF) on 1997-05-02 when Guinea-Bissau joined the West African Economic and Monetary Union (UEMOA).\", a day no text read gives. Recheck (2.0.0 R1): retry-source, no-text-found."
+        "conversion_rate_source": "https://www.bceao.int/sites/default/files/inline-files/TOME-II_Histoire_de_l-UMOA.pdf",
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Guinea-Bissau Peso\", entity GUINEA-BISSAU, numeric 624, withdrawn 1997-05. Legal tender (2.0.0 C9): the BCEAO's annual report for 1997 did not answer, and its history of the UMOA (Tome II, \"L'adhésion de la Guinée-Bissau\", p. 554) could not be read to that page, so no text read gives the peso's last day and legal_tender_end is null. Successor (2.0.0 C9): no BCEAO text on Guinea-Bissau's accession was read (above), so replaced_by XOF and conversion_rate 65 have no source and succession is null. Until 2.0.0 C9 this note began \"Replaced at 65:1 by the West African CFA Franc (XOF) on 1997-05-02 when Guinea-Bissau joined the West African Economic and Monetary Union (UEMOA).\", a day no text read gives. Legal tender (2.0.3 D1): two BCEAO texts read in full. Its annual report for 1997 says Guinea-Bissau's accession to the UMOA is effective from 2 May 1997 and mentions the conversion of the peso into francs CFA, but gives no day on which the peso stopped being legal tender. Its history of the UMOA, Tome II, \"L'adhésion de la Guinée-Bissau\" (pp. 554 to 564, the printed page numbers matching the PDF's), says the exchange of pesos for francs CFA ran for three months, from 2 May to 31 July 1997, which is an exchange window, not legal tender, and it too names no last day. So legal_tender_end stays null. Conversion rate (2.0.3 D1): the same history, p. 559: \"le taux de 1 F CFA égal à 65 pesos est fixé pour l'échange\" (the page goes on \"à compter de fin décembre 1997\", after the exchange it describes; p. 556 dates the fixing of the rate to December 1996). A new unit at a quoted ratio: conversion_rate 65 is sourced and succession is \"replacement\". The 2.0.0 C9 passages above record what that session could read. Recheck (2.0.3 D1): no-text-found."
       },
       {
         "code": "GWE",
@@ -6937,18 +6937,18 @@
         "symbol": null,
         "entity": "Mali",
         "legal_tender_applicable": true,
-        "succession": null,
-        "legal_tender_end": null,
-        "legal_tender_end_source": null,
-        "recheck_date": "2027-06-30",
+        "succession": "replacement",
+        "legal_tender_end": "1984-05-31",
+        "legal_tender_end_source": "https://www.bceao.int/sites/default/files/inline-files/TOME-II_Histoire_de_l-UMOA.pdf",
+        "recheck_date": "2028-06-30",
         "iso_withdrawn": {"text": "1984-11", "from": "1984-11", "to": "1984-11", "list_published": "2026-01-01"},
         "iso_entries": [
           {"entity": "MALI", "numeric": "466", "text": "1984-11"}
         ],
         "replaced_by": "XOF",
         "conversion_rate": 2.0,
-        "conversion_rate_source": null,
-        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Mali Franc\", entity MALI, numeric 466, withdrawn 1984-11. Legal tender (2.0.0 C9): the BCEAO's annual report for 1984 did not answer, and its history of the UMOA (Tome II, \"L'adhésion du Mali\", p. 537) could not be read to that page, so no text read gives the Mali franc's last day and legal_tender_end is null. Successor (2.0.0 C9): no BCEAO text on Mali's accession was read (above), so replaced_by XOF and conversion_rate 2 have no source and succession is null. Until 2.0.0 C9 this note began \"Replaced at 2:1 by the West African CFA Franc (XOF) on 1984-01-02 when Mali rejoined the CFA zone.\", a day no text read gives. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"MLF\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Recheck (2.0.0 R1): retry-source, no-text-found."
+        "conversion_rate_source": "https://www.bceao.int/sites/default/files/inline-files/TOME-II_Histoire_de_l-UMOA.pdf",
+        "note": "ISO List Three (SIX, published 2026-01-01) names it \"Mali Franc\", entity MALI, numeric 466, withdrawn 1984-11. Legal tender (2.0.0 C9): the BCEAO's annual report for 1984 did not answer, and its history of the UMOA (Tome II, \"L'adhésion du Mali\", p. 537) could not be read to that page, so no text read gives the Mali franc's last day and legal_tender_end is null. Successor (2.0.0 C9): no BCEAO text on Mali's accession was read (above), so replaced_by XOF and conversion_rate 2 have no source and succession is null. Until 2.0.0 C9 this note began \"Replaced at 2:1 by the West African CFA Franc (XOF) on 1984-01-02 when Mali rejoined the CFA zone.\", a day no text read gives. Symbol (2.0.0 C10, owner decision P3): until 2.0.0 C10 symbol was \"MLF\", the code itself; no text read shows the issuer using the code as the currency's sign or abbreviation, so symbol is null (README: null where no source states one) and format prints the code in its place. Legal tender (2.0.3 D1): the BCEAO's history of the UMOA, Tome II, p. 551 (the printed page number matching the PDF's), reproduces the BCEAO's communiqué on Mali's entry into the Union: \"pour compter du 1er juin 1984, le franc malien émis par la Banque Centrale du Mali est démonétisé\". \"Pour compter du\" names the first day on which the Mali franc is demonetised, and the same book, p. 535, defines demonetisation as the end of the national currency's legal tender (\"cours légal\") and \"pouvoir libératoire\"; so the Mali franc's last day of legal tender is 31 May 1984. The communiqué's three months of exchange, from 1 June to 31 August 1984, are an end of exchange, not of legal tender; the BCEAO's report for the year to 30 September 1984, read in full, says the exchange closed on 31 August 1984 and names no other day. Conversion rate (2.0.3 D1): the same communiqué: \"l'échange se fera à la parité suivante : 2 FM = 1 F CFA\". A new unit at a quoted ratio: conversion_rate 2 is sourced and succession is \"replacement\". The 2.0.0 C9 passages above record what that session could read. Recheck (2.0.3 D1): no-text-found."
       },
       {
         "code": "MTP",

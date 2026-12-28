@@ -3,10 +3,17 @@
 The tests of earlier sessions compared a record's recheck_date to one date, 2027-06-30. Since R1 the date follows the
 categories that block the record's null source fields: retry-source and mirror-only 2027-06-30, two-readings and
 no-text-found 2028-06-30, the earliest of those named. This table pins the categories of each of the 126 records; the
-note's "Recheck (2.0.0 R1):" passage must name exactly these (tests/test_r1_sources.py).
+note's "Recheck (2.0.0 R1):" passage must name exactly these (tests/test_r1_sources.py). Since 2.0.3 D1 (owner decision
+D2) the records re-checked with a dated attempt carry a "Recheck (2.0.3 D1):" passage instead and answer to the
+after-retry table: retry-source and mirror-only 2027-12-31.
 """
 CATEGORY_DATE = {"retry-source": "2027-06-30", "mirror-only": "2027-06-30",
                  "two-readings": "2028-06-30", "no-text-found": "2028-06-30"}
+# 2.0.3 D1 (owner decision D2, ADR 0018 amendment "recheck after retry"): a record re-checked in 2.0.3 with a dated
+# attempt (docs/sourcing-log.md) carries a "Recheck (2.0.3 D1):" passage, whose categories answer to this table.
+CATEGORY_DATE_AFTER_RETRY = {"retry-source": "2027-12-31", "mirror-only": "2027-12-31",
+                             "two-readings": "2028-06-30", "no-text-found": "2028-06-30"}
+RECHECKED_IN_D1 = frozenset({"GWP", "MLF"})
 
 NT = ("no-text-found",)
 RECHECK_REASONS = {
@@ -23,7 +30,7 @@ RECHECK_REASONS = {
     "ESB": NT, "ISJ": NT, "LSM": NT, "ROK": NT, "CUC": NT, "USS": NT, "ANG": NT, "XEU": NT, "XFO": NT,
     "XRE": NT, "AYM": NT, "MCF": NT, "ARL": NT, "ARM": NT, "YUR": NT, "MXN_OLD": NT,
     "CSK": ("retry-source", "no-text-found"),
-    "GWP": ("retry-source", "no-text-found"),
+    "GWP": ("no-text-found",),  # 2.0.3 D1: both BCEAO texts read in full, neither names a day
     "BYB": ("mirror-only", "no-text-found"),
     "ECS": ("mirror-only", "no-text-found"),
     "ZRN": ("mirror-only", "no-text-found"),
@@ -35,7 +42,7 @@ RECHECK_REASONS = {
     "GEK": ("two-readings", "no-text-found"),
     "HRD": ("two-readings", "no-text-found"),  # 2.0.0 R2: items 665 and 682 read in full
     "MGF": ("retry-source", "no-text-found"),
-    "MLF": ("retry-source", "no-text-found"),
+    "MLF": ("no-text-found",),  # 2.0.3 D1: the day is sourced; the minor unit still is not
     "STD": ("two-readings", "no-text-found"),
     "SUR": ("mirror-only", "no-text-found"),
     "ALK": NT,  # 2.0.0 R2: page 3 read in full
@@ -45,6 +52,11 @@ RECHECK_REASONS = {
 }
 
 
+def table(code):
+    """The date table the record's passage answers to: after-retry for the records re-checked in 2.0.3 D1."""
+    return CATEGORY_DATE_AFTER_RETRY if code in RECHECKED_IN_D1 else CATEGORY_DATE
+
+
 def recheck(code):
     """The recheck_date the record's categories give: the earliest of their dates."""
-    return min(CATEGORY_DATE[c] for c in RECHECK_REASONS[code])
+    return min(table(code)[c] for c in RECHECK_REASONS[code])

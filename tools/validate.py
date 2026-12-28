@@ -1000,7 +1000,17 @@ def validate_recheck_date(registry: Dict) -> List[ValidationError]:
 # 2.0.0 R1 (owner decision D1, ADR 0018 amendment of 2026-12-24): the reason a record keeps a recheck_date.
 RECHECK_CATEGORIES = {"retry-source": "2027-06-30", "mirror-only": "2027-06-30",
                       "two-readings": "2028-06-30", "no-text-found": "2028-06-30"}
+# 2.0.3 D1 (owner decision D2, ADR 0018 amendment "recheck after retry"): a passage written by a session after 2.0.0
+# records a re-check with a dated attempt in docs/sourcing-log.md; retry-source and mirror-only then wait until
+# 2027-12-31. A passage tagged 2.0.0 keeps the R1 table above.
+RECHECK_CATEGORIES_AFTER_RETRY = {"retry-source": "2027-12-31", "mirror-only": "2027-12-31", "two-readings": "2028-06-30",
+                                  "no-text-found": "2028-06-30"}
 _RECHECK_PASSAGE = re.compile(r"Recheck \((\d+\.\d+\.\d+ [A-Z]+\d+)\): ([a-z-]+(?:, [a-z-]+)*)\.")
+
+
+def recheck_table(tag: str) -> Dict[str, str]:
+    """The date table a "Recheck (<version> <session>):" passage answers to: 2.0.0's R1 table, or after-retry."""
+    return RECHECK_CATEGORIES if tag.split(" ", 1)[0] == "2.0.0" else RECHECK_CATEGORIES_AFTER_RETRY
 
 
 def validate_recheck_reason(registry: Dict) -> List[ValidationError]:
@@ -1008,6 +1018,10 @@ def validate_recheck_reason(registry: Dict) -> List[ValidationError]:
     2.0.0 R1 (owner decision D1, ADR 0018 amendment of 2026-12-24): a record with a recheck_date carries exactly one
     note passage "Recheck (2.0.0 R1): <category>[, <category>...]." naming what blocks it; recheck_date is the earliest
     date of those categories; a record with recheck_date null carries no such passage.
+    2.0.3 D1 (owner decision D2, ADR 0018 amendment "recheck after retry"): the dates come from the passage's own tag:
+    a 2.0.0 passage answers to RECHECK_CATEGORIES (retry-source and mirror-only 2027-06-30), a later one, written after
+    a dated attempt, to RECHECK_CATEGORIES_AFTER_RETRY (retry-source and mirror-only 2027-12-31). Both have the same
+    four categories and the same 2028-06-30 for two-readings and no-text-found.
     """
     errors: List[ValidationError] = []
     sections = (("currencies.withdrawn", registry.get("currencies", {}).get("withdrawn", [])),
@@ -1050,10 +1064,12 @@ def validate_recheck_reason(registry: Dict) -> List[ValidationError]:
                     f"{code}'s recheck reason names {', '.join(cats)}; each must be one of "
                     f"{', '.join(RECHECK_CATEGORIES)}, once")
                 continue
-            due = min(RECHECK_CATEGORIES[c] for c in cats)
+            table = recheck_table(found[0][0])
+            due = min(table[c] for c in cats)
             if when != due:
                 err(section, i, code, "RECHECK_REASON_DATE",
-                    f"{code} has recheck_date {when}, but its categories ({', '.join(cats)}) give {due}")
+                    f"{code} has recheck_date {when}, but its categories ({', '.join(cats)}) give {due} "
+                    f"for a passage tagged {found[0][0]}")
     return errors
 
 

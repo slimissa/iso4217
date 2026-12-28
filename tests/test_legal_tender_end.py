@@ -90,6 +90,8 @@ SOURCED.update({
 })
 # 2.0.0 R1 (P1): Lög nr. 35/1979, 7. gr., read in full; the quote is in the note and in tests/test_r1_sources.py.
 SOURCED["ISJ"] = ("1981-06-30", "https://www.althingi.is/lagasafn/pdf/122b/1979035.pdf")
+# 2.0.3 D1: the BCEAO's communiqué of 1984, reproduced in its history of the UMOA, Tome II, p. 551 (tests/test_d1_sources.py).
+SOURCED["MLF"] = ("1984-05-31", "https://www.bceao.int/sites/default/files/inline-files/TOME-II_Histoire_de_l-UMOA.pdf")
 RECHECK = "2027-06-30"
 # 2.0.0 C4 (owner decision A, ADR 0018 amendment of 2026-12-15): codes that were never notes or coins. No day, because
 # there is none; legal_tender_end_source is the text that shows what each code is. USS's 2014-03-28 (amendment 158's

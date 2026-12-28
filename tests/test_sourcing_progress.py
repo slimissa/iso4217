@@ -41,7 +41,7 @@ OLD_SECTION_CODES = [
     "UGW", "USS", "UYN", "UYP", "VEB", "VEF", "VNC", "XEU", "XFO", "XFU", "XRE", "YDD", "YUD", "YUM",
     "YUN", "YUR", "ZAL", "ZMK", "ZRN", "ZRZ", "ZWC", "ZWD", "ZWG", "ZWL", "ZWN", "ZWR",
 ]
-SESSIONS = ["C0", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "C12", "R1", "R2"]  # 2.0.0 R2 adds its row
+SESSIONS = ["C0", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "C12", "R1", "R2", "D1"]  # 2.0.0 R2 adds its row; 2.0.3 D1 its
 
 
 def _run(root, *args):
@@ -100,7 +100,7 @@ class TestTheGeneratedCounters:
 
 class TestTheSessions:
     ROWS = {m.group(1): [x.strip() for x in m.group(2).split("|")]
-            for m in re.finditer(r"^\| (C\d+|R\d+) \|(.*)\|$", README, re.M)}
+            for m in re.finditer(r"^\| (C\d+|R\d+|D\d+) \|(.*)\|$", README, re.M)}  # 2.0.3 D1: + D rows
 
     def test_one_row_per_session(self):
         assert "| Session | Codes | Days sourced | Rates sourced | Owner decisions |" in README

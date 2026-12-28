@@ -1415,7 +1415,8 @@ class TestPandasRead:
         # C6: TMM (ISO 4217 amendment 142, which quotes the issuer: owner decision D1).
         # C10: UAK, LTT, LVR, PLZ (their central banks, Latvijas Banka's order and Poland's Ustawa).
         # 2.0.0 R1: ISJ (Lög nr. 35/1979, 7. gr.).
-        assert df["legal_tender_end"].isna().sum() == 313 - 3 - 12 - 9 - 4 - 1 + 1 - 1 - 1 - 4 - 1
+        # 2.0.3 D1: MLF (the BCEAO's communiqué of 1984).
+        assert df["legal_tender_end"].isna().sum() == 313 - 3 - 12 - 9 - 4 - 1 + 1 - 1 - 1 - 4 - 1 - 1
         # 2.0.0 C4: legal_tender_applicable is null on the 178 active rows only; false on six.
         assert df["legal_tender_applicable"].isna().sum() == 178
         assert sorted(df[df["legal_tender_applicable"] == False]["code"]) == ["CHC", "ESB", "USS", "XFU", "XRE", "ZAL"]  # noqa: E712

@@ -143,12 +143,16 @@ class TestChangelog:
         _, s = section()
         act, wd, hist = (REGISTRY["currencies"]["active"], REGISTRY["currencies"]["withdrawn"],
                          REGISTRY["historical_non_iso"])
-        lte = sum(1 for r in PAST if r["legal_tender_end"])
+        # 2.0.3 D1: the 2.0.0 section is released history; its day and rate-source counts are 2.0.0's, frozen here
+        # (35 days, 61 sourced rates), since 2.0.3 D1 sourced MLF's day and GWP's, MLF's and ECS's rates.
+        lte = 35
+        assert sum(1 for r in PAST if r["legal_tender_end"]) >= lte
         assert (f"`all_active()` has {len(act)} entries, `all_withdrawn()` {len(wd)} and the new `historical_non_iso` "
                 f"list {len(hist)};\nevery export has {len(act) + len(wd) + len(hist)} rows.") in s
         assert f"`legal_tender_end` has a day on {lte} of the {len(PAST)} withdrawn and historical records" in s
         rates = sum(1 for r in PAST if r["conversion_rate"] is not None)
-        src = sum(1 for r in PAST if r["conversion_rate"] is not None and r["conversion_rate_source"])
+        src = 61  # 2.0.0's count (above)
+        assert sum(1 for r in PAST if r["conversion_rate"] is not None and r["conversion_rate_source"]) >= src
         assert f"{rates} carry a `conversion_rate`, {src} of them with the" in s
 
     def test_the_symbols_that_were_codes_are_null(self):
@@ -163,9 +167,10 @@ class TestChangelog:
     def test_known_open_items_are_the_registrys(self):
         _, s = section()
         known = s.split("### Known open items", 1)[1]
-        dates = Counter(r["recheck_date"] for r in PAST if r["recheck_date"])
-        cats = Counter(x.strip() for r in PAST if r["recheck_date"]
-                       for x in re.search(r"Recheck \(2\.0\.0 R\d\): ([a-z, -]+)\.", r["note"]).group(1).split(","))
+        # 2.0.3 D1: the section is 2.0.0's released history; its recheck counts are 2.0.0's, frozen here, since 2.0.3 D1
+        # re-dated the eleven records due 2027-06-30 (tests/test_d1_sources.py).
+        dates = Counter({"2027-06-30": 11, "2028-06-30": 115})
+        cats = Counter({"retry-source": 7, "mirror-only": 5, "two-readings": 7, "no-text-found": 126})
         assert (f"is set on {sum(dates.values())} records: {dates['2027-06-30']} on 2027-06-30 and "
                 f"{dates['2028-06-30']} on 2028-06-30.") in known
         for cat, date in (("retry-source", "2027"), ("mirror-only", "2027"), ("two-readings", "2028"),

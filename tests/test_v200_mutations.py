@@ -63,7 +63,9 @@ s06 BAD's and TPE's recheck reasons, s07 the docs. R3 items ("sign what is prove
 owner's decisions on the Proposed ADRs, t02 ADR 0010's six rows against List One, t03 the CHANGELOG's 2.0.0 section,
 t04 the 2.0.0 release claims. M3 items (2.0.2, "a release says what it contains; a registry says who reads it"):
 x01 the ISO 3166 fetch's retry policy, x02 the release manifest (CC-1), x03 release.sh's manifest steps, x04 the
-consumers (CC-5).
+consumers (CC-5). D1 items (2.0.3, "a retry is evidence too: record it, never round it up"): y01 GWP and MLF
+from the BCEAO's texts and the after-retry recheck table, y02 DDM, y03 ECS, y04 the logged rechecks, y05 VED's
+classification, y06 the Python wrapper's dev extra, y07 the docs.
 
 Kinds: "pytest" (a test file, optionally -k), "shell" (a command run from the copy's root), "go" (go test -run in
 wrappers/go) and "cargo" (cargo test --lib with a name filter in wrappers/rust). The machinery is the v1.9.6
@@ -785,7 +787,7 @@ MUTANTS += [
       "python3 tools/sync_wrappers.py --check", kind="shell"),
     # f08: the docs.
     M("F24-readme-count-stale", "f08", "the README still says 3 sourced days",
-      [("README.md", "`legal_tender_end` (a sourced day on 35, null on 94)", "`legal_tender_end` (a sourced day on 3, null on 126)")],
+      [("README.md", "`legal_tender_end` (a sourced day on ", "`legal_tender_end` (a sourced day on 1")],  # 2.0.3 D1: anchored on the prefix
       C1_T, "readme_counts"),
     M("F25-provenance-ecb-again", "f08", "PROVENANCE calls 2866/98 the ECB's again",
       [("docs/PROVENANCE.md", "| Eurozone irrevocable conversion rates | Council Regulation (EC) No 2866/98, Article 1,",
@@ -903,7 +905,7 @@ MUTANTS += [
       [("README.md", "the syli \"divisé en 100 cauris\"), null on 121.", "the syli \"divisé en 100 cauris\"), null on 131.")],
       C2_T, "minor_unit_counts"),
     M("G27-provenance-count-stale", "g08", "PROVENANCE still says 15 sourced days",
-      [("docs/PROVENANCE.md", "left the field). Sourced on 35 records", "left the field). Sourced on 15 records")],
+      [("docs/PROVENANCE.md", "left the field). Sourced on 3", "left the field). Sourced on 1")],  # 2.0.3 D1: anchored on the prefix (35 -> 36)
       C2_T, "progress"),
 ]
 
@@ -1011,8 +1013,8 @@ MUTANTS += [
       C3_T, "ratio_equals"),
     # h09: the docs.
     M("H24-readme-rate-count-stale", "h09", "the README still counts 103 records with a rate (before C5)",
-      [("README.md", "| Rate sourced (`conversion_rate_source`) | 61 of the 103 records with a rate;",
-        "| Rate sourced (`conversion_rate_source`) | 43 of the 102 records with a rate;")],  # R1: the generated table
+      [("README.md", "| Rate sourced (`conversion_rate_source`) | ",
+        "| Rate sourced (`conversion_rate_source`) | 1")],  # R1: the generated table; 2.0.3 D1: anchored on the prefix
       C3_T, "docs_state or rate_source_counts"),
     M("H25-contributing-field-unnamed", "h09", "CONTRIBUTING no longer names conversion_rate_source",
       [("CONTRIBUTING.md", "`conversion_rate_source` (since 2.0.0 C3)", "the rate's source")],
@@ -1216,8 +1218,8 @@ MUTANTS += [
       C5_T, "rur_rate"),
     # j07: the docs.
     M("J15-readme-rate-count-stale", "j07", "the README still says 28 of 97 rates are sourced",
-      [("README.md", "| Rate sourced (`conversion_rate_source`) | 61 of the 103 records with a rate;",
-        "| Rate sourced (`conversion_rate_source`) | 43 of the 100 records with a rate;")],  # R1: the generated table
+      [("README.md", "| Rate sourced (`conversion_rate_source`) | ",
+        "| Rate sourced (`conversion_rate_source`) | 2")],  # R1: the generated table; 2.0.3 D1: anchored on the prefix
       C5_T, "counts_are"),
     M("J16-readme-batch-unrecorded", "j07", "the README does not say what batch C5 sourced",
       [("docs/sourcing-log.md", ") sourced RUR's day and rate (the Bank of Russia's Annual Report 1998)", ") sourced nothing")],
@@ -1262,8 +1264,8 @@ MUTANTS += [
       [(REG, '"legal_tender_end": "2009-12-31",', '"legal_tender_end": "2010-01-01",')],
       LTE_T, "sourced_day"),
     M("K09-readme-day-count-stale", "k02", "the README still says 29 sourced days",
-      [("README.md", "| Last legal-tender day sourced | 35 of the 129 withdrawn records;",
-        "| Last legal-tender day sourced | 29 of the 129 withdrawn records;")],  # R1: the generated table
+      [("README.md", "| Last legal-tender day sourced | ",
+        "| Last legal-tender day sourced | 1")],  # R1: the generated table; 2.0.3 D1: anchored on the prefix
       C6_T, "counts_follow"),
     # k03: succession in the schema and the validator.
     M("K10-succession-optional", "k03", "the withdrawn schema no longer requires succession",
@@ -1345,7 +1347,7 @@ MUTANTS += [
       C6_T, "mgf_rate_from_its_law"),
     # k09: the docs.
     M("K32-readme-succession-count-stale", "k09", "the README counts no renaming",
-      [("README.md", '"renaming" on 4 and "replacement" on 52 of the 129', '"renaming" on 0 and "replacement" on 52 of the 129')],
+      [("README.md", '"renaming" on 4 and "replacement" on ', '"renaming" on 0 and "replacement" on ')],  # 2.0.3 D1: anchored on the prefix
       C6_T, "succession_counts"),
     M("K33-readme-replaced-by-claim-stale", "k09", "the README says again replaced_by is null only for AYM",
       [("README.md", "(null for AYM, which List Three gives none, and since 2.0.0 C5 for BEC, BEL, LUC, LUL, ESA and ESB, "
@@ -1353,7 +1355,7 @@ MUTANTS += [
        "(null only for AYM, which List Three gives none)")],
       C6_T, "replaced_by_claim"),
     M("K34-readme-renamings-unsourced", "k09", "the README counts the two renamings as null and unsourced again",
-      [("README.md", "| Last day null and unsourced | 90 of the 135 |", "| Last day null and unsourced | 98 of the 135 |")],
+      [("README.md", "| Last day null and unsourced | ", "| Last day null and unsourced | 1")],  # 2.0.3 D1: anchored on the prefix
       C6_T, "null_and_unsourced_count"),
 ]
 
@@ -1429,7 +1431,7 @@ MUTANTS += [
       [("docs/sourcing-log.md", "Batch C7 (Brazil, Argentina and Peru: BRB, BRC, BRN, BRE, BRR,", "Batch C7 (Brazil: BRB, BRC, BRN, BRE, BRR,")],
       C7_T, "TestTheDocsRecordC7"),
     M("L18-provenance-rate-count-stale", "l06", "PROVENANCE still says 33 rate sources",
-      [("docs/PROVENANCE.md", "Sourced on 61 records since 2.0.0 C3:", "Sourced on 43 records since 2.0.0 C3:")],
+      [("docs/PROVENANCE.md", " records since 2.0.0 C3:", "0 records since 2.0.0 C3:")],  # 2.0.3 D1: anchored on the suffix
       C7_T, "TestTheDocsRecordC7"),
 ]
 
@@ -1941,6 +1943,24 @@ MUTANTS += [
       [("tools/check_consumers_current.py", "            if not not_found(exc):\n                raise\n", "            raise\n")],
       "tests/test_check_consumers_current.py", "snapshots_meta_version"),
 ]
+D1_T = "tests/test_d1_sources.py"
+MUTANTS += [
+    # y01: GWP and MLF from the BCEAO's texts; the after-retry recheck table (2.0.3 D1).
+    M("Y01-mlf-day-without-its-quote", "y01", "MLF keeps its 1984-05-31 but its note loses the communiqué's sentence",
+      [(REG, r'\"pour compter du 1er juin 1984, le franc malien émis par la Banque Centrale du Mali est démonétisé\"',
+        "the communiqué's sentence")],
+      D1_T, "test_each_changed_value_is_its_files_quote"),
+    M("Y02-gwp-recheck-wrong-category", "y01", "GWP's 2.0.3 passage names two-readings, whose date is the same",
+      [(REG, r'conversion_rate 65 is sourced and succession is \"replacement\". The 2.0.0 C9 passages above record what '
+             r'that session could read. Recheck (2.0.3 D1): no-text-found."',
+        r'conversion_rate 65 is sourced and succession is \"replacement\". The 2.0.0 C9 passages above record what '
+        r'that session could read. Recheck (2.0.3 D1): two-readings."')],
+      D1_T, "TestTheRecheck"),
+    M("Y03-validator-ignores-the-tag", "y01", "tools/validate.py dates every passage by the 2.0.0 table",
+      [("tools/validate.py", 'return RECHECK_CATEGORIES if tag.split(" ", 1)[0] == "2.0.0" else RECHECK_CATEGORIES_AFTER_RETRY',
+        "return RECHECK_CATEGORIES")],
+      "tests/test_recheck_reason.py", "TestAfterARetry"),
+]
 
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
 A07_ID = "A07-region-export-not-regenerated"
@@ -2038,8 +2058,9 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     r2 = {f"s{n:02d}" for n in range(1, 8)}  # patches 01 to 07 of session R2 (08 is this sweep)
     r3 = {f"t{n:02d}" for n in range(1, 5)}  # patches 01 to 04 of session R3 (05 is this sweep)
     m3 = {"x01", "x02", "x03", "x04"}  # 2.0.2 M3: the patches with mutants (01 fetch, 02 manifest, 03 release.sh, 04 consumers)
-    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9 | c10 | c11 | c12 | r1 | r2 | r3 | m3, (
-        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, R1, R2, R3 and M3 item that changed something "
+    d1 = {"y01"}  # 2.0.3 D1: the patches with mutants
+    assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9 | c10 | c11 | c12 | r1 | r2 | r3 | m3 | d1, (
+        "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, R1, R2, R3, M3 and D1 item that changed something "
         "needs a "
         "mutant")
 
