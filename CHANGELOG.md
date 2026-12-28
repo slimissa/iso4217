@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
-## [2.0.2] — Unreleased
+## [2.0.2] — 2026-12-28
 
 QLF Sentinel onboarding: a release now says what it contains (the release manifest, client contract CC-1) and the
 registry says who reads it (the consumers, CC-5); plus one CI robustness fix. No registry data, schema, export or

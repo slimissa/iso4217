@@ -1,6 +1,6 @@
 -- ISO 4217 Currency Registry — SQL Export (MySQL 8+ / MariaDB 10.4+)
--- Source:      iso4217.json v2.0.1
--- Updated:     2026-12-27
+-- Source:      iso4217.json v2.0.2
+-- Updated:     2026-12-28
 -- Amendment:   180
 -- Repository:  https://github.com/slimissa/iso4217
 -- License:     Apache 2.0
