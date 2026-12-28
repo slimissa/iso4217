@@ -223,7 +223,7 @@ def test_the_docs_state_the_b_counts():
                  "| `precious_metal` | XAU, XAG, XPT, XPD (List One \"N.A.\" minor units, no country). | 4 |",
                  "| Special purpose | 1 | CNH, the offshore renminbi",
                  "313 rows: 178 active, 129 withdrawn and 6 `historical_non_iso`.",
-                 "3. **Runs a 33-check gate:**"):
+                 "3. **Runs a 34-check gate:**"):  # 2.0.2 M3: + the release manifest
         assert line in readme, line
     adr3 = (ROOT / "docs" / "decisions" / "classification-enum.md").read_text(encoding="utf-8")
     assert "## Amendment 1 (v2.0.0): List One's X-codes" in adr3 and "Amendment 1 (v2.0.0, List One's X-codes) Accepted 2026-12-25 by the owner" in adr3  # 2.0.0 R3

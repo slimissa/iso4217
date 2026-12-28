@@ -1,0 +1,155 @@
+{
+  "registry": "iso4217",
+  "version": "2.0.1",
+  "format_version": "1.0.0",
+  "schema_version": "2.0.0",
+  "released": "2026-12-27",
+  "released_at": null,
+  "commit": null,
+  "tag": "v2.0.1",
+  "tag_object": null,
+  "distribution": "source-only",
+  "source": {
+    "name": "SIX ISO 4217 List One (List One: Current Currency & Funds), XML",
+    "snapshot": "2026-09-17",
+    "sha256": null
+  },
+  "files": [
+    {
+      "path": "iso4217.json",
+      "layer": "raw",
+      "bytes": 443714,
+      "sha256": "3cca5414d137bb301e9968d939ef9321c76dfeca625aebb808df7d332cad8844"
+    },
+    {
+      "path": "schema.json",
+      "layer": "raw",
+      "bytes": 42424,
+      "sha256": "eee52fa6e6f8425594ecb144b71f6816abf437446882d44ea18c9cb67054b8ad"
+    },
+    {
+      "path": "iso4217.sql",
+      "layer": "curated",
+      "bytes": 168059,
+      "sha256": "ab698caa98a5fbfaf7ec6f200b8f3bb2ec760e52a2d0c29b3ecd6bcdbda4d327"
+    },
+    {
+      "path": "iso4217.postgresql.sql",
+      "layer": "curated",
+      "bytes": 168092,
+      "sha256": "5553c4067bf9915bdd79adbfb1f9610d91049492f191b453eeaef0872320f4e9"
+    },
+    {
+      "path": "iso4217.mysql.sql",
+      "layer": "curated",
+      "bytes": 167976,
+      "sha256": "645e7092a56dfd871631cc0c9318b38b738a21800213f0fb0e9ee86e393f9989"
+    },
+    {
+      "path": "iso4217.sqlite.sql",
+      "layer": "curated",
+      "bytes": 167959,
+      "sha256": "583e4298047d85459207ee8c5798b5bb4486f33890ad2146a268731f905ecf46"
+    },
+    {
+      "path": "iso4217.csv",
+      "layer": "curated",
+      "bytes": 42889,
+      "sha256": "4febee37ee39b6715e984d7c15db262c98fdfc9fe22b336dbb7d7f36efb5ce3a"
+    },
+    {
+      "path": "iso4217.excel.csv",
+      "layer": "curated",
+      "bytes": 42892,
+      "sha256": "74b65b0b0aa9cead619b64774ca6c21372c3b51e0bca2947c85c547d6470bad4"
+    },
+    {
+      "path": "iso4217.european.csv",
+      "layer": "curated",
+      "bytes": 42885,
+      "sha256": "658db5ca64a29a0fb01c519954be828f6f65fcc335fdfcac967ca1207eed5413"
+    },
+    {
+      "path": "iso4217.tsv",
+      "layer": "curated",
+      "bytes": 42885,
+      "sha256": "1af24fbafbdf8fc28fc02ac7e11c96ee51196adc3068f4770bce145fe8334743"
+    },
+    {
+      "path": "iso4217.parquet",
+      "layer": "curated",
+      "bytes": 31644,
+      "sha256": "98bdc6b00bd33070c3fa5f52489545d27e009d4b5699484e4d58b55e6ba5b4a6"
+    },
+    {
+      "path": "iso4217.countries.parquet",
+      "layer": "curated",
+      "bytes": 7468,
+      "sha256": "a4080e24e71af7fd9cef0937eba7257dd6ff520c66050de0f2b450247842646d"
+    },
+    {
+      "path": "currencies_by_region.parquet",
+      "layer": "aggregated",
+      "bytes": 6291,
+      "sha256": "f4ebdc997b3b6b8fdc7140fc41b5bbd6cf1d0d702947ec10cc522e893e56bb01"
+    },
+    {
+      "path": "pegs_summary.parquet",
+      "layer": "aggregated",
+      "bytes": 3050,
+      "sha256": "b7b025c6a676696926ddb160035b9c5e969cdc43c7a40b95d515ec23092ce745"
+    },
+    {
+      "path": "coverage_timeline.parquet",
+      "layer": "aggregated",
+      "bytes": 2549,
+      "sha256": "f315d68220f52a7b2e01945306098f58cd145b0185eddd56c677f084b6939ff8"
+    },
+    {
+      "path": "wrappers/python/iso4217.json",
+      "layer": "curated",
+      "bytes": 443714,
+      "sha256": "3cca5414d137bb301e9968d939ef9321c76dfeca625aebb808df7d332cad8844"
+    },
+    {
+      "path": "wrappers/javascript/iso4217.json",
+      "layer": "curated",
+      "bytes": 443714,
+      "sha256": "3cca5414d137bb301e9968d939ef9321c76dfeca625aebb808df7d332cad8844"
+    },
+    {
+      "path": "wrappers/go/iso4217.json",
+      "layer": "curated",
+      "bytes": 443714,
+      "sha256": "3cca5414d137bb301e9968d939ef9321c76dfeca625aebb808df7d332cad8844"
+    },
+    {
+      "path": "wrappers/rust/iso4217.json",
+      "layer": "curated",
+      "bytes": 443714,
+      "sha256": "3cca5414d137bb301e9968d939ef9321c76dfeca625aebb808df7d332cad8844"
+    }
+  ],
+  "counts": {
+    "active": 178,
+    "withdrawn": 129,
+    "historical_non_iso": 6,
+    "non_iso": {
+      "cryptocurrencies": 7,
+      "special_purpose": 1,
+      "stablecoins": 6
+    },
+    "gates": 34,
+    "claims": 12
+  },
+  "vendors": [
+    {
+      "name": "iso3166",
+      "version": "1.15.10",
+      "review_by": "2027-12-27",
+      "source": "iso3166",
+      "path": "tools/iso3166_snapshot.json",
+      "sha256": "a80c95eb57cdf98dd604aa4ffb3191b20a059b3f752780d242934ece3878e433"
+    }
+  ]
+}

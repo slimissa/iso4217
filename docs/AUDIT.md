@@ -26,6 +26,11 @@ Tools whose output is a committed file. Rule 8 applies in full: each runs in CI 
 | `export_aggregated.py` | `--check` | version-and-hygiene.yml | yes |
 | `sync_wrappers.py` | `--check` | validate.yml, version-and-hygiene.yml | yes |
 | `vendor_iso3166.py` | `--check` | version-and-hygiene.yml | yes |
+| `gen_registry_release.py` | `--check` | version-and-hygiene.yml | yes |
+
+`gen_registry_release.py` (2.0.2) writes `registry_release.json`, the release manifest of QLF Sentinel's CC-1: every
+published artifact with its size and SHA-256, the registry's counts and the vendored ISO 3166 snapshot. Its `--check`
+rebuilds the manifest from the tree with no network, git or clock, and prints the diff when the committed file differs.
 
 ## Category B: validators
 

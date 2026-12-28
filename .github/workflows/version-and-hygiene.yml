@@ -151,6 +151,21 @@ jobs:
       - name: Check README against the tree
         run: python3 tools/check_readme_drift.py
 
+  check-registry-release:
+    name: Release manifest matches the tree
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12.16"
+      - name: Install CI requirements
+        run: python3 -m pip install -r requirements-ci.txt
+      # QLF Sentinel CC-1 (2.0.2): registry_release.json lists every artifact with its hash; --check rebuilds it
+      # from the tree (no network, no git, no clock) and fails with the diff when the committed file differs.
+      - name: Check registry_release.json against the tree
+        run: python3 tools/gen_registry_release.py --check
+
   check-verification-doc:
     name: Verification docs complete
     runs-on: ubuntu-latest

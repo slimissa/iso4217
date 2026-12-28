@@ -726,6 +726,25 @@ class TestCheckRulesRefs:
         assert code == 2
 
 
+class TestGenRegistryRelease:
+    """2.0.2: the release manifest (Sentinel CC-1) goes red when an artifact it lists changes, and exits 2 without it."""
+
+    def test_the_unbroken_copy_exits_0(self, tree):
+        code, out = run(tree, "gen_registry_release.py", "--check")
+        assert code == 0, out
+
+    def test_a_changed_artifact_exits_1_and_names_the_drift(self, tree):
+        with open(tree / "iso4217.tsv", "ab") as fh:
+            fh.write(b"\n")
+        code, out = run(tree, "gen_registry_release.py", "--check")
+        assert code == 1 and "DRIFT" in out
+
+    def test_a_missing_manifest_exits_2(self, tree):
+        (tree / "registry_release.json").unlink()
+        code, _ = run(tree, "gen_registry_release.py", "--check")
+        assert code == 2
+
+
 # ---------------------------------------------------------------------------
 # Rule 10 enforces itself: every gate tool has a case above or a written exemption.
 # ---------------------------------------------------------------------------
@@ -751,6 +770,7 @@ COVERED = {
     "check_audit_table.py",
     "check_doc_paths.py",
     "check_rules_refs.py",
+    "gen_registry_release.py",  # 2.0.2
 }
 
 # Each exemption names the evidence. Adding a tool here instead of a case needs

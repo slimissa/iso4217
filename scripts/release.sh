@@ -474,6 +474,7 @@ run_gate() {
     run_gate_step "export_countries_parquet.py --check"  python3 tools/export_countries_parquet.py --check
     run_gate_step "export_aggregated.py --check"         python3 tools/export_aggregated.py --check
     run_gate_step "sync_wrappers.py --check"        python3 tools/sync_wrappers.py --check
+    run_gate_step "gen_registry_release.py --check"  python3 tools/gen_registry_release.py --check
     run_gate_step "check_release_claims.py"         python3 tools/check_release_claims.py "$VERSION"
     run_gate_step "check_mojibake.py"               python3 tools/check_mojibake.py
     run_gate_step "check_line_endings.py"           python3 tools/check_line_endings.py
@@ -804,6 +805,7 @@ print_plan() {
     echo "  python3 tools/export_countries_parquet.py --check"
     echo "  python3 tools/export_aggregated.py --check"
     echo "  python3 tools/sync_wrappers.py --check"
+    echo "  python3 tools/gen_registry_release.py --check"
     echo "  python3 tools/check_release_claims.py \$VERSION"
     echo "  python3 tools/check_mojibake.py"
     echo "  python3 tools/check_line_endings.py"

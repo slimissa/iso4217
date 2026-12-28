@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/slimissa/iso4217/registry_release.schema.json",
+  "title": "iso4217 registry_release.json",
+  "description": "The release manifest written by tools/gen_registry_release.py (QLF Sentinel client contract CC-1). commit and tag_object are null in the committed file by design: the file ships in the release commit and cannot contain that commit's SHA. Ported in iso4217 2.0.2 from slimissa/iso3166 tag v1.15.10 (39241a9); counts and vendors describe iso4217.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "registry",
+    "version",
+    "format_version",
+    "schema_version",
+    "released",
+    "released_at",
+    "commit",
+    "tag",
+    "tag_object",
+    "distribution",
+    "source",
+    "files",
+    "counts",
+    "vendors"
+  ],
+  "properties": {
+    "registry": {
+      "const": "iso4217"
+    },
+    "version": {
+      "$ref": "#/$defs/semver"
+    },
+    "format_version": {
+      "$ref": "#/$defs/semver"
+    },
+    "schema_version": {
+      "$ref": "#/$defs/semver"
+    },
+    "released": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "The data update date: iso4217.json meta.updated."
+    },
+    "released_at": {
+      "description": "The tag date. null in the tagged tree; scripts/release.sh stamps it in the verification-report commit after the tag. tools/gen_registry_release.py --check requires null or a date, and --check --release requires null.",
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "commit": {
+      "$ref": "#/$defs/sha1_or_null"
+    },
+    "tag": {
+      "description": "v<version>; the generator always writes it. Nullable, like commit and tag_object.",
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tag_object": {
+      "$ref": "#/$defs/sha1_or_null"
+    },
+    "distribution": {
+      "enum": [
+        "source-only"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "snapshot",
+        "sha256"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "snapshot": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The publication date of the list the registry follows (SIX's List One), or null."
+        },
+        "sha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "layer",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "layer": {
+            "enum": [
+              "raw",
+              "curated",
+              "aggregated"
+            ],
+            "description": "This registry's layers (docs/LAYERS.md): raw is written by hand, curated is regenerated from raw, aggregated is a query over curated."
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "$ref": "#/$defs/sha256"
+          }
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "active",
+        "withdrawn",
+        "historical_non_iso",
+        "non_iso",
+        "gates",
+        "claims"
+      ],
+      "properties": {
+        "active": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "withdrawn": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "historical_non_iso": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "non_iso": {
+          "type": "object",
+          "description": "Records per non_iso group, as iso4217.json names the groups.",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "gates": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "claims": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "vendors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "version",
+          "review_by",
+          "source",
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "$ref": "#/$defs/semver"
+          },
+          "review_by": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "$ref": "#/$defs/sha256"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sha1_or_null": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}
