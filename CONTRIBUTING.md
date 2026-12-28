@@ -189,9 +189,11 @@ Every derived artifact must be regenerated in the same commit. CI rejects PRs wh
    python3 tools/export_countries_parquet.py  # one Parquet file (country rows)
    python3 tools/export_aggregated.py         # three Parquet files
    python3 tools/sync_wrappers.py             # Go and Rust embedded copies
+   python3 tools/gen_registry_release.py      # registry_release.json, last: it hashes the files above
    ```
    Run them in this order: `export_aggregated.py` reads `iso4217.parquet` and `iso4217.countries.parquet`, so it must run after both. This is the order `scripts/release.sh` uses.
    `sync_wrappers.py` copies the root `iso4217.json` into `wrappers/go/iso4217.json` and `wrappers/rust/iso4217.json`, which are compiled into those wrappers at build time (`go:embed`, `include_str!`) and do **not** update on their own. Skipping this step leaves Go and Rust silently running against stale data. CI will fail the build if these copies aren't in sync with root, but running it locally first saves you a failed PR.
+   `gen_registry_release.py` (2.0.2) rewrites `registry_release.json`, the release manifest that lists every artifact with its SHA-256 (QLF Sentinel CC-1); any change to a listed file changes it, and CI's `--check` fails until it is regenerated.
 4. Run the full test suite:
    ```bash
    python3 -m pytest tests/ wrappers/python/tests/ -q --fail-on-skip

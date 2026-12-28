@@ -407,7 +407,7 @@ bump_all_sites() {
 }
 
 # ---------------------------------------------------------------------------
-# Artifact regeneration — sixteen files from six generators
+# Artifact regeneration — seventeen files from seven generators
 # ---------------------------------------------------------------------------
 
 regenerate_artifacts() {
@@ -424,6 +424,10 @@ regenerate_artifacts() {
     info "✓ Aggregated exports (3 files)"
     python3 tools/sync_wrappers.py    >/dev/null || fail_code "$EXIT_GATE" "sync_wrappers.py exited non-zero; $(mutated_hint)"
     info "✓ Wrapper copies (3 files)"
+    # Last: the release manifest (QLF Sentinel CC-1) hashes the files written above, so it must follow them. For a new
+    # version it writes released_at null; write_verification_doc stamps the date after the tag (2.0.2).
+    python3 tools/gen_registry_release.py >/dev/null || fail_code "$EXIT_GATE" "gen_registry_release.py exited non-zero; $(mutated_hint)"
+    info "✓ Release manifest (1 file)"
 }
 
 # ---------------------------------------------------------------------------
@@ -474,7 +478,7 @@ run_gate() {
     run_gate_step "export_countries_parquet.py --check"  python3 tools/export_countries_parquet.py --check
     run_gate_step "export_aggregated.py --check"         python3 tools/export_aggregated.py --check
     run_gate_step "sync_wrappers.py --check"        python3 tools/sync_wrappers.py --check
-    run_gate_step "gen_registry_release.py --check"  python3 tools/gen_registry_release.py --check
+    run_gate_step "gen_registry_release.py --check --release"  python3 tools/gen_registry_release.py --check --release --version "$VERSION"
     run_gate_step "check_release_claims.py"         python3 tools/check_release_claims.py "$VERSION"
     run_gate_step "check_mojibake.py"               python3 tools/check_mojibake.py
     run_gate_step "check_line_endings.py"           python3 tools/check_line_endings.py
@@ -741,7 +745,16 @@ write_verification_doc() {
         fail_code "$EXIT_DOC" "the generated $doc failed tools/check_verification_doc.py and was not committed; $TAG is tagged and pushed, only the doc is missing"
     fi
 
-    git add "$doc" || fail_code "$EXIT_DOC" "git add of $doc failed; $TAG is tagged and pushed"
+    # released_at is the tag date, so it is written after the tag, in this commit; the tagged tree has null (its gate
+    # ran --check --release). --check then proves the stamp changed nothing else (2.0.2, ported from ISO 3166 v1.15.10).
+    if ! python3 tools/gen_registry_release.py --stamp-released-at "$TODAY" >/dev/null \
+        || ! python3 tools/gen_registry_release.py --check --version "$VERSION" >&2; then
+        rm -f "$doc"
+        git checkout -q -- registry_release.json 2>/dev/null || true
+        fail_code "$EXIT_DOC" "could not stamp released_at in registry_release.json; the doc was not committed; $TAG is tagged and pushed"
+    fi
+
+    git add "$doc" registry_release.json || fail_code "$EXIT_DOC" "git add of $doc failed; $TAG is tagged and pushed"
     git commit -q -m "Add $TAG verification doc" || fail_code "$EXIT_DOC" "git commit of $doc failed; $TAG is tagged and pushed"
     git push origin main || fail_code "$EXIT_DOC" "git push of the verification doc failed; $TAG is tagged and pushed; the doc commit exists locally only"
     info "wrote and pushed $doc"
@@ -784,6 +797,7 @@ print_plan() {
     echo "  wrappers/go/iso4217.json"
     echo "  wrappers/rust/iso4217.json"
     echo "  wrappers/javascript/iso4217.json"
+    echo "  registry_release.json (last: it hashes the files above; released_at null)"
     echo
     echo "Preconditions:"
     echo "  clean tree"
@@ -805,7 +819,7 @@ print_plan() {
     echo "  python3 tools/export_countries_parquet.py --check"
     echo "  python3 tools/export_aggregated.py --check"
     echo "  python3 tools/sync_wrappers.py --check"
-    echo "  python3 tools/gen_registry_release.py --check"
+    echo "  python3 tools/gen_registry_release.py --check --release --version \$VERSION"
     echo "  python3 tools/check_release_claims.py \$VERSION"
     echo "  python3 tools/check_mojibake.py"
     echo "  python3 tools/check_line_endings.py"
@@ -841,6 +855,7 @@ print_plan() {
     echo "  git tag -a $TAG -m '<first 15 lines of CHANGELOG section>'"
     echo "  git push origin $TAG"
     echo "  write docs/$TAG-verification.md (complete: tag commit, CI run ids, gate output; checked before it is committed)"
+    echo "    and stamp registry_release.json released_at = $TODAY in the same commit"
     echo
 }
 
@@ -859,6 +874,11 @@ dry_run_doc() {
         fail_code "$EXIT_DOC" "the verification doc this release would write failed tools/check_verification_doc.py; a real release would exit $EXIT_DOC after tagging"
     fi
     info "the verification doc this release would write passes the checker"
+    if ! python3 tools/gen_registry_release.py --stamp-released-at "$TODAY" >/dev/null \
+        || ! python3 tools/gen_registry_release.py --check --version "$VERSION" >&2; then
+        fail_code "$EXIT_DOC" "stamping released_at in registry_release.json failed; a real release would exit $EXIT_DOC after tagging"
+    fi
+    info "registry_release.json takes the released_at stamp the doc commit would add"
 }
 
 dry_run() {

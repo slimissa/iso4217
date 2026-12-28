@@ -70,7 +70,8 @@ def _function_from_runtime(name: str) -> str:
 # ---------------------------------------------------------------------------
 
 GENERATORS = ["export_sql", "export_csv", "export_parquet", "export_countries_parquet",
-              "export_aggregated", "sync_wrappers"]
+              "export_aggregated", "sync_wrappers",
+              "gen_registry_release"]  # 2.0.2: the manifest comes last, because it hashes the files the others write
 
 
 class TestRegenerateStopsOnAFailingGenerator:
@@ -274,6 +275,10 @@ class TestVerificationDocFunction:
             "sys.exit(0)\n",
             encoding="utf-8",
         )
+        # 2.0.2: write_verification_doc stamps registry_release.json after the checker. A stub that succeeds keeps
+        # that step from failing on its own, so exit 8 here can only come from the checker (M28 in
+        # test_release_harness_mutations.py).
+        (work / "tools" / "gen_registry_release.py").write_text("import sys\nsys.exit(0)\n", encoding="utf-8")
         # Do NOT pre-write the doc. write_verification_doc must create it, so the
         # checker runs on the freshly written file. If the doc pre-exists, the
         # function early-returns ("already exists; leaving it alone") and the

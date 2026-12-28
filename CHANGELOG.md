@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [2.0.2] — Unreleased
+
+QLF Sentinel onboarding: the release manifest (CC-1) and the list of consumers (CC-5). No registry data, schema, export
+or wrapper code changes.
+
+- **The release manifest is regenerated and gated by `scripts/release.sh`**: written after the other artifacts, checked
+  with `gen_registry_release.py --check --release`, and its `released_at` stamped in the verification-doc commit.
+
 ## [2.0.1] — 2026-12-27
 
 CI maintenance after 2.0.0, and the ISO 3166 snapshot's vendoring metadata brought to QLF Sentinel's client contract

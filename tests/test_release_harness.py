@@ -46,7 +46,8 @@ OLD, NEW = "1.0.0", "1.0.1"
 TAG = f"v{NEW}"
 E_OK, E_PRE, E_USAGE, E_COULD_NOT, E_GATE, E_PUSH, E_CI, E_TAG, E_DOC = 0, 1, 2, 3, 4, 5, 6, 7, 8
 
-EXPORTERS = ["export_sql", "export_csv", "export_parquet", "export_countries_parquet", "export_aggregated", "sync_wrappers"]
+EXPORTERS = ["export_sql", "export_csv", "export_parquet", "export_countries_parquet", "export_aggregated", "sync_wrappers",
+             "gen_registry_release"]  # 2.0.2: regenerated last
 STUB_PY = [
     "validate", "export_sql", "export_csv", "export_parquet", "export_countries_parquet", "export_aggregated",
     "sync_wrappers", "check_release_claims", "check_mojibake", "check_line_endings", "check_snapshot_freshness",
@@ -295,6 +296,7 @@ def build_fixture(base: Path, no_gh_path: str, manifest: tuple = (OLD, NEW)) -> 
              f'[package]\nname = "iso4217"\nversion = "{OLD}"\n\n[dependencies.serde]\nversion = "7.0.0"\n\n'
              f'[dependencies]\nserde = {{ version = "1" }}\n')
     fx.write("tools/release_claims.json", json.dumps({v: {} for v in manifest}) + "\n")
+    fx.write("registry_release.json", "{}\n")  # 2.0.2: write_verification_doc adds the stamped manifest to its commit
     for wf in ("validate.yml", "version-and-hygiene.yml"):
         fx.write(f".github/workflows/{wf}", "name: x\non: push\n")
     fx.write("docs/v1.0.0-verification.md", _verification_doc(OLD))

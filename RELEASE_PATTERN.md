@@ -209,6 +209,15 @@ duplicated code; a centralized check is one.
 
 State your choice in the release script's header comment.
 
+### The release manifest is the last output
+
+A release's outputs are its artifacts, its tag and its verification doc, and, since ISO 3166 v1.15.0, ISO 10383 v1.1.9
+and ISO 4217 2.0.2, `registry_release.json`: the manifest of QLF Sentinel's client contract CC-1, which lists every
+artifact with its size and SHA-256. It hashes the other artifacts, so it is regenerated after all of them, and the gate
+runs `gen_registry_release.py --check --release --version <version>`: the committed manifest matches the tree that will
+be tagged, and its `released_at` is still null. The tag date cannot be in the tagged tree, so `released_at` is stamped in
+the verification-doc commit, followed by a `--check` that proves the stamp changed nothing else.
+
 ---
 
 ## Registry freshness vs. snapshot freshness
@@ -904,3 +913,5 @@ than one registry.
 - 2026-10-29 — reviewed by ISO 4217 (v1.9.5). Added the pointer to `docs/rules.md` (the numbering authority, ADR 0016); corrected
   the hygiene section's stale count ("Four rules"; there are thirteen headings); restored the heading of hygiene rule 6b, which carried a
   non-breaking space after the hashes and so did not render as a heading. Source: ISO 4217 v1.9.5, third-pass audit finding P5-10.
+- 2026-12-27 — ISO 4217 2.0.2 (M3): "The release manifest is the last output" (under "Two shapes of step 4"). Source: ISO 3166
+  v1.15.10 `scripts/release.sh`, whose regeneration writes the manifest last and whose report commit stamps `released_at`.

@@ -2580,6 +2580,21 @@
       "contains": "def test_each_mutant_is_killed("
     }
   ],
+  "2.0.2": [
+    {
+      "file": "CHANGELOG.md",
+      "contains": "## [2.0.2] — 20",
+      "absent": "## [2.0.2] — Unreleased"
+    },
+    {
+      "file": "scripts/release.sh",
+      "contains": "python3 tools/gen_registry_release.py --check --release --version \"$VERSION\""
+    },
+    {
+      "file": "scripts/release.sh",
+      "contains": "python3 tools/gen_registry_release.py --stamp-released-at \"$TODAY\""
+    }
+  ],
   "doc-facts": [
     {
       "file": "tools/vendor_iso3166.py",

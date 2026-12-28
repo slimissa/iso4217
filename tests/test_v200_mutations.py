@@ -1920,6 +1920,18 @@ MUTANTS += [
       [("tools/gen_registry_release.py", '            "sha256": vm.get("snapshot_sha256"),\n', '            "sha256": None,\n')],
       "tests/test_registry_release.py", "test_the_manifest_matches_the_tree"),
 ]
+MUTANTS += [
+    # x03: release.sh's manifest steps.
+    M("X07-manifest-not-regenerated", "x03", "release.sh no longer regenerates registry_release.json after the other artifacts",
+      [("scripts/release.sh", '    python3 tools/gen_registry_release.py >/dev/null || fail_code "$EXIT_GATE" "gen_registry_release.py exited non-zero; $(mutated_hint)"\n', "")],
+      "tests/test_release_manifest_step.py", "dry_run_manifest_is_the_released_tree"),
+    M("X08-released-at-not-committed", "x03", "write_verification_doc leaves the stamped manifest out of the doc commit",
+      [("scripts/release.sh", '    git add "$doc" registry_release.json || fail_code', '    git add "$doc" || fail_code')],
+      "tests/test_release_manifest_step.py", "doc_commit_stamps"),
+    M("X09-gate-without-release", "x03", "the gate checks the manifest without --release (a stamped released_at would pass)",
+      [("scripts/release.sh", 'python3 tools/gen_registry_release.py --check --release --version "$VERSION"\n', 'python3 tools/gen_registry_release.py --check\n')],
+      "tests/test_release_hygiene.py", "plan_lists_every_gate_step"),
+]
 
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
 A07_ID = "A07-region-export-not-regenerated"
@@ -2016,7 +2028,7 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     r1 = {f"r{n:02d}" for n in range(1, 10)}  # patches 01 to 09 of session R1 (10 is this sweep)
     r2 = {f"s{n:02d}" for n in range(1, 8)}  # patches 01 to 07 of session R2 (08 is this sweep)
     r3 = {f"t{n:02d}" for n in range(1, 5)}  # patches 01 to 04 of session R3 (05 is this sweep)
-    m3 = {"x01", "x02"}  # 2.0.2 M3: the patches with mutants (01 fetch, 02 manifest, 03 release.sh, 04 consumers)
+    m3 = {"x01", "x02", "x03"}  # 2.0.2 M3: the patches with mutants (01 fetch, 02 manifest, 03 release.sh, 04 consumers)
     assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9 | c10 | c11 | c12 | r1 | r2 | r3 | m3, (
         "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, R1, R2, R3 and M3 item that changed something "
         "needs a "
