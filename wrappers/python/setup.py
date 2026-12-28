@@ -111,8 +111,11 @@ setup(
     install_requires=[],
     extras_require={
         "dev": [
-            "pytest>=7.0,<9",
-            "pytest-cov>=4.0,<6",
+            # 2.0.3 D1 (owner decision D4): the CI floor since 2.0.1 (requirements-ci.txt). pytest-cov 6.2.0 is the
+            # first release whose changelog addresses pytest 8.4 and later ("This fixes most of the bad interactions
+            # that are occurring on pytest 8.4 with filterwarnings=error"); 7.1.0 is the latest, hence <8.
+            "pytest>=9.2.0,<10",
+            "pytest-cov>=6.2.0,<8",
             "mypy>=1.0,<2",
             "jsonschema>=4.0,<5",
         ],

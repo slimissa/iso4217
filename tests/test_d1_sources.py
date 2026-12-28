@@ -3,7 +3,7 @@
 01 GWP and MLF from the BCEAO's texts (b43, b44, b56), with the recheck dates of owner decision D2; 02 DDM from
 Drucksache 11/7171 (b51); 03 ECS from the Libro auténtico (b53, scanned); 04 CSK and ILP read in full (b45, b54; b46,
 b57 to b60 are index pages), BOP, MGF, BYB, SUR and ZRN re-checked with logged attempts; 05 VED's classification
-against ADR 0003 with amendment 170 (b55). Each changed value
+against ADR 0003 with amendment 170 (b55); 06 the Python wrapper's dev extra aligned with CI (owner decision D4). Each changed value
 is pinned to its quote in the note and to the file it comes from: the file's SHA-256, URL and page in
 docs/sourcing-log.md. Each class is the guard its mutants in tests/test_v200_mutations.py are run against.
 """
@@ -253,6 +253,29 @@ class TestVed:
         assert set(schema["definitions"]["activeCurrency"]["properties"]["classification"]["enum"]) == CLASSES
         # settlement keeps its place with no code (ADR 0003 Amendment 1: "defined and unused").
         assert {r["classification"] for r in ACTIVE.values()} == CLASSES - {"settlement"}
+
+
+# --- 06: the Python wrapper's dev extra ---------------------------------------------------------------------------------
+
+def _dev_extra():
+    text = (ROOT / "wrappers" / "python" / "setup.py").read_text(encoding="utf-8")
+    block = text.split('"dev": [', 1)[1].split("]", 1)[0]
+    return re.findall(r'^\s*"([^"]+)",', block, re.M)
+
+
+class TestTheDevExtra:
+    def test_pytest_is_cis_floor(self):
+        ci = (ROOT / "requirements-ci.txt").read_text(encoding="utf-8")
+        assert "pytest>=9.2.0,<10" in ci.splitlines()
+        assert "pytest>=9.2.0,<10" in _dev_extra()
+
+    def test_pytest_cov_is_the_first_release_for_pytest_8_4_and_later(self):
+        assert "pytest-cov>=6.2.0,<8" in _dev_extra()
+        text = (ROOT / "wrappers" / "python" / "setup.py").read_text(encoding="utf-8")
+        assert "This fixes most of the bad interactions" in text
+
+    def test_nothing_else_moved(self):
+        assert _dev_extra() == ["pytest>=9.2.0,<10", "pytest-cov>=6.2.0,<8", "mypy>=1.0,<2", "jsonschema>=4.0,<5"]
 
 
 # --- D2: the recheck after a retry -------------------------------------------------------------------------------------
