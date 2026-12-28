@@ -6,6 +6,38 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [2.0.3] — Unreleased
+
+Data session D1: the eleven records due 2027-06-30 (retry-source and mirror-only) re-checked against the documents the
+owner saved on 2026-12-28, VED's classification re-checked, and the Python wrapper's dev extra aligned with CI. One last
+day and three rates are sourced; no schema, export layout or wrapper code changes. Consumers: the values iso3166,
+corporate-actions, fin-conventions and settlement-calendar read (`tools/consumers.json`) do not change.
+
+- **MLF's last day is 1984-05-31** (the BCEAO's communiqué of 1984, reproduced in its history of the UMOA, Tome II,
+  p. 551: the Mali franc demonetised "pour compter du 1er juin 1984"), and its rate, 2 Mali francs to 1 franc CFA, is
+  sourced from the same communiqué. GWP's rate, 65 pesos to 1 franc CFA, is sourced from the same book, p. 559; no
+  BCEAO text names the peso's last day. Both are `succession` "replacement".
+- **DDM keeps two readings and a null day.** Drucksache 11/7171, the bill that approved the Staatsvertrag, prints
+  Anlage I, Article 1: the Deutsche Mark sole legal tender from 1 July 1990, and the GDR's 1 to 50 Pfennig coins legal
+  tender until federal coins replace them. The Drucksache is not the Bundesgesetzblatt, so the record still waits for
+  BGBl. 1990 II S. 537.
+- **ECS's rate is sourced**: the Congreso Nacional's certified copy of the Ley para la Transformación Económica del
+  Ecuador, Artículo 1, 25,000 sucres for each dollar; `succession` "replacement". The law names no last day of legal
+  tender (its 180 days are an exchange window).
+- **Seven logged rechecks.** CSK's Česká národní banka article and ILP's Bank of Israel page were read in full (ILP's
+  rate no longer rests on fragments); BOP, MGF, BYB, SUR and ZRN were re-checked against attempts that failed or found
+  only mirrors, each recorded in `docs/sourcing-log.md` with its date, URL and result. No value changed.
+- **`recheck_date` after a retry** (owner decision D2, ADR 0018 amendment of 2026-12-28): a record re-checked with a
+  dated attempt carries a "Recheck (2.0.3 D1):" passage, and its retry-source and mirror-only categories wait until
+  2027-12-31. `tools/validate.py` reads the date table from the passage's tag. No record is due 2027-06-30 any more:
+  7 are due 2027-12-31 and 119 2028-06-30.
+- **VED stays `indexation`** (owner decision D3): ISO 4217 amendment 170 says VED is introduced "for any internal needs
+  during the redenomination process, but is not replacing VES"; no other class of ADR 0003 fits better. Its note now
+  quotes the amendment.
+- **The Python wrapper's dev extra** (owner decision D4) requires pytest>=9.2.0,<10, the CI floor since 2.0.1, and
+  pytest-cov>=6.2.0,<8, the first release whose changelog addresses pytest 8.4 and later. A `pip install -e
+  "wrappers/python[dev]"` no longer downgrades pytest.
+
 ## [2.0.2] — 2026-12-28
 
 QLF Sentinel onboarding: a release now says what it contains (the release manifest, client contract CC-1) and the

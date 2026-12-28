@@ -117,6 +117,7 @@ class TestTheSessions:
 
     def test_r1s_row(self):
         assert self.ROWS["R1"][1:] == ["1", "1", "D1 to D3"]
+        assert self.ROWS["D1"][1:] == ["1", "3", "D1 to D4"]  # 2.0.3 D1: its four owner decisions
 
     def test_r2s_row(self):
         assert self.ROWS["R2"][1:] == ["0", "0", "none"]

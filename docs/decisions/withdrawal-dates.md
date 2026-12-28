@@ -388,3 +388,32 @@ stands unchanged; both texts are kept as approved, point 1 marked as amended.
    records.
 6. **The session tag.** The passage carries the session that last set it (`2.0.0 R1` here); the validator reads any
    `<version> <session>` tag of that shape, so a later session re-dates a record by rewriting its one passage.
+
+## Amendment (2026-12-28): recheck after retry
+
+**Status:** decided by the owner on 2026-12-28 (decision D2); written in 2.0.3, session D1. It amends point 2 of the
+amendment of 2026-12-24 ("`recheck_date` by what blocks the record"), which reads: "`retry-source`: an issuer or gazette
+document is known but was unreachable or only partly read (a reading tool's fragments) → **2027-06-30**;
+`mirror-only`: the text was read only on a mirror, not on the issuer's or the gazette's own copy → **2027-06-30**".
+That text is kept as approved, marked as amended; its points 1, 3, 4, 5 and 6 stand.
+
+1. **The rule.** A record re-checked in a later session with a dated attempt that `docs/sourcing-log.md` records (the
+   date, the URL and the result) and no new value keeps its categories and is due later: `retry-source` and
+   `mirror-only` → **2027-12-31**; `two-readings` and `no-text-found` keep **2028-06-30**. The earliest date of the
+   categories named still decides (point 3). A record whose categories change on evidence takes the dates of its new
+   categories.
+2. **Which table a passage answers to.** The passage keeps its fixed form, `Recheck (<version> <session>): <category>[,
+   <category>...].` (point 6): a passage tagged 2.0.0 answers to the dates of 2026-12-24, a passage tagged by a later
+   session to the dates of point 1 above. Both are accepted. `tools/validate.py` (`recheck_table`,
+   `RECHECK_CATEGORIES_AFTER_RETRY`) reads the table from the tag and raises the same six codes as before
+   (RECHECK_REASON_MISSING, RECHECK_REASON_REPEATED, RECHECK_REASON_WITHOUT_DATE, RECHECK_REASON_MALFORMED,
+   RECHECK_REASON_UNKNOWN, RECHECK_REASON_DATE). The session's brief wrote the passage "Recheck (2.0.3): <category>.";
+   point 6 requires the session in the tag, so the passages read `Recheck (2.0.3 D1): ...`.
+3. **A category changes only on evidence** (owner decision D1). A record whose official text exists but could not be
+   fetched stays `retry-source`; a record read only on mirrors stays `mirror-only`; it becomes `no-text-found` only when
+   an official text read in full states no day, and `two-readings` only when the official text gives two defensible
+   days.
+4. **What it changed in 2.0.3 D1.** The eleven records due 2027-06-30 were re-checked; none is due that day any more.
+   GWP, MLF, ECS and ILP became `no-text-found` only (2028-06-30): their texts were read in full (MLF's day and the rates
+   of GWP, MLF and ECS were sourced on the way). DDM, CSK, BOP and MGF stay `retry-source` and BYB, SUR and ZRN
+   `mirror-only`, each with its other categories, due 2027-12-31.

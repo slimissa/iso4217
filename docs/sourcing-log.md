@@ -134,3 +134,19 @@ identified by its SHA-256; a note quotes a file at most once per value it source
   central bank does not adopt it), not fund (List One's IsFund is false for VED), not settlement (the amendment says
   nothing of settlement); "indexation" is the class ADR 0003 wrote for VED, a separate unit for the rebased bolívar,
   which is what the amendment describes. No value changed, so no consumer has to be told of this one.
+
+### The totals
+
+- **Values**: one last day sourced (MLF; 36 sourced days in all, 35 before), three rates (GWP, MLF, ECS; 64 sourced rates, 61 before); no
+  value was removed. The 2.0.0 passages on these records stay as the record of what those sessions could read; each
+  record now ends with its "Recheck (2.0.3 D1):" passage.
+- **recheck_date**: none due 2027-06-30 (11 before D1); 7 due 2027-12-31 under the ADR 0018 amendment of 2026-12-28
+  (CSK, DDM, BOP, MGF retry-source; BYB, SUR, ZRN mirror-only); 119 due 2028-06-30 (115). GWP, MLF, ECS and ILP left
+  retry-source or mirror-only on evidence: each official text was read in full and names no day.
+- **Not a data change**: the Python wrapper's dev extra (owner decision D4) now matches CI's pytest floor; the proof of
+  its pytest-cov floor is in the comment in `wrappers/python/setup.py`.
+- **Consumers**: of the fields that iso3166, corporate-actions, fin-conventions and settlement-calendar read
+  (`tools/consumers.json`), none changed value in D1, which changed only `note`, `legal_tender_end`,
+  `conversion_rate_source`, `succession` and `recheck_date` on withdrawn records. `meta.version` and `meta.updated`
+  (read by iso3166, and `meta.version` by corporate-actions) move when 2.0.3 is released, as in every release.
+  asset-identifiers is not in `tools/consumers.json`.

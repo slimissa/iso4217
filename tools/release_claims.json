@@ -2627,6 +2627,42 @@
       "contains": "def test_the_dry_run_manifest_is_the_released_tree("
     }
   ],
+  "2.0.3": [
+    {
+      "file": "CHANGELOG.md",
+      "contains": "## [2.0.3] — 20",
+      "absent": "## [2.0.3] — Unreleased"
+    },
+    {
+      "file": "tests/test_d1_sources.py",
+      "contains": "pour compter du 1er juin 1984"
+    },
+    {
+      "file": "tests/test_d1_sources.py",
+      "contains": "veinticinco mil sucres por cada dólar"
+    },
+    {
+      "file": "tools/validate.py",
+      "contains": "RECHECK_CATEGORIES_AFTER_RETRY"
+    },
+    {
+      "file": "docs/decisions/withdrawal-dates.md",
+      "contains": "## Amendment (2026-12-28): recheck after retry"
+    },
+    {
+      "file": "docs/sourcing-log.md",
+      "contains": "## 2.0.3 D1: a retry is evidence too"
+    },
+    {
+      "file": "wrappers/python/setup.py",
+      "contains": "\"pytest>=9.2.0,<10\",",
+      "absent": "\"pytest>=7.0,<9\","
+    },
+    {
+      "file": "iso4217.json",
+      "absent": "\"recheck_date\": \"2027-06-30\""
+    }
+  ],
   "doc-facts": [
     {
       "file": "tools/vendor_iso3166.py",

@@ -373,7 +373,7 @@ Counts over the 129 withdrawn and 6 `historical_non_iso` records (135), from `is
 | C12 | 11: Asia, the Middle East, Iceland, Malta, Monaco, Timor | 0 | 4 | none |
 | R1 | ISJ; 18 quotes re-read; the 11 codes no batch covered; 18 active and non_iso symbols | 1 | 1 | D1 to D3 |
 | R2 | 12 saved documents read in full (HRD, MKN, ILP, ILR, MTP, XEU, DDM, ALK, BAD); TPE; USDP's symbol; 7 non_iso to-dos | 0 | 0 | none |
-| D1 | 2.0.3: the 11 records due 2027-06-30 re-checked (GWP, MLF, DDM, ECS from new texts; CSK, ILP read in full; BOP, MGF, BYB, SUR, ZRN logged); VED's classification kept | 1 | 3 | D1 to D3 |
+| D1 | 2.0.3: the 11 records due 2027-06-30 re-checked (GWP, MLF, DDM, ECS from new texts; CSK, ILP read in full; BOP, MGF, BYB, SUR, ZRN logged); VED's classification kept; the Python wrapper's dev extra aligned with CI | 1 | 3 | D1 to D4 |
 
 The non-ISO counts are inclusive: BTC and ETH are among the seven cryptocurrencies, not excluded from them. The selection rule is documented in the CHANGELOG entries for v1.4.0, which record which entries were excluded and why.
 

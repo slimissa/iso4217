@@ -116,6 +116,15 @@ class TestTheAdr:
                      "RECHECK_REASON_MALFORMED", "RECHECK_REASON_UNKNOWN", "RECHECK_REASON_DATE"):
             assert kind in a
 
+    def test_the_recheck_after_retry_amendment(self):
+        # 2.0.3 D1 (owner decision D2): the amendment quotes the point it amends and states both tables.
+        a = ADR.split("## Amendment (2026-12-28): recheck after retry", 1)[1]
+        assert "→ **2027-06-30**;\n`mirror-only`: the text was read only on a mirror" in a
+        for cat, date in validate.RECHECK_CATEGORIES_AFTER_RETRY.items():
+            assert f"`{cat}`" in a and f"**{date}**" in a
+        assert "`recheck_table`" in a and "`RECHECK_CATEGORIES_AFTER_RETRY`" in a
+        assert "Recheck (2.0.3 D1): ..." in a and "none is due that day any more" in a
+
     def test_adr_0005_wins_on_urls_in_notes(self):
         a = ADR.split("## Amendment (2026-12-24)", 1)[1]
         assert "ADR 0005 stands" in a
