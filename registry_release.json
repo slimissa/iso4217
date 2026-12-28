@@ -18,8 +18,8 @@
     {
       "path": "iso4217.json",
       "layer": "raw",
-      "bytes": 446108,
-      "sha256": "a22063614fc2c61bbd2dd6092dd3c06d841324f25335ef791808aab9c5b260dc"
+      "bytes": 447467,
+      "sha256": "cdacf642906ab2102f32b58863ed1010eb54cef3a412ed53793eeab116256a47"
     },
     {
       "path": "schema.json",
@@ -31,55 +31,55 @@
       "path": "iso4217.sql",
       "layer": "curated",
       "bytes": 168334,
-      "sha256": "b5b776c3c03865b7a65fa52f5a6fd51a7177ae2c700be2589c81a2752d3ba430"
+      "sha256": "d50ce2233808cdcee0d2ea464b86c8ac42e254359438475f97da060ee3a73f65"
     },
     {
       "path": "iso4217.postgresql.sql",
       "layer": "curated",
       "bytes": 168367,
-      "sha256": "ede1be754d2ea2e4e2861e6aacf8a75bf588b4ffa82104c84d82a57321baa990"
+      "sha256": "67ad6539a3052019f6ea05faffe3b9df6087f59cc21a909cabe672d82a31abad"
     },
     {
       "path": "iso4217.mysql.sql",
       "layer": "curated",
       "bytes": 168251,
-      "sha256": "b4cde13155a7a5388bb81dba5c06d7ac094394951d1b5a256df2869de1d8887e"
+      "sha256": "baf28d613ecb0c2513d76837dfe9fa90aa9e1b3df91119aa976ba1617628b495"
     },
     {
       "path": "iso4217.sqlite.sql",
       "layer": "curated",
       "bytes": 168234,
-      "sha256": "f29ab51a2574632a0fae8b449be5faf0a46f9ab0f735358965fe172263ff6692"
+      "sha256": "430131d696edb02e2141ecc96ef005c387925d26d4ca828e02abd532b2133235"
     },
     {
       "path": "iso4217.csv",
       "layer": "curated",
       "bytes": 43176,
-      "sha256": "9f093e6417f8f7f4d5bded856f3090d1ab5d9ab8229ccd2c263d3015696c3a87"
+      "sha256": "c2933cb77f97c60d5da083f34c3165b0615c88a3cb1e716c4d6ab1db8d7acdf9"
     },
     {
       "path": "iso4217.excel.csv",
       "layer": "curated",
       "bytes": 43179,
-      "sha256": "4db4f41e8533ec9ffae67212e13aae8abadda375cc72e6ae9d87a10fdd96ebf5"
+      "sha256": "1603c4a8406fce7db335e02b3ebff983e65dcce6af295c7e506df2812734bf6c"
     },
     {
       "path": "iso4217.european.csv",
       "layer": "curated",
       "bytes": 43172,
-      "sha256": "01c285694c3dc3f0d8254960439c7cff29599e9f0d40e1bff5b4000653bc110c"
+      "sha256": "ce5b78c31a9034ead61f3c6fec13a0509448caa1c4f293044103d43c8eb6ea9d"
     },
     {
       "path": "iso4217.tsv",
       "layer": "curated",
       "bytes": 43172,
-      "sha256": "5ad0b16ced93c6d7f8ec16eb977867366f579388182390cabb2aa4a4052430b7"
+      "sha256": "c6bfff5ba64b05de38b1d007d369a56386050e600dd6466fb220a24aff0367e0"
     },
     {
       "path": "iso4217.parquet",
       "layer": "curated",
-      "bytes": 31775,
-      "sha256": "3d4bac03a1628ed84b2ccca0ddf86fd1116e212ac7f2792feeda01c9ebb4e329"
+      "bytes": 31787,
+      "sha256": "e3e3d76540afba823487a972c396c9779d39165da035149bc2d0e104e5a633cd"
     },
     {
       "path": "iso4217.countries.parquet",
@@ -108,26 +108,26 @@
     {
       "path": "wrappers/python/iso4217.json",
       "layer": "curated",
-      "bytes": 446108,
-      "sha256": "a22063614fc2c61bbd2dd6092dd3c06d841324f25335ef791808aab9c5b260dc"
+      "bytes": 447467,
+      "sha256": "cdacf642906ab2102f32b58863ed1010eb54cef3a412ed53793eeab116256a47"
     },
     {
       "path": "wrappers/javascript/iso4217.json",
       "layer": "curated",
-      "bytes": 446108,
-      "sha256": "a22063614fc2c61bbd2dd6092dd3c06d841324f25335ef791808aab9c5b260dc"
+      "bytes": 447467,
+      "sha256": "cdacf642906ab2102f32b58863ed1010eb54cef3a412ed53793eeab116256a47"
     },
     {
       "path": "wrappers/go/iso4217.json",
       "layer": "curated",
-      "bytes": 446108,
-      "sha256": "a22063614fc2c61bbd2dd6092dd3c06d841324f25335ef791808aab9c5b260dc"
+      "bytes": 447467,
+      "sha256": "cdacf642906ab2102f32b58863ed1010eb54cef3a412ed53793eeab116256a47"
     },
     {
       "path": "wrappers/rust/iso4217.json",
       "layer": "curated",
-      "bytes": 446108,
-      "sha256": "a22063614fc2c61bbd2dd6092dd3c06d841324f25335ef791808aab9c5b260dc"
+      "bytes": 447467,
+      "sha256": "cdacf642906ab2102f32b58863ed1010eb54cef3a412ed53793eeab116256a47"
     }
   ],
   "counts": {

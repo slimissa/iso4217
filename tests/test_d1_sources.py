@@ -1,6 +1,7 @@
 """2.0.3 D1 ("a retry is evidence too: record it, never round it up"): what session D1 read and what it changed.
 
-01 GWP and MLF from the BCEAO's texts (b43, b44, b56), with the recheck dates of owner decision D2. Each changed value
+01 GWP and MLF from the BCEAO's texts (b43, b44, b56), with the recheck dates of owner decision D2; 02 DDM from
+Drucksache 11/7171 (b51). Each changed value
 is pinned to its quote in the note and to the file it comes from: the file's SHA-256, URL and page in
 docs/sourcing-log.md. Each class is the guard its mutants in tests/test_v200_mutations.py are run against.
 """
@@ -34,6 +35,8 @@ FILES = {
             "https://www.bceao.int/sites/default/files/2026-08/Rapport%20d_activit%C3%A9%20de%20la%20BCEAO_1984.pdf"),
     "b56": ("046ae7163a0d00a1f43e55459819cd35ee18e75ee3105e5daa689afc13038f96",
             "https://www.bceao.int/sites/default/files/inline-files/TOME-II_Histoire_de_l-UMOA.pdf"),
+    "b51": ("34f3ad46e838081bd570894e5ee7428a35238e6191fe069565c48b91ce4f60e8",
+            "https://dserver.bundestag.de/btd/11/071/1107171.pdf"),
 }
 B56 = FILES["b56"][1]
 
@@ -114,11 +117,36 @@ class TestGwp:
         assert '"à compter de fin décembre 1997"' in p and "p. 556 dates the fixing of the rate to December 1996" in p
 
 
+# --- 02: DDM ----------------------------------------------------------------------------------------------------------
+
+class TestDdm:
+    R = WITHDRAWN["DDM"]
+
+    def test_still_two_readings_and_no_day(self):
+        assert (self.R["legal_tender_end"], self.R["legal_tender_end_source"], self.R["conversion_rate"]) == (
+            None, None, None)
+        p = passage(self.R["note"], "Legal tender (2.0.3 D1):")
+        assert ('"solange gesetzliches Zahlungsmittel, bis sie durch entsprechende Bundesmünzen ersetzt werden '
+                'können"') in p
+        assert "the Mark der DDR ended on 30 June 1990 and the coins carried on as Pfennig" in p
+        assert "so to 30 June 1991. legal_tender_end stays null." in p
+
+    def test_the_drucksache_is_not_the_enacted_text(self):
+        p = passage(self.R["note"], "Reading (2.0.3 D1):")
+        assert "Drucksache 11/7171 of 18 May 1990" in p and "not the Bundesgesetzblatt" in p
+        assert "so the enacted text is still BGBl. 1990 II S. 537" in p
+        assert "The quotes above from Article 6 of Anlage I stand as printed there." in p
+
+    def test_the_failed_attempt_is_logged(self):
+        assert "BGBl. 1990 II S. 537" in D1_LOG and "only the empty frame" in D1_LOG
+
+
 # --- D2: the recheck after a retry -------------------------------------------------------------------------------------
 
 D1_CATEGORIES = {
     "GWP": ("no-text-found",),
     "MLF": ("no-text-found",),
+    "DDM": ("retry-source", "two-readings", "no-text-found"),
 }
 
 

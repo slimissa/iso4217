@@ -13,7 +13,7 @@ CATEGORY_DATE = {"retry-source": "2027-06-30", "mirror-only": "2027-06-30",
 # attempt (docs/sourcing-log.md) carries a "Recheck (2.0.3 D1):" passage, whose categories answer to this table.
 CATEGORY_DATE_AFTER_RETRY = {"retry-source": "2027-12-31", "mirror-only": "2027-12-31",
                              "two-readings": "2028-06-30", "no-text-found": "2028-06-30"}
-RECHECKED_IN_D1 = frozenset({"GWP", "MLF"})
+RECHECKED_IN_D1 = frozenset({"GWP", "MLF", "DDM"})
 
 NT = ("no-text-found",)
 RECHECK_REASONS = {

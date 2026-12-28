@@ -1961,6 +1961,20 @@ MUTANTS += [
         "return RECHECK_CATEGORIES")],
       "tests/test_recheck_reason.py", "TestAfterARetry"),
 ]
+MUTANTS += [
+    # y02: DDM from Drucksache 11/7171 (2.0.3 D1).
+    M("Y04-ddm-drucksache-taken-as-enacted", "y02", "DDM drops retry-source as if the Drucksache were the gazette",
+      [(REG, 'so to 30 June 1991. legal_tender_end stays null. Recheck (2.0.3 D1): retry-source, two-readings, '
+             'no-text-found."',
+        'so to 30 June 1991. legal_tender_end stays null. Recheck (2.0.3 D1): two-readings, no-text-found."'),
+       (REG, '"recheck_date": "2027-12-31",\n        "iso_withdrawn": {"text": "1990-07 to 1990-09"',
+        '"recheck_date": "2028-06-30",\n        "iso_withdrawn": {"text": "1990-07 to 1990-09"')],
+      D1_T, "TestTheRecheck"),
+    M("Y05-ddm-coins-reading-dropped", "y02", "DDM's note loses Article 1(4)'s words on the GDR's coins",
+      [(REG, r'\"solange gesetzliches Zahlungsmittel, bis sie durch entsprechende Bundesmünzen ersetzt werden können\"',
+        "until federal coins replace them")],
+      D1_T, "TestDdm"),
+]
 
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
 A07_ID = "A07-region-export-not-regenerated"
@@ -2058,7 +2072,7 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     r2 = {f"s{n:02d}" for n in range(1, 8)}  # patches 01 to 07 of session R2 (08 is this sweep)
     r3 = {f"t{n:02d}" for n in range(1, 5)}  # patches 01 to 04 of session R3 (05 is this sweep)
     m3 = {"x01", "x02", "x03", "x04"}  # 2.0.2 M3: the patches with mutants (01 fetch, 02 manifest, 03 release.sh, 04 consumers)
-    d1 = {"y01"}  # 2.0.3 D1: the patches with mutants
+    d1 = {"y01", "y02"}  # 2.0.3 D1: the patches with mutants
     assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9 | c10 | c11 | c12 | r1 | r2 | r3 | m3 | d1, (
         "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, R1, R2, R3, M3 and D1 item that changed something "
         "needs a "

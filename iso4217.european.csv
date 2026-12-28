@@ -213,7 +213,7 @@ CSJ;203;Czechoslovak Koruna (1993);2;Kčs;Czechoslovakia;withdrawn;false;;;;1989
 CSK;200;Czechoslovak Koruna;2;Kčs;Czechoslovakia;withdrawn;false;;;;1993-03;1993-03;1993-03;;;2027-06-30;1993-03;CZK;;Koruna;;true;
 CUC;931;Cuban Convertible Peso;2;CUC$;Cuba;withdrawn;false;;;;2021-06;2021-06;2021-06;2021-06-30;https://www.gacetaoficial.gob.cu/sites/default/files/goc-2021-ex51.pdf;2028-06-30;2021-06;CUP;0.041666666666666664;Peso Convertible;https://latablilla.uo.edu.cu/wp-content/uploads/2020/12/goc-2020-ex73.pdf;true;replacement
 CYP;196;Cypriot Pound;2;£;Cyprus;withdrawn;false;;;;2008-01;2008-01;2008-01;2008-01-31;https://www.ecb.europa.eu/euro/changeover/cyprus/html/index.en.html;;2008-01;EUR;0.585274;Cyprus Pound;https://eur-lex.europa.eu/eli/reg/2007/1135/oj;true;replacement
-DDM;278;East German Mark;0;M;German Democratic Republic;withdrawn;false;;;;1990-07 to 1990-09;1990-07;1990-09;;;2027-06-30;1990-09;DEM;;Mark der DDR;;true;
+DDM;278;East German Mark;0;M;German Democratic Republic;withdrawn;false;;;;1990-07 to 1990-09;1990-07;1990-09;;;2027-12-31;1990-09;DEM;;Mark der DDR;;true;
 DEM;276;German Mark;2;DM;Germany;withdrawn;false;;;;2002-03;2002-03;2002-03;2001-12-31;https://www.bundesbank.de/de/aufgaben/bargeld/haeufig-gestellte-fragen-faq-/haeufig-gestellte-fragen-zu-dm-muenzen;2028-06-30;2002-03;EUR;1.95583;Deutsche Mark;https://eur-lex.europa.eu/eli/reg/1998/2866/oj;true;replacement
 ECS;218;Ecuadorian Sucre;0;S/.;Ecuador;withdrawn;false;;;;2000-09;2000-09;2000-09;;;2027-06-30;2000-09;USD;25000.0;Sucre;;true;
 ECV;983;Ecuadorian Unidad de Valor Constante;2;UVC;Ecuador;withdrawn;false;;;;2000-09;2000-09;2000-09;;;2028-06-30;2000-09;USD;;Unidad de Valor Constante (UVC);;true;

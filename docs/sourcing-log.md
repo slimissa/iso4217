@@ -78,6 +78,7 @@ identified by its SHA-256; a note quotes a file at most once per value it source
 | b43 | `0e94d273462c5e7177452a9f2eb9c69f0d48bd877759d361b99a98031631c34b` | BCEAO, Rapport annuel 1997 (209 p.) | https://www.bceao.int/sites/default/files/2026-10/Rapport_annuel_de_la_BCEAO_1997.pdf | all, text layer; the 16 pages without text are photographs and blanks |
 | b44 | `c41e601970e7b13d25eb61427aa570910d2ba282c09b9963c88f038e6d18b4a2` | BCEAO, Rapport d'activité 1984, year to 30 September 1984 (287 p.) | https://www.bceao.int/sites/default/files/2026-08/Rapport%20d_activit%C3%A9%20de%20la%20BCEAO_1984.pdf | all, text layer; the 33 pages without text are covers, photographs and charts |
 | b56 | `046ae7163a0d00a1f43e55459819cd35ee18e75ee3105e5daa689afc13038f96` | BCEAO, Histoire de l'UMOA, Tome II (638 p.) | https://www.bceao.int/sites/default/files/inline-files/TOME-II_Histoire_de_l-UMOA.pdf | pp. 535 to 566, text layer and page images; the printed page numbers are the PDF's |
+| b51 | `34f3ad46e838081bd570894e5ee7428a35238e6191fe069565c48b91ce4f60e8` | Deutscher Bundestag, Drucksache 11/7171 of 18 May 1990 (144 p.) | https://dserver.bundestag.de/btd/11/071/1107171.pdf | all, text layer; Anlage I from p. 70 |
 
 ### The records
 
@@ -88,3 +89,9 @@ identified by its SHA-256; a note quotes a file at most once per value it source
 - **GWP**: b43 (the accession effective 2 May 1997, the peso's conversion) and b56 pp. 554 to 564 (the exchange from
   2 May to 31 July 1997) name no last day of legal tender; the day stays null and the record is now no-text-found
   only. Its rate, 65 pesos to 1 franc CFA, is sourced from b56 p. 559; succession is "replacement".
+- **DDM** keeps two readings and a null day. b51, the bill that approved the Staatsvertrag, prints the treaty as signed:
+  Anlage I, Article 1(2) makes the Deutsche Mark the sole legal tender from 1 July 1990, and Article 1(4) keeps the GDR's
+  1 to 50 Pfennig coins legal tender until federal coins replace them. b51 is the Bundestag's print, not the
+  Bundesgesetzblatt, so it is not the enacted text under ADR 0018; the gazette's BGBl. 1990 II S. 537 was attempted on
+  2026-12-28 through the bgbl.de archive viewer, which saved only the empty frame. retry-source stays; the record is
+  due 2027-12-31.

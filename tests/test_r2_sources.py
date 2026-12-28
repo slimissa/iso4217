@@ -161,8 +161,10 @@ class TestDdm:
 
     def test_the_recheck(self):
         assert RECHECK_REASONS["DDM"] == ("retry-source", "two-readings", "no-text-found")
-        assert "Recheck (2.0.0 R2): retry-source, two-readings, no-text-found." in self.N
-        assert WITHDRAWN["DDM"]["recheck_date"] == "2027-06-30"
+        # 2.0.3 D1 (owner decision D2): re-checked with a dated attempt on BGBl. 1990 II S. 537; the passage and the
+        # date move (tests/test_d1_sources.py).
+        assert "Recheck (2.0.3 D1): retry-source, two-readings, no-text-found." in self.N
+        assert WITHDRAWN["DDM"]["recheck_date"] == "2027-12-31"
 
 
 # --- 05: ALK ----------------------------------------------------------------------------------------------------------
@@ -205,7 +207,7 @@ class TestBadAndTpe:
         open_ = [r["recheck_date"] for g in ("withdrawn",) for r in REGISTRY["currencies"][g] if r["recheck_date"]]
         open_ += [r["recheck_date"] for r in REGISTRY["historical_non_iso"] if r["recheck_date"]]
         # 2.0.3 D1: GWP and MLF move to 2028-06-30 (no-text-found only); the counts follow (tests/test_d1_sources.py).
-        assert (open_.count("2027-06-30"), open_.count("2028-06-30")) == (9, 117)
+        assert (open_.count("2027-06-30"), open_.count("2027-12-31"), open_.count("2028-06-30")) == (8, 1, 117)  # + DDM
         assert sum("retry-source" in v for v in RECHECK_REASONS.values()) == 5
 
 

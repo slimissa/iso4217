@@ -173,7 +173,7 @@ class TestTheRecheckReasons:
 
     def test_the_counts(self):
         dates = [r["recheck_date"] for r in self.OPEN.values()]
-        assert (len(dates), dates.count("2027-06-30"), dates.count("2028-06-30")) == (126, 9, 117)  # 2.0.3 D1: GWP, MLF; 2.0.0 R2: HRD, MKN, ILR, ALK, BAD, TPE
+        assert (len(dates), dates.count("2027-06-30"), dates.count("2027-12-31"), dates.count("2028-06-30")) == (126, 8, 1, 117)  # 2.0.3 D1: GWP, MLF; DDM 2027-12-31; 2.0.0 R2: HRD, MKN, ILR, ALK, BAD, TPE
         cats = [c for v in RECHECK_REASONS.values() for c in v]
         assert {k: cats.count(k) for k in CATEGORY_DATE} == {
             "retry-source": 5, "mirror-only": 5, "two-readings": 7, "no-text-found": 126}  # 2.0.3 D1: GWP, MLF
