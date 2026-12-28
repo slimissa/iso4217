@@ -20,6 +20,6 @@ pytest>=9.2.0,<10
 # them, the wheel tests fail on CI with "No module named 'setuptools'";
 # locally they can pass by accident if the venv has these as transitive
 # dependencies.
-setuptools>=68,<90
+setuptools>=84.2.1,<90
 wheel>=0.48.0,<1
 build>=1.6.1,<2
