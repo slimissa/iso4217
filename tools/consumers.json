@@ -1,0 +1,29 @@
+{
+  "_comment": "Registries that read iso4217.json, as read from the code of every public slimissa repository on 2026-12-27 (iso3166 a3e88d2, corporate-actions 97c29ee, fin-conventions e5bac62, settlement-calendar fa3597c). QLF Sentinel client contract CC-5. Read by tools/check_consumers_current.py. fields_read are paths in schema.json ([] an array's items, * every group of an object); tests/test_consumers_json.py resolves each one. snapshot_path is where the consumer keeps its copy, full or derived; its vendoring metadata is the same path with .json replaced by .meta.json where the consumer has one. The file and line of every field read are in the 2.0.2 M3 SPEC.",
+  "consumers": [
+    {
+      "name": "ISO 3166",
+      "repo": "slimissa/iso3166",
+      "snapshot_path": "tools/iso4217_snapshot.json",
+      "fields_read": ["meta.version", "meta.updated", "currencies.active[].code", "currencies.active[].classification", "currencies.withdrawn[].code"]
+    },
+    {
+      "name": "Corporate Actions",
+      "repo": "slimissa/corporate-actions",
+      "snapshot_path": "tools/iso4217_snapshot.json",
+      "fields_read": ["meta.version", "currencies.active[].code", "currencies.active[].numeric", "currencies.active[].minor_units"]
+    },
+    {
+      "name": "Financial Conventions",
+      "repo": "slimissa/fin-conventions",
+      "snapshot_path": "tools/iso4217_snapshot.json",
+      "fields_read": ["currencies.active[].code", "currencies.active[].classification", "currencies.withdrawn[].code", "historical_non_iso[].code", "non_iso.*[].code"]
+    },
+    {
+      "name": "Settlement Calendar",
+      "repo": "slimissa/settlement-calendar",
+      "snapshot_path": "tools/iso4217_snapshot.json",
+      "fields_read": ["currencies.active[].code", "currencies.active[].classification", "currencies.withdrawn[].code", "non_iso.*[].code"]
+    }
+  ]
+}

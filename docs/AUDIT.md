@@ -54,6 +54,7 @@ validator that runs nowhere validates nothing. One exception to "read and report
 | `check_doc_paths.py` | — | version-and-hygiene.yml | yes |
 | `check_rules_refs.py` | — | version-and-hygiene.yml | yes |
 | `check_amendments.py` | — | monitor-amendments.yml | — |
+| `check_consumers_current.py` | — | monitor-amendments.yml | — |
 | `check_cross_language.sh` | — | validate.yml | yes |
 | `check_sql_dialects.py` | — | validate.yml | — |
 | `check_release_claims.py` | — | version-and-hygiene.yml | yes |
@@ -113,6 +114,8 @@ Producers and enrichment tools missing from CI or the gate (rule 8 scope):
 Validators missing from CI or the gate:
 
 - `check_amendments.py`: not in the gate
+- `check_consumers_current.py`: not in the gate (2.0.2): it reads the consumers' repositories on GitHub, weekly in the
+  `consumers-current` job of monitor-amendments.yml; a consumer's lag is advisory (QLF Sentinel CC-5)
 - `check_sql_dialects.py`: not in the gate (v2.0.0): it needs PostgreSQL and MySQL servers, which the `check-sql-dialects`
   job of validate.yml starts; its SQLite leg runs in the gate through `tests/test_exports_cross_format.py`
 - `check_cross_language.sh`: not in CI (in CI since v1.9.7: the `cross-language` job of validate.yml)

@@ -1045,6 +1045,16 @@ static const CurrencyInfo CURRENCY_TABLE[] = {
 
 The registry version is captured in a `#define` alongside the table, so runtime code can assert compatibility at startup.
 
+### Who keeps a copy: `tools/consumers.json`
+
+Four registries vendor a copy of `iso4217.json`, full or derived, and [`tools/consumers.json`](./tools/consumers.json) names
+the fields each one reads (QLF Sentinel client contract CC-5; every field resolves in `schema.json`, checked by
+`tests/test_consumers_json.py`): [ISO 3166](https://github.com/slimissa/iso3166),
+[Corporate Actions](https://github.com/slimissa/corporate-actions),
+[Financial Conventions](https://github.com/slimissa/fin-conventions) and
+[Settlement Calendar](https://github.com/slimissa/settlement-calendar). `tools/check_consumers_current.py` reports how far
+behind each copy is, weekly; a consumer's lag never blocks a release here.
+
 ### External adopters
 
 None yet. If you use this registry, open a pull request to add yourself — a one-line table row is all it takes.

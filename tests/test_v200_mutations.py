@@ -1932,6 +1932,15 @@ MUTANTS += [
       [("scripts/release.sh", 'python3 tools/gen_registry_release.py --check --release --version "$VERSION"\n', 'python3 tools/gen_registry_release.py --check\n')],
       "tests/test_release_hygiene.py", "plan_lists_every_gate_step"),
 ]
+MUTANTS += [
+    # x04: the consumers (Sentinel CC-5).
+    M("X10-a-consumer-field-not-in-the-schema", "x04", "tools/consumers.json names a field schema.json does not define",
+      [("tools/consumers.json", '"currencies.active[].numeric"', '"currencies.active[].numeric_code"')],
+      "tests/test_consumers_json.py", "resolves_against_schema_json"),
+    M("X11-no-snapshot-fallback", "x04", "check_consumers_current.py gives up on a consumer without a .meta.json",
+      [("tools/check_consumers_current.py", "            if not not_found(exc):\n                raise\n", "            raise\n")],
+      "tests/test_check_consumers_current.py", "snapshots_meta_version"),
+]
 
 # A07 needs a binary file: put the v1.8.0 build of currencies_by_region.parquet back. It is built in _apply, not by an anchor.
 A07_ID = "A07-region-export-not-regenerated"
@@ -2028,7 +2037,7 @@ def test_every_item_has_a_mutant_and_ids_are_unique():
     r1 = {f"r{n:02d}" for n in range(1, 10)}  # patches 01 to 09 of session R1 (10 is this sweep)
     r2 = {f"s{n:02d}" for n in range(1, 8)}  # patches 01 to 07 of session R2 (08 is this sweep)
     r3 = {f"t{n:02d}" for n in range(1, 5)}  # patches 01 to 04 of session R3 (05 is this sweep)
-    m3 = {"x01", "x02", "x03"}  # 2.0.2 M3: the patches with mutants (01 fetch, 02 manifest, 03 release.sh, 04 consumers)
+    m3 = {"x01", "x02", "x03", "x04"}  # 2.0.2 M3: the patches with mutants (01 fetch, 02 manifest, 03 release.sh, 04 consumers)
     assert {m.fix for m in MUTANTS} == a1 | a2 | a3 | b | c0 | c1 | c2 | c3 | c4 | c5 | c6 | c7 | c8 | c9 | c10 | c11 | c12 | r1 | r2 | r3 | m3, (
         "every A1, A2, A3, B, C0, C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, R1, R2, R3 and M3 item that changed something "
         "needs a "

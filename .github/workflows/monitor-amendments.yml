@@ -140,3 +140,32 @@ jobs:
         run: |
           echo "::error title=Amendment monitor could not determine the latest amendment::check_amendments.py exited ${EXIT_CODE:-unknown}; a run that verified nothing is not a pass. See the check step."
           exit 1
+
+  # 2.0.2 (QLF Sentinel CC-5): how far behind each consumer in tools/consumers.json is. Weekly only: it reads the
+  # consumers' repositories on GitHub, and their lag never blocks a push or a release. A consumer behind by --limit
+  # minors (exit 1) is a warning on the run; metadata that could not be read (exit 2) fails it.
+  consumers-current:
+    name: Consumers' vendored versions
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12.16"
+
+      - name: Check the consumers' vendored versions
+        run: |
+          rc=0
+          python3 tools/check_consumers_current.py || rc=$?
+          echo "check_consumers_current.py exited ${rc}"
+          if [ "$rc" = 1 ]; then
+            echo "::warning title=A consumer is behind::see the list above (tools/consumers.json)"
+          elif [ "$rc" != 0 ]; then
+            echo "::error title=Consumers not read::check_consumers_current.py exited ${rc}; a run that verified nothing is not a pass"
+            exit 1
+          fi
